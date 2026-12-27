@@ -8,8 +8,8 @@ It is a plain static site with no build step. Open `index.html` in a browser to 
 
 Everything comes from [`data/places.js`](data/places.js):
 
-- **Add a place:** copy an existing block in `overseas` or `dayTrips`, give it a new `id`, and set its `lat` and `lon`. The pin, flight line, distance and list entry follow.
-- **Move home:** change `home`. Distances and rings are measured from it. The day trips and their drive times are written for Melbourne, so swap those too.
+- **Add a place:** copy an existing block in `overseas` or `dayTrips`, give it a new `id`, and set its `lat` and `lon`. Day trips also need `driveMinutes`, which sets their order and number. The pins and list follow.
+- **Move home:** change `home`. Overseas distances are measured from it. The day trips and their drive times are written for `driveFrom`, so swap those too.
 - **Move home to another country:** rebuild the detailed outline with `tools/build-geo.mjs` (instructions are at the top of the file).
 - **Closures:** they live in `headsUp`. Update `checked` when you review them.
 

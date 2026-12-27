@@ -1,14 +1,26 @@
 {
-  const { home, overseas, dayTrips, checked } = window.SITE;
+  const { home, overseas, dayTrips, driveFrom, checked } = window.SITE;
   const GEO = window.GEO;
   const geo = window.d3geo;
   const SVG = "http://www.w3.org/2000/svg";
   const EARTH_KM = 6371;
-  const RINGS_KM = [50, 100];
+  const PIN_GAP = 27;
+  const DRIVE_BANDS = [
+    { title: "Up to an hour away", over: 0, upTo: 60 },
+    { title: "Up to an hour and a half", over: 60, upTo: 90 },
+    { title: "Up to two hours", over: 90, upTo: 120 },
+    { title: "Further out", over: 120, upTo: Infinity },
+  ];
+  const trips = [...dayTrips].sort((a, b) => a.driveMinutes - b.driveMinutes);
 
   const lonLat = (p) => [p.lon, p.lat];
   const kmFromHome = (p) => geo.geoDistance(lonLat(home), lonLat(p)) * EARTH_KM;
   const formatKm = (km) => `${(Math.round(km / 10) * 10).toLocaleString("en-AU")} km`;
+
+  function formatDrive(minutes) {
+    const h = Math.floor(minutes / 60), m = minutes % 60;
+    return [h && `${h} hr`, m && `${m} min`].filter(Boolean).join(" ");
+  }
 
   function el(tag, props = {}, ...children) {
     const node = Object.assign(document.createElement(tag), props);
@@ -18,7 +30,7 @@
 
   /* ---------- Lists ---------- */
 
-  function placeCard(place, metric) {
+  function placeCard(place, metric, number) {
     const things = el("ul", { className: "things" },
       ...place.things.map(([name, text]) => el("li", {}, el("strong", { textContent: name }), text)));
 
@@ -26,6 +38,7 @@
     const fact = (term, text) => text && facts.append(el("div", {}, el("dt", { textContent: term }), el("dd", { textContent: text })));
     fact("When to go", place.when);
     fact("Getting around", place.gettingAround);
+    fact("Eat", place.eat);
     if (place.headsUp) {
       facts.append(el("div", { className: "heads-up" },
         el("dt", { textContent: "Heads up" }), el("dd", { textContent: place.headsUp })));
@@ -35,8 +48,9 @@
     const card = el("details", { id: place.id, className: "place" },
       el("summary", {},
         el("span", { className: "place-title" },
+          ...(number ? [el("span", { className: "number", textContent: number })] : []),
           el("h3", { textContent: place.name }),
-          el("span", { className: "where", textContent: place.country })),
+          el("span", { className: "where", textContent: place.area })),
         el("span", { className: "metric", textContent: metric }),
         el("span", { className: "blurb", textContent: place.summary })),
       el("div", { className: "place-body" },
@@ -78,26 +92,38 @@
     };
     addPath(land, "land");
     for (const line of lines) addPath(line.shape, line.className, line.id);
+    // Where a pin had to move aside, a short line leads back to the real spot.
+    for (const { spot, ...p } of pins) {
+      if (!spot) continue;
+      const [x, y] = projection(lonLat(p));
+      if (Math.hypot(spot[0] - x, spot[1] - y) < 5) continue;
+      const leader = document.createElementNS(SVG, "path");
+      leader.setAttribute("d", `M${x},${y}L${spot}`);
+      leader.setAttribute("class", "leader");
+      svg.append(leader);
+    }
 
     const at = (node, point) => {
-      const [x, y] = projection(point);
-      node.style.left = `${x}px`;
-      node.style.top = `${y}px`;
+      node.style.left = `${point[0]}px`;
+      node.style.top = `${point[1]}px`;
       return node;
     };
-    const ringLabels = lines.filter((l) => l.text).map((l) =>
-      at(el("span", { className: "ring-label", textContent: l.text, ariaHidden: "true" }), l.textAt));
     const links = pins.map((p) => {
-      const link = el("a", { className: `pin label-${p.label ?? "right"}`, href: `#${p.id}` },
-        el("span", { textContent: p.name }));
+      const link = el("a", { className: `pin label-${p.label ?? "right"}`, href: `#${p.id}` });
+      if (p.number) {
+        link.classList.add("numbered");
+        link.ariaLabel = `${p.number}. ${p.name}`;
+        link.append(el("b", { textContent: p.number }));
+      }
+      link.append(el("span", { textContent: p.name }));
       link.dataset.place = p.id;
       linkHighlight(link, p.id);
-      return at(link, lonLat(p));
+      return at(link, p.spot ?? projection(lonLat(p)));
     });
     const homePin = at(el("span", { className: `pin home label-${homeLabel}` },
-      el("span", { textContent: home.name })), lonLat(home));
+      el("span", { textContent: home.name })), projection(lonLat(home)));
 
-    box.replaceChildren(svg, ...ringLabels, homePin, ...links);
+    box.replaceChildren(svg, homePin, ...links);
   }
 
   function drawWorld() {
@@ -129,26 +155,50 @@
   function drawLocal() {
     const box = document.getElementById("local-map");
     const { width, height } = box.getBoundingClientRect();
-    const ring = (km) => geo.geoCircle().center(lonLat(home)).radius((km / EARTH_KM) * (180 / Math.PI))();
-    const frame = { type: "MultiPoint", coordinates: [home, ...dayTrips].map(lonLat) };
-    const pad = Math.min(72, width * 0.16);
+    const pad = PIN_GAP;
+    const frame = { type: "MultiPoint", coordinates: [home, ...trips].map(lonLat) };
     const projection = geo.geoMercator()
-      .fitExtent([[pad, pad * 0.8], [width - pad, height - pad * 0.8]], frame);
+      .fitExtent([[pad, pad], [width - pad, height - pad]], frame);
     projection.clipExtent([[-2, -2], [width + 2, height + 2]]);
+
+    const truePoints = trips.map((p) => projection(lonLat(p)));
+    const spots = spreadApart(truePoints, projection(lonLat(home)), width, height);
 
     drawMap(box, {
       projection,
       land: GEO.region,
       homeLabel: "top",
-      pins: dayTrips,
-      lines: RINGS_KM.map((km) => ({
-        shape: ring(km),
-        className: "ring",
-        text: `${km} km`,
-        // Due west of home, where the ring crosses home's own latitude.
-        textAt: [home.lon - (km / EARTH_KM) * (180 / Math.PI) / Math.cos(home.lat * Math.PI / 180), home.lat],
-      })),
+      lines: [],
+      pins: trips.map((p, i) => ({ ...p, number: i + 1, spot: spots[i], label: spots[i][0] > width / 2 ? "left" : "right" })),
     });
+  }
+
+  // Nudges numbered pins off each other, and off the home pin, while keeping them near their real spot.
+  function spreadApart(points, fixed, width, height) {
+    const spots = points.map((p) => [...p]);
+    const edge = PIN_GAP / 2;
+    const push = (a, b, share) => {
+      const dx = a[0] - b[0] || 0.01, dy = a[1] - b[1];
+      const distance = Math.hypot(dx, dy);
+      if (distance >= PIN_GAP) return;
+      const move = ((PIN_GAP - distance) / distance) * share;
+      a[0] += dx * move; a[1] += dy * move;
+      if (share < 1) { b[0] -= dx * move; b[1] -= dy * move; }
+    };
+    for (let round = 0; round < 300; round++) {
+      // Pull back towards the real spot first, then finish on rounds that only separate.
+      if (round < 200) spots.forEach((s, i) => {
+        s[0] += (points[i][0] - s[0]) * 0.05;
+        s[1] += (points[i][1] - s[1]) * 0.05;
+      });
+      spots.forEach((s, i) => {
+        push(s, fixed, 1);
+        for (let j = i + 1; j < spots.length; j++) push(s, spots[j], 0.5);
+        s[0] = Math.min(width - edge, Math.max(edge, s[0]));
+        s[1] = Math.min(height - edge, Math.max(edge, s[1]));
+      });
+    }
+    return spots;
   }
 
   /* ---------- Start ---------- */
@@ -162,12 +212,18 @@
   }
 
   for (const node of document.querySelectorAll("[data-home]")) node.textContent = home.name;
+  document.querySelector("[data-trip-count]").textContent = trips.length;
+  document.querySelector("[data-drive-from]").textContent = driveFrom;
   document.querySelector("[data-checked]").textContent = checked;
 
   document.getElementById("overseas-list").append(
     ...[...overseas].sort((a, b) => kmFromHome(a) - kmFromHome(b))
       .map((p) => placeCard(p, formatKm(kmFromHome(p)))));
-  document.getElementById("day-list").append(...dayTrips.map((p) => placeCard(p, p.drive)));
+  document.getElementById("day-list").append(...DRIVE_BANDS.flatMap(({ title, over, upTo }) => {
+    const cards = trips.flatMap((p, i) =>
+      p.driveMinutes > over && p.driveMinutes <= upTo ? [placeCard(p, formatDrive(p.driveMinutes), i + 1)] : []);
+    return cards.length ? [el("p", { className: "band-title", textContent: title }), ...cards] : [];
+  }));
   document.querySelector("#overseas-list .place").open = true;
   document.querySelector("#day-list .place").open = true;
 

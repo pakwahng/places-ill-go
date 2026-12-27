@@ -43,7 +43,7 @@ writeFileSync(`${out}geo.js`, `// Natural Earth outlines (public domain). Built 
 
 await build({
   stdin: {
-    contents: 'export { geoNaturalEarth1, geoMercator, geoPath, geoDistance, geoCircle, geoGraticule10 } from "d3-geo";',
+    contents: 'export { geoNaturalEarth1, geoMercator, geoPath, geoDistance, geoGraticule10 } from "d3-geo";',
     resolveDir: process.cwd(),
   },
   bundle: true, minify: true, format: "iife", globalName: "d3geo",
