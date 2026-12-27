@@ -26,10 +26,7 @@
   const LATE = 1200; // 8 pm
   const VISITS_KEY = "places-ill-go:visits";
   const STORIES = window.STORIES;
-  const IN_DEPTH = "depth"; // a tag for the places with a longer guide in data/stories.js
-  const FEATURED = 5; // how many of those the front page shows, a different set each day
-  tripTypes[IN_DEPTH] = "Full guides";
-  for (const trip of dayTrips) if (STORIES[trip.id]) trip.tags.push(IN_DEPTH);
+  const FEATURED = 5; // how many places the front page shows, a different set each day
   const trips = [...dayTrips].sort((a, b) => a.driveMinutes - b.driveMinutes);
 
   // "Paysanne is usually closed on Mondays.", for a date like 2026-12-28.
@@ -133,7 +130,7 @@
     }
 
     const glance = number ? [el("dl", { className: "glance" },
-      ...[["Drive each way", formatDrive(place.driveMinutes)], ["How long", isWeekend(place) ? lengthOf(place) : formatDrive(dayMinutes(place))], ["Good for", place.tags.filter((t) => t !== IN_DEPTH).slice(0, 3).map((t) => tripTypes[t]).join(", ")]]
+      ...[["Drive each way", formatDrive(place.driveMinutes)], ["How long", isWeekend(place) ? lengthOf(place) : formatDrive(dayMinutes(place))], ["Good for", place.tags.slice(0, 3).map((t) => tripTypes[t]).join(", ")]]
         .map(([term, text]) => el("div", {}, el("dt", { textContent: term }), el("dd", { textContent: text }))),
       ...(forecast ? [el("div", {}, el("dt", { textContent: `Forecast, ${shortDay(weatherDay)}` }), el("dd", {}, weatherLine(place, false)))] : []))] : [];
 
@@ -679,13 +676,12 @@
   const luck = (id) => [...(melbourneToday() + id)].reduce((sum, c) => (sum * 31 + c.charCodeAt(0)) % 9973, 7);
 
   function drawFeatures() {
-    const all = trips.filter((t) => STORIES[t.id]).sort((a, b) => luck(a.id) - luck(b.id));
+    const all = [...trips].sort((a, b) => luck(a.id) - luck(b.id));
     document.getElementById("features-list").append(...all.slice(0, FEATURED).map((trip) => photoButton(trip, trip.summary)));
     const more = document.getElementById("features-all");
-    more.textContent = `See all ${all.length} full guides`;
+    more.textContent = `Browse all ${all.length} places`;
     more.addEventListener("click", () => {
       clearFilters();
-      filter.types.add(IN_DEPTH);
       applyFilters();
       document.getElementById("chooser").scrollIntoView();
     });
@@ -1015,7 +1011,7 @@
       ["How long", lengthOf],
       [`Home if you leave at ${formatClock(leaveAt)}`, (t) => isWeekend(t) ? "Stay the night" : formatClock(leaveAt + dayMinutes(t))],
       ...(forecast ? [[`Forecast for ${dayName(weatherDay)}`, (t) => window.WEATHER.describe(forecastFor(t))]] : []),
-      ["Kind of day", (t) => t.tags.filter((tag) => tag !== IN_DEPTH).map((tag) => tripTypes[tag]).join(", ")],
+      ["Kind of day", (t) => t.tags.map((tag) => tripTypes[tag]).join(", ")],
       ["Things to do", (t) => t.things.map(([name]) => name).join(", ")],
       ["Eat", (t) => t.eat],
       ["Cost", (t) => t.cost ?? "Not noted"],

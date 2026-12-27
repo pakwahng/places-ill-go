@@ -1,4 +1,4 @@
-// Longer guides for the places people ask about most, matched by `id` in places.js.
+// The longer guide for each Victorian place, matched by `id` in places.js.
 //
 // intro  a paragraph or two on why to go
 // stops  what to see, in the order to see it: [name, what to do there]
@@ -594,5 +594,524 @@ window.STORIES = {
       "Wear closed shoes. Leeches like the damp tracks.",
     ],
     skip: "The forest on a windy day or when fire danger is high. Falling limbs are a real risk under trees this tall.",
+  },
+  "mount-macedon": {
+    intro: [
+      "Wealthy Melburnians built summer houses up here from the 1870s to escape the heat, and planted cool-climate gardens around them. The mountain is still several degrees cooler than the city, with tall forest on top and big old trees in the village.",
+      "The sights are only minutes apart, so you can see it all in half a day and give the rest to Hanging Rock or a long lunch.",
+    ],
+    stops: [
+      ["Mount Macedon Trading Post", "Coffee and picnic supplies in the village on the way up."],
+      ["Forest Glade Gardens", "A 6 hectare private garden that opens most days of the year. Check hours and entry before you go."],
+      ["Sanatorium Lake", "A quiet walk to a small lake in the forest. An audio walk goes with it, so download that before you leave the village."],
+      ["Camels Hump", "Short and steep, 500 m each way to the highest point of the range and a view down on Hanging Rock."],
+      ["The Memorial Cross", "Finish here on the sealed path. The 21 m cross looks south over the plains to Melbourne."],
+    ],
+    best: "Late April for colour, on a weekday if you can. For the view, wait for a clear afternoon.",
+    tips: [
+      "In autumn, check for road closures and free shuttles first. The village fills on April weekends.",
+      "Take a jacket whatever the forecast in town says.",
+    ],
+    skip: "The cross when the mountain is in cloud. Do the lake and the gardens instead, which look good in mist.",
+  },
+  "arthurs-seat": {
+    intro: [
+      "At 314 m this is the highest point on the peninsula, with the whole curve of Port Phillip below it. On a clear day you can pick out the city towers across the water.",
+      "Driving up is free and so are the best lookouts. The gondola is a treat rather than a necessity.",
+    ],
+    stops: [
+      ["Arthurs Seat Eagle", "If you're riding it, start at the bottom in Dromana and go early, before the queue."],
+      ["The summit circuit", "An easy 1.8 km walk through bush at the top, away from the crowd at the gondola station."],
+      ["Seawinds Gardens", "The quiet highlight. Lawns, gardens and William Ricketts sculptures, with free lookouts over the bay."],
+      ["Lunch in Red Hill", "About ten minutes along the ridge, with cafes, barbecue and vineyards."],
+      ["Murrays Lookout or Chapmans Point", "Two pull-ins on the road down, for a last look at sunset."],
+    ],
+    best: "A clear weekday morning, or the last hour of light. Kangaroos often come out on the lawns at Seawinds then.",
+    tips: [
+      "Bring a windproof layer. The top is colder and windier than the beach.",
+      "Drive slowly after about 4 pm, when kangaroos are near the road.",
+      "With children, Enchanted Adventure nearby has mazes and tree climbing. Book in the holidays.",
+    ],
+    skip: "The gondola on a hazy day. You're paying for the view.",
+  },
+  "werribee-gorge": {
+    intro: [
+      "An hour from the city, a small river has cut through 500 million years of rock. You walk beside it, clamber over it and, at one point, edge along a cliff holding a cable.",
+      "It's a proper half-day walk, and much more rugged than you'd guess from the farmland around it.",
+    ],
+    stops: [
+      ["The ridge and the viewpoints", "Go anticlockwise from Meikles Point to get the climb done first. The lookouts give you the gorge from above."],
+      ["Down to the river", "The track drops through dry bush to the water. Look for the folds and stripes in the rock."],
+      ["The cable section", "The river squeezes the path against the cliff. Take your time, and keep one hand on the cable."],
+      ["Needles Beach", "A sandy bend for lunch and a paddle, not far from the end."],
+      ["Meikles Point", "Back to the picnic area along an old irrigation channel, flat and easy."],
+    ],
+    best: "A dry, mild day between April and November. Start by 10 am.",
+    tips: [
+      "Carry at least two litres of water each. There's little shade on the ridge.",
+      "Wear shoes with real grip, and keep your hands free for the rocks.",
+      "Watch for snakes in the warmer months.",
+      "Tell someone your plans before you set off.",
+    ],
+    skip: "The river track after heavy rain, when it can be under water. Walk the ridge or Falcons Lookout instead.",
+  },
+  "mount-donna-buang": {
+    intro: [
+      "The road climbs from the river at Warburton to a 1,245 m summit in about 20 minutes, through some of the best rainforest near Melbourne. Many people race to the top and miss the better stop on the way.",
+    ],
+    stops: [
+      ["The Rainforest Gallery", "Stop here first, about ten minutes up. A 40 m platform reaches into the canopy, 15 m above the ground, and is level from the car park."],
+      ["Down among the myrtles", "Stairs drop to a walkway on the forest floor beside Cement Creek. Some of these trees are thought to be over 400 years old."],
+      ["The summit tower", "Climb the 21 m tower for views over the Yarra Valley to the city and out to the high country."],
+      ["Warburton", "Lunch and a riverbank walk on the way down. See trip 11 for the redwoods."],
+    ],
+    best: "A misty morning for the rainforest, or a cold, clear day for the tower. You rarely get both.",
+    tips: [
+      "Allow 20 minutes and about 100 stairs for the lower walkway.",
+      "The summit can be 10 degrees colder than Warburton, so take a coat.",
+      "In winter, check whether the road is open and whether you need to carry chains.",
+    ],
+    skip: "The tower in thick cloud. Spend the time at the Rainforest Gallery.",
+  },
+  "trentham": {
+    intro: [
+      "A tiny town at 700 m with a serious food habit. One main street has the bakery, the pub and the restaurants, and a waterfall drops 32 m off a lava flow a few minutes away.",
+      "It's a day for eating well and walking just enough to justify it.",
+    ],
+    stops: [
+      ["RedBeard Bakery", "Go early. The sourdough comes from an old wood-fired oven, and the good things sell out."],
+      ["Trentham Falls", "Five minutes from town. A short path leads to the viewing platform, which can be slippery."],
+      ["High Street", "Pick up the heritage walk map at the visitor centre at number 66, then browse the shops."],
+      ["Lunch at the Cosmopolitan", "The old pub has tables outside under the elms. Book for a weekend."],
+      ["The Domino Trail", "A flat old railway line that starts at the station. It runs 6 km through the forest, so turn back when you've had enough."],
+    ],
+    best: "A Saturday from June to October, when the falls run hard and the kitchens are open.",
+    tips: [
+      "Early in the week, much of the town is closed. Check your lunch spot before you drive.",
+      "Pack for a cold day. Trentham is usually well below Melbourne's temperature.",
+      "The Garden of St Erth at Blackwood is a good stop on the way home.",
+    ],
+    skip: "The falls at the end of a dry summer. There may be very little water.",
+  },
+  "point-nepean": {
+    intro: [
+      "The narrow tip of the peninsula, with the bay on one side and Bass Strait on the other. The army kept people out for a century, so the coast is wild and the forts are still in place.",
+      "What is said to be the first Allied shot of the First World War was fired from here, across the bow of a German ship trying to leave the bay.",
+    ],
+    stops: [
+      ["The Quarantine Station", "Start here for bikes, maps and water. Nearly 50 buildings survive from 1852 onwards, when ships with sick passengers were sent to wait on this beach."],
+      ["Observatory Point", "Follow Coles Track along the bay to a quiet beach. Seals and dolphins sometimes pass."],
+      ["Cheviot Hill", "A lookout, and the memorial to Harold Holt, the prime minister who vanished in the surf below in 1967. The beach itself is closed."],
+      ["Fort Pearce and Eagles Nest", "Concrete gun pits on the ridge, usually with fewer people than the main fort."],
+      ["Fort Nepean", "Tunnels and gun positions at the very end, facing the churning water of the Rip. Some areas are fenced off for restoration."],
+    ],
+    best: "A cool, clear morning. Get there by 10 am and do the far end first.",
+    tips: [
+      "Hire a bike at the Quarantine Station if you want to see it all in half a day. Bring your own lock.",
+      "Or walk out and take the shuttle back.",
+      "Fill your bottles before you leave. There's no drinking water further on.",
+    ],
+    skip: "The full walk both ways on a hot day. There's very little shade past Gunners Cottage.",
+  },
+  "torquay": {
+    intro: [
+      "Rip Curl and Quiksilver both started here in 1969, in a town that still plans its day around the swell. You don't need to surf to enjoy it: the clifftop path is one of the best short coastal walks near Melbourne.",
+    ],
+    stops: [
+      ["Point Danger", "Start at the headland between the calm front beach and the surf beach. It's a good place to see what the sea is doing."],
+      ["The Surf Coast Walk", "Head south past the surf beach and Jan Juc, along red and gold cliffs. Turn back when you like, or arrange a lift from Bells."],
+      ["Bells Beach", "Watch from the platforms above. The waves are at their best in autumn, and the big contest runs at Easter."],
+      ["The surfing museum", "The Australian National Surfing Museum, behind the shops at Surf City Plaza. Better than it sounds, even for non-surfers."],
+      ["Front Beach", "Finish with a swim at Cosy Corner, the sheltered end, under the Norfolk pines."],
+    ],
+    best: "March to May, for clean swell, warm water and fewer people.",
+    tips: [
+      "Swim at Front Beach or between the flags at the surf beach.",
+      "For lunch, the Esplanade has more choice than Surf City.",
+      "The town grows from about 19,000 people to around 100,000 in summer, so arrive before 10 am.",
+    ],
+    skip: "Swimming at Bells. It's a powerful reef break, and not for beginners.",
+  },
+  "queenscliff": {
+    intro: [
+      "Queenscliff was a fort town guarding the entrance to the bay, then a grand holiday resort for people arriving by paddle steamer. The big hotels, the lighthouses and the guns are all still here, within a 20 minute walk of each other.",
+    ],
+    stops: [
+      ["Hesse Street", "Coffee, then bookshops and vintage dealers under the old verandahs."],
+      ["Fort Queenscliff", "Guided tours only, through gun positions and tunnels to the black lighthouse. Bring photo ID and arrive early."],
+      ["Shortland Bluff", "Walk the foreshore below the fort, between the white lighthouse and the black one. Ships squeeze through the heads just offshore."],
+      ["The harbour", "Boardwalk, fish and chips, and a 42 m tower you can go up."],
+      ["Point Lonsdale", "Five minutes' drive to the 1902 lighthouse, right above the Rip. Go at a change of tide to see the water boil."],
+    ],
+    best: "A weekend with a fort tour, from October to April. The community market is on the last Sunday of the month, September to May.",
+    tips: [
+      "Book the fort before anything else, and plan the day around it.",
+      "The Bellarine Railway runs steam and heritage trains from the old station. Check which days.",
+      "Come home by ferry to Sorrento for a loop around the bay.",
+    ],
+    skip: "The back beach at Point Lonsdale for a swim with children. Front Beach is much calmer.",
+  },
+  "you-yangs": {
+    intro: [
+      "These granite peaks stick up from flat plains, so even a modest climb feels like a mountain. From Flinders Peak you can see Melbourne and Geelong at the same time.",
+      "Matthew Flinders climbed it in 1802, looking for a way to see the shape of the bay.",
+    ],
+    stops: [
+      ["Flinders Peak", "Do this first, from the Turntable car park, while it's cool. It's 450 steps to the top at 319 m."],
+      ["Bunjil from above", "Look down at the plain from the peak for a giant eagle, laid out in rock by the artist Andrew Rogers."],
+      ["Big Rock", "Walk out onto a wide granite dome facing Geelong. Children love it."],
+      ["Branding Yard Trail", "An easy 5 km return walk that passes close to Bunjil. This is the best one for koalas and kangaroos."],
+    ],
+    best: "Winter or spring mornings, with clear air and wildflowers. Avoid the middle of a hot day.",
+    tips: [
+      "Look up in the forks of the gums for koalas. They are easy to miss.",
+      "Pack lunch. The Lower Picnic Ground has gas barbecues, tables and toilets.",
+      "Mountain bikers have their own network of more than 50 km, so stick to walking tracks.",
+    ],
+    skip: "Planning on the Great Circle Drive. It's closed for repairs.",
+  },
+  "french-island": {
+    intro: [
+      "Only a couple of hours from Melbourne, and there are no sealed roads, one small shop and about 140 residents. About two thirds of the island is national park.",
+      "It's a place to slow down. You'll see koalas, a lot of birds and very few people.",
+    ],
+    stops: [
+      ["The ferry from Stony Point", "Watch for seals and pelicans on the short crossing to Tankerton Jetty."],
+      ["Tankerton Road", "Koalas sit in the roadside gums on the 3 km between the jetty and the General Store. Walk slowly and look up."],
+      ["The General Store", "The hub of the island, with bikes, supplies and local advice. Ring ahead to check it's open and to book a bike."],
+      ["The Old Coast Road", "A flat 5 km track along the water from the jetty towards Fairhaven, good for wading birds."],
+      ["Fairhaven", "A quiet beach and campsite looking west across the bay."],
+    ],
+    best: "Spring, when more than 100 kinds of orchid flower and the days are mild.",
+    tips: [
+      "Work backwards from the last ferry, and leave plenty of time to reach the jetty.",
+      "Fat tyres are best on the gravel. A full lap is too far for most people in a day.",
+      "Check for a guided tour if you'd rather not ride. It's the easiest way to see the old prison farm and the chicory kilns.",
+    ],
+    skip: "Bringing the car for the day. A bike or a tour suits the island better.",
+  },
+  "geelong": {
+    intro: [
+      "Geelong's waterfront is one long promenade, and more than a hundred painted timber figures keep you company along it. Local artist Jan Mitchell carved them in the 1990s from old pier timbers.",
+      "It ends at Eastern Beach, a 1930s sea bath with a wide curved boardwalk that you can still swim in.",
+    ],
+    stops: [
+      ["The carousel and Cunningham Pier", "Start in the middle of the waterfront. The steam-era carousel is indoors, so it works in any weather."],
+      ["The bollards", "Walk east and see how many characters you can name: footballers, lifesavers, bathing ladies and a brass band."],
+      ["Eastern Beach", "Swim inside the shark-proof enclosure, or let small children loose in the shallow pool."],
+      ["The Botanic Gardens", "Up the hill behind the beach. They date from 1851, and the entrance is planted like a dry inland landscape."],
+      ["Geelong Gallery and Little Malop Street", "Finish in town, with art, then dinner or a drink in the laneways."],
+    ],
+    best: "A warm, still morning. The bay gets choppy when the afternoon wind comes in.",
+    tips: [
+      "Leave the car a few blocks back from the water, where parking is cheaper.",
+      "If it rains, the National Wool Museum is in a bluestone store close to the waterfront.",
+      "A ferry runs from Docklands in the city, in a little over an hour. Check the timetable.",
+    ],
+    skip: "Driving to each stop. The whole waterfront is an easy, flat walk.",
+  },
+  "cathedral-range": {
+    intro: [
+      "Seven kilometres of tilted rock, standing on edge above the Acheron Valley. The ridge walk here is among the most exciting day walks near Melbourne, and among the least forgiving.",
+      "If scrambling isn't for you, the river flats below are lovely and completely easy.",
+    ],
+    stops: [
+      ["Sugarloaf Saddle", "Drive up for the short, hard version. The peak tracks leave from here."],
+      ["Sugarloaf Peak", "Climb by the Canyon Track. The Wells Cave Track is steeper, with a slot so tight you have to push your pack ahead of you."],
+      ["The Razorback", "Follow the markers along the spine to the Farmyard, with drops on both sides. Allow about two hours."],
+      ["Cooks Mill", "Come down to the old mill site by the Little River, for a picnic and cold feet."],
+      ["Friends Nature Trail", "A gentle loop from Cooks Mill between two creeks. This is the one for families."],
+    ],
+    best: "A dry, mild weekday in autumn or spring.",
+    tips: [
+      "Start early, and carry more water than you think you need. There's none on the ridge.",
+      "Pack light. A big bag won't fit through Wells Cave.",
+      "Download a map, and tell someone which track you're taking.",
+    ],
+    skip: "The peak tracks when the rock is wet, or if heights bother you. There's no easy way off the ridge once you're on it.",
+  },
+  "castlemaine-maldon": {
+    intro: [
+      "Two gold towns, 15 minutes apart, that went different ways. Castlemaine filled its old buildings with artists, brewers and secondhand dealers. Maldon simply stopped changing, and the National Trust named it the country's first notable town in 1966.",
+    ],
+    stops: [
+      ["The Mill, Castlemaine", "An 1870s woollen mill, now with a huge vintage bazaar, a Viennese-style coffee house and a brewery. Allow longer than you think."],
+      ["The botanical gardens", "Across the road, and among the oldest in the state."],
+      ["Buda or the art museum", "Choose the silversmith's house and garden, or Australian paintings in an art deco building. Check which is open on your day."],
+      ["Maldon main street", "Verandahs, faded painted signs, a lolly shop and good secondhand books."],
+      ["Mount Tarrengower", "Finish at the lookout tower above Maldon. You can drive almost to the bottom of it."],
+    ],
+    best: "A Sunday, when the steam train usually runs and the most shops are open. April is good for autumn leaves.",
+    tips: [
+      "Take the train one way only if someone can drive the car around. The return trip uses up much of the day.",
+      "In Castlemaine, the Theatre Royal has shown films or live acts since 1854. See what's on.",
+      "Monday and Tuesday are quiet, with many places shut.",
+    ],
+    skip: "Trying to add Bendigo as well. It deserves its own day.",
+  },
+  "inverloch": {
+    intro: [
+      "The road from Inverloch to Cape Paterson hugs the cliffs for 14 km, with a new cove every few minutes. It's as pretty as parts of the Great Ocean Road, with a fraction of the traffic.",
+      "It was also dinosaur country. Thousands of bones and teeth, about 126 million years old, have come out of the rocks here.",
+    ],
+    stops: [
+      ["The State Coal Mine", "On the way through Wonthaggi. Book an underground tour, or look around the museum for free."],
+      ["Eagles Nest", "The best lookout on the coast, over a rock stack shaped like a map of Australia. Stairs lead down to the beach."],
+      ["The Caves", "Walk out on the rock platform at low tide. This is where the dinosaur footprint is."],
+      ["Inverloch", "Pies or fish and chips, then a swim in the calm water of the inlet."],
+      ["The dinosaur and shell displays", "Local fossils and thousands of shells at the Bunurong Environment Centre. Check it's open."],
+    ],
+    best: "Any day with low tide in the late morning. Look up the tide first and plan backwards from it.",
+    tips: [
+      "Be off the rock platforms well before the tide turns.",
+      "Whales pass from about May to October. Eagles Nest is a good place to look.",
+      "The surf beach is patrolled in the summer holidays.",
+    ],
+    skip: "Swimming at the coves along the drive. They have rips, and no patrols.",
+  },
+  "lake-mountain": {
+    intro: [
+      "Everyone knows it for tobogganing, but in summer the ski trails turn into easy walks through snow gums and alpine wildflowers. It can be 10 degrees cooler than Melbourne, and you may have it to yourself.",
+      "Fires went through in 2009. The silver trunks of the old snow gums still stand over the new growth.",
+    ],
+    stops: [
+      ["The summit walk", "About 4.5 km. A short, steep start, then a loop past lookouts over Marysville and the Alps. Part of the loop is closed, so follow the signs."],
+      ["Echo Flat", "An easier 4 km return walk to open heath and moss beds, with the headwaters of the Taggerty River below."],
+      ["The Dahl boardwalk", "A 250 m boardwalk at Snow Hill, suitable for wheelchairs and prams."],
+      ["Marysville", "Drive down for a late lunch and Steavenson Falls."],
+    ],
+    best: "December to February for wildflowers. Choose one of Melbourne's hot days.",
+    tips: [
+      "Get a trail map in Marysville. The signs use the names of the ski trails.",
+      "Bring all your food and water.",
+      "Pack a warm layer and sunscreen. The weather and the sun are both stronger up here.",
+    ],
+    skip: "A winter weekend without booking and checking road conditions. It's one of the closest snowfields to the city, and it fills.",
+  },
+  "bendigo": {
+    intro: [
+      "Bendigo was one of the richest goldfields in the world, and it spent the money on fountains, domes and grand hotels. Chinese miners were a big part of that story, and the city still tells it better than anywhere else in Australia.",
+      "The centre is compact, so you can park once and walk.",
+    ],
+    stops: [
+      ["Central Deborah Gold Mine", "Book the first tour. You go 61 m down in a hard hat, and it's the best way to understand everything above ground."],
+      ["The Golden Dragon Museum", "Home of Sun Loong and Dai Gum Loong, two of the longest processional dragons anywhere. The gardens and temple are next door."],
+      ["Rosalind Park", "Climb the old mine tower for a view over the rooftops."],
+      ["Pall Mall and View Street", "The grandest buildings are here: the Shamrock Hotel, the old post office and the law courts."],
+      ["Chancery Lane", "Coffee or a wine in the laneway before the drive home."],
+      ["The Great Stupa", "If you have an extra hour, a huge Buddhist monument stands in the bush outside town. Check hours first."],
+    ],
+    best: "Easter, when the dragons come out for the festival, or any weekend in spring or autumn. Avoid Mondays, when the dragon museum is shut.",
+    tips: [
+      "Wear closed shoes for the mine. It's cool down there on the hottest day.",
+      "The train from Southern Cross takes about two hours and stops close to the centre.",
+      "Hop on the vintage tram if you'd like the history told to you.",
+    ],
+    skip: "The art gallery, for now. It's closed for a two year rebuild.",
+  },
+  "lorne": {
+    intro: [
+      "The bush comes right down to the beach at Lorne, so you can swim before breakfast and be under tree ferns an hour later. It's the liveliest town on this stretch, with a sheltered beach, good food and an old cinema from 1937.",
+      "January 2026 floods closed several of the waterfall walks. There's still plenty to fill two days.",
+    ],
+    stops: [
+      ["Teddys Lookout", "Go as soon as you arrive. The first platform is 100 m from the car park, and looks down on the road looping around the river mouth."],
+      ["The beach and the swing bridge", "A long, sheltered sweep of sand, with an old footbridge at the Erskine River end and coffee beside it."],
+      ["The pier", "Walk out at dusk, when people are fishing and rays sometimes cruise underneath."],
+      ["Erskine Falls", "Early on day two. Only the top platform is open, so it's a short stop."],
+      ["Sheoak Falls", "A 700 m path from the coast road, steep in places, and a better walk than Erskine while the base there is shut."],
+      ["Qdos", "Art, a sculpture garden and lunch among the trees behind town. Usually Thursday to Sunday, from September to April."],
+    ],
+    best: "March to May. The water is still warm and the crowds have gone.",
+    tips: [
+      "Check the park's closures on the day. Walks are reopening bit by bit.",
+      "Pack insect repellent for the sand flies.",
+      "Whales pass from May to September. Teddys Lookout is a good place to watch for them.",
+    ],
+    skip: "A January weekend without a booking. Try a weekday, or stay in Aireys Inlet instead.",
+  },
+  "walhalla": {
+    intro: [
+      "As many as 4,000 people are said to have lived in and around this narrow valley, on top of one of the richest gold reefs in the state. About 20 do now, and what's left of the town winds along the creek as if everyone had just gone in for tea.",
+      "There's almost no phone signal, which is part of the appeal.",
+    ],
+    stops: [
+      ["The main street", "Walk the length of the town: the band rotunda, the corner store, the fire station built over the creek and the old post office."],
+      ["The Goldfields Railway", "A 20 minute ride down Stringers Creek Gorge to the Thomson River. Sit on the creek side for the bridges."],
+      ["The Long Tunnel Extended Mine", "Tours take about 45 minutes, on the flat. The huge underground engine chamber is the surprise."],
+      ["The Tramline Walkway", "An easy path from the mine entrance, high above the rooftops. This is the photo of the town."],
+      ["The cemetery", "Save it for late afternoon. Graves step down a slope that's almost a cliff."],
+    ],
+    best: "Late April and May for the autumn trees. Stay overnight, because the town empties at about 4 pm and is at its best after that.",
+    tips: [
+      "Take the late morning train, have lunch, then do the 1:30 pm mine tour.",
+      "Fill up on fuel and cash before you leave the highway.",
+      "Bring warm clothes. The sun leaves the valley early.",
+    ],
+    skip: "A midweek day trip outside school holidays. Many things are shut, and it's a long way to come for half of it.",
+  },
+  "echuca": {
+    intro: [
+      "In the 1870s this was the busiest inland port in the country, with paddlesteamers unloading wool onto a giant red gum wharf. The wharf is still there, and so are the boats, still fed with logs by hand.",
+      "It's a hot, slow, friendly river town, and it suits two nights.",
+    ],
+    stops: [
+      ["The wharf and the Discovery Centre", "Start here to make sense of the boats. The wharf is stacked in levels, because the river can rise and fall by metres."],
+      ["A paddlesteamer cruise", "An hour is enough. Stand by the engine for the first half, then go up on deck."],
+      ["High Street", "The old sweet shop, secondhand books and a free wine tasting at St Anne's."],
+      ["The Great Aussie Beer Shed", "An enormous collection of cans and pub oddities outside town. Odd, quick and good fun."],
+      ["Horseshoe Lagoon", "Early on day two, a 1.5 km boardwalk through red gums on the Moama side, full of birds."],
+      ["Barmah", "Thirty minutes away, for a 90 minute cruise with Yorta Yorta guides through the river's biggest red gum forest. It runs on selected days, so book."],
+    ],
+    best: "April and May, or September and October. The Riverboats Music Festival fills the town from 19 to 21 February 2027.",
+    tips: [
+      "Book the cruise online, and check which boat you're getting. The wood-fired steamers are the ones to choose.",
+      "The farmers market runs on the first and third Saturday of the month.",
+      "Swim only where locals do. The river has snags and a stronger pull than it looks.",
+    ],
+    skip: "Walking around town at 2 pm in January. Do the river early and hide indoors after lunch.",
+  },
+  "mount-buller": {
+    intro: [
+      "In winter this is a busy ski resort. In summer it's quiet and cool, with wide tracks and one of the easiest 1,800 m summits in the country.",
+      "Stay in Mansfield for food and beds, and spend a day on the mountain and another on the road to Craig's Hut.",
+    ],
+    stops: [
+      ["Mansfield", "Lunch and supplies on High Street. It's the last town with much choice."],
+      ["The Summit Nature Walk", "A 4.1 km return walk from the village through snow gums to the top at 1,805 m."],
+      ["Sunset from the summit", "If you're staying up there, go back for this. The ranges turn blue, one behind another."],
+      ["Craig's Hut", "On day two. Drive around the Circuit Road, then walk the last 1.5 km uphill unless you have a four-wheel drive."],
+      ["Mirimbah", "A picnic and cold paddle in the Delatite River at the foot of the mountain on the way home."],
+    ],
+    best: "January and February for wildflowers, and March for the clearest air.",
+    tips: [
+      "Go to Craig's Hut early, before the clouds build and the tour groups arrive.",
+      "Pack a warm jacket in any month. The weather can turn in minutes.",
+      "Check the resort's page for which lifts and cafes are running before you drive up.",
+    ],
+    skip: "The Circuit Road after heavy rain in an ordinary car. It's gravel, and works are under way.",
+  },
+  "rutherglen": {
+    intro: [
+      "Rutherglen makes a sweet, dark, raisiny muscat that you won't find done better anywhere. Some of the families pouring it have been here for five or six generations, with barrels to match.",
+      "It's flat, friendly and easy to ride, so leave the car at your motel.",
+    ],
+    stops: [
+      ["Main Street", "Pick up a map and a bike at the visitor centre, and a pie from Parker Pies."],
+      ["Chambers Rosewood or Morris", "Start with muscat at one of the old names. Ask to try the grades in order, from the youngest up to the rare."],
+      ["The Lake Loop", "On day two, ride 14 km around Lake Moodemere, past Cofield, Pfeiffer and the lake itself."],
+      ["All Saints Estate", "A brick castle at the end of an avenue of elms. Good for a long lunch."],
+      ["The River Loop", "A flat 4 km along the Murray at Wahgunyah, to walk it off."],
+    ],
+    best: "April and May, or September and October. The Winery Walkabout in June is a big, noisy party, so book well ahead or avoid it.",
+    tips: [
+      "Go for three or four tastings a day, not ten.",
+      "Fortifieds are strong. Share a pour, and use the spittoon if you're riding.",
+      "Buy a half bottle of muscat to take home. It keeps for weeks after it's opened.",
+    ],
+    skip: "The full 23 km Wine Loop in summer heat. Do the Lake Loop first thing instead.",
+  },
+  "warrnambool": {
+    intro: [
+      "Most people reach the end of the Great Ocean Road and turn around, which leaves Tower Hill wonderfully quiet. You drive down into the crater of an old volcano, and emus wander across the picnic ground.",
+      "The land was stripped bare by farming, then replanted by thousands of volunteers using an 1855 painting as their guide.",
+    ],
+    stops: [
+      ["The Tower Hill rim", "Stop at the lookout on the edge first, to see the crater lakes and the island in the middle."],
+      ["Down in the crater", "Walk the Tower Hill Peak and Lava Tongue tracks. Look for koalas in the gums near the visitor centre."],
+      ["Flagstaff Hill", "A small port town from the 1800s, with relics from the wrecks along this coast. A sound and light show runs after dark."],
+      ["Thunder Point", "Sunset, wind and big surf, five minutes from the main street."],
+      ["Logans Beach", "In winter, watch for southern right whales with their calves from the free platform."],
+      ["Lake Pertobe", "With children, stop at this big, free playground beside the beach."],
+    ],
+    best: "July and August for whales. For wildlife at Tower Hill, come in the first or last two hours of the day.",
+    tips: [
+      "Bring binoculars for the whales, and expect to try more than once.",
+      "Hold on to your lunch. The emus at Tower Hill aren't shy, and you shouldn't feed them.",
+      "Port Fairy is 30 minutes further on, and the two make one good weekend.",
+    ],
+    skip: "The main street on a sunny day. The coast is the reason to be here.",
+  },
+  "mount-buffalo": {
+    intro: [
+      "A block of granite with cliffs on every side and a flat top full of boulders, snow gums and swimming holes. You can drive almost all the way to the highest point.",
+      "People have been coming up here since the 1890s, and the big timber Chalet opened in 1910. The best walks are still the short ones.",
+    ],
+    stops: [
+      ["Eurobin Falls and Ladies Bath", "Stretch your legs near the park entrance. The pools are very cold, even in February."],
+      ["The Gorge", "Walk the cliff edge beside the Chalet. The rock drops about 300 m, and climbers and hang gliders use it."],
+      ["Lake Catani", "Lunch by the water, and a paddle or a swim. Watch for submerged branches."],
+      ["The Cathedral", "A 2 km return track to a tower of stacked boulders, and on to the Hump for the view."],
+      ["The Horn", "Finish at the road's end. A short, steep track leads to 1,723 m and mountains on all sides."],
+    ],
+    best: "December to March. Be on the Horn for the last hour of sun if you're staying nearby.",
+    tips: [
+      "Allow a full day. It's about 35 km from Bright, and the road up is slow.",
+      "Carry drinking water and lunch.",
+      "Take a jacket. It can be 25 degrees in Bright and bitter on the Horn.",
+    ],
+    skip: "A day when the top is in cloud. Ride the rail trail in Bright, and come back when it clears.",
+  },
+  "gippsland-lakes": {
+    intro: [
+      "The lakes sit behind a thin strip of dune, with the open sea on the other side. Koalas were brought to Raymond Island in 1953, and they have done very well.",
+      "Base yourself in Paynesville, Metung or Lakes Entrance, and give it two unhurried days.",
+    ],
+    stops: [
+      ["The Raymond Island ferry", "Leave the car in Paynesville and walk on. The crossing takes a few minutes, and it's free on foot."],
+      ["The Koala Trail", "Follow the signs through the streets and bush. Look for a round shape in the fork of a tree, and for other people staring up."],
+      ["Paynesville", "Lunch on the water, or a lake cruise with a fair chance of dolphins."],
+      ["Jemmys Point", "The lookout above Lakes Entrance, where the lakes meet the sea. Stop on your way into town."],
+      ["Ninety Mile Beach", "On day two, cross the footbridge and walk to the Entrance. Seals often sit near the channel."],
+      ["Metung", "A pretty, quieter village on a point, good for the last meal of the trip."],
+    ],
+    best: "October to April, on a weekday. Koalas are most active late in the afternoon.",
+    tips: [
+      "Stay a few metres back from the koalas, keep quiet and never touch them.",
+      "Buy prawns and fish from the co-op or the boats in Lakes Entrance.",
+      "Swim at the patrolled part of the beach in summer. The surf side has strong rips.",
+    ],
+    skip: "Paying to take the car to Raymond Island. The koala trail starts at the ferry.",
+  },
+  "port-fairy": {
+    intro: [
+      "Whalers and sealers settled here in the 1830s, and the town they left has more than 50 protected buildings, wide streets and enormous Norfolk pines. Boats still unload at a wharf in the middle of it.",
+      "It's the most charming place to stop on the whole coast, and small enough to walk everywhere.",
+    ],
+    stops: [
+      ["The town walk", "Get the heritage map at the visitor centre. Bank, Cox and Gipps streets have the best of the bluestone."],
+      ["The wharf", "Late afternoon along the Moyne River, with the fishing boats and the day's catch."],
+      ["Griffiths Island at dusk", "Cross the causeway and follow the 3 km loop to the 1859 lighthouse. From late September to April, thousands of shearwaters pour in just after sunset."],
+      ["East Beach", "A swim or a beginner's surf lesson the next morning."],
+      ["Battery Hill", "Old cannons looking over the river mouth, with a good view back to town."],
+      ["Tower Hill", "Finish at the crater on the way home. See trip 52."],
+    ],
+    best: "November to March for shearwaters and swimming, or June to September for whales and open fires.",
+    tips: [
+      "Take a torch to the island, keep it pointed down and stay on the track.",
+      "Book dinner. The good places are small.",
+      "Farmers and community markets run on many Saturdays at Railway Place.",
+    ],
+    skip: "The folk festival weekend in March, unless you have a ticket. Every bed in town is taken.",
+  },
+  "buchan-caves": {
+    intro: [
+      "The caves were carved by an underground river through rock almost 400 million years old. The reserve around them is a lovely place in itself, with big European trees, a creek and kangaroos on the lawns.",
+      "It's more than four hours from Melbourne, so make it a day out from Lakes Entrance, about an hour away.",
+    ],
+    stops: [
+      ["Royal Cave", "The one to choose if you're only doing one. It has the clear pools, and it's the easier walk."],
+      ["Lunch in the reserve", "Picnic under the oaks near the creek. Kangaroos graze close by, but don't feed them."],
+      ["Fairy Cave", "If you have time for both, do this second. It has more delicate formations, and more stairs and stooping."],
+      ["The spring-fed pool", "A deep, stone-edged pool filled from the hillside. It's icy, and wonderful on a hot day. Check that it's open."],
+      ["Spring Creek Walk", "About 90 minutes return through ferns and limestone. Lyrebirds live along it."],
+    ],
+    best: "A hot day, since the caves stay at around 15 to 17 degrees all year. Go midweek for smaller tours.",
+    tips: [
+      "Book tours at least a day ahead, and tell staff if stairs are hard for you.",
+      "Wear closed shoes and bring a light jumper.",
+      "Fill up with fuel in Lakes Entrance or Bruthen.",
+    ],
+    skip: "Coming without a tour booking. You can't enter the show caves by yourself.",
   },
 };
