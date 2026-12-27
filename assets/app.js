@@ -1,7 +1,6 @@
 {
   const { home, overseas, dayTrips, tripTypes, driveFrom, checked, season, ideas } = window.SITE;
-  const GEO = window.GEO;
-  const geo = window.d3geo;
+  let geo; // map projections for the world map, loaded when it comes near
   const SVG = "http://www.w3.org/2000/svg";
   const EARTH_KM = 6371;
   const L = window.L;
@@ -30,7 +29,12 @@
 
   const melbourneToday = () => new Intl.DateTimeFormat("en-CA", { timeZone: "Australia/Melbourne" }).format(new Date()); // 2026-12-27
   const lonLat = (p) => [p.lon, p.lat];
-  const kmFromHome = (p) => geo.geoDistance(lonLat(home), lonLat(p)) * EARTH_KM;
+  function kmBetween(a, b) {
+    const rad = Math.PI / 180;
+    const h = Math.sin((b.lat - a.lat) * rad / 2) ** 2 + Math.cos(a.lat * rad) * Math.cos(b.lat * rad) * Math.sin((b.lon - a.lon) * rad / 2) ** 2;
+    return 2 * EARTH_KM * Math.asin(Math.sqrt(h));
+  }
+  const kmFromHome = (p) => kmBetween(home, p);
   const formatKm = (km) => `${(Math.round(km / 10) * 10).toLocaleString("en-AU")} km`;
 
   function formatDrive(minutes) {
@@ -70,27 +74,28 @@
     fact("Cost", place.cost);
     fact("Dogs", place.dogs);
     fact("If it rains", place.wetDay);
+    if (number) facts.append(toiletFact(place));
     if (number) fact("Fire district", place.fireDistrict ?? "Central");
     if (place.headsUp) {
       facts.append(el("div", { className: "heads-up" },
         el("dt", { textContent: "Heads up" }), el("dd", { textContent: place.headsUp })));
     }
 
-    const actions = el("p", { className: "actions" });
+    const go = el("p", { className: "actions" });
     if (place.directionsTo) {
-      actions.append(el("a", {
+      go.append(el("a", {
         className: "button",
         href: `https://www.google.com/maps/dir/?api=1&travelmode=driving&destination=${encodeURIComponent(place.directionsTo)}`,
-        textContent: "Directions and live traffic",
+        textContent: "Directions",
       }));
     }
-    const [linkText, url] = place.link;
-    actions.append(el("a", { href: url, textContent: linkText }));
     if (number) {
       const toMap = el("button", { type: "button", className: "to-map", textContent: "Show on the map" });
       toMap.addEventListener("click", () => showOnMap(place.id));
-      actions.append(planButton(place), toMap);
+      go.append(planButton(place), toMap);
     }
+    const [linkText, url] = place.link;
+    const actions = el("p", { className: "actions" }, el("a", { href: url, textContent: linkText }));
     const close = el("button", { type: "button", textContent: "Close" });
     close.addEventListener("click", () => {
       card.open = false;
@@ -111,6 +116,7 @@
         el("span", { className: "blurb", textContent: place.summary }),
         ...(number ? [weatherLine(place), visitLine(place)] : [])),
       el("div", { className: "place-body" },
+        ...(go.childNodes.length ? [go] : []),
         ...(place.photo ? [photos(place)] : drawingOf(place, "scene")),
         el("div", {}, el("h4", { textContent: "Things to do and see" }), things,
           ...(place.walks ? [el("h4", { textContent: "Walks" }), el("ul", { className: "things" },
@@ -128,6 +134,20 @@
 
     linkHighlight(card, place.id);
     return card;
+  }
+
+  const TOILETS_WITHIN = 3; // km
+  function toiletFact(place) {
+    const [nearest] = window.TOILETS.map(([lat, lon, wheelchair]) => ({ wheelchair, km: kmBetween(place, { lat, lon }) })).sort((a, b) => a.km - b.km);
+    const answer = el("dd");
+    if (nearest.km > TOILETS_WITHIN) answer.textContent = `None on the map within ${TOILETS_WITHIN} km of the pin, so stop on the way.`;
+    else {
+      const far = nearest.km < 1 ? `${Math.max(50, Math.round(nearest.km * 20) * 50)} m` : `${nearest.km.toFixed(1)} km`;
+      const show = el("button", { type: "button", className: "text-button", textContent: "See toilets on the map" });
+      show.addEventListener("click", () => { showToilets(true); showOnMap(place.id, 14); });
+      answer.append(`The closest is about ${far} from the pin${nearest.wheelchair ? ", with wheelchair access" : ""}. `, show);
+    }
+    return el("div", {}, el("dt", { textContent: "Toilets" }), answer);
   }
 
   function drawingOf(place, className) {
@@ -537,7 +557,6 @@
     byId("plan-back").addEventListener("click", () => leaveShared(ownPlan()));
     route = L.polyline([], { color: "#a3361f", weight: 3, dashArray: "6 7", interactive: false }).addTo(tripMap);
     drawPlan();
-    if (isShared) byId("planner").scrollIntoView();
   }
 
   function nearby(place) {
@@ -633,7 +652,8 @@
     try {
       forecast = await window.WEATHER.load(trips);
     } catch {
-      byId("weather-note").textContent = "The forecast isn't loading right now. Everything else still works.";
+      noForecast = true;
+      drawForecast();
       return;
     }
     // From mid-afternoon, most people are planning the next day.
@@ -642,26 +662,74 @@
     const select = byId("weather-day");
     select.append(...forecast.map((_, i) => el("option", { value: i, textContent: dayName(i, { weekday: "short", day: "numeric", month: "short" }) + (["  (today)", "  (tomorrow)"][i] ?? "") })));
     select.value = weatherDay;
-    select.addEventListener("change", () => { weatherDay = Number(select.value); drawForecast(); });
+    select.addEventListener("change", () => { weatherDay = Number(select.value); wish.page = 0; drawForecast(); });
     byId("day-choice").hidden = false;
     drawForecast();
     if (plan.date) drawPlan();
   }
 
+  const TIMES = [["Half a day", (t) => dayMinutes(t) <= 300], ["A full day", (t) => !isWeekend(t)], ["A weekend", isWeekend]];
+  const MOODS = [["Anything", []], ["An easy wander", ["easy"]], ["A big walk", ["walk"]], ["The coast", ["coast"]], ["Waterfalls", ["falls"]],
+    ["Animals", ["animals"]], ["Food and wine", ["food"]], ["History and art", ["history", "art"]], ["A day with the dog", ["dogs"]]];
+  const PICKS = 3;
+  const wish = { time: TIMES[1][1], mood: MOODS[0][1], page: 0 };
+
+  // What fits the time and mood. Places already visited drop out while there is somewhere new to go.
+  function candidates() {
+    const fits = trips.filter((t) => wish.time(t) && (!wish.mood.length || wish.mood.some((tag) => t.tags.includes(tag))));
+    const fresh = fits.filter((t) => !visits[t.id]?.been);
+    return { list: fresh.length ? fresh : fits, skipped: fresh.length ? fits.length - fresh.length : 0, allBeen: fits.length > 0 && !fresh.length };
+  }
+
   function rankedFor(day) {
-    // Weekends away only compete for a single day's weather when no day trips are showing.
-    const shown = shownTrips();
-    const closeBy = shown.filter((t) => !isWeekend(t));
-    return (closeBy.length ? closeBy : shown)
-      .map((trip) => {
-        const f = forecast[day].byTrip[trip.id];
-        return { trip, points: window.WEATHER.score(trip, f), rough: window.WEATHER.isRough(f) };
-      })
-      .sort((a, b) => a.rough - b.rough || b.points - a.points);
+    return candidates().list.map((trip) => {
+      // A weekend needs its second day to be good too.
+      const days = [forecast[day], ...(isWeekend(trip) && forecast[day + 1] ? [forecast[day + 1]] : [])].map((d) => d.byTrip[trip.id]);
+      return { trip, points: Math.min(...days.map((f) => window.WEATHER.score(trip, f))), rough: days.some(window.WEATHER.isRough) };
+    }).sort((a, b) => a.rough - b.rough || b.points - a.points);
   }
   const isGood = ({ points, rough }) => points >= GOOD_MATCH && !rough;
 
+  // Shows three at a time, starting again after the last.
+  function drawPicks(pool) {
+    const pages = Math.max(1, Math.ceil(pool.length / PICKS));
+    const start = (wish.page % pages) * PICKS;
+    const picks = pool.slice(start, start + PICKS);
+    document.getElementById("picks").replaceChildren(...picks.map((trip) => {
+      const open = el("button", { type: "button", className: "pick" }, ...picture(trip, "pick-picture"),
+        el("span", {}, el("strong", { textContent: numbered(trip) }), trip.summary,
+          el("span", { className: "pick-facts", textContent: `${forecast ? `${window.WEATHER.describe(forecastFor(trip))}. ` : ""}${formatDrive(trip.driveMinutes)} drive, ${lengthOf(trip)}.` })));
+      open.addEventListener("click", () => openPlace(trip.id));
+      return el("li", {}, open);
+    }));
+    document.getElementById("more-picks").hidden = pages < 2;
+    return picks;
+  }
+
+  // For when there is no forecast to rank by: the same suggestions all day, different ones tomorrow.
+  function drawWithoutForecast() {
+    const today = melbourneToday();
+    const luck = (id) => [...(today + id)].reduce((sum, c) => (sum * 31 + c.charCodeAt(0)) % 9973, 7);
+    drawPicks([...candidates().list].sort((a, b) => luck(a.id) - luck(b.id)));
+    document.getElementById("weather-note").textContent = "The forecast isn't loading right now, so these don't allow for the weather.";
+  }
+
+  function setUpPicker() {
+    const byId = (id) => document.getElementById(id);
+    for (const [key, choices, start] of [["time", TIMES, 1], ["mood", MOODS, 0]]) {
+      byId(`pick-${key}`).append(...choices.map(([label, value], i) => {
+        const input = el("input", { type: "radio", name: `pick-${key}`, checked: i === start });
+        input.addEventListener("change", () => { wish[key] = value; wish.page = 0; drawForecast(); });
+        return el("label", {}, input, label);
+      }));
+    }
+    byId("more-picks").addEventListener("click", () => { wish.page++; drawForecast(); });
+  }
+
+  let noForecast = false;
+
   function drawForecast() {
+    if (noForecast) return drawWithoutForecast();
     if (!forecast) return;
     const { describe, isRough } = window.WEATHER;
     const byId = (id) => document.getElementById(id);
@@ -672,15 +740,8 @@
     }
 
     const ranked = rankedFor(weatherDay);
-    const picks = ranked.filter(isGood).slice(0, 3);
-    byId("picks").replaceChildren(...picks.map(({ trip }) => {
-      const open = el("button", { type: "button", className: "pick" }, ...picture(trip, "pick-picture"),
-        el("span", {}, el("strong", { textContent: numbered(trip) }),
-          `${describe(forecastFor(trip))}. ${formatDrive(trip.driveMinutes)} drive.`));
-      open.addEventListener("click", () => openPlace(trip.id));
-      return el("li", {}, open);
-    }));
-
+    const good = ranked.filter(isGood);
+    const picks = drawPicks(good.map((r) => r.trip));
     const { savedAt } = window.WEATHER;
     byId("forecast-age").hidden = !savedAt;
     if (savedAt) byId("forecast-age").textContent = `This forecast was saved on ${new Intl.DateTimeFormat("en-AU", { weekday: "long", day: "numeric", month: "long", hour: "numeric", minute: "2-digit" }).format(savedAt)}, so check again when you have reception.`;
@@ -688,23 +749,27 @@
     const day = dayName(weatherDay);
     const note = byId("weather-note");
     note.classList.toggle("is-rough", mostlyRough);
-    if (!ranked.length) note.textContent = "No trips match your filters.";
+    if (!ranked.length) note.textContent = "Nothing fits both of those. Try another mood, or more time.";
     else if (picks.length && mostlyRough) note.textContent = `${day} looks hot and windy, or stormy, in most places, and parks can close. ${picks.length > 1 ? "These look" : "This one looks"} calmer, but check the links below first.`;
-    else if (picks.length) note.textContent = `Out of the ${ranked.length} ${isWeekend(ranked[0].trip) ? "weekends away" : "day trips"} showing, these suit the forecast for ${day}.`;
+    else if (picks.length) note.textContent = `${picks.length > 1 ? "These suit" : "This one suits"} the forecast for ${day}.`;
     else {
       const days = forecast.map((_, i) => ({ i, ...rankedFor(i)[0] })).filter(isGood);
       const better = days.sort((a, b) => b.points - a.points)[0];
-      note.textContent = `None of the trips showing suit the forecast for ${day}.${mostlyRough ? " It looks hot and windy, or stormy, and parks can close." : ""}`;
+      note.textContent = `Nothing like that suits the forecast for ${day}.${mostlyRough ? " It looks hot and windy, or stormy, and parks can close." : ""}`;
       if (better) {
         const go = el("button", { type: "button", textContent: `See ${dayName(better.i, { weekday: "long" })} instead` });
         go.addEventListener("click", () => {
           weatherDay = better.i;
+          wish.page = 0;
           byId("weather-day").value = weatherDay;
           drawForecast();
         });
         note.append(" ", go);
       }
     }
+    const { skipped, allBeen } = candidates();
+    if (skipped) note.append(` Leaves out ${plural(skipped, "place")} you've been to.`);
+    if (allBeen) note.append(" You've been to all of these.");
   }
 
   let lastShowing;
@@ -737,7 +802,6 @@
     byId("share").hidden = byId("plan-saved").hidden = !saved.size;
     byId("compare").hidden = saved.size < 2;
     byId("compare-shared").hidden = filter.shared?.size < 2;
-    byId("pick").disabled = !shown.size;
     byId("empty").hidden = shown.size > 0;
     byId("shared-note").hidden = !filter.shared;
     byId("clear").hidden = !(filter.types.size || filter.savedOnly || filter.words.length || filter.been !== BEEN_CHOICES[0][1] || filter.drive !== DRIVE_CHOICES[0][1] || filter.maxDay !== Infinity);
@@ -798,12 +862,6 @@
       filter.maxDay = Infinity;
       for (const id of ["drive-filter", "day-filter", "been-filter"]) byId(id).querySelector("input").checked = true;
       applyFilters();
-    });
-    byId("pick").addEventListener("click", () => {
-      const showing = shownTrips();
-      const fresh = showing.filter((t) => !visits[t.id]?.been); // somewhere new first
-      const options = fresh.length ? fresh : showing;
-      openPlace(options[Math.floor(Math.random() * options.length)].id);
     });
     byId("share").addEventListener("click", shareSaved);
     byId("compare").addEventListener("click", () => compare(saved));
@@ -924,7 +982,7 @@
 
     drawMap(box, {
       projection,
-      land: GEO.world,
+      land: window.WORLD,
       homeLabel: "left",
       pins: overseas,
       lines: [
@@ -958,7 +1016,7 @@
 
     // A plain outline sits underneath, so the pins still make sense when street tiles can't load.
     tripMap.createPane("outline").style.zIndex = 150;
-    L.geoJSON(GEO.region, { pane: "outline", interactive: false, style: { stroke: false, fillColor: "#2a4460", fillOpacity: 1 } }).addTo(tripMap);
+    L.geoJSON(window.COAST, { pane: "outline", interactive: false, style: { stroke: false, fillColor: "#2a4460", fillOpacity: 1 } }).addTo(tripMap);
     // OpenStreetMap needs to see which site is asking, which a page opened from disk can't tell it.
     if (location.protocol !== "file:") {
       L.tileLayer("https://tile.openstreetmap.org/{z}/{x}/{y}.png", {
@@ -988,11 +1046,45 @@
       },
     });
     new L.Control.ShowAll({ position: "bottomleft" }).addTo(tripMap);
+    setUpToilets();
     // Controls stay at the bottom because pin cards open upwards.
     L.control.zoom({ position: "bottomright" }).addTo(tripMap);
     // Start on the day trips. "Show all pins" zooms out to the weekends away.
     tripMap.fitBounds(tripBounds(trips.filter((t) => !isWeekend(t))), FIT);
     tripMap.on("zoomend resize", placePins);
+  }
+
+  const TOILETS_FROM_ZOOM = 10; // further out they'd cover the map
+  let toiletLayer, toiletButton;
+
+  function setUpToilets() {
+    const renderer = L.canvas({ tolerance: 12 });
+    toiletLayer = L.layerGroup(window.TOILETS.map(([lat, lon, wheelchair]) =>
+      L.circleMarker([lat, lon], { renderer, radius: 7, color: "#fff", weight: 2, fillColor: "#1f6f8b", fillOpacity: 1 })
+        .bindPopup(() => el("div", {}, el("strong", { textContent: "Public toilet" }), el("br"), wheelchair ? "Wheelchair access. " : "",
+          el("a", { href: `https://www.google.com/maps/dir/?api=1&destination=${lat},${lon}`, textContent: "Directions" })))));
+    L.Control.Toilets = L.Control.extend({
+      onAdd() {
+        toiletButton = el("button", { type: "button", className: "map-reset", ariaPressed: "false" });
+        L.DomEvent.disableClickPropagation(toiletButton);
+        toiletButton.addEventListener("click", () => showToilets(toiletButton.ariaPressed !== "true"));
+        return toiletButton;
+      },
+    });
+    new L.Control.Toilets({ position: "topright" }).addTo(tripMap);
+    tripMap.on("zoomend", drawToilets);
+    drawToilets();
+  }
+
+  function showToilets(on) {
+    toiletButton.ariaPressed = String(on);
+    drawToilets();
+  }
+
+  function drawToilets() {
+    const on = toiletButton.ariaPressed === "true", close = tripMap.getZoom() >= TOILETS_FROM_ZOOM;
+    if (on && close) toiletLayer.addTo(tripMap); else toiletLayer.remove();
+    toiletButton.textContent = on && !close ? "Zoom in for toilets" : "Toilets";
   }
 
   function pinCard(trip) {
@@ -1043,10 +1135,11 @@
     });
   }
 
-  function showOnMap(id) {
+  function showOnMap(id, zoom = 11) {
     const trip = trips.find((t) => t.id === id);
     document.getElementById("local-map").scrollIntoView({ block: "center" });
-    tripMap.setView(latLng(trip), 11, { animate: !REDUCED_MOTION });
+    tripMap.setView(latLng(trip), zoom, { animate: !REDUCED_MOTION });
+    if (zoom > 11) return; // a card would cover what's around the place
     const openCard = () => markers.get(id).openPopup();
     if (REDUCED_MOTION) openCard(); else tripMap.once("moveend", openCard);
   }
@@ -1105,14 +1198,24 @@
   trips.forEach(drawVisit);
   drawSeason();
   setUpFilters();
+  setUpPicker();
   setUpTripMap();
   applyFilters();
   setUpPlanner();
   setUpBackup();
-  setUpForecast();
+  const forecastReady = setUpForecast();
 
-  const redraw = new ResizeObserver(drawWorld);
-  redraw.observe(document.getElementById("world-map"));
+  // The world map is far down the page and heavy, so it waits until someone scrolls towards it.
+  const worldMap = document.getElementById("world-map");
+  const script = (src) => new Promise((resolve, reject) => document.body.append(el("script", { src, onload: resolve, onerror: reject })));
+  const nearWorld = new IntersectionObserver(async ([entry]) => {
+    if (!entry.isIntersecting) return;
+    nearWorld.disconnect();
+    try { await Promise.all([script("assets/d3-geo.js"), script("assets/world.js")]); } catch { return; } // the list below still works
+    geo = window.d3geo;
+    new ResizeObserver(drawWorld).observe(worldMap);
+  }, { rootMargin: "1200px" });
+  nearWorld.observe(worldMap);
 
   addEventListener("hashchange", openFromHash);
   // Clicking the same pin twice doesn't change the hash, so handle that here.
@@ -1123,7 +1226,17 @@
   addEventListener("beforeprint", () => {
     for (const d of document.querySelectorAll("details.place")) d.open = true;
   });
-  openFromHash();
+  // A link to a place, shortlist or plan lands there at once. The suggestions above grow when the forecast
+  // arrives, so it lands again then, unless the reader has already moved.
+  function arrive() {
+    const target = document.getElementById(location.hash.slice(1)) ?? (filter.shared ? document.getElementById("chooser") : isShared ? document.getElementById("planner") : null);
+    target?.scrollIntoView({ behavior: "instant" });
+  }
+  let moved = false;
+  for (const type of ["wheel", "touchstart", "keydown", "pointerdown"]) addEventListener(type, () => { moved = true; }, { once: true, passive: true });
+  if (location.hash) openFromHash();
+  arrive();
+  forecastReady.then(() => { if (!moved) arrive(); });
 
   /* ---------- Without reception ---------- */
 

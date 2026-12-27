@@ -1,4 +1,4 @@
-// Rebuilds assets/geo.js (map outlines) and assets/d3-geo.js (map projections).
+// Rebuilds assets/geo.js (the coast under the Victoria map), assets/world.js (the overseas map) and assets/d3-geo.js (map projections).
 // Only needed if home moves to another country. Usage:
 //   npm install --no-save d3-geo topojson-client topojson-server topojson-simplify world-atlas esbuild
 //   node tools/build-geo.mjs 036      (036 = Australia, ISO 3166-1 numeric)
@@ -35,11 +35,28 @@ const detail = atlas("countries-10m");
 const country = detail.objects.countries.geometries.find((g) => g.id === countryId);
 if (!country) throw new Error(`No country with id ${countryId}`);
 
-const geo = {
-  world: outline(feature(world, world.objects.land), 3e-6, 2),
-  region: outline(feature(detail, country), 2e-9, 3),
-};
-writeFileSync(`${out}geo.js`, `// Natural Earth outlines (public domain). Built by tools/build-geo.mjs.\nwindow.GEO=${JSON.stringify(geo)};\n`);
+// Keeps only the part of an outline inside a box, one side at a time.
+const COAST_BOX = [136, -45, 154, -30]; // west, south, east, north
+function clip(ring) {
+  const [w, s, e, n] = COAST_BOX;
+  for (const [axis, limit, keep] of [[0, w, 1], [0, e, -1], [1, s, 1], [1, n, -1]]) {
+    const inside = (p) => (p[axis] - limit) * keep >= 0;
+    ring = ring.flatMap((p, i) => {
+      const before = ring.at(i - 1);
+      if (inside(p) === inside(before)) return inside(p) ? [p] : [];
+      const t = (limit - before[axis]) / (p[axis] - before[axis]);
+      const edge = before.map((v, k) => +(v + (p[k] - v) * t).toFixed(3));
+      return inside(p) ? [edge, p] : [edge];
+    });
+  }
+  return ring;
+}
+const coast = outline(feature(detail, country), 2e-9, 3);
+coast.coordinates = coast.coordinates.map((polygon) => polygon.map(clip).filter((r) => r.length > 2)).filter((p) => p.length);
+
+const save = (file, name, shape) => writeFileSync(`${out}${file}`, `// Natural Earth outlines (public domain). Built by tools/build-geo.mjs.\nwindow.${name}=${JSON.stringify(shape)};\n`);
+save("world.js", "WORLD", outline(feature(world, world.objects.land), 3e-6, 2));
+save("geo.js", "COAST", coast);
 
 await build({
   stdin: {

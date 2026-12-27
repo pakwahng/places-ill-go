@@ -17,6 +17,14 @@ Everything comes from [`data/places.js`](data/places.js):
 
 This repository is public, so keep travel dates, bookings, addresses and names out of it.
 
+## Help me choose
+
+The first thing on the page. It takes a day, a length and a mood, leaves out places marked as been there, and ranks the rest by the forecast. `TIMES` and `MOODS` in `assets/app.js` hold the choices, and moods match the `tags` in `data/places.js`. Search and filters only change the map and list.
+
+## Toilets
+
+`data/toilets.js` holds public toilets near each place, from OpenStreetMap. After adding a place, rebuild it with `python3 tools/build-toilets.py <release>`. If one is known to be shut, add it to `CLOSED` in that file first.
+
 ## Forecast
 
 [`assets/weather.js`](assets/weather.js) asks [Open-Meteo](https://open-meteo.com/) for a week's forecast for every day trip in one request, keeps it for an hour, and scores each trip against the day's rain, heat and wind. Change `score` to change what gets suggested. The free service is for non-commercial sites only.
@@ -49,4 +57,4 @@ In the repository's Settings, open Pages, choose "Deploy from a branch", then `m
 
 ## Credits
 
-Map outlines: [Natural Earth](https://www.naturalearthdata.com/) (public domain). Street map: [OpenStreetMap](https://www.openstreetmap.org/copyright) contributors, shown with [Leaflet](https://leafletjs.com/) (BSD licence, copy in `assets/leaflet`). Driving times: [Overture Maps](https://overturemaps.org/) and OpenStreetMap roads (ODbL). Projections: [d3-geo](https://github.com/d3/d3-geo) (ISC licence). Photos: Wikimedia Commons contributors, resized, with the photographer, licence and source for each in `data/places.js`. They keep their own licences. Fonts: Playfair Display and Inter (SIL Open Font Licence, copies in `assets/fonts`).
+Map outlines: [Natural Earth](https://www.naturalearthdata.com/) (public domain). Street map: [OpenStreetMap](https://www.openstreetmap.org/copyright) contributors, shown with [Leaflet](https://leafletjs.com/) (BSD licence, copy in `assets/leaflet`). Toilets and driving times: [Overture Maps](https://overturemaps.org/) and OpenStreetMap (ODbL). Projections: [d3-geo](https://github.com/d3/d3-geo) (ISC licence). Photos: Wikimedia Commons contributors, resized, with the photographer, licence and source for each in `data/places.js`. They keep their own licences. Fonts: Playfair Display and Inter (SIL Open Font Licence, copies in `assets/fonts`).
