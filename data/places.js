@@ -3,7 +3,7 @@
 // This repository is public: keep travel dates, bookings, addresses and names out.
 //
 // label    overseas only: which side of the pin its name sits on ("left", "right", "top" or "bottom")
-// photo    day trips only: who took photos/<id>.jpg and its licence, plus an optional `focus` for cropping ("50% 35%")
+// photo    who took photos/<id>.jpg and its licence, plus an optional `focus` for cropping ("50% 35%")
 // secondPhoto  day trips only: the same as photo, saved as photos/<id>-2.jpg
 // fireDistrict  day trips only, when it is not Central (CFA lists districts by council)
 // parking  day trips only, where it is worth knowing
@@ -76,6 +76,7 @@ window.SITE = {
   overseas: [
     {
       id: "queenstown",
+      photo: { alt: "A jetty reaching into still water at Glenorchy, with sunlit snow on the mountains", credit: "Jamie Wang", licence: "CC BY-SA 2.0", licenceUrl: "https://creativecommons.org/licenses/by-sa/2.0/", source: "https://commons.wikimedia.org/wiki/File:Golden_moment_-_Glenorchy_Wharf.jpg", focus: "50% 45%" },
       name: "Queenstown",
       area: "New Zealand",
       lat: -45.0312, lon: 168.6626, label: "right",
@@ -92,6 +93,7 @@ window.SITE = {
     },
     {
       id: "singapore",
+      photo: { alt: "Walkways winding through ferns and hanging gardens inside a glass dome", credit: "Nina R", licence: "CC BY 2.0", licenceUrl: "https://creativecommons.org/licenses/by/2.0/", source: "https://commons.wikimedia.org/wiki/File:Gardens_by_the_Bay_%2849963503828%29.jpg" },
       name: "Singapore",
       area: "Southeast Asia",
       lat: 1.3521, lon: 103.8198, label: "bottom",
@@ -108,6 +110,7 @@ window.SITE = {
     },
     {
       id: "hoi-an",
+      photo: { alt: "Lanterns strung over a busy old street in Hoi An at night", credit: "Christophe95", licence: "CC BY-SA 4.0", licenceUrl: "https://creativecommons.org/licenses/by-sa/4.0/", source: "https://commons.wikimedia.org/wiki/File:Lanterns_in_Hoi_An_1.jpg" },
       name: "Hoi An",
       area: "Vietnam",
       lat: 15.8801, lon: 108.338, label: "left",
@@ -126,6 +129,7 @@ window.SITE = {
     },
     {
       id: "kyoto",
+      photo: { alt: "A red torii gate over a street of old shops in Kyoto", credit: "Sergiy Galyonkin", licence: "CC BY-SA 2.0", licenceUrl: "https://creativecommons.org/licenses/by-sa/2.0/", source: "https://commons.wikimedia.org/wiki/File:A_temple_in_Kyoto_%2852410213260%29.jpg" },
       name: "Kyoto",
       area: "Japan",
       lat: 35.0116, lon: 135.7681, label: "right",
@@ -143,6 +147,7 @@ window.SITE = {
     },
     {
       id: "vancouver",
+      photo: { alt: "Downtown towers and moored boats seen across the water from Stanley Park", credit: "Thomas Gillard", licence: "CC BY-SA 3.0", licenceUrl: "https://creativecommons.org/licenses/by-sa/3.0/", source: "https://commons.wikimedia.org/wiki/File:Downtownvancouverviewfromstanleypark.JPG" },
       name: "Vancouver",
       area: "Canada",
       lat: 49.2827, lon: -123.1207, label: "right",
@@ -160,6 +165,7 @@ window.SITE = {
     },
     {
       id: "lisbon",
+      photo: { alt: "A red and white tram passing white houses on a Lisbon street", credit: "Oleksandr Dede", licence: "CC BY-SA 4.0", licenceUrl: "https://creativecommons.org/licenses/by-sa/4.0/", source: "https://commons.wikimedia.org/wiki/File:Lisabon%2C_Carris_2-axle_motorcar_%28Remodelado%29_%C4%8D._566_Rua_de_S%C3%A3o_Tom%C3%A9.jpg" },
       name: "Lisbon",
       area: "Portugal",
       lat: 38.7223, lon: -9.1393, label: "right",
