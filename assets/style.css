@@ -316,8 +316,8 @@ footer p { margin: 0 0 6px; max-width: 75ch; }
   .stops li::before { left: 78px; }
   .stops li:not(:last-child)::after { left: 82px; }
   .stop-buttons { grid-column: 2; margin-top: 10px; }
-  .stop-choices { gap: 8px; font-size: 15px; }
-  .stop-choices select { max-width: 100px; padding-inline: 2px; }
+  .stop-choices { gap: 8px 6px; font-size: 14px; }
+  .stop-choices select { font-size: 15px; max-width: 112px; padding-inline: 0; }
   .ideas button { padding: 12px 14px; }
   /* Two photos swipe sideways, so the guide starts sooner. */
   .photos:has(figure + figure) { display: flex; overflow-x: auto; scroll-snap-type: x proximity; }
