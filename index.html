@@ -30,11 +30,13 @@
         <h2>Day trips around Victoria</h2>
         <p class="intro"><span data-trip-count></span> places within about 2 hours of <span data-drive-from></span>. Narrow them down, save the ones you like, then share the shortlist.</p>
         <fieldset class="chips" id="drive-filter"><legend>How far?</legend></fieldset>
+        <fieldset class="chips" id="day-filter"><legend>How long have you got?</legend></fieldset>
         <fieldset class="chips" id="type-filter"><legend>What kind of day?</legend></fieldset>
         <div class="chooser-actions">
           <button type="button" class="primary" id="pick">Pick one for me</button>
           <button type="button" id="saved-only" aria-pressed="false">Saved</button>
-          <button type="button" id="share">Share saved trips</button>
+          <button type="button" id="compare">Compare saved</button>
+          <button type="button" id="share">Share saved</button>
           <button type="button" id="clear" hidden>Clear filters</button>
           <p id="status" role="status"></p>
         </div>
@@ -46,7 +48,7 @@
         <p class="map-note">Drag and zoom the map, or tap a pin. Numbers match the list. Drive times are estimates in light traffic, and beach traffic can add plenty.</p>
       </div>
       <div>
-        <p class="shared-note" id="shared-note" hidden>Someone shared this shortlist with you. <button type="button" id="show-all">Show every trip</button></p>
+        <p class="shared-note" id="shared-note" hidden>Someone shared this shortlist with you. <button type="button" id="compare-shared">Compare these</button> <button type="button" id="show-all">Show every trip</button></p>
         <div class="places" id="day-list"></div>
         <p class="empty" id="empty" hidden>No trips match. Clear the filters to see them all, or tap a heart to save a trip.</p>
       </div>
@@ -65,9 +67,18 @@
   </section>
 </main>
 
+<dialog id="comparison" aria-labelledby="comparison-title">
+  <div class="comparison-top">
+    <h2 id="comparison-title">Compare trips</h2>
+    <button type="button" id="comparison-close">Close</button>
+  </div>
+  <div class="comparison-scroll" tabindex="0" role="region" aria-labelledby="comparison-title"></div>
+</dialog>
+
 <footer>
   <div class="wrap">
     <p>Closures and warnings last checked <span data-checked></span>. Things change, and many cafes shut by mid-afternoon, so check opening hours and the link on each place before you leave.</p>
+    <p>The trip drawings are impressions, not exact views.</p>
     <p>On hot or windy days, check <a href="https://www.emergency.vic.gov.au/">VicEmergency</a> before heading into the bush.</p>
     <p>Street map by OpenStreetMap contributors. Outlines from Natural Earth.</p>
   </div>
@@ -78,6 +89,7 @@
 <script src="assets/d3-geo.js"></script>
 <script src="assets/leaflet/leaflet.js"></script>
 <script src="assets/geo.js"></script>
+<script src="assets/scenes.js"></script>
 <script src="assets/app.js"></script>
 </body>
 </html>

@@ -14,6 +14,7 @@
     { title: "Further out", over: 120, upTo: Infinity },
   ];
   const DRIVE_CHOICES = [["Any drive", Infinity], ["Up to 1 hour", 60], ["Up to 1.5 hours", 90]];
+  const DAY_CHOICES = [["Any length", Infinity], ["Up to 5 hours", 300], ["Up to 7 hours", 420]]; // door to door
   const LEAVE_TIMES = [420, 450, 480, 510, 540, 570, 600, 630, 660, 690, 720]; // minutes after midnight
   const SAVED_KEY = "places-ill-go:saved";
   const trips = [...dayTrips].sort((a, b) => a.driveMinutes - b.driveMinutes);
@@ -31,6 +32,9 @@
     const h = Math.floor(minutes / 60) % 24, m = String(minutes % 60).padStart(2, "0");
     return `${h % 12 || 12}:${m} ${h < 12 ? "am" : "pm"}`;
   }
+
+  // Door to door: every drive and stop in the plan, plus the drive home.
+  const dayMinutes = (trip) => trip.plan.reduce((sum, [drive, , stay]) => sum + drive + stay, trip.driveHome);
 
   function el(tag, props = {}, ...children) {
     const node = Object.assign(document.createElement(tag), props);
@@ -77,22 +81,31 @@
           ...(number ? [el("span", { className: "number", textContent: number })] : []),
           el("h3", { textContent: place.name }),
           el("span", { className: "where", textContent: place.area })),
-        el("span", { className: "metric", textContent: metric }),
+        el("span", { className: "metric" }, metric,
+          ...(place.plan ? [el("small", { textContent: `${formatDrive(dayMinutes(place))} day` })] : [])),
         ...(number ? [saveButton(place)] : []),
         el("span", { className: "blurb", textContent: place.summary })),
       el("div", { className: "place-body" },
-        ...(photo ? [photoFigure(photo)] : []),
+        ...(photo ? [photoFigure(photo)] : picture(place, "scene")),
         el("div", {}, el("h4", { textContent: "Things to do and see" }), things),
         el("div", {}, facts),
         ...(place.plan ? [dayPlan(place)] : []),
         actions));
-    if (photo) {
-      card.classList.add("has-photo");
-      card.firstChild.prepend(el("img", { className: "thumb", src: photo.src, alt: "", loading: "lazy" }));
+    const thumb = picture(place, "thumb");
+    if (thumb.length) {
+      card.classList.add("has-picture");
+      card.firstChild.prepend(...thumb);
     }
 
     linkHighlight(card, place.id);
     return card;
+  }
+
+  // The trip's photo, or its drawing until it has one. Overseas places may have neither.
+  function picture(place, className) {
+    if (place.photo) return [el("img", { className, src: place.photo.src, alt: "", loading: "lazy" })];
+    const drawing = window.SCENES[place.id];
+    return drawing ? [el("div", { className, innerHTML: drawing })] : [];
   }
 
   function photoFigure({ src, alt, credit, licence, licenceUrl, source }) {
@@ -143,7 +156,7 @@
   const tripIds = new Set(trips.map((t) => t.id));
   const saved = new Set(loadSaved().filter((id) => tripIds.has(id)));
   const sharedIds = (new URLSearchParams(location.search).get("trips") ?? "").split(",").filter((id) => tripIds.has(id));
-  const filter = { maxDrive: Infinity, types: new Set(), savedOnly: false, shared: sharedIds.length ? new Set(sharedIds) : null };
+  const filter = { maxDrive: Infinity, maxDay: Infinity, types: new Set(), savedOnly: false, shared: sharedIds.length ? new Set(sharedIds) : null };
 
   function loadSaved() {
     try {
@@ -166,6 +179,7 @@
 
   function matches(trip, types = filter.types) {
     return trip.driveMinutes <= filter.maxDrive
+      && dayMinutes(trip) <= filter.maxDay
       && [...types].every((type) => trip.tags.includes(type))
       && (!filter.savedOnly || saved.has(trip.id))
       && (!filter.shared || filter.shared.has(trip.id));
@@ -197,20 +211,24 @@
     byId("saved-only").textContent = `Saved (${saved.size})`;
     byId("saved-only").ariaPressed = String(filter.savedOnly);
     byId("share").disabled = !saved.size;
+    byId("compare").disabled = saved.size < 2;
+    byId("compare-shared").hidden = filter.shared?.size < 2;
     byId("pick").disabled = !shown.size;
     byId("empty").hidden = shown.size > 0;
     byId("shared-note").hidden = !filter.shared;
-    byId("clear").hidden = !(filter.types.size || filter.savedOnly || filter.maxDrive !== Infinity);
+    byId("clear").hidden = !(filter.types.size || filter.savedOnly || filter.maxDrive !== Infinity || filter.maxDay !== Infinity);
     byId("status").textContent = shown.size === trips.length ? "" : `Showing ${shown.size} of ${trips.length}`;
   }
 
   function setUpFilters() {
     const byId = (id) => document.getElementById(id);
-    DRIVE_CHOICES.forEach(([label, max], i) => {
-      const input = el("input", { type: "radio", name: "drive", checked: i === 0 });
-      input.addEventListener("change", () => { filter.maxDrive = max; applyFilters(); });
-      byId("drive-filter").append(el("label", {}, input, label));
-    });
+    for (const [name, key, choices] of [["drive", "maxDrive", DRIVE_CHOICES], ["day", "maxDay", DAY_CHOICES]]) {
+      choices.forEach(([label, max], i) => {
+        const input = el("input", { type: "radio", name, checked: i === 0 });
+        input.addEventListener("change", () => { filter[key] = max; applyFilters(); });
+        byId(`${name}-filter`).append(el("label", {}, input, label));
+      });
+    }
     for (const [type, label] of Object.entries(tripTypes)) {
       const button = el("button", { type: "button", textContent: label });
       button.dataset.type = type;
@@ -225,8 +243,8 @@
     byId("clear").addEventListener("click", () => {
       filter.types.clear();
       filter.savedOnly = false;
-      filter.maxDrive = Infinity;
-      document.querySelector("#drive-filter input").checked = true;
+      filter.maxDrive = filter.maxDay = Infinity;
+      for (const id of ["drive-filter", "day-filter"]) byId(id).querySelector("input").checked = true;
       applyFilters();
     });
     byId("pick").addEventListener("click", () => {
@@ -234,6 +252,36 @@
       openPlace(options[Math.floor(Math.random() * options.length)].id);
     });
     byId("share").addEventListener("click", shareSaved);
+    byId("compare").addEventListener("click", () => compare(saved));
+    byId("compare-shared").addEventListener("click", () => compare(filter.shared));
+    byId("comparison-close").addEventListener("click", () => byId("comparison").close());
+  }
+
+  /* ---------- Side by side ---------- */
+
+  function compare(ids) {
+    const dialog = document.getElementById("comparison");
+    const picks = trips.filter((t) => ids.has(t.id));
+    const heading = (trip) => {
+      const open = el("button", { type: "button", className: "primary", textContent: "See the plan" });
+      open.addEventListener("click", () => { dialog.close(); openPlace(trip.id); });
+      return el("th", { scope: "col" }, ...picture(trip, "compare-picture"),
+        el("span", { className: "compare-name", textContent: `${trips.indexOf(trip) + 1}. ${trip.name}` }), open);
+    };
+    const rows = [
+      ["Drive each way", (t) => formatDrive(t.driveMinutes)],
+      ["Whole day", (t) => formatDrive(dayMinutes(t))],
+      [`Home if you leave at ${formatClock(leaveAt)}`, (t) => formatClock(leaveAt + dayMinutes(t))],
+      ["Kind of day", (t) => t.tags.map((tag) => tripTypes[tag]).join(", ")],
+      ["Things to do", (t) => t.things.map(([name]) => name).join(", ")],
+      ["Eat", (t) => t.eat],
+      ["Heads up", (t) => t.headsUp ?? "Nothing noted"],
+    ];
+    dialog.querySelector(".comparison-scroll").replaceChildren(el("table", {},
+      el("thead", {}, el("tr", {}, el("td"), ...picks.map(heading))),
+      el("tbody", {}, ...rows.map(([label, value]) => el("tr", {}, el("th", { scope: "row", textContent: label }),
+        ...picks.map((t) => el("td", { textContent: value(t) })))))));
+    dialog.showModal();
   }
 
   async function shareSaved() {
@@ -388,9 +436,9 @@
     const open = el("button", { type: "button", className: "primary", textContent: "See the day plan" });
     open.addEventListener("click", () => openPlace(trip.id));
     const card = el("div", { className: "pin-card" },
-      ...(trip.photo ? [el("img", { src: trip.photo.src, alt: trip.photo.alt })] : []),
+      ...picture(trip, "pin-picture"),
       el("strong", { textContent: trip.name }),
-      el("span", { className: "pin-drive", textContent: `${formatDrive(trip.driveMinutes)} drive` }),
+      el("span", { className: "pin-drive", textContent: `${formatDrive(trip.driveMinutes)} drive, ${formatDrive(dayMinutes(trip))} day` }),
       el("p", { textContent: trip.summary }),
       el("div", { className: "pin-actions" }, open, saveButton(trip)));
     card.querySelector("[data-save]").ariaPressed = String(saved.has(trip.id));

@@ -1,6 +1,6 @@
 # Places I'll Go
 
-Day trips around Victoria, with a map, filters, a shortlist to share and an hour by hour plan for each. A few overseas places follow on a world map.
+Day trips around Victoria, with a map, filters, a shortlist to compare and share, and an hour by hour plan for each. A few overseas places follow on a world map.
 
 It is a plain static site with no build step. Open `index.html` in a browser to see it. The street map only loads from a web address, so from disk you see a plain outline of the coast instead.
 
@@ -9,7 +9,8 @@ It is a plain static site with no build step. Open `index.html` in a browser to 
 Everything comes from [`data/places.js`](data/places.js):
 
 - **Add a place:** copy an existing block in `overseas` or `dayTrips`, give it a new `id`, and set its `lat` and `lon`. The pins and list follow. Day trips also need `driveMinutes` (sets their order and number), `tags`, `directionsTo`, `plan` and `driveHome`, all explained in the file.
-- **Add a photo:** put the file in `photos/` and give the trip a `photo` with `src`, `alt`, `credit`, `licence`, `licenceUrl` and `source`. Only use photos whose licence allows reuse.
+- **Drawings:** each day trip has one in [`assets/scenes.js`](assets/scenes.js), matched by `id`. A trip without one simply shows no picture.
+- **Add a photo:** it replaces the drawing. Put the file in `photos/` and give the trip a `photo` with `src`, `alt`, `credit`, `licence`, `licenceUrl` and `source`. Only use photos whose licence allows reuse.
 - **Move home:** change `home`. Overseas distances are measured from it. The day trips and their drive times are written for `driveFrom`, so swap those too.
 - **Move home to another country:** rebuild the detailed outline with `tools/build-geo.mjs` (instructions are at the top of the file).
 - **Closures:** they live in `headsUp`. Update `checked` when you review them.
@@ -18,7 +19,7 @@ This repository is public, so keep travel dates, bookings, addresses and names o
 
 ## Share a shortlist
 
-Hearts are saved in the visitor's own browser. "Share saved trips" makes a link such as `?trips=marysville,noojee` that shows only those trips.
+Hearts are saved in the visitor's own browser. "Share saved" makes a link such as `?trips=marysville,noojee` that shows only those trips.
 
 ## Publish it
 
