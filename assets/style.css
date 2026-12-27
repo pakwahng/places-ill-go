@@ -40,12 +40,11 @@ h1 { font-size: clamp(38px, 6vw, 64px); }
 
 /* Maps */
 .map { position: relative; overflow: hidden; }
-.map svg { position: absolute; inset: 0; width: 100%; height: 100%; }
+.map-world svg { position: absolute; inset: 0; width: 100%; height: 100%; }
 .map-world { width: min(1440px, 100%); margin-inline: auto; height: clamp(230px, 47vw, 640px); }
 .map-local { height: clamp(380px, 44vw, 540px); background: var(--navy); border-radius: 6px; }
 .land { fill: var(--navy-light); }
 .graticule, .flight { fill: none; }
-.leader { stroke: #fff; stroke-opacity: .55; }
 .graticule { stroke: #fff; stroke-opacity: .05; }
 .flight { stroke: var(--gold); stroke-opacity: .45; stroke-width: 1.2; }
 .flight.is-on { stroke: var(--gold-light); stroke-opacity: 1; stroke-width: 2.4; }
@@ -60,20 +59,28 @@ h1 { font-size: clamp(38px, 6vw, 64px); }
 .label-bottom span { top: calc(50% + 7px); left: 50%; transform: translateX(-50%); }
 .pin.home::before { background: var(--navy); border: 3px solid #fff; width: 14px; height: 14px; }
 .pin.home { font-weight: 400; pointer-events: none; }
-/* On the day trip map, the clear space around the city is below and to the right. */
-.map-local .home span { left: calc(50% + 2px); top: calc(50% + 8px); bottom: auto; transform: none; }
-/* Numbered pins match the list. The name only shows while you point at one. */
-.pin.numbered { --size: 26px; }
-.numbered::before { width: 24px; height: 24px; box-shadow: 0 0 0 1.5px var(--navy); }
-.numbered b { position: absolute; inset: 0; display: grid; place-items: center; color: var(--navy); font-size: 13px; font-weight: 600; }
-.numbered span { visibility: hidden; pointer-events: none; padding: 6px 10px; background: var(--navy); border-radius: 4px; text-shadow: none; }
-.numbered.label-right span { left: calc(50% + 18px); }
-.numbered.label-left span { right: calc(50% + 18px); }
-.numbered:hover span, .numbered.is-on span { visibility: visible; }
 a.pin:hover, a.pin.is-on { z-index: 2; color: var(--gold-light); }
 a.pin:hover::before, a.pin.is-on::before { box-shadow: 0 0 0 3px var(--navy), 0 0 0 6px var(--gold); }
 a.pin:focus-visible { outline: none; }
 a.pin:focus-visible span { outline: 3px solid var(--gold); border-radius: 3px; }
+
+/* Victoria map (Leaflet) */
+.map-local { z-index: 0; font: inherit; }
+.trip-pin { display: grid; place-items: center; border: 2px solid #fff; border-radius: 50%; background: var(--navy); color: var(--gold-light); font: 600 13px/1 var(--body); box-shadow: 0 1px 4px rgb(13 27 42 / .5); }
+.trip-pin:hover, .trip-pin.is-on { background: var(--gold-light); color: var(--navy); border-color: var(--navy); z-index: 1000 !important; }
+.leaflet-container a { color: var(--navy); }
+.leaflet-touch .leaflet-bar a { width: 40px; height: 40px; line-height: 40px; }
+.map-reset { min-height: 40px; background: #fff; color: var(--navy); font: 600 14px/1 var(--body); }
+.leaflet-container .leaflet-control-attribution { font-size: 12px; }
+.leaflet-bottom .map-reset { margin-bottom: 30px; }
+.leaflet-popup-content { margin: 14px; font: 15px/1.45 var(--body); }
+.pin-card img { display: block; width: 100%; height: 120px; object-fit: cover; border-radius: 4px; margin-bottom: 10px; }
+.pin-card > strong { display: block; font: 400 22px/1.15 var(--display); color: var(--navy); }
+.pin-card .pin-drive { font-weight: 600; }
+.pin-card p { margin: 6px 0 10px; }
+.pin-actions { display: flex; align-items: center; justify-content: space-between; }
+.pin-actions .primary { background: var(--navy); border-color: var(--navy); color: #fff; }
+.leaflet-popup-close-button { z-index: 1; }
 
 /* Trip chooser */
 .chooser, .world { background: var(--navy); color: #fff; }
@@ -138,7 +145,6 @@ dd { margin: 0; }
 .actions { display: flex; flex-wrap: wrap; align-items: center; gap: 10px 22px; margin: 0; }
 .actions a { padding: 8px 0; color: var(--navy); font-weight: 600; text-decoration-color: var(--gold); text-decoration-thickness: 2px; }
 .actions .button { padding: 8px 18px; background: var(--navy); border-color: var(--navy); color: #fff; text-decoration: none; }
-.to-map { display: none; }
 
 figure { margin: 0; }
 figure img { display: block; width: 100%; aspect-ratio: 16 / 10; object-fit: cover; border-radius: 6px; background: var(--cream-dark); }
@@ -176,7 +182,6 @@ footer p { margin: 0 0 6px; max-width: 75ch; }
 @media (max-width: 900px) {
   .split { grid-template-columns: minmax(0, 1fr); gap: 32px; }
   .split-map { position: static; }
-  .to-map { display: inline-block; }
 }
 @media (max-width: 560px) {
   .chips legend { float: none; margin-bottom: 6px; }
@@ -187,8 +192,8 @@ footer p { margin: 0 0 6px; max-width: 75ch; }
   .where { width: 100%; }
   .pin { --size: 28px; font-size: 13px; }
   .map-world { height: 53vw; }
-  .map-local .home span { top: calc(50% + 32px); padding-block: 2px; font-size: 12px; }
-  .pin:not(.numbered)::before { width: 10px; height: 10px; }
+  .map-local { height: 480px; }
+  .pin::before { width: 10px; height: 10px; }
   h3 { font-size: 25px; }
 }
 @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }

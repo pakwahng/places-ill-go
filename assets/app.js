@@ -4,7 +4,9 @@
   const geo = window.d3geo;
   const SVG = "http://www.w3.org/2000/svg";
   const EARTH_KM = 6371;
-  const PIN_GAP = 27;
+  const L = window.L;
+  const REDUCED_MOTION = matchMedia("(prefers-reduced-motion: reduce)").matches;
+  const PIN_GAP = 28;
   const DRIVE_BANDS = [
     { title: "Up to an hour away", over: 0, upTo: 60 },
     { title: "Up to an hour and a half", over: 60, upTo: 90 },
@@ -63,7 +65,11 @@
     }
     const [linkText, url] = place.link;
     actions.append(el("a", { href: url, textContent: linkText }));
-    if (number) actions.append(el("a", { className: "to-map", href: "#local-map", textContent: "Back to the map" }));
+    if (number) {
+      const toMap = el("button", { type: "button", className: "to-map", textContent: "Show on the map" });
+      toMap.addEventListener("click", () => showOnMap(place.id));
+      actions.append(toMap);
+    }
 
     const card = el("details", { id: place.id, className: "place" },
       el("summary", {},
@@ -165,6 +171,8 @@
       && (!filter.shared || filter.shared.has(trip.id));
   }
 
+  let lastShowing;
+
   function applyFilters() {
     const shown = new Set(trips.filter((t) => matches(t)).map((t) => t.id));
     const byId = (id) => document.getElementById(id);
@@ -172,7 +180,13 @@
     for (const band of document.querySelectorAll("#day-list .band")) {
       band.hidden = !band.querySelector(".place:not([hidden])");
     }
-    for (const pin of document.querySelectorAll("#local-map a.pin")) pin.hidden = !shown.has(pin.dataset.place);
+    // Only move the map when a different set of trips is showing.
+    const showing = [...shown].join();
+    if (showing !== lastShowing) {
+      placePins();
+      if (lastShowing !== undefined) fitShown();
+      lastShowing = showing;
+    }
     for (const button of document.querySelectorAll("[data-save]")) button.ariaPressed = String(saved.has(button.dataset.save));
     for (const button of document.querySelectorAll("[data-type]")) {
       const { type } = button.dataset;
@@ -270,17 +284,6 @@
     };
     addPath(land, "land");
     for (const line of lines) addPath(line.shape, line.className, line.id);
-    // Where a pin had to move aside, a short line leads back to the real spot.
-    for (const { spot, ...p } of pins) {
-      if (!spot) continue;
-      const [x, y] = projection(lonLat(p));
-      if (Math.hypot(spot[0] - x, spot[1] - y) < 5) continue;
-      const leader = document.createElementNS(SVG, "path");
-      leader.setAttribute("d", `M${x},${y}L${spot}`);
-      leader.setAttribute("class", "leader");
-      svg.append(leader);
-    }
-
     const at = (node, point) => {
       node.style.left = `${point[0]}px`;
       node.style.top = `${point[1]}px`;
@@ -288,15 +291,10 @@
     };
     const links = pins.map((p) => {
       const link = el("a", { className: `pin label-${p.label ?? "right"}`, href: `#${p.id}` });
-      if (p.number) {
-        link.classList.add("numbered");
-        link.ariaLabel = `${p.number}. ${p.name}`;
-        link.append(el("b", { textContent: p.number }));
-      }
       link.append(el("span", { textContent: p.name }));
       link.dataset.place = p.id;
       linkHighlight(link, p.id);
-      return at(link, p.spot ?? projection(lonLat(p)));
+      return at(link, projection(lonLat(p)));
     });
     const homePin = at(el("span", { className: `pin home label-${homeLabel}` },
       el("span", { textContent: home.name })), projection(lonLat(home)));
@@ -330,51 +328,128 @@
     });
   }
 
-  function drawLocal() {
+  /* ---------- Victoria map: drag, zoom, tap a pin ---------- */
+
+  const latLng = (p) => [p.lat, p.lon];
+  const tripBounds = (list) => L.latLngBounds(list.map(latLng));
+  const FIT = { padding: [34, 34], maxZoom: 12 };
+  let tripMap;
+  const markers = new Map(); // trip id to its pin
+  const leaders = new Map(); // trip id to the line back to its real spot
+
+  function setUpTripMap() {
     const box = document.getElementById("local-map");
-    const { width, height } = box.getBoundingClientRect();
-    const pad = PIN_GAP;
-    const frame = { type: "MultiPoint", coordinates: [home, ...trips].map(lonLat) };
-    const projection = geo.geoMercator()
-      .fitExtent([[pad, pad], [width - pad, height - pad]], frame);
-    projection.clipExtent([[-2, -2], [width + 2, height + 2]]);
+    tripMap = L.map(box, { zoomControl: false, scrollWheelZoom: false, minZoom: 6, maxZoom: 18, zoomSnap: 0.5 });
+    // The wheel scrolls the page until someone starts using the map.
+    tripMap.on("click focus popupopen dragstart", () => tripMap.scrollWheelZoom.enable());
+    box.addEventListener("pointerleave", () => tripMap.scrollWheelZoom.disable());
 
-    const truePoints = trips.map((p) => projection(lonLat(p)));
-    const spots = spreadApart(truePoints, projection(lonLat(home)), width, height);
+    tripMap.attributionControl.setPrefix(false);
 
-    drawMap(box, {
-      projection,
-      land: GEO.region,
-      homeLabel: "top",
-      lines: [],
-      pins: trips.map((p, i) => ({ ...p, number: i + 1, spot: spots[i], label: spots[i][0] > width / 2 ? "left" : "right" })),
+    // A plain outline sits underneath, so the pins still make sense when street tiles can't load.
+    tripMap.createPane("outline").style.zIndex = 150;
+    L.geoJSON(GEO.region, { pane: "outline", interactive: false, style: { stroke: false, fillColor: "#2a4460", fillOpacity: 1 } }).addTo(tripMap);
+    // OpenStreetMap needs to see which site is asking, which a page opened from disk can't tell it.
+    if (location.protocol !== "file:") {
+      L.tileLayer("https://tile.openstreetmap.org/{z}/{x}/{y}.png", {
+        maxZoom: 19,
+        attribution: '&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> contributors',
+      }).addTo(tripMap);
+    }
+
+    trips.forEach((trip, i) => {
+      const icon = L.divIcon({ className: "trip-pin", html: String(i + 1), iconSize: [28, 28] });
+      const marker = L.marker(latLng(trip), { icon, title: trip.name, alt: `${i + 1}. ${trip.name}`, riseOnHover: true });
+      marker.bindPopup(() => pinCard(trip), { minWidth: 230, maxWidth: 260, autoPanPadding: [12, 12] });
+      marker.on("add", () => {
+        marker.getElement().dataset.place = trip.id;
+        linkHighlight(marker.getElement(), trip.id);
+      });
+      markers.set(trip.id, marker);
+      leaders.set(trip.id, L.polyline([], { color: "#0d1b2a", weight: 1.5, interactive: false }));
+    });
+
+    L.Control.ShowAll = L.Control.extend({
+      onAdd() {
+        const button = el("button", { type: "button", className: "map-reset", textContent: "Show all pins" });
+        L.DomEvent.disableClickPropagation(button);
+        button.addEventListener("click", () => fitShown());
+        return button;
+      },
+    });
+    new L.Control.ShowAll({ position: "bottomleft" }).addTo(tripMap);
+    // Controls stay at the bottom because pin cards open upwards.
+    L.control.zoom({ position: "bottomright" }).addTo(tripMap);
+    tripMap.fitBounds(tripBounds(trips), FIT);
+    tripMap.on("zoomend resize", placePins);
+  }
+
+  function pinCard(trip) {
+    const open = el("button", { type: "button", className: "primary", textContent: "See the day plan" });
+    open.addEventListener("click", () => openPlace(trip.id));
+    const card = el("div", { className: "pin-card" },
+      ...(trip.photo ? [el("img", { src: trip.photo.src, alt: trip.photo.alt })] : []),
+      el("strong", { textContent: trip.name }),
+      el("span", { className: "pin-drive", textContent: `${formatDrive(trip.driveMinutes)} drive` }),
+      el("p", { textContent: trip.summary }),
+      el("div", { className: "pin-actions" }, open, saveButton(trip)));
+    card.querySelector("[data-save]").ariaPressed = String(saved.has(trip.id));
+    return card;
+  }
+
+  const shownTrips = () => trips.filter((t) => matches(t));
+
+  function fitShown() {
+    const shown = shownTrips();
+    tripMap.closePopup();
+    if (shown.length) tripMap.fitBounds(tripBounds(shown), { ...FIT, animate: !REDUCED_MOTION });
+  }
+
+  // Pins that would sit on top of each other step aside, less and less as you zoom in.
+  function placePins() {
+    const shown = shownTrips();
+    const real = shown.map((t) => tripMap.latLngToLayerPoint(latLng(t)));
+    const spots = spreadApart(real.map((p) => [p.x, p.y]));
+    const visible = new Set(shown.map((t) => t.id));
+    for (const [id, marker] of markers) {
+      if (visible.has(id)) continue;
+      marker.remove();
+      leaders.get(id).remove();
+    }
+    shown.forEach((trip, i) => {
+      const spot = tripMap.layerPointToLatLng(spots[i]);
+      const marker = markers.get(trip.id).setLatLng(spot);
+      if (!tripMap.hasLayer(marker)) marker.addTo(tripMap);
+      const leader = leaders.get(trip.id).setLatLngs([latLng(trip), spot]);
+      if (real[i].distanceTo(L.point(spots[i])) > 6) leader.addTo(tripMap); else leader.remove();
     });
   }
 
-  // Nudges numbered pins off each other, and off the home pin, while keeping them near their real spot.
-  function spreadApart(points, fixed, width, height) {
+  function showOnMap(id) {
+    const trip = trips.find((t) => t.id === id);
+    document.getElementById("local-map").scrollIntoView({ block: "center" });
+    tripMap.setView(latLng(trip), 11, { animate: !REDUCED_MOTION });
+    const openCard = () => markers.get(id).openPopup();
+    if (REDUCED_MOTION) openCard(); else tripMap.once("moveend", openCard);
+  }
+
+  function spreadApart(points) {
     const spots = points.map((p) => [...p]);
-    const edge = PIN_GAP / 2;
-    const push = (a, b, share) => {
-      const dx = a[0] - b[0] || 0.01, dy = a[1] - b[1];
-      const distance = Math.hypot(dx, dy);
-      if (distance >= PIN_GAP) return;
-      const move = ((PIN_GAP - distance) / distance) * share;
-      a[0] += dx * move; a[1] += dy * move;
-      if (share < 1) { b[0] -= dx * move; b[1] -= dy * move; }
-    };
     for (let round = 0; round < 300; round++) {
       // Pull back towards the real spot first, then finish on rounds that only separate.
       if (round < 200) spots.forEach((s, i) => {
         s[0] += (points[i][0] - s[0]) * 0.05;
         s[1] += (points[i][1] - s[1]) * 0.05;
       });
-      spots.forEach((s, i) => {
-        push(s, fixed, 1);
-        for (let j = i + 1; j < spots.length; j++) push(s, spots[j], 0.5);
-        s[0] = Math.min(width - edge, Math.max(edge, s[0]));
-        s[1] = Math.min(height - edge, Math.max(edge, s[1]));
-      });
+      for (let i = 0; i < spots.length; i++) for (let j = i + 1; j < spots.length; j++) {
+        const a = spots[i], b = spots[j];
+        const dx = a[0] - b[0] || 0.01, dy = a[1] - b[1];
+        const distance = Math.hypot(dx, dy);
+        if (distance >= PIN_GAP) continue;
+        const move = (PIN_GAP - distance) / distance / 2;
+        a[0] += dx * move; a[1] += dy * move;
+        b[0] -= dx * move; b[1] -= dy * move;
+      }
     }
     return spots;
   }
@@ -411,11 +486,11 @@
   }));
   document.querySelector("#day-list .place").open = true;
   setUpFilters();
+  setUpTripMap();
   applyFilters();
 
-  const redraw = new ResizeObserver(() => { drawWorld(); drawLocal(); applyFilters(); });
+  const redraw = new ResizeObserver(drawWorld);
   redraw.observe(document.getElementById("world-map"));
-  redraw.observe(document.getElementById("local-map"));
 
   addEventListener("hashchange", openFromHash);
   // Clicking the same pin twice doesn't change the hash, so handle that here.

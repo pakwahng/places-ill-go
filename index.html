@@ -7,6 +7,7 @@
 <meta name="description" content="Day trips around Victoria with a map, hour by hour plans and a shortlist to share, plus a few places overseas.">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <link rel="icon" href="assets/icon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="assets/leaflet/leaflet.css">
 <link rel="stylesheet" href="assets/style.css">
 </head>
 <body>
@@ -42,7 +43,7 @@
     <div class="wrap split">
       <div class="split-map">
         <div class="map map-local" id="local-map"></div>
-        <p class="map-note">Numbers match the list. Drive times are estimates in light traffic, and beach traffic can add plenty.</p>
+        <p class="map-note">Drag and zoom the map, or tap a pin. Numbers match the list. Drive times are estimates in light traffic, and beach traffic can add plenty.</p>
       </div>
       <div>
         <p class="shared-note" id="shared-note" hidden>Someone shared this shortlist with you. <button type="button" id="show-all">Show every trip</button></p>
@@ -68,13 +69,14 @@
   <div class="wrap">
     <p>Closures and warnings last checked <span data-checked></span>. Things change, and many cafes shut by mid-afternoon, so check opening hours and the link on each place before you leave.</p>
     <p>On hot or windy days, check <a href="https://www.emergency.vic.gov.au/">VicEmergency</a> before heading into the bush.</p>
-    <p>Map outlines from Natural Earth.</p>
+    <p>Street map by OpenStreetMap contributors. Outlines from Natural Earth.</p>
   </div>
 </footer>
 
 <noscript><p class="wrap">The maps and places on this page need JavaScript turned on.</p></noscript>
 <script src="data/places.js"></script>
 <script src="assets/d3-geo.js"></script>
+<script src="assets/leaflet/leaflet.js"></script>
 <script src="assets/geo.js"></script>
 <script src="assets/app.js"></script>
 </body>

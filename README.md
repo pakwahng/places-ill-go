@@ -2,7 +2,7 @@
 
 Day trips around Victoria, with a map, filters, a shortlist to share and an hour by hour plan for each. A few overseas places follow on a world map.
 
-It is a plain static site with no build step. Open `index.html` in a browser to see it.
+It is a plain static site with no build step. Open `index.html` in a browser to see it. The street map only loads from a web address, so from disk you see a plain outline of the coast instead.
 
 ## Change what it shows
 
@@ -26,4 +26,4 @@ In the repository's Settings, open Pages, choose "Deploy from a branch", then `m
 
 ## Credits
 
-Map outlines: [Natural Earth](https://www.naturalearthdata.com/) (public domain). Projections: [d3-geo](https://github.com/d3/d3-geo) (ISC licence). Fonts: Playfair Display and Inter (SIL Open Font Licence, copies in `assets/fonts`).
+Map outlines: [Natural Earth](https://www.naturalearthdata.com/) (public domain). Street map: [OpenStreetMap](https://www.openstreetmap.org/copyright) contributors, shown with [Leaflet](https://leafletjs.com/) (BSD licence, copy in `assets/leaflet`). Projections: [d3-geo](https://github.com/d3/d3-geo) (ISC licence). Fonts: Playfair Display and Inter (SIL Open Font Licence, copies in `assets/fonts`).
