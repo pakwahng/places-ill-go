@@ -1,5 +1,5 @@
 {
-  const { home, overseas, dayTrips, tripTypes, driveFrom, checked } = window.SITE;
+  const { home, overseas, dayTrips, tripTypes, driveFrom, checked, season } = window.SITE;
   const GEO = window.GEO;
   const geo = window.d3geo;
   const SVG = "http://www.w3.org/2000/svg";
@@ -19,7 +19,9 @@
     ["Up to 2 hours", { over: 0, upTo: DAY_TRIP_LIMIT }], ["Weekends away", { over: DAY_TRIP_LIMIT, upTo: Infinity }]];
   const DAY_CHOICES = [["Any length", Infinity], ["Up to 5 hours", 300], ["Up to 7 hours", 420]]; // door to door
   const LEAVE_TIMES = [420, 450, 480, 510, 540, 570, 600, 630, 660, 690, 720]; // minutes after midnight
+  const BEEN_CHOICES = [["All places", () => true], ["Not yet", (trip) => !visits[trip.id]?.been], ["Been there", (trip) => visits[trip.id]?.been]];
   const SAVED_KEY = "places-ill-go:saved";
+  const VISITS_KEY = "places-ill-go:visits";
   const trips = [...dayTrips].sort((a, b) => a.driveMinutes - b.driveMinutes);
 
   const lonLat = (p) => [p.lon, p.lat];
@@ -84,6 +86,13 @@
       toMap.addEventListener("click", () => showOnMap(place.id));
       actions.append(toMap);
     }
+    const close = el("button", { type: "button", textContent: "Close" });
+    close.addEventListener("click", () => {
+      card.open = false;
+      card.scrollIntoView();
+      card.firstChild.focus({ preventScroll: true });
+    });
+    actions.append(close);
 
     const card = el("details", { id: place.id, className: "place" },
       el("summary", {},
@@ -95,7 +104,7 @@
           ...(number ? [el("small", { textContent: lengthOf(place) })] : [])),
         ...(number ? [saveButton(place)] : []),
         el("span", { className: "blurb", textContent: place.summary }),
-        ...(number ? [weatherLine(place)] : [])),
+        ...(number ? [weatherLine(place), visitLine(place)] : [])),
       el("div", { className: "place-body" },
         ...(place.photo ? [photoFigure(place)] : drawingOf(place, "scene")),
         el("div", {}, el("h4", { textContent: "Things to do and see" }), things,
@@ -104,6 +113,7 @@
         el("div", {}, facts),
         ...(place.plan ? [dayPlan(place)] : []),
         ...(place.weekend ? [weekendPlan(place)] : []),
+        ...(number ? [visitNotes(place)] : []),
         actions));
     const thumb = picture(place, "thumb");
     if (thumb.length) {
@@ -186,14 +196,21 @@
 
   const tripIds = new Set(trips.map((t) => t.id));
   const saved = new Set(loadSaved().filter((id) => tripIds.has(id)));
+  const visits = Object.fromEntries(Object.entries(read(VISITS_KEY) ?? {}).filter(([id]) => tripIds.has(id))); // { olinda: { been, rating, note } }
   const sharedIds = (new URLSearchParams(location.search).get("trips") ?? "").split(",").filter((id) => tripIds.has(id));
-  const filter = { drive: DRIVE_CHOICES[0][1], maxDay: Infinity, types: new Set(), savedOnly: false, shared: sharedIds.length ? new Set(sharedIds) : null };
+  const filter = { words: [], been: BEEN_CHOICES[0][1], drive: DRIVE_CHOICES[0][1], maxDay: Infinity, types: new Set(), savedOnly: false, shared: sharedIds.length ? new Set(sharedIds) : null };
+
+  function read(key) {
+    try { return JSON.parse(localStorage.getItem(key)); } catch { return null; }
+  }
+
+  function store(key, value) {
+    try { localStorage.setItem(key, JSON.stringify(value)); } catch { /* private browsing: keep it for this visit */ }
+  }
 
   function loadSaved() {
-    try {
-      const ids = JSON.parse(localStorage.getItem(SAVED_KEY));
-      return Array.isArray(ids) ? ids : [];
-    } catch { return []; }
+    const ids = read(SAVED_KEY);
+    return Array.isArray(ids) ? ids : [];
   }
 
   function saveButton(trip) {
@@ -202,18 +219,95 @@
     button.addEventListener("click", (e) => {
       e.preventDefault(); // stay put instead of opening the trip
       if (!saved.delete(trip.id)) saved.add(trip.id);
-      try { localStorage.setItem(SAVED_KEY, JSON.stringify([...saved])); } catch { /* private browsing: keep it for this visit */ }
+      store(SAVED_KEY, [...saved]);
       applyFilters();
     });
     return button;
   }
 
+  // Everything worth searching in a trip, in lower case.
+  const searchText = new Map(trips.map((t) => [t.id, [t.name, t.area, t.summary, t.eat, ...t.things.flat(), ...(t.walks ?? []).flat(),
+    ...t.tags.map((tag) => tripTypes[tag])].join(" ").toLowerCase()]));
+
   function matches(trip, types = filter.types) {
     return trip.driveMinutes > filter.drive.over && trip.driveMinutes <= filter.drive.upTo
       && dayMinutes(trip) <= filter.maxDay
       && [...types].every((type) => trip.tags.includes(type))
+      && filter.words.every((word) => searchText.get(trip.id).includes(word))
+      && filter.been(trip)
       && (!filter.savedOnly || saved.has(trip.id))
       && (!filter.shared || filter.shared.has(trip.id));
+  }
+
+  /* ---------- Been there ---------- */
+
+  const stars = (n) => "\u2605".repeat(n) + "\u2606".repeat(5 - n);
+
+  function visitLine(trip) {
+    const line = el("span", { className: "visit-line" });
+    line.dataset.visit = trip.id;
+    return line;
+  }
+
+  function drawVisit(trip) {
+    const { been, rating } = visits[trip.id] ?? {};
+    const line = document.querySelector(`[data-visit="${trip.id}"]`);
+    line.replaceChildren(...(been ? ["Been there", ...(rating ? [" ", el("span", { role: "img", ariaLabel: `${rating} out of 5 stars`, textContent: stars(rating) })] : [])] : []));
+    markers.get(trip.id)?.getElement()?.classList.toggle("is-been", Boolean(been));
+  }
+
+  function visitNotes(trip) {
+    const visit = () => visits[trip.id] ?? {};
+    const save = (change) => {
+      const next = { ...visit(), ...change };
+      if (next.been || next.note) visits[trip.id] = next; else delete visits[trip.id];
+      store(VISITS_KEY, visits);
+      drawVisit(trip);
+    };
+    const been = el("button", { type: "button", textContent: "Been there" });
+    const rating = el("fieldset", { className: "stars" }, el("legend", { textContent: "How was it?" }),
+      ...[1, 2, 3, 4, 5].map((n) => {
+        const input = el("input", { type: "radio", name: `rating-${trip.id}`, value: n, ariaLabel: `${n} star${n > 1 ? "s" : ""}` });
+        input.addEventListener("change", () => { save({ rating: n }); draw(); });
+        return el("label", {}, input, el("span", { ariaHidden: "true" }));
+      }));
+    const draw = () => {
+      const { been: done, rating: given = 0 } = visit();
+      been.ariaPressed = String(Boolean(done));
+      rating.hidden = !done;
+      rating.querySelectorAll("label").forEach((label, i) => {
+        label.firstChild.checked = i + 1 === given;
+        label.lastChild.textContent = i < given ? "\u2605" : "\u2606";
+      });
+    };
+    been.addEventListener("click", () => {
+      save(visit().been ? { been: false, rating: undefined } : { been: true });
+      draw();
+      applyFilters({ keep: trip.id });
+    });
+    const note = el("textarea", { rows: 3, value: visit().note ?? "", placeholder: "Where you parked, what to order, what to skip" });
+    note.addEventListener("input", () => save({ note: note.value.trim() ? note.value : undefined }));
+    draw();
+    return el("div", { className: "visit" }, el("div", { className: "visit-top" }, been, rating),
+      el("label", {}, el("strong", { textContent: "Your notes" }), note),
+      el("p", { textContent: "Only you can see these. They stay in this browser and aren't shared with your shortlist." }));
+  }
+
+  /* ---------- Good right now ---------- */
+
+  const melbourneToday = () => new Intl.DateTimeFormat("en-CA", { timeZone: "Australia/Melbourne" }).format(new Date()); // 2026-12-27
+
+  function drawSeason() {
+    const current = (season?.picks ?? []).filter((p) => p.until >= melbourneToday());
+    if (!current.length) return;
+    document.getElementById("season").hidden = false;
+    document.getElementById("season-title").textContent = season.title;
+    document.getElementById("season-picks").append(...current.map(({ id, name, text }) => {
+      const trip = trips.find((t) => t.id === id);
+      const open = el("button", { type: "button", textContent: numbered(trip) });
+      open.addEventListener("click", () => openPlace(id));
+      return el("li", {}, el("strong", { textContent: name }), el("p", { textContent: text }), open);
+    }));
   }
 
   /* ---------- Forecast ---------- */
@@ -243,7 +337,7 @@
     }
     // From mid-afternoon, most people are planning the next day.
     const hour = Number(new Intl.DateTimeFormat("en-AU", { hour: "numeric", hourCycle: "h23", timeZone: "Australia/Melbourne" }).format(new Date()));
-    weatherDay = hour >= 15 ? 1 : 0;
+    weatherDay = hour >= 15 && forecast.length > 1 ? 1 : 0;
     const select = byId("weather-day");
     select.append(...forecast.map((_, i) => el("option", { value: i, textContent: dayName(i, { weekday: "short", day: "numeric", month: "short" }) + (["  (today)", "  (tomorrow)"][i] ?? "") })));
     select.value = weatherDay;
@@ -285,6 +379,9 @@
       return el("li", {}, open);
     }));
 
+    const { savedAt } = window.WEATHER;
+    byId("forecast-age").hidden = !savedAt;
+    if (savedAt) byId("forecast-age").textContent = `This forecast was saved on ${new Intl.DateTimeFormat("en-AU", { weekday: "long", day: "numeric", month: "long", hour: "numeric", minute: "2-digit" }).format(savedAt)}, so check again when you have reception.`;
     const mostlyRough = ranked.filter((r) => r.rough).length > ranked.length / 2;
     const day = dayName(weatherDay);
     const note = byId("weather-note");
@@ -310,8 +407,9 @@
 
   let lastShowing;
 
-  function applyFilters() {
-    const shown = new Set(trips.filter((t) => matches(t)).map((t) => t.id));
+  // `keep` leaves one trip on screen, so marking it as been there doesn't whisk it away mid-note.
+  function applyFilters({ keep } = {}) {
+    const shown = new Set(trips.filter((t) => matches(t) || t.id === keep && !document.getElementById(keep).hidden).map((t) => t.id));
     const byId = (id) => document.getElementById(id);
     for (const trip of trips) byId(trip.id).hidden = !shown.has(trip.id);
     for (const band of document.querySelectorAll("#day-list .band")) {
@@ -334,19 +432,21 @@
     }
     byId("saved-only").textContent = `Saved (${saved.size})`;
     byId("saved-only").ariaPressed = String(filter.savedOnly);
-    byId("share").disabled = !saved.size;
-    byId("compare").disabled = saved.size < 2;
+    byId("share").hidden = !saved.size;
+    byId("compare").hidden = saved.size < 2;
     byId("compare-shared").hidden = filter.shared?.size < 2;
     byId("pick").disabled = !shown.size;
     byId("empty").hidden = shown.size > 0;
     byId("shared-note").hidden = !filter.shared;
-    byId("clear").hidden = !(filter.types.size || filter.savedOnly || filter.drive !== DRIVE_CHOICES[0][1] || filter.maxDay !== Infinity);
+    byId("clear").hidden = !(filter.types.size || filter.savedOnly || filter.words.length || filter.been !== BEEN_CHOICES[0][1] || filter.drive !== DRIVE_CHOICES[0][1] || filter.maxDay !== Infinity);
+    const narrowed = filter.types.size + (filter.been !== BEEN_CHOICES[0][1]) + (filter.drive !== DRIVE_CHOICES[0][1]) + (filter.maxDay !== Infinity);
+    byId("filter-toggle").textContent = narrowed ? `Filters (${narrowed})` : "Filters";
     byId("status").textContent = shown.size === trips.length ? "" : `Showing ${shown.size} of ${trips.length}`;
   }
 
   function setUpFilters() {
     const byId = (id) => document.getElementById(id);
-    for (const [name, key, choices] of [["drive", "drive", DRIVE_CHOICES], ["day", "maxDay", DAY_CHOICES]]) {
+    for (const [name, key, choices] of [["drive", "drive", DRIVE_CHOICES], ["day", "maxDay", DAY_CHOICES], ["been", "been", BEEN_CHOICES]]) {
       choices.forEach(([label, limit], i) => {
         const input = el("input", { type: "radio", name, checked: i === 0 });
         input.addEventListener("change", () => { filter[key] = limit; applyFilters(); });
@@ -362,18 +462,45 @@
       });
       byId("type-filter").append(button);
     }
+    let typing;
+    byId("search").addEventListener("input", (e) => {
+      clearTimeout(typing);
+      typing = setTimeout(() => {
+        filter.words = e.target.value.toLowerCase().split(/\s+/).filter(Boolean);
+        applyFilters();
+      }, 250);
+    });
+    byId("search").addEventListener("keydown", (e) => {
+      if (e.key !== "Enter") return;
+      e.target.blur(); // puts the phone keyboard away
+      byId("day-list").scrollIntoView();
+    });
+    const showFilters = (open) => {
+      byId("filters").classList.toggle("is-open", open);
+      byId("filter-toggle").ariaExpanded = String(open);
+    };
+    byId("filter-toggle").addEventListener("click", () => showFilters(!byId("filters").classList.contains("is-open")));
+    byId("bar-find").addEventListener("click", () => {
+      byId("chooser").scrollIntoView();
+      byId("search").focus({ preventScroll: true });
+    });
     byId("saved-only").addEventListener("click", () => { filter.savedOnly = !filter.savedOnly; applyFilters(); });
     byId("show-all").addEventListener("click", () => { filter.shared = null; applyFilters(); });
     byId("clear").addEventListener("click", () => {
       filter.types.clear();
       filter.savedOnly = false;
+      filter.words = [];
+      byId("search").value = "";
+      filter.been = BEEN_CHOICES[0][1];
       filter.drive = DRIVE_CHOICES[0][1];
       filter.maxDay = Infinity;
-      for (const id of ["drive-filter", "day-filter"]) byId(id).querySelector("input").checked = true;
+      for (const id of ["drive-filter", "day-filter", "been-filter"]) byId(id).querySelector("input").checked = true;
       applyFilters();
     });
     byId("pick").addEventListener("click", () => {
-      const options = trips.filter((t) => matches(t));
+      const showing = shownTrips();
+      const fresh = showing.filter((t) => !visits[t.id]?.been); // somewhere new first
+      const options = fresh.length ? fresh : showing;
       openPlace(options[Math.floor(Math.random() * options.length)].id);
     });
     byId("share").addEventListener("click", shareSaved);
@@ -604,6 +731,7 @@
       const marker = markers.get(trip.id).setLatLng(spot);
       if (!tripMap.hasLayer(marker)) marker.addTo(tripMap);
       marker.getElement().classList.toggle("is-dot", isDot(trip));
+      marker.getElement().classList.toggle("is-been", Boolean(visits[trip.id]?.been));
       const leader = leaders.get(trip.id).setLatLngs([latLng(trip), spot]);
       if (real[i].distanceTo(L.point(spots[i])) > 6) leader.addTo(tripMap); else leader.remove();
     });
@@ -668,7 +796,8 @@
       p.driveMinutes > over && p.driveMinutes <= upTo ? [placeCard(p, formatDrive(p.driveMinutes), p.number)] : []);
     return cards.length ? [el("div", { className: "band" }, el("p", { className: "band-title", textContent: title }), ...cards)] : [];
   }));
-  document.querySelector("#day-list .place").open = true;
+  trips.forEach(drawVisit);
+  drawSeason();
   setUpFilters();
   setUpTripMap();
   applyFilters();
@@ -687,4 +816,15 @@
     for (const d of document.querySelectorAll("details.place")) d.open = true;
   });
   openFromHash();
+
+  /* ---------- Without reception ---------- */
+
+  const showOffline = () => { document.getElementById("offline").hidden = navigator.onLine; };
+  addEventListener("online", showOffline);
+  addEventListener("offline", showOffline);
+  showOffline();
+  // Keeps a copy of the guides for places with no reception. See sw.js.
+  if ("serviceWorker" in navigator && location.protocol !== "file:") {
+    addEventListener("load", () => navigator.serviceWorker.register("sw.js").catch(() => { /* the site works without it */ }));
+  }
 }

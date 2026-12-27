@@ -6,17 +6,31 @@ window.WEATHER = (() => {
   const FIELDS = "weather_code,temperature_2m_max,precipitation_probability_max,precipitation_sum,wind_gusts_10m_max";
   const THUNDER = 95;
 
-  function readCache() {
+  // The last forecast, minus days that have passed, or null if nothing useful is left.
+  function readCache(trips) {
     try {
       const { at, days } = JSON.parse(localStorage.getItem(CACHE_KEY));
-      return Date.now() - at < CACHE_FOR ? days : null;
+      const today = new Intl.DateTimeFormat("en-CA", { timeZone: "Australia/Melbourne" }).format(new Date());
+      const left = days.filter((d) => d.date >= today && trips.every((t) => d.byTrip[t.id]));
+      return left.length ? { at, days: left } : null;
     } catch { return null; }
   }
 
   // Resolves to [{ date: "2026-12-27", byTrip: { olinda: { max, rain, mm, gusts, code } } }], one entry a day.
+  // If the service can't be reached, an older forecast is better than none, and `savedAt` says how old it is.
   async function load(trips) {
-    const cached = readCache();
-    if (cached && trips.every((t) => cached[0].byTrip[t.id])) return cached;
+    const cached = readCache(trips);
+    if (cached && Date.now() - cached.at < CACHE_FOR) return cached.days;
+    try {
+      return await fetchDays(trips);
+    } catch (error) {
+      if (!cached) throw error;
+      api.savedAt = cached.at;
+      return cached.days;
+    }
+  }
+
+  async function fetchDays(trips) {
     const response = await fetch(`https://api.open-meteo.com/v1/forecast?latitude=${trips.map((t) => t.lat)}&longitude=${trips.map((t) => t.lon)}`
       + `&daily=${FIELDS}&timezone=Australia%2FMelbourne&forecast_days=7`, { signal: AbortSignal.timeout(12000) });
     if (!response.ok) throw new Error(`Forecast request failed: ${response.status}`);
@@ -68,5 +82,6 @@ window.WEATHER = (() => {
       - Math.max(0, f.gusts - 40) * windCost - (f.code >= THUNDER ? 25 : 0) - trip.driveMinutes / 20;
   }
 
-  return { load, describe, score, isRough };
+  const api = { load, describe, score, isRough, savedAt: null };
+  return api;
 })();

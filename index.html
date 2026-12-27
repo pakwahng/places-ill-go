@@ -3,10 +3,13 @@
 <head>
 <meta charset="utf-8">
 <title>Places I'll Go</title>
-<meta name="claude:search" content="A travel guide to 26 day trips around Victoria, with a numbered map, filters by drive time and type, a saved shortlist to share and an hour by hour plan for each trip. A world map of overseas places follows. Navy maps with gold pins and serif headings.">
-<meta name="description" content="Day trips around Victoria with a map, hour by hour plans and a shortlist to share, plus a few places overseas.">
+<meta name="claude:search" content="A travel guide to 56 day trips and weekends around Victoria, with a numbered map, search and filters, weather picks, a saved shortlist to share, private notes and a plan for each trip. Works offline after the first visit. A world map of overseas places follows. Navy maps with gold pins and serif headings.">
+<meta name="description" content="Day trips and weekends around Victoria with a map, plans and a shortlist to share, plus a few places overseas.">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <link rel="icon" href="assets/icon.svg" type="image/svg+xml">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="apple-touch-icon" href="assets/icon-192.png">
+<meta name="theme-color" content="#0d1b2a">
 <link rel="stylesheet" href="assets/leaflet/leaflet.css">
 <link rel="stylesheet" href="assets/style.css">
 </head>
@@ -23,15 +26,25 @@
   </div>
 </header>
 
+<p class="offline" id="offline" role="status" hidden>You're offline. The guides, photos and your notes still work. The street map and new forecasts need reception.</p>
+
 <main>
   <section id="victoria">
-    <div class="chooser">
+    <div class="chooser" id="chooser">
       <div class="wrap">
         <h2>Day trips and weekends around Victoria</h2>
         <p class="intro"><span data-trip-count></span> places, from 15 minutes to a weekend away from <span data-drive-from></span>. Narrow them down, save the ones you like, then share the shortlist.</p>
+        <div class="find">
+          <label for="search">Search</label>
+          <input type="search" id="search" placeholder="A place, a beach, a bakery" autocomplete="off" enterkeyhint="search">
+          <button type="button" id="filter-toggle" aria-expanded="false" aria-controls="filters">Filters</button>
+        </div>
+        <div class="filters" id="filters">
         <fieldset class="chips" id="drive-filter"><legend>How far?</legend></fieldset>
         <fieldset class="chips" id="day-filter"><legend>How long have you got?</legend></fieldset>
         <fieldset class="chips" id="type-filter"><legend>What kind of day?</legend></fieldset>
+        <fieldset class="chips" id="been-filter"><legend>Been there?</legend></fieldset>
+        </div>
         <div class="chooser-actions">
           <button type="button" class="primary" id="pick">Pick one for me</button>
           <button type="button" id="saved-only" aria-pressed="false">Saved</button>
@@ -48,18 +61,23 @@
         <label id="day-choice" hidden>Going on <select id="weather-day"></select></label>
       </div>
       <p id="weather-note" role="status">Checking the forecast...</p>
+      <p id="forecast-age" hidden></p>
       <ol class="picks" id="picks"></ol>
       <p class="checks">Before you go: <a href="https://www.cfa.vic.gov.au/warnings-restrictions/total-fire-bans-and-ratings">fire bans and danger ratings</a>, <a href="https://www.parks.vic.gov.au/coc-listing">park closures</a>, <a href="https://www.emergency.vic.gov.au/">VicEmergency</a></p>
+    </div>
+    <div class="wrap season" id="season" hidden>
+      <h3 id="season-title"></h3>
+      <ul id="season-picks"></ul>
     </div>
     <div class="wrap split">
       <div class="split-map">
         <div class="map map-local" id="local-map"></div>
-        <p class="map-note">Drag and zoom the map, or tap a pin. Numbers match the list. "Show all pins" zooms out to the weekends away, with day trips as dots. Drive times are estimates in light traffic, and beach traffic can add plenty.</p>
+        <p class="map-note">Drag and zoom the map, or tap a pin. Numbers match the list. "Show all pins" zooms out to the weekends away, with day trips as dots. Drive times are estimates in light traffic, and beach traffic can add plenty. Green pins are places you've marked as been there.</p>
       </div>
       <div>
         <p class="shared-note" id="shared-note" hidden>Someone shared this shortlist with you. <button type="button" id="compare-shared">Compare these</button> <button type="button" id="show-all">Show every trip</button></p>
         <div class="places" id="day-list"></div>
-        <p class="empty" id="empty" hidden>No trips match. Clear the filters to see them all, or tap a heart to save a trip.</p>
+        <p class="empty" id="empty" hidden>No trips match. Try another word, or clear the filters to see them all.</p>
       </div>
     </div>
   </section>
@@ -87,11 +105,19 @@
 <footer>
   <div class="wrap">
     <p>Closures and warnings last checked <span data-checked></span>. Things change, and many cafes shut by mid-afternoon, so check opening hours and the link on each place before you leave.</p>
+    <p>Open this page once with reception and the guides will work without it, which helps in the bush. Your hearts, ratings and notes stay in this browser, so clearing its data removes them.</p>
     <p>Photos come from Wikimedia Commons and are resized. Each one is credited on its trip.</p>
     <p>On hot or windy days, check <a href="https://www.emergency.vic.gov.au/">VicEmergency</a> before heading into the bush.</p>
     <p>Forecast by <a href="https://open-meteo.com/">Open-Meteo</a> (<a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>). It is a computer forecast, not an official warning. Street map by OpenStreetMap contributors. Outlines from Natural Earth.</p>
   </div>
 </footer>
+
+<nav class="phone-bar" aria-label="Jump to">
+  <button type="button" id="bar-find">Find</button>
+  <a href="#forecast">Weather</a>
+  <a href="#local-map">Map</a>
+  <a href="#day-list">List</a>
+</nav>
 
 <noscript><p class="wrap">The maps and places on this page need JavaScript turned on.</p></noscript>
 <script src="data/places.js"></script>

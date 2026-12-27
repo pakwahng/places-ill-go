@@ -28,6 +28,21 @@ window.SITE = {
     rain: "Good in the rain",
   },
 
+  // Seasonal ideas. Each one hides itself after its last day (`until`), and the whole section goes when none are left.
+  season: {
+    title: "Good this summer",
+    picks: [
+      { id: "warburton", until: "2027-01-17", name: "Lavender in bloom", text: "Warratina Lavender Farm in Wandin North is on the way. Open Wednesday to Sunday, plus 28 and 29 December, 10 am to 4 pm. Adults $16.50, under 16s free." },
+      { id: "cape-schanck", until: "2027-02-14", name: "Pick your own berries", text: "Rocky Creek Strawberry Farm in Main Ridge has picking from 10 am, last entry 4:30 pm. Closed New Year's Day. Strawberries from $12 for adults." },
+      { id: "lorne", until: "2027-02-13", name: "Swim between the flags", text: "The main beach is patrolled every day. Expect big crowds on 8 and 9 January, when the Mountain to Surf and Pier to Pub are on." },
+      { id: "inverloch", until: "2027-01-25", name: "A quieter patrolled beach", text: "Lifesavers watch the surf beach from 10 am to 6 pm on most days. Saturdays can have a gap around lunch, so look for the flags." },
+      { id: "wilsons-promontory", until: "2027-01-27", name: "Free bus to Mount Oberon", text: "A shuttle runs from Tidal River to the start of the summit walk, 9 am to 6 pm daily in the school holidays. Arrive before 10 am for a parking spot." },
+      { id: "ballarat", until: "2027-01-27", name: "Sovereign Hill, open daily", text: "Open 10 am to 5 pm every day of the school holidays, including New Year's Day." },
+      { id: "heide", until: "2027-01-04", name: "Heide's holiday hours", text: "Open 28 December and New Year's Day until 5 pm, and until 4 pm on 29 to 31 December. Closed Monday 4 January." },
+      { id: "healesville", until: "2027-01-27", name: "Healesville Sanctuary", text: "Open 9 am to 5 pm every day of the year. Go early, before the animals settle down in the heat." },
+    ],
+  },
+
   overseas: [
     {
       id: "queenstown",
@@ -1840,7 +1855,7 @@ window.SITE = {
       cost: "Tours were $25.80 for adults, $15.20 for children and $71.30 for a family at the last listed prices, so check when you book.",
       dogs: "Not in the caves.",
       wetDay: "Very good. It never rains in a cave.",
-      when: "Until 31 May, Royal Cave tours run at 10 am, 12:45 and 3:15 pm, with extra times at weekends. Book at least a day ahead.",
+      when: "Cave tours run every day except Christmas Day, with extra times at weekends. Book online at least a day ahead. Works in both caves mean the usual tours have been altered.",
       eat: "A pub and a small store in Buchan. Bring a picnic.",
       headsUp: "The visitor centre is being rebuilt after floods, so a temporary one is open and some areas may close.",
       link: ["Parks Victoria: book cave tours", "https://bookings.parks.vic.gov.au/buchan-caves-tours"],
