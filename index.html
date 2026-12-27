@@ -42,6 +42,15 @@
         </div>
       </div>
     </div>
+    <div class="wrap forecast" id="forecast">
+      <div class="forecast-top">
+        <h3 id="forecast-title">Best trips for the weather</h3>
+        <label id="day-choice" hidden>Going on <select id="weather-day"></select></label>
+      </div>
+      <p id="weather-note" role="status">Checking the forecast...</p>
+      <ol class="picks" id="picks"></ol>
+      <p class="checks">Before you go: <a href="https://www.cfa.vic.gov.au/warnings-restrictions/total-fire-bans-and-ratings">fire bans and danger ratings</a>, <a href="https://www.parks.vic.gov.au/coc-listing">park closures</a>, <a href="https://www.emergency.vic.gov.au/">VicEmergency</a></p>
+    </div>
     <div class="wrap split">
       <div class="split-map">
         <div class="map map-local" id="local-map"></div>
@@ -80,7 +89,7 @@
     <p>Closures and warnings last checked <span data-checked></span>. Things change, and many cafes shut by mid-afternoon, so check opening hours and the link on each place before you leave.</p>
     <p>Photos come from Wikimedia Commons and are resized. Each one is credited on its trip.</p>
     <p>On hot or windy days, check <a href="https://www.emergency.vic.gov.au/">VicEmergency</a> before heading into the bush.</p>
-    <p>Street map by OpenStreetMap contributors. Outlines from Natural Earth.</p>
+    <p>Forecast by <a href="https://open-meteo.com/">Open-Meteo</a> (<a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>). It is a computer forecast, not an official warning. Street map by OpenStreetMap contributors. Outlines from Natural Earth.</p>
   </div>
 </footer>
 
@@ -90,6 +99,7 @@
 <script src="assets/leaflet/leaflet.js"></script>
 <script src="assets/geo.js"></script>
 <script src="assets/scenes.js"></script>
+<script src="assets/weather.js"></script>
 <script src="assets/app.js"></script>
 </body>
 </html>

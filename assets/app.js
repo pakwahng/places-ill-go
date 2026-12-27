@@ -53,6 +53,7 @@
     fact("When to go", place.when);
     fact("Getting around", place.gettingAround);
     fact("Eat", place.eat);
+    if (number) fact("Fire district", place.fireDistrict ?? "Central");
     if (place.headsUp) {
       facts.append(el("div", { className: "heads-up" },
         el("dt", { textContent: "Heads up" }), el("dd", { textContent: place.headsUp })));
@@ -83,7 +84,8 @@
         el("span", { className: "metric" }, metric,
           ...(place.plan ? [el("small", { textContent: `${formatDrive(dayMinutes(place))} day` })] : [])),
         ...(number ? [saveButton(place)] : []),
-        el("span", { className: "blurb", textContent: place.summary })),
+        el("span", { className: "blurb", textContent: place.summary }),
+        ...(number ? [weatherLine(place)] : [])),
       el("div", { className: "place-body" },
         ...(place.photo ? [photoFigure(place)] : drawingOf(place, "scene")),
         el("div", {}, el("h4", { textContent: "Things to do and see" }), things),
@@ -194,6 +196,95 @@
       && (!filter.shared || filter.shared.has(trip.id));
   }
 
+  /* ---------- Forecast ---------- */
+
+  const GOOD_MATCH = 55;
+  let forecast; // one entry a day, once it loads
+  let weatherDay = 0;
+
+  const forecastFor = (trip) => forecast?.[weatherDay].byTrip[trip.id];
+  const dayName = (i, options = { weekday: "long", day: "numeric", month: "long" }) =>
+    new Intl.DateTimeFormat("en-AU", { ...options, timeZone: "UTC" }).format(new Date(`${forecast[i].date}T12:00Z`));
+  const shortDay = (i) => dayName(i, { weekday: "short" });
+
+  function weatherLine(trip) {
+    const line = el("span", { className: "weather" });
+    line.dataset.weather = trip.id;
+    return line;
+  }
+
+  async function setUpForecast() {
+    const byId = (id) => document.getElementById(id);
+    try {
+      forecast = await window.WEATHER.load(trips);
+    } catch {
+      byId("weather-note").textContent = "The forecast isn't loading right now. Everything else still works.";
+      return;
+    }
+    // From mid-afternoon, most people are planning the next day.
+    const hour = Number(new Intl.DateTimeFormat("en-AU", { hour: "numeric", hourCycle: "h23", timeZone: "Australia/Melbourne" }).format(new Date()));
+    weatherDay = hour >= 15 ? 1 : 0;
+    const select = byId("weather-day");
+    select.append(...forecast.map((_, i) => el("option", { value: i, textContent: dayName(i, { weekday: "short", day: "numeric", month: "short" }) + (["  (today)", "  (tomorrow)"][i] ?? "") })));
+    select.value = weatherDay;
+    select.addEventListener("change", () => { weatherDay = Number(select.value); drawForecast(); });
+    byId("day-choice").hidden = false;
+    drawForecast();
+  }
+
+  function rankedFor(day) {
+    return trips.filter((t) => matches(t))
+      .map((trip) => {
+        const f = forecast[day].byTrip[trip.id];
+        return { trip, points: window.WEATHER.score(trip, f), rough: window.WEATHER.isRough(f) };
+      })
+      .sort((a, b) => a.rough - b.rough || b.points - a.points);
+  }
+  const isGood = ({ points, rough }) => points >= GOOD_MATCH && !rough;
+
+  function drawForecast() {
+    if (!forecast) return;
+    const { describe, isRough } = window.WEATHER;
+    const byId = (id) => document.getElementById(id);
+    for (const line of document.querySelectorAll("[data-weather]")) {
+      const f = forecast[weatherDay].byTrip[line.dataset.weather];
+      line.textContent = `${shortDay(weatherDay)}: ${describe(f)}`;
+      line.classList.toggle("is-rough", isRough(f));
+    }
+
+    const ranked = rankedFor(weatherDay);
+    const picks = ranked.filter(isGood).slice(0, 3);
+    byId("picks").replaceChildren(...picks.map(({ trip }) => {
+      const open = el("button", { type: "button", className: "pick" }, ...picture(trip, "pick-picture"),
+        el("span", {}, el("strong", { textContent: `${trips.indexOf(trip) + 1}. ${trip.name}` }),
+          `${describe(forecastFor(trip))}. ${formatDrive(trip.driveMinutes)} drive.`));
+      open.addEventListener("click", () => openPlace(trip.id));
+      return el("li", {}, open);
+    }));
+
+    const mostlyRough = ranked.filter((r) => r.rough).length > ranked.length / 2;
+    const day = dayName(weatherDay);
+    const note = byId("weather-note");
+    note.classList.toggle("is-rough", mostlyRough);
+    if (!ranked.length) note.textContent = "No trips match your filters.";
+    else if (picks.length && mostlyRough) note.textContent = `${day} looks hot and windy, or stormy, in most places, and parks can close. ${picks.length > 1 ? "These look" : "This one looks"} calmer, but check the links below first.`;
+    else if (picks.length) note.textContent = `Out of the ${ranked.length} trips showing, these suit the forecast for ${day}.`;
+    else {
+      const days = forecast.map((_, i) => ({ i, ...rankedFor(i)[0] })).filter(isGood);
+      const better = days.sort((a, b) => b.points - a.points)[0];
+      note.textContent = `None of the trips showing suit the forecast for ${day}.${mostlyRough ? " It looks hot and windy, or stormy, and parks can close." : ""}`;
+      if (better) {
+        const go = el("button", { type: "button", textContent: `See ${dayName(better.i, { weekday: "long" })} instead` });
+        go.addEventListener("click", () => {
+          weatherDay = better.i;
+          byId("weather-day").value = weatherDay;
+          drawForecast();
+        });
+        note.append(" ", go);
+      }
+    }
+  }
+
   let lastShowing;
 
   function applyFilters() {
@@ -203,6 +294,7 @@
     for (const band of document.querySelectorAll("#day-list .band")) {
       band.hidden = !band.querySelector(".place:not([hidden])");
     }
+    drawForecast();
     // Only move the map when a different set of trips is showing.
     const showing = [...shown].join();
     if (showing !== lastShowing) {
@@ -281,6 +373,7 @@
       ["Drive each way", (t) => formatDrive(t.driveMinutes)],
       ["Whole day", (t) => formatDrive(dayMinutes(t))],
       [`Home if you leave at ${formatClock(leaveAt)}`, (t) => formatClock(leaveAt + dayMinutes(t))],
+      ...(forecast ? [[`Forecast for ${dayName(weatherDay)}`, (t) => window.WEATHER.describe(forecastFor(t))]] : []),
       ["Kind of day", (t) => t.tags.map((tag) => tripTypes[tag]).join(", ")],
       ["Things to do", (t) => t.things.map(([name]) => name).join(", ")],
       ["Eat", (t) => t.eat],
@@ -449,6 +542,7 @@
       el("strong", { textContent: trip.name }),
       el("span", { className: "pin-drive", textContent: `${formatDrive(trip.driveMinutes)} drive, ${formatDrive(dayMinutes(trip))} day` }),
       el("p", { textContent: trip.summary }),
+      ...(forecast ? [el("p", { textContent: `${shortDay(weatherDay)}: ${window.WEATHER.describe(forecastFor(trip))}` })] : []),
       el("div", { className: "pin-actions" }, open, saveButton(trip)));
     card.querySelector("[data-save]").ariaPressed = String(saved.has(trip.id));
     return card;
@@ -545,6 +639,7 @@
   setUpFilters();
   setUpTripMap();
   applyFilters();
+  setUpForecast();
 
   const redraw = new ResizeObserver(drawWorld);
   redraw.observe(document.getElementById("world-map"));

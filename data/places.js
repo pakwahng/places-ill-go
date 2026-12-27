@@ -4,6 +4,7 @@
 //
 // label    overseas only: which side of the pin its name sits on ("left", "right", "top" or "bottom")
 // photo    day trips only: who took photos/<id>.jpg and its licence, plus an optional `focus` for cropping ("50% 35%")
+// fireDistrict  day trips only, when it is not Central (CFA lists districts by council)
 // headsUp  closures and warnings, last confirmed on the date in `checked`
 
 window.SITE = {
@@ -332,6 +333,7 @@ window.SITE = {
         [50, "Walk to Masons Falls", 60],
         [0, "Picnic", 60],
       ],
+      fireDistrict: "North Central and Central, as the park spans both",
       driveHome: 50,
       summary: "A short bush walk to a waterfall, good for a picnic.",
       things: [
@@ -510,6 +512,7 @@ window.SITE = {
         [45, "Steavenson Falls, base and top", 75],
         [40, "Pizza and wine at Boat O'Craigo", 75],
       ],
+      fireDistrict: "North Central",
       driveHome: 50,
       summary: "One of Victoria's tallest waterfalls, with food and wine on the road there.",
       things: [
@@ -603,6 +606,7 @@ window.SITE = {
         [15, "Toorongo and Amphitheatre Falls", 75],
         [35, "Five Aces Brewing, Neerim South", 45],
       ],
+      fireDistrict: "West and South Gippsland",
       driveHome: 85,
       summary: "A historic timber trestle bridge and rainforest waterfalls. Quieter than most.",
       things: [
