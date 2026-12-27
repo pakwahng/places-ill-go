@@ -587,7 +587,7 @@ window.STORIES = {
       ["The Kalatha Giant", "A 500 m walk to a mountain ash 73 m tall and 16 m around the base. You can't get it all in one photo."],
       ["Home over the Black Spur", "Loop back through Narbethong. The road to Healesville winds between tall trunks and tree ferns, and is one of the prettiest drives in the state."],
     ],
-    best: "A still, warm day, when the rest of the state is baking and the forest isn't.",
+    best: "A still, mild day. The forest is cooler than the city, but stay away when fire danger is high.",
     tips: [
       "Fill the tank and download a map first. Reception drops out quickly.",
       "Take it slowly on the gravel, and give way to log trucks.",
@@ -880,7 +880,7 @@ window.STORIES = {
       ["The Dahl boardwalk", "A 250 m boardwalk at Snow Hill, suitable for wheelchairs and prams."],
       ["Marysville", "Drive down for a late lunch and Steavenson Falls."],
     ],
-    best: "December to February for wildflowers. Choose one of Melbourne's hot days.",
+    best: "December to February for wildflowers, on a warm day when fire danger is low.",
     tips: [
       "Get a trail map in Marysville. The signs use the names of the ski trails.",
       "Bring all your food and water.",

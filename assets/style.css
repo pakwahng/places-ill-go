@@ -284,18 +284,25 @@ th .primary { background: var(--navy); border-color: var(--navy); color: #fff; }
 /* Good right now */
 .features { padding-block: 48px 64px; }
 .section-top { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 12px 24px; }
-.features .intro { margin: 8px 0 24px; }
+.visually-hidden { position: absolute !important; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
+#collections { margin: 14px 0 24px; padding-left: 0; }
+#collections label:has(:checked) { background: var(--navy); border-color: var(--navy); color: #fff; }
+.sheet { display: none; }
 #features-list { display: grid; grid-template-columns: 2fr 1fr 1fr; gap: 28px 24px; }
 #features-list > :first-child { grid-row: span 2; }
 #features-list > :first-child .photo { aspect-ratio: auto; flex: 1; min-height: 0; }
 #features-list > :first-child strong { font-size: clamp(32px, 4vw, 50px); }
 #features-list > :first-child span { font-size: 18px; }
 .season { padding-block: 64px 48px; }
-.season h2 { margin-bottom: 14px; }
+.season h2 { display: flex; flex-wrap: wrap; align-items: center; gap: 4px 14px; margin-bottom: 14px; }
+.season select { min-height: 48px; padding: 2px 10px; border: 0; border-bottom: 2px solid var(--gold); background: transparent; color: inherit; font: inherit; cursor: pointer; }
 .season ul { display: flex; gap: 14px; margin: 0; padding: 0 0 10px; list-style: none; overflow-x: auto; scroll-snap-type: x proximity; }
-.season li { flex: 0 0 min(290px, 80%); display: flex; flex-direction: column; align-items: flex-start; padding: 18px; background: var(--cream); border-radius: 6px; scroll-snap-align: start; }
-.season strong { color: var(--navy); }
-.season p { flex: 1; margin: 6px 0 14px; }
+.season li { flex: 0 0 min(270px, 72%); display: flex; scroll-snap-align: start; }
+.season-card { flex: 1; flex-direction: column; align-items: flex-start; justify-content: flex-start; padding: 0 0 16px; border: 0; border-radius: 6px; overflow: hidden; background: var(--cream); text-align: left; line-height: 1.45; }
+.season-card .photo { width: 100%; aspect-ratio: 3 / 2; border-radius: 0; margin-bottom: 12px; }
+.season-card > :not(.photo) { padding-inline: 16px; }
+.season-card strong { color: var(--navy); font-size: 18px; }
+.season-card small { margin-top: auto; padding-top: 8px; font-size: 15px; font-weight: 600; }
 
 /* Trip planner */
 .planner { padding: 32px 0; background: var(--cream); }
@@ -436,10 +443,21 @@ footer p { margin: 0 0 6px; max-width: 75ch; }
 }
 @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
 @media print {
-  /* An open guide prints on its own. */
-  body:has(#reader[open]) > :not(#reader) { display: none; }
-  dialog#reader { position: static; height: auto; overflow: visible; }
-  .reader-cover { min-height: 0; }
+  /* An open guide or a trip plan prints as one page. */
+  @page { size: A4; margin: 12mm; }
+  body.has-sheet > :not(.sheet) { display: none !important; }
+  .has-sheet .sheet { display: block; font: 10.5pt/1.4 var(--body); color: #000; }
+  .sheet h1 { margin: 0; font-size: 27pt; line-height: 1.1; color: var(--navy); }
+  .sheet h2 { margin: 0 0 3pt; font-size: 13pt; color: var(--navy); }
+  .sheet p { margin: 3pt 0; }
+  .sheet-line { font-weight: 600; }
+  .sheet-warning { padding: 5pt 8pt; border: 1pt solid #a93226; }
+  .sheet-columns { columns: 2; column-gap: 9mm; margin-top: 8pt; }
+  .sheet section { margin-bottom: 9pt; }
+  .sheet h2 { break-after: avoid; }
+  .sheet li { break-inside: avoid; margin-bottom: 2pt; }
+  .sheet ul, .sheet ol { margin: 0 0 3pt; padding-left: 13pt; }
+  .sheet footer { padding: 6pt 0 0; border-top: 1pt solid var(--gold); background: none; color: #000; font-size: 9pt; }
   .map { print-color-adjust: exact; -webkit-print-color-adjust: exact; }
   .place { break-inside: avoid; }
   .split-map { position: static; }

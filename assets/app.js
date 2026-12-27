@@ -1,5 +1,5 @@
 {
-  const { home, overseas, dayTrips, tripTypes, driveFrom, checked, season, ideas, notices = [] } = window.SITE;
+  const { home, overseas, dayTrips, tripTypes, driveFrom, checked, season, ideas, months, collections, notices = [] } = window.SITE;
   let geo; // map projections for the world map, loaded when it comes near
   const SVG = "http://www.w3.org/2000/svg";
   const EARTH_KM = 6371;
@@ -157,7 +157,7 @@
           el("h2", { id: "reader-title", tabIndex: -1, textContent: place.name }),
           paragraph("", `${number ? `Trip ${number}. ` : ""}${place.area}`))),
       el("div", { className: "wrap" }, ...currentNotices().filter((n) => n.places?.includes(place.id)).map(noticeBox), ...glance, actions,
-        el("div", { className: "reader-columns" }, main, el("aside", {}, heading("The practical part"), facts,
+        el("div", { className: "reader-columns" }, main, el("aside", {}, heading("The practical part"), facts, printButton(() => print()),
           ...(place.photo ? [creditLine(place.photo)] : []))),
         ...(number ? [visitNotes(place), nearby(place)] : [])),
     ];
@@ -679,7 +679,14 @@
 
   function drawFeatures() {
     const all = [...trips].sort((a, b) => luck(a.id) - luck(b.id));
-    document.getElementById("features-list").append(...all.slice(0, FEATURED).map((trip) => photoButton(trip, trip.summary)));
+    const show = (list) => document.getElementById("features-list").replaceChildren(...list.map((trip) => photoButton(trip, trip.summary)));
+    const today = all.slice(0, FEATURED);
+    show(today);
+    for (const [name, list] of [["Today's five", today], ...collections.map(([title, ids]) => [title, ids.map((id) => tripById.get(id))])]) {
+      const input = el("input", { type: "radio", name: "collection", checked: list === today });
+      input.addEventListener("change", () => show(list));
+      document.getElementById("collections").append(el("label", {}, input, name));
+    }
     const more = document.getElementById("features-all");
     more.textContent = `Browse all ${all.length} places`;
     more.addEventListener("click", () => {
@@ -749,17 +756,104 @@
   }
 
   function drawSeason() {
-    const current = (season?.picks ?? []).filter((p) => p.until >= melbourneToday());
-    if (!current.length) return;
+    const thisMonth = Number(melbourneToday().slice(5, 7));
+    const select = document.getElementById("season-month"), list = document.getElementById("season-picks");
+    const monthName = (m) => new Intl.DateTimeFormat("en-AU", { month: "long", timeZone: "UTC" }).format(new Date(Date.UTC(2026, m - 1, 1)));
+    // Starts at this month and runs through the year ahead.
+    select.append(...Array.from({ length: 12 }, (_, i) => (thisMonth - 1 + i) % 12 + 1).map((m) => el("option", { value: m, textContent: monthName(m) })));
+    const draw = () => {
+      const month = Number(select.value);
+      const dated = month === thisMonth ? season.picks.filter((p) => p.until >= melbourneToday()) : [];
+      const usual = months[month].filter(([id]) => !dated.some((p) => p.id === id)).map(([id, text]) => ({ id, text }));
+      list.replaceChildren(...[...dated, ...usual].map(({ id, name, text }) => {
+        const trip = tripById.get(id);
+        const open = el("button", { type: "button", className: "season-card" }, ...picture(trip, "photo", "290px"),
+          el("strong", { textContent: name ?? trip.name }), el("span", { textContent: text }),
+          ...(name ? [el("small", { textContent: numbered(trip) })] : []));
+        open.addEventListener("click", () => openPlace(id));
+        return el("li", {}, open);
+      }));
+      list.scrollLeft = 0;
+    };
+    select.addEventListener("change", draw);
+    draw();
     document.getElementById("season").hidden = false;
-    document.getElementById("season-title").textContent = season.title;
-    document.getElementById("season-picks").append(...current.map(({ id, name, text }) => {
-      const trip = trips.find((t) => t.id === id);
-      const open = el("button", { type: "button", textContent: numbered(trip) });
-      open.addEventListener("click", () => openPlace(id));
-      return el("li", {}, el("strong", { textContent: name }), el("p", { textContent: text }), open);
-    }));
   }
+
+  /* ---------- One page to print ---------- */
+
+  // The page is drawn just before printing, from the open guide or the trip plan, so Ctrl+P works as well as the buttons.
+  let printPlan = false;
+
+  function printButton(onClick) {
+    const button = el("button", { type: "button", textContent: "Print or save as PDF" });
+    button.addEventListener("click", onClick);
+    return button;
+  }
+
+  const sheetPart = (title, ...content) => el("section", {}, el("h2", { textContent: title }), ...content);
+  const sheetList = (rows) => el("ul", {}, ...rows.map(([name, text]) => el("li", {}, el("strong", { textContent: `${name}:` }), ` ${text}`)));
+  const sheetWarnings = (place) => [...currentNotices().filter((n) => n.places?.includes(place.id)).map((n) => n.text), place.headsUp].filter(Boolean);
+
+  function placeSheet(place) {
+    const story = STORIES[place.id];
+    const times = [];
+    if (place.plan) {
+      let clock = leaveAt;
+      times.push([formatClock(clock), `Leave ${driveFrom}`]);
+      for (const [drive, name, stay] of place.plan) {
+        clock += drive;
+        times.push([formatClock(clock), `${name}, ${formatDrive(stay)}`]);
+        clock += stay;
+      }
+      times.push([formatClock(clock + place.driveHome), "Home"]);
+    }
+    const facts = [["When", place.when], ["Eat", place.eat], ["Cost", place.cost], ["Parking", place.parking], ["Getting around", place.gettingAround], ["Dogs", place.dogs]].filter(([, text]) => text);
+    return [
+      el("h1", { textContent: place.name }),
+      el("p", { className: "sheet-line", textContent: [place.number && `Trip ${place.number}`, place.area, place.driveMinutes && `${formatDrive(place.driveMinutes)} drive each way`].filter(Boolean).join(", ") }),
+      ...sheetWarnings(place).map((text) => el("p", { className: "sheet-warning", textContent: text })),
+      el("div", { className: "sheet-columns" },
+        story ? sheetPart("What to see, in order", el("ol", {}, ...story.stops.map(([name, text]) => el("li", {}, el("strong", { textContent: `${name}:` }), ` ${text}`)))) : sheetPart("What to see", sheetList(place.things)),
+        ...(times.length ? [sheetPart("The day", sheetList(times))] : []),
+        ...(place.weekend ? [sheetPart("The weekend", sheetList(place.weekend))] : []),
+        ...(place.walks ? [sheetPart("Walks", sheetList(place.walks))] : []),
+        sheetPart("Good to know", sheetList(facts), ...(story ? [el("ul", {}, ...story.tips.map((textContent) => el("li", { textContent })))] : []))),
+      sheetFooter([place], Boolean(place.number)),
+    ];
+  }
+
+  function planSheet() {
+    const days = planDays(), stops = plan.stops.map((s) => tripById.get(s.id));
+    return [
+      el("h1", { textContent: "Trip plan" }),
+      el("p", { className: "sheet-line", textContent: stops.map((t) => t.name).join(", ") }),
+      el("div", { className: "sheet-columns" },
+        ...days.map((day) => sheetPart(dayTitle(day), sheetList([
+          [formatClock(day.leave), `Leave ${day.from ? tripById.get(day.from).name : driveFrom}`],
+          ...day.legs.map((leg) => [formatClock(leg.arrive), `${tripById.get(leg.id).name}, ${formatDrive(leg.stay)}`]),
+          [formatClock(day.end), day.home ? "Home" : `Stay the night near ${tripById.get(day.legs.at(-1)?.id ?? day.from).name}`]]))),
+        ...stops.map((t) => sheetPart(t.name, sheetList([["Eat", t.eat], ["Parking", t.parking], ["Heads up", sheetWarnings(t).join(" ")]].filter(([, text]) => text))))),
+      sheetFooter(stops, true),
+    ];
+  }
+
+  function sheetFooter(list, local) {
+    const goingTo = list.filter((p) => p.directionsTo).map((p) => `${list.length > 1 ? `${p.name}: ` : ""}${p.directionsTo}`);
+    return el("footer", {},
+      ...(goingTo.length ? [el("p", { textContent: `Drive to ${goingTo.join("; ")}.` })] : []),
+      el("p", { textContent: `${local ? "Emergency 000. VicEmergency hotline 1800 226 226. " : ""}Drive times are estimates. Details checked ${checked}, so confirm hours and closures before you leave.` }));
+  }
+
+  function fillSheet() {
+    const open = document.getElementById("reader").open && places.get(location.hash.slice(1));
+    const sheet = document.getElementById("sheet");
+    sheet.replaceChildren(...(printPlan && plan.stops.length ? planSheet() : open ? placeSheet(open) : []));
+    document.body.classList.toggle("has-sheet", sheet.childElementCount > 0);
+    printPlan = false;
+  }
+  addEventListener("beforeprint", fillSheet);
+  document.getElementById("plan-print").addEventListener("click", () => { printPlan = true; print(); });
 
   /* ---------- Forecast ---------- */
 
