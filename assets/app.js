@@ -1,14 +1,40 @@
 {
-  const { home, overseas, dayTrips, checked } = window.SITE;
+  const { home, overseas, dayTrips, tripTypes, driveFrom, checked } = window.SITE;
   const GEO = window.GEO;
   const geo = window.d3geo;
   const SVG = "http://www.w3.org/2000/svg";
   const EARTH_KM = 6371;
-  const RINGS_KM = [50, 100];
+  const L = window.L;
+  const REDUCED_MOTION = matchMedia("(prefers-reduced-motion: reduce)").matches;
+  const PIN_GAP = 28;
+  const DRIVE_BANDS = [
+    { title: "Up to an hour away", over: 0, upTo: 60 },
+    { title: "Up to an hour and a half", over: 60, upTo: 90 },
+    { title: "Up to two hours", over: 90, upTo: 120 },
+    { title: "Further out", over: 120, upTo: Infinity },
+  ];
+  const DRIVE_CHOICES = [["Any drive", Infinity], ["Up to 1 hour", 60], ["Up to 1.5 hours", 90]];
+  const DAY_CHOICES = [["Any length", Infinity], ["Up to 5 hours", 300], ["Up to 7 hours", 420]]; // door to door
+  const LEAVE_TIMES = [420, 450, 480, 510, 540, 570, 600, 630, 660, 690, 720]; // minutes after midnight
+  const SAVED_KEY = "places-ill-go:saved";
+  const trips = [...dayTrips].sort((a, b) => a.driveMinutes - b.driveMinutes);
 
   const lonLat = (p) => [p.lon, p.lat];
   const kmFromHome = (p) => geo.geoDistance(lonLat(home), lonLat(p)) * EARTH_KM;
   const formatKm = (km) => `${(Math.round(km / 10) * 10).toLocaleString("en-AU")} km`;
+
+  function formatDrive(minutes) {
+    const h = Math.floor(minutes / 60), m = minutes % 60;
+    return [h && `${h} hr`, m && `${m} min`].filter(Boolean).join(" ");
+  }
+
+  function formatClock(minutes) {
+    const h = Math.floor(minutes / 60) % 24, m = String(minutes % 60).padStart(2, "0");
+    return `${h % 12 || 12}:${m} ${h < 12 ? "am" : "pm"}`;
+  }
+
+  // Door to door: every drive and stop in the plan, plus the drive home.
+  const dayMinutes = (trip) => trip.plan.reduce((sum, [drive, , stay]) => sum + drive + stay, trip.driveHome);
 
   function el(tag, props = {}, ...children) {
     const node = Object.assign(document.createElement(tag), props);
@@ -18,7 +44,7 @@
 
   /* ---------- Lists ---------- */
 
-  function placeCard(place, metric) {
+  function placeCard(place, metric, number) {
     const things = el("ul", { className: "things" },
       ...place.things.map(([name, text]) => el("li", {}, el("strong", { textContent: name }), text)));
 
@@ -26,25 +52,253 @@
     const fact = (term, text) => text && facts.append(el("div", {}, el("dt", { textContent: term }), el("dd", { textContent: text })));
     fact("When to go", place.when);
     fact("Getting around", place.gettingAround);
+    fact("Eat", place.eat);
     if (place.headsUp) {
       facts.append(el("div", { className: "heads-up" },
         el("dt", { textContent: "Heads up" }), el("dd", { textContent: place.headsUp })));
     }
 
+    const photo = place.photo;
+    const actions = el("p", { className: "actions" });
+    if (place.directionsTo) {
+      actions.append(el("a", {
+        className: "button",
+        href: `https://www.google.com/maps/dir/?api=1&travelmode=driving&destination=${encodeURIComponent(place.directionsTo)}`,
+        textContent: "Directions and live traffic",
+      }));
+    }
     const [linkText, url] = place.link;
+    actions.append(el("a", { href: url, textContent: linkText }));
+    if (number) {
+      const toMap = el("button", { type: "button", className: "to-map", textContent: "Show on the map" });
+      toMap.addEventListener("click", () => showOnMap(place.id));
+      actions.append(toMap);
+    }
+
     const card = el("details", { id: place.id, className: "place" },
       el("summary", {},
         el("span", { className: "place-title" },
+          ...(number ? [el("span", { className: "number", textContent: number })] : []),
           el("h3", { textContent: place.name }),
-          el("span", { className: "where", textContent: place.country })),
-        el("span", { className: "metric", textContent: metric }),
+          el("span", { className: "where", textContent: place.area })),
+        el("span", { className: "metric" }, metric,
+          ...(place.plan ? [el("small", { textContent: `${formatDrive(dayMinutes(place))} day` })] : [])),
+        ...(number ? [saveButton(place)] : []),
         el("span", { className: "blurb", textContent: place.summary })),
       el("div", { className: "place-body" },
+        ...(photo ? [photoFigure(photo)] : picture(place, "scene")),
         el("div", {}, el("h4", { textContent: "Things to do and see" }), things),
-        el("div", {}, facts, el("a", { href: url, textContent: linkText }))));
+        el("div", {}, facts),
+        ...(place.plan ? [dayPlan(place)] : []),
+        actions));
+    const thumb = picture(place, "thumb");
+    if (thumb.length) {
+      card.classList.add("has-picture");
+      card.firstChild.prepend(...thumb);
+    }
 
     linkHighlight(card, place.id);
     return card;
+  }
+
+  // The trip's photo, or its drawing until it has one. Overseas places may have neither.
+  function picture(place, className) {
+    if (place.photo) return [el("img", { className, src: place.photo.src, alt: "", loading: "lazy" })];
+    const drawing = window.SCENES[place.id];
+    return drawing ? [el("div", { className, innerHTML: drawing })] : [];
+  }
+
+  function photoFigure({ src, alt, credit, licence, licenceUrl, source }) {
+    return el("figure", {},
+      el("img", { src, alt, loading: "lazy" }),
+      el("figcaption", {}, "Photo: ", el("a", { href: source, textContent: credit }), ", ",
+        el("a", { href: licenceUrl, textContent: licence })));
+  }
+
+  /* ---------- Hour by hour plans ---------- */
+
+  let leaveAt = 540;
+
+  function dayPlan(trip) {
+    const steps = el("ol", { className: "timeline" });
+    const select = el("select", {}, ...LEAVE_TIMES.map((t) => el("option", { value: t, textContent: formatClock(t) })));
+    const draw = () => {
+      select.value = leaveAt;
+      let clock = leaveAt;
+      const step = (text, note) => el("li", {}, el("time", { textContent: formatClock(clock) }),
+        el("span", {}, el("strong", { textContent: text }), note));
+      const rows = [step(`Leave ${driveFrom}`, `${formatDrive(trip.plan[0][0])} drive`)];
+      trip.plan.forEach(([drive, name, stay], i) => {
+        clock += drive;
+        const next = trip.plan[i + 1]?.[0] ?? trip.driveHome;
+        rows.push(step(name, `${formatDrive(stay)} here${next ? `, then ${formatDrive(next)} drive` : ""}`));
+        clock += stay;
+      });
+      clock += trip.driveHome;
+      rows.push(step("Home", `${formatDrive(clock - leaveAt)} all up`));
+      steps.replaceChildren(...rows);
+    };
+    // Changing the time on one trip changes it on all of them.
+    select.addEventListener("change", () => {
+      leaveAt = Number(select.value);
+      dispatchEvent(new Event("leavetimechange"));
+    });
+    addEventListener("leavetimechange", draw);
+    draw();
+    return el("div", { className: "plan" },
+      el("div", { className: "plan-top" }, el("h4", { textContent: "A day out, hour by hour" }),
+        el("label", {}, "Leave at ", select)),
+      steps);
+  }
+
+  /* ---------- Saved trips and filters ---------- */
+
+  const tripIds = new Set(trips.map((t) => t.id));
+  const saved = new Set(loadSaved().filter((id) => tripIds.has(id)));
+  const sharedIds = (new URLSearchParams(location.search).get("trips") ?? "").split(",").filter((id) => tripIds.has(id));
+  const filter = { maxDrive: Infinity, maxDay: Infinity, types: new Set(), savedOnly: false, shared: sharedIds.length ? new Set(sharedIds) : null };
+
+  function loadSaved() {
+    try {
+      const ids = JSON.parse(localStorage.getItem(SAVED_KEY));
+      return Array.isArray(ids) ? ids : [];
+    } catch { return []; }
+  }
+
+  function saveButton(trip) {
+    const button = el("button", { type: "button", className: "save", ariaLabel: `Save ${trip.name}` });
+    button.dataset.save = trip.id;
+    button.addEventListener("click", (e) => {
+      e.preventDefault(); // stay put instead of opening the trip
+      if (!saved.delete(trip.id)) saved.add(trip.id);
+      try { localStorage.setItem(SAVED_KEY, JSON.stringify([...saved])); } catch { /* private browsing: keep it for this visit */ }
+      applyFilters();
+    });
+    return button;
+  }
+
+  function matches(trip, types = filter.types) {
+    return trip.driveMinutes <= filter.maxDrive
+      && dayMinutes(trip) <= filter.maxDay
+      && [...types].every((type) => trip.tags.includes(type))
+      && (!filter.savedOnly || saved.has(trip.id))
+      && (!filter.shared || filter.shared.has(trip.id));
+  }
+
+  let lastShowing;
+
+  function applyFilters() {
+    const shown = new Set(trips.filter((t) => matches(t)).map((t) => t.id));
+    const byId = (id) => document.getElementById(id);
+    for (const trip of trips) byId(trip.id).hidden = !shown.has(trip.id);
+    for (const band of document.querySelectorAll("#day-list .band")) {
+      band.hidden = !band.querySelector(".place:not([hidden])");
+    }
+    // Only move the map when a different set of trips is showing.
+    const showing = [...shown].join();
+    if (showing !== lastShowing) {
+      placePins();
+      if (lastShowing !== undefined) fitShown();
+      lastShowing = showing;
+    }
+    for (const button of document.querySelectorAll("[data-save]")) button.ariaPressed = String(saved.has(button.dataset.save));
+    for (const button of document.querySelectorAll("[data-type]")) {
+      const { type } = button.dataset;
+      button.ariaPressed = String(filter.types.has(type));
+      // Grey out kinds that would leave nothing to show.
+      button.disabled = !filter.types.has(type) && !trips.some((t) => matches(t, new Set([...filter.types, type])));
+    }
+    byId("saved-only").textContent = `Saved (${saved.size})`;
+    byId("saved-only").ariaPressed = String(filter.savedOnly);
+    byId("share").disabled = !saved.size;
+    byId("compare").disabled = saved.size < 2;
+    byId("compare-shared").hidden = filter.shared?.size < 2;
+    byId("pick").disabled = !shown.size;
+    byId("empty").hidden = shown.size > 0;
+    byId("shared-note").hidden = !filter.shared;
+    byId("clear").hidden = !(filter.types.size || filter.savedOnly || filter.maxDrive !== Infinity || filter.maxDay !== Infinity);
+    byId("status").textContent = shown.size === trips.length ? "" : `Showing ${shown.size} of ${trips.length}`;
+  }
+
+  function setUpFilters() {
+    const byId = (id) => document.getElementById(id);
+    for (const [name, key, choices] of [["drive", "maxDrive", DRIVE_CHOICES], ["day", "maxDay", DAY_CHOICES]]) {
+      choices.forEach(([label, max], i) => {
+        const input = el("input", { type: "radio", name, checked: i === 0 });
+        input.addEventListener("change", () => { filter[key] = max; applyFilters(); });
+        byId(`${name}-filter`).append(el("label", {}, input, label));
+      });
+    }
+    for (const [type, label] of Object.entries(tripTypes)) {
+      const button = el("button", { type: "button", textContent: label });
+      button.dataset.type = type;
+      button.addEventListener("click", () => {
+        if (!filter.types.delete(type)) filter.types.add(type);
+        applyFilters();
+      });
+      byId("type-filter").append(button);
+    }
+    byId("saved-only").addEventListener("click", () => { filter.savedOnly = !filter.savedOnly; applyFilters(); });
+    byId("show-all").addEventListener("click", () => { filter.shared = null; applyFilters(); });
+    byId("clear").addEventListener("click", () => {
+      filter.types.clear();
+      filter.savedOnly = false;
+      filter.maxDrive = filter.maxDay = Infinity;
+      for (const id of ["drive-filter", "day-filter"]) byId(id).querySelector("input").checked = true;
+      applyFilters();
+    });
+    byId("pick").addEventListener("click", () => {
+      const options = trips.filter((t) => matches(t));
+      openPlace(options[Math.floor(Math.random() * options.length)].id);
+    });
+    byId("share").addEventListener("click", shareSaved);
+    byId("compare").addEventListener("click", () => compare(saved));
+    byId("compare-shared").addEventListener("click", () => compare(filter.shared));
+    byId("comparison-close").addEventListener("click", () => byId("comparison").close());
+  }
+
+  /* ---------- Side by side ---------- */
+
+  function compare(ids) {
+    const dialog = document.getElementById("comparison");
+    const picks = trips.filter((t) => ids.has(t.id));
+    const heading = (trip) => {
+      const open = el("button", { type: "button", className: "primary", textContent: "See the plan" });
+      open.addEventListener("click", () => { dialog.close(); openPlace(trip.id); });
+      return el("th", { scope: "col" }, ...picture(trip, "compare-picture"),
+        el("span", { className: "compare-name", textContent: `${trips.indexOf(trip) + 1}. ${trip.name}` }), open);
+    };
+    const rows = [
+      ["Drive each way", (t) => formatDrive(t.driveMinutes)],
+      ["Whole day", (t) => formatDrive(dayMinutes(t))],
+      [`Home if you leave at ${formatClock(leaveAt)}`, (t) => formatClock(leaveAt + dayMinutes(t))],
+      ["Kind of day", (t) => t.tags.map((tag) => tripTypes[tag]).join(", ")],
+      ["Things to do", (t) => t.things.map(([name]) => name).join(", ")],
+      ["Eat", (t) => t.eat],
+      ["Heads up", (t) => t.headsUp ?? "Nothing noted"],
+    ];
+    dialog.querySelector(".comparison-scroll").replaceChildren(el("table", {},
+      el("thead", {}, el("tr", {}, el("td"), ...picks.map(heading))),
+      el("tbody", {}, ...rows.map(([label, value]) => el("tr", {}, el("th", { scope: "row", textContent: label }),
+        ...picks.map((t) => el("td", { textContent: value(t) })))))));
+    dialog.showModal();
+  }
+
+  async function shareSaved() {
+    const picks = trips.filter((t) => saved.has(t.id));
+    const list = picks.map((t) => `${trips.indexOf(t) + 1}. ${t.name} (${formatDrive(t.driveMinutes)}): ${t.summary}`).join("\n");
+    const url = `${location.origin}${location.pathname}?trips=${picks.map((t) => t.id).join(",")}`;
+    const status = document.getElementById("status");
+    if (navigator.share) {
+      try { return await navigator.share({ title: "Day trip shortlist", text: `Day trip shortlist\n\n${list}`, url }); }
+      catch (error) { if (error.name === "AbortError") return; } // closed the share sheet
+    }
+    try {
+      await navigator.clipboard.writeText(`Day trip shortlist\n\n${list}\n\n${url}`);
+      status.textContent = "Shortlist copied. Paste it into a message.";
+    } catch {
+      status.textContent = "This browser blocked copying. Open the site in your usual browser to share.";
+    }
   }
 
   // Pointing at a place in the list or on the map lights up its pin and flight line.
@@ -78,26 +332,22 @@
     };
     addPath(land, "land");
     for (const line of lines) addPath(line.shape, line.className, line.id);
-
     const at = (node, point) => {
-      const [x, y] = projection(point);
-      node.style.left = `${x}px`;
-      node.style.top = `${y}px`;
+      node.style.left = `${point[0]}px`;
+      node.style.top = `${point[1]}px`;
       return node;
     };
-    const ringLabels = lines.filter((l) => l.text).map((l) =>
-      at(el("span", { className: "ring-label", textContent: l.text, ariaHidden: "true" }), l.textAt));
     const links = pins.map((p) => {
-      const link = el("a", { className: `pin label-${p.label ?? "right"}`, href: `#${p.id}` },
-        el("span", { textContent: p.name }));
+      const link = el("a", { className: `pin label-${p.label ?? "right"}`, href: `#${p.id}` });
+      link.append(el("span", { textContent: p.name }));
       link.dataset.place = p.id;
       linkHighlight(link, p.id);
-      return at(link, lonLat(p));
+      return at(link, projection(lonLat(p)));
     });
     const homePin = at(el("span", { className: `pin home label-${homeLabel}` },
-      el("span", { textContent: home.name })), lonLat(home));
+      el("span", { textContent: home.name })), projection(lonLat(home)));
 
-    box.replaceChildren(svg, ...ringLabels, homePin, ...links);
+    box.replaceChildren(svg, homePin, ...links);
   }
 
   function drawWorld() {
@@ -126,54 +376,169 @@
     });
   }
 
-  function drawLocal() {
-    const box = document.getElementById("local-map");
-    const { width, height } = box.getBoundingClientRect();
-    const ring = (km) => geo.geoCircle().center(lonLat(home)).radius((km / EARTH_KM) * (180 / Math.PI))();
-    const frame = { type: "MultiPoint", coordinates: [home, ...dayTrips].map(lonLat) };
-    const pad = Math.min(72, width * 0.16);
-    const projection = geo.geoMercator()
-      .fitExtent([[pad, pad * 0.8], [width - pad, height - pad * 0.8]], frame);
-    projection.clipExtent([[-2, -2], [width + 2, height + 2]]);
+  /* ---------- Victoria map: drag, zoom, tap a pin ---------- */
 
-    drawMap(box, {
-      projection,
-      land: GEO.region,
-      homeLabel: "top",
-      pins: dayTrips,
-      lines: RINGS_KM.map((km) => ({
-        shape: ring(km),
-        className: "ring",
-        text: `${km} km`,
-        // Due west of home, where the ring crosses home's own latitude.
-        textAt: [home.lon - (km / EARTH_KM) * (180 / Math.PI) / Math.cos(home.lat * Math.PI / 180), home.lat],
-      })),
+  const latLng = (p) => [p.lat, p.lon];
+  const tripBounds = (list) => L.latLngBounds(list.map(latLng));
+  const FIT = { padding: [34, 34], maxZoom: 12 };
+  let tripMap;
+  const markers = new Map(); // trip id to its pin
+  const leaders = new Map(); // trip id to the line back to its real spot
+
+  function setUpTripMap() {
+    const box = document.getElementById("local-map");
+    tripMap = L.map(box, { zoomControl: false, scrollWheelZoom: false, minZoom: 6, maxZoom: 18, zoomSnap: 0.5 });
+    // The wheel scrolls the page until someone starts using the map.
+    tripMap.on("click focus popupopen dragstart", () => tripMap.scrollWheelZoom.enable());
+    box.addEventListener("pointerleave", () => tripMap.scrollWheelZoom.disable());
+
+    tripMap.attributionControl.setPrefix(false);
+
+    // A plain outline sits underneath, so the pins still make sense when street tiles can't load.
+    tripMap.createPane("outline").style.zIndex = 150;
+    L.geoJSON(GEO.region, { pane: "outline", interactive: false, style: { stroke: false, fillColor: "#2a4460", fillOpacity: 1 } }).addTo(tripMap);
+    // OpenStreetMap needs to see which site is asking, which a page opened from disk can't tell it.
+    if (location.protocol !== "file:") {
+      L.tileLayer("https://tile.openstreetmap.org/{z}/{x}/{y}.png", {
+        maxZoom: 19,
+        attribution: '&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> contributors',
+      }).addTo(tripMap);
+    }
+
+    trips.forEach((trip, i) => {
+      const icon = L.divIcon({ className: "trip-pin", html: String(i + 1), iconSize: [28, 28] });
+      const marker = L.marker(latLng(trip), { icon, title: trip.name, alt: `${i + 1}. ${trip.name}`, riseOnHover: true });
+      marker.bindPopup(() => pinCard(trip), { minWidth: 230, maxWidth: 260, autoPanPadding: [12, 12] });
+      marker.on("add", () => {
+        marker.getElement().dataset.place = trip.id;
+        linkHighlight(marker.getElement(), trip.id);
+      });
+      markers.set(trip.id, marker);
+      leaders.set(trip.id, L.polyline([], { color: "#0d1b2a", weight: 1.5, interactive: false }));
     });
+
+    L.Control.ShowAll = L.Control.extend({
+      onAdd() {
+        const button = el("button", { type: "button", className: "map-reset", textContent: "Show all pins" });
+        L.DomEvent.disableClickPropagation(button);
+        button.addEventListener("click", () => fitShown());
+        return button;
+      },
+    });
+    new L.Control.ShowAll({ position: "bottomleft" }).addTo(tripMap);
+    // Controls stay at the bottom because pin cards open upwards.
+    L.control.zoom({ position: "bottomright" }).addTo(tripMap);
+    tripMap.fitBounds(tripBounds(trips), FIT);
+    tripMap.on("zoomend resize", placePins);
+  }
+
+  function pinCard(trip) {
+    const open = el("button", { type: "button", className: "primary", textContent: "See the day plan" });
+    open.addEventListener("click", () => openPlace(trip.id));
+    const card = el("div", { className: "pin-card" },
+      ...picture(trip, "pin-picture"),
+      el("strong", { textContent: trip.name }),
+      el("span", { className: "pin-drive", textContent: `${formatDrive(trip.driveMinutes)} drive, ${formatDrive(dayMinutes(trip))} day` }),
+      el("p", { textContent: trip.summary }),
+      el("div", { className: "pin-actions" }, open, saveButton(trip)));
+    card.querySelector("[data-save]").ariaPressed = String(saved.has(trip.id));
+    return card;
+  }
+
+  const shownTrips = () => trips.filter((t) => matches(t));
+
+  function fitShown() {
+    const shown = shownTrips();
+    tripMap.closePopup();
+    if (shown.length) tripMap.fitBounds(tripBounds(shown), { ...FIT, animate: !REDUCED_MOTION });
+  }
+
+  // Pins that would sit on top of each other step aside, less and less as you zoom in.
+  function placePins() {
+    const shown = shownTrips();
+    const real = shown.map((t) => tripMap.latLngToLayerPoint(latLng(t)));
+    const spots = spreadApart(real.map((p) => [p.x, p.y]));
+    const visible = new Set(shown.map((t) => t.id));
+    for (const [id, marker] of markers) {
+      if (visible.has(id)) continue;
+      marker.remove();
+      leaders.get(id).remove();
+    }
+    shown.forEach((trip, i) => {
+      const spot = tripMap.layerPointToLatLng(spots[i]);
+      const marker = markers.get(trip.id).setLatLng(spot);
+      if (!tripMap.hasLayer(marker)) marker.addTo(tripMap);
+      const leader = leaders.get(trip.id).setLatLngs([latLng(trip), spot]);
+      if (real[i].distanceTo(L.point(spots[i])) > 6) leader.addTo(tripMap); else leader.remove();
+    });
+  }
+
+  function showOnMap(id) {
+    const trip = trips.find((t) => t.id === id);
+    document.getElementById("local-map").scrollIntoView({ block: "center" });
+    tripMap.setView(latLng(trip), 11, { animate: !REDUCED_MOTION });
+    const openCard = () => markers.get(id).openPopup();
+    if (REDUCED_MOTION) openCard(); else tripMap.once("moveend", openCard);
+  }
+
+  function spreadApart(points) {
+    const spots = points.map((p) => [...p]);
+    for (let round = 0; round < 300; round++) {
+      // Pull back towards the real spot first, then finish on rounds that only separate.
+      if (round < 200) spots.forEach((s, i) => {
+        s[0] += (points[i][0] - s[0]) * 0.05;
+        s[1] += (points[i][1] - s[1]) * 0.05;
+      });
+      for (let i = 0; i < spots.length; i++) for (let j = i + 1; j < spots.length; j++) {
+        const a = spots[i], b = spots[j];
+        const dx = a[0] - b[0] || 0.01, dy = a[1] - b[1];
+        const distance = Math.hypot(dx, dy);
+        if (distance >= PIN_GAP) continue;
+        const move = (PIN_GAP - distance) / distance / 2;
+        a[0] += dx * move; a[1] += dy * move;
+        b[0] -= dx * move; b[1] -= dy * move;
+      }
+    }
+    return spots;
   }
 
   /* ---------- Start ---------- */
 
-  function openFromHash() {
-    const target = document.getElementById(location.hash.slice(1));
-    if (target?.matches("details.place")) {
-      target.open = true;
-      target.scrollIntoView();
+  function openPlace(id) {
+    const card = document.getElementById(id);
+    if (!card?.matches("details.place")) return;
+    // A link to a trip that the filters hide should still work.
+    if (card.hidden) {
+      filter.shared = null;
+      document.getElementById("clear").click();
     }
+    card.open = true;
+    card.scrollIntoView();
+    highlight(id);
   }
 
+  const openFromHash = () => openPlace(location.hash.slice(1));
+
   for (const node of document.querySelectorAll("[data-home]")) node.textContent = home.name;
+  document.querySelector("[data-trip-count]").textContent = trips.length;
+  document.querySelector("[data-drive-from]").textContent = driveFrom;
   document.querySelector("[data-checked]").textContent = checked;
 
   document.getElementById("overseas-list").append(
     ...[...overseas].sort((a, b) => kmFromHome(a) - kmFromHome(b))
       .map((p) => placeCard(p, formatKm(kmFromHome(p)))));
-  document.getElementById("day-list").append(...dayTrips.map((p) => placeCard(p, p.drive)));
-  document.querySelector("#overseas-list .place").open = true;
+  document.getElementById("day-list").append(...DRIVE_BANDS.flatMap(({ title, over, upTo }) => {
+    const cards = trips.flatMap((p, i) =>
+      p.driveMinutes > over && p.driveMinutes <= upTo ? [placeCard(p, formatDrive(p.driveMinutes), i + 1)] : []);
+    return cards.length ? [el("div", { className: "band" }, el("p", { className: "band-title", textContent: title }), ...cards)] : [];
+  }));
   document.querySelector("#day-list .place").open = true;
+  setUpFilters();
+  setUpTripMap();
+  applyFilters();
 
-  const redraw = new ResizeObserver(() => { drawWorld(); drawLocal(); });
+  const redraw = new ResizeObserver(drawWorld);
   redraw.observe(document.getElementById("world-map"));
-  redraw.observe(document.getElementById("local-map"));
 
   addEventListener("hashchange", openFromHash);
   // Clicking the same pin twice doesn't change the hash, so handle that here.
