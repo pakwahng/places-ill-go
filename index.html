@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html lang="en-AU">
+<head>
+<meta charset="utf-8">
+<title>Places I'll Go</title>
+<meta name="claude:search" content="A small travel guide with a world map of overseas places and a map of day trips around Melbourne. Pick a pin or a name to see things to do, when to go and current closures. Navy maps with gold pins and serif headings.">
+<meta name="description" content="A small travel guide: overseas places on a world map, and day trips from Melbourne.">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="icon" href="assets/icon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="assets/style.css">
+</head>
+<body>
+<a class="skip" href="#overseas">Skip to the places</a>
+
+<header class="hero">
+  <div class="wrap hero-top">
+    <h1>Places I'll Go</h1>
+    <nav aria-label="Sections">
+      <a href="#overseas">Overseas</a>
+      <a href="#day-trips">Day trips</a>
+    </nav>
+  </div>
+  <div class="map map-world" id="world-map"></div>
+</header>
+
+<main>
+  <section class="wrap" id="overseas">
+    <h2>Overseas</h2>
+    <p class="intro">Nearest first, measured in a straight line from <span data-home></span>.</p>
+    <div class="places" id="overseas-list"></div>
+  </section>
+
+  <section class="band" id="day-trips">
+    <div class="wrap split">
+      <div class="split-map">
+        <h2>Day trips</h2>
+        <p class="intro">There and back in a day from <span data-home></span>. Rings show straight-line distance, and drive times assume a clear run.</p>
+        <div class="map map-local" id="local-map"></div>
+      </div>
+      <div class="places" id="day-list"></div>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <p>Closures and warnings last checked <span data-checked></span>. Things change, so follow the link on each place before you leave.</p>
+    <p>Map outlines from Natural Earth.</p>
+  </div>
+</footer>
+
+<noscript><p class="wrap">The maps and places on this page need JavaScript turned on.</p></noscript>
+<script src="data/places.js"></script>
+<script src="assets/d3-geo.js"></script>
+<script src="assets/geo.js"></script>
+<script src="assets/app.js"></script>
+</body>
+</html>
