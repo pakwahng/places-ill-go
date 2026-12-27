@@ -7,13 +7,16 @@
   const L = window.L;
   const REDUCED_MOTION = matchMedia("(prefers-reduced-motion: reduce)").matches;
   const PIN_GAP = 28;
+  const DOTS_BELOW_ZOOM = 7; // with the whole state in view, numbered day trips would push each other off their spots
+  const DAY_TRIP_LIMIT = 120; // longer drives than this are weekends away
   const DRIVE_BANDS = [
     { title: "Up to an hour away", over: 0, upTo: 60 },
     { title: "Up to an hour and a half", over: 60, upTo: 90 },
-    { title: "Up to two hours", over: 90, upTo: 120 },
-    { title: "Further out", over: 120, upTo: Infinity },
+    { title: "Up to two hours", over: 90, upTo: DAY_TRIP_LIMIT },
+    { title: "Weekends away", over: DAY_TRIP_LIMIT, upTo: Infinity },
   ];
-  const DRIVE_CHOICES = [["Any drive", Infinity], ["Up to 1 hour", 60], ["Up to 1.5 hours", 90]];
+  const DRIVE_CHOICES = [["Any drive", { over: 0, upTo: Infinity }], ["Up to 1 hour", { over: 0, upTo: 60 }], ["Up to 1.5 hours", { over: 0, upTo: 90 }],
+    ["Up to 2 hours", { over: 0, upTo: DAY_TRIP_LIMIT }], ["Weekends away", { over: DAY_TRIP_LIMIT, upTo: Infinity }]];
   const DAY_CHOICES = [["Any length", Infinity], ["Up to 5 hours", 300], ["Up to 7 hours", 420]]; // door to door
   const LEAVE_TIMES = [420, 450, 480, 510, 540, 570, 600, 630, 660, 690, 720]; // minutes after midnight
   const SAVED_KEY = "places-ill-go:saved";
@@ -33,8 +36,12 @@
     return `${h % 12 || 12}:${m} ${h < 12 ? "am" : "pm"}`;
   }
 
-  // Door to door: every drive and stop in the plan, plus the drive home.
-  const dayMinutes = (trip) => trip.plan.reduce((sum, [drive, , stay]) => sum + drive + stay, trip.driveHome);
+  const isWeekend = (trip) => trip.driveMinutes > DAY_TRIP_LIMIT;
+  // Door to door: every drive and stop in the plan, plus the drive home. Weekends away have no such day.
+  const dayMinutes = (trip) => isWeekend(trip) ? Infinity : trip.plan.reduce((sum, [drive, , stay]) => sum + drive + stay, trip.driveHome);
+
+  const lengthOf = (trip) => isWeekend(trip) ? `${trip.nights} night${trip.nights > 1 ? "s" : ""}` : `${formatDrive(dayMinutes(trip))} day`;
+  const numbered = (trip) => `${trip.number}. ${trip.name}`;
 
   function el(tag, props = {}, ...children) {
     const node = Object.assign(document.createElement(tag), props);
@@ -53,6 +60,9 @@
     fact("When to go", place.when);
     fact("Getting around", place.gettingAround);
     fact("Eat", place.eat);
+    fact("Cost", place.cost);
+    fact("Dogs", place.dogs);
+    fact("If it rains", place.wetDay);
     if (number) fact("Fire district", place.fireDistrict ?? "Central");
     if (place.headsUp) {
       facts.append(el("div", { className: "heads-up" },
@@ -82,15 +92,18 @@
           el("h3", { textContent: place.name }),
           el("span", { className: "where", textContent: place.area })),
         el("span", { className: "metric" }, metric,
-          ...(place.plan ? [el("small", { textContent: `${formatDrive(dayMinutes(place))} day` })] : [])),
+          ...(number ? [el("small", { textContent: lengthOf(place) })] : [])),
         ...(number ? [saveButton(place)] : []),
         el("span", { className: "blurb", textContent: place.summary }),
         ...(number ? [weatherLine(place)] : [])),
       el("div", { className: "place-body" },
         ...(place.photo ? [photoFigure(place)] : drawingOf(place, "scene")),
-        el("div", {}, el("h4", { textContent: "Things to do and see" }), things),
+        el("div", {}, el("h4", { textContent: "Things to do and see" }), things,
+          ...(place.walks ? [el("h4", { textContent: "Walks" }), el("ul", { className: "things" },
+            ...place.walks.map(([name, text]) => el("li", {}, el("strong", { textContent: name }), text)))] : [])),
         el("div", {}, facts),
         ...(place.plan ? [dayPlan(place)] : []),
+        ...(place.weekend ? [weekendPlan(place)] : []),
         actions));
     const thumb = picture(place, "thumb");
     if (thumb.length) {
@@ -162,12 +175,19 @@
       steps);
   }
 
+  function weekendPlan(trip) {
+    return el("div", { className: "plan" },
+      el("h4", { textContent: `A weekend plan, ${lengthOf(trip)}` }),
+      el("ol", { className: "timeline weekend" }, ...trip.weekend.map(([day, text]) =>
+        el("li", {}, el("time", { textContent: day }), el("span", {}, text)))));
+  }
+
   /* ---------- Saved trips and filters ---------- */
 
   const tripIds = new Set(trips.map((t) => t.id));
   const saved = new Set(loadSaved().filter((id) => tripIds.has(id)));
   const sharedIds = (new URLSearchParams(location.search).get("trips") ?? "").split(",").filter((id) => tripIds.has(id));
-  const filter = { maxDrive: Infinity, maxDay: Infinity, types: new Set(), savedOnly: false, shared: sharedIds.length ? new Set(sharedIds) : null };
+  const filter = { drive: DRIVE_CHOICES[0][1], maxDay: Infinity, types: new Set(), savedOnly: false, shared: sharedIds.length ? new Set(sharedIds) : null };
 
   function loadSaved() {
     try {
@@ -189,7 +209,7 @@
   }
 
   function matches(trip, types = filter.types) {
-    return trip.driveMinutes <= filter.maxDrive
+    return trip.driveMinutes > filter.drive.over && trip.driveMinutes <= filter.drive.upTo
       && dayMinutes(trip) <= filter.maxDay
       && [...types].every((type) => trip.tags.includes(type))
       && (!filter.savedOnly || saved.has(trip.id))
@@ -233,7 +253,10 @@
   }
 
   function rankedFor(day) {
-    return trips.filter((t) => matches(t))
+    // Weekends away only compete for a single day's weather when no day trips are showing.
+    const shown = shownTrips();
+    const closeBy = shown.filter((t) => !isWeekend(t));
+    return (closeBy.length ? closeBy : shown)
       .map((trip) => {
         const f = forecast[day].byTrip[trip.id];
         return { trip, points: window.WEATHER.score(trip, f), rough: window.WEATHER.isRough(f) };
@@ -256,7 +279,7 @@
     const picks = ranked.filter(isGood).slice(0, 3);
     byId("picks").replaceChildren(...picks.map(({ trip }) => {
       const open = el("button", { type: "button", className: "pick" }, ...picture(trip, "pick-picture"),
-        el("span", {}, el("strong", { textContent: `${trips.indexOf(trip) + 1}. ${trip.name}` }),
+        el("span", {}, el("strong", { textContent: numbered(trip) }),
           `${describe(forecastFor(trip))}. ${formatDrive(trip.driveMinutes)} drive.`));
       open.addEventListener("click", () => openPlace(trip.id));
       return el("li", {}, open);
@@ -268,7 +291,7 @@
     note.classList.toggle("is-rough", mostlyRough);
     if (!ranked.length) note.textContent = "No trips match your filters.";
     else if (picks.length && mostlyRough) note.textContent = `${day} looks hot and windy, or stormy, in most places, and parks can close. ${picks.length > 1 ? "These look" : "This one looks"} calmer, but check the links below first.`;
-    else if (picks.length) note.textContent = `Out of the ${ranked.length} trips showing, these suit the forecast for ${day}.`;
+    else if (picks.length) note.textContent = `Out of the ${ranked.length} ${isWeekend(ranked[0].trip) ? "weekends away" : "day trips"} showing, these suit the forecast for ${day}.`;
     else {
       const days = forecast.map((_, i) => ({ i, ...rankedFor(i)[0] })).filter(isGood);
       const better = days.sort((a, b) => b.points - a.points)[0];
@@ -317,16 +340,16 @@
     byId("pick").disabled = !shown.size;
     byId("empty").hidden = shown.size > 0;
     byId("shared-note").hidden = !filter.shared;
-    byId("clear").hidden = !(filter.types.size || filter.savedOnly || filter.maxDrive !== Infinity || filter.maxDay !== Infinity);
+    byId("clear").hidden = !(filter.types.size || filter.savedOnly || filter.drive !== DRIVE_CHOICES[0][1] || filter.maxDay !== Infinity);
     byId("status").textContent = shown.size === trips.length ? "" : `Showing ${shown.size} of ${trips.length}`;
   }
 
   function setUpFilters() {
     const byId = (id) => document.getElementById(id);
-    for (const [name, key, choices] of [["drive", "maxDrive", DRIVE_CHOICES], ["day", "maxDay", DAY_CHOICES]]) {
-      choices.forEach(([label, max], i) => {
+    for (const [name, key, choices] of [["drive", "drive", DRIVE_CHOICES], ["day", "maxDay", DAY_CHOICES]]) {
+      choices.forEach(([label, limit], i) => {
         const input = el("input", { type: "radio", name, checked: i === 0 });
-        input.addEventListener("change", () => { filter[key] = max; applyFilters(); });
+        input.addEventListener("change", () => { filter[key] = limit; applyFilters(); });
         byId(`${name}-filter`).append(el("label", {}, input, label));
       });
     }
@@ -344,7 +367,8 @@
     byId("clear").addEventListener("click", () => {
       filter.types.clear();
       filter.savedOnly = false;
-      filter.maxDrive = filter.maxDay = Infinity;
+      filter.drive = DRIVE_CHOICES[0][1];
+      filter.maxDay = Infinity;
       for (const id of ["drive-filter", "day-filter"]) byId(id).querySelector("input").checked = true;
       applyFilters();
     });
@@ -367,16 +391,19 @@
       const open = el("button", { type: "button", className: "primary", textContent: "See the plan" });
       open.addEventListener("click", () => { dialog.close(); openPlace(trip.id); });
       return el("th", { scope: "col" }, ...picture(trip, "compare-picture"),
-        el("span", { className: "compare-name", textContent: `${trips.indexOf(trip) + 1}. ${trip.name}` }), open);
+        el("span", { className: "compare-name", textContent: numbered(trip) }), open);
     };
     const rows = [
       ["Drive each way", (t) => formatDrive(t.driveMinutes)],
-      ["Whole day", (t) => formatDrive(dayMinutes(t))],
-      [`Home if you leave at ${formatClock(leaveAt)}`, (t) => formatClock(leaveAt + dayMinutes(t))],
+      ["How long", lengthOf],
+      [`Home if you leave at ${formatClock(leaveAt)}`, (t) => isWeekend(t) ? "Stay the night" : formatClock(leaveAt + dayMinutes(t))],
       ...(forecast ? [[`Forecast for ${dayName(weatherDay)}`, (t) => window.WEATHER.describe(forecastFor(t))]] : []),
       ["Kind of day", (t) => t.tags.map((tag) => tripTypes[tag]).join(", ")],
       ["Things to do", (t) => t.things.map(([name]) => name).join(", ")],
       ["Eat", (t) => t.eat],
+      ["Cost", (t) => t.cost ?? "Not noted"],
+      ["Dogs", (t) => t.dogs ?? "Not noted, so check first"],
+      ["If it rains", (t) => t.wetDay ?? "Not noted"],
       ["Heads up", (t) => t.headsUp ?? "Nothing noted"],
     ];
     dialog.querySelector(".comparison-scroll").replaceChildren(el("table", {},
@@ -388,7 +415,7 @@
 
   async function shareSaved() {
     const picks = trips.filter((t) => saved.has(t.id));
-    const list = picks.map((t) => `${trips.indexOf(t) + 1}. ${t.name} (${formatDrive(t.driveMinutes)}): ${t.summary}`).join("\n");
+    const list = picks.map((t) => `${numbered(t)} (${formatDrive(t.driveMinutes)}): ${t.summary}`).join("\n");
     const url = `${location.origin}${location.pathname}?trips=${picks.map((t) => t.id).join(",")}`;
     const status = document.getElementById("status");
     if (navigator.share) {
@@ -507,9 +534,9 @@
       }).addTo(tripMap);
     }
 
-    trips.forEach((trip, i) => {
-      const icon = L.divIcon({ className: "trip-pin", html: String(i + 1), iconSize: [28, 28] });
-      const marker = L.marker(latLng(trip), { icon, title: trip.name, alt: `${i + 1}. ${trip.name}`, riseOnHover: true });
+    trips.forEach((trip) => {
+      const icon = L.divIcon({ className: "trip-pin", html: String(trip.number), iconSize: [28, 28] });
+      const marker = L.marker(latLng(trip), { icon, title: trip.name, alt: numbered(trip), riseOnHover: true });
       marker.bindPopup(() => pinCard(trip), { minWidth: 230, maxWidth: 260, autoPanPadding: [12, 12] });
       marker.on("add", () => {
         marker.getElement().dataset.place = trip.id;
@@ -530,17 +557,18 @@
     new L.Control.ShowAll({ position: "bottomleft" }).addTo(tripMap);
     // Controls stay at the bottom because pin cards open upwards.
     L.control.zoom({ position: "bottomright" }).addTo(tripMap);
-    tripMap.fitBounds(tripBounds(trips), FIT);
+    // Start on the day trips. "Show all pins" zooms out to the weekends away.
+    tripMap.fitBounds(tripBounds(trips.filter((t) => !isWeekend(t))), FIT);
     tripMap.on("zoomend resize", placePins);
   }
 
   function pinCard(trip) {
-    const open = el("button", { type: "button", className: "primary", textContent: "See the day plan" });
+    const open = el("button", { type: "button", className: "primary", textContent: "See the plan" });
     open.addEventListener("click", () => openPlace(trip.id));
     const card = el("div", { className: "pin-card" },
       ...picture(trip, "pin-picture"),
       el("strong", { textContent: trip.name }),
-      el("span", { className: "pin-drive", textContent: `${formatDrive(trip.driveMinutes)} drive, ${formatDrive(dayMinutes(trip))} day` }),
+      el("span", { className: "pin-drive", textContent: `${formatDrive(trip.driveMinutes)} drive, ${lengthOf(trip)}` }),
       el("p", { textContent: trip.summary }),
       ...(forecast ? [el("p", { textContent: `${shortDay(weatherDay)}: ${window.WEATHER.describe(forecastFor(trip))}` })] : []),
       el("div", { className: "pin-actions" }, open, saveButton(trip)));
@@ -560,7 +588,11 @@
   function placePins() {
     const shown = shownTrips();
     const real = shown.map((t) => tripMap.latLngToLayerPoint(latLng(t)));
-    const spots = spreadApart(real.map((p) => [p.x, p.y]));
+    const asDots = tripMap.getZoom() < DOTS_BELOW_ZOOM && shown.some(isWeekend);
+    const isDot = (trip) => asDots && !isWeekend(trip);
+    const spots = real.map((p) => [p.x, p.y]);
+    const numberedPins = shown.flatMap((t, i) => isDot(t) ? [] : [i]);
+    spreadApart(numberedPins.map((i) => spots[i])).forEach((spot, n) => { spots[numberedPins[n]] = spot; });
     const visible = new Set(shown.map((t) => t.id));
     for (const [id, marker] of markers) {
       if (visible.has(id)) continue;
@@ -571,6 +603,7 @@
       const spot = tripMap.layerPointToLatLng(spots[i]);
       const marker = markers.get(trip.id).setLatLng(spot);
       if (!tripMap.hasLayer(marker)) marker.addTo(tripMap);
+      marker.getElement().classList.toggle("is-dot", isDot(trip));
       const leader = leaders.get(trip.id).setLatLngs([latLng(trip), spot]);
       if (real[i].distanceTo(L.point(spots[i])) > 6) leader.addTo(tripMap); else leader.remove();
     });
@@ -631,8 +664,8 @@
     ...[...overseas].sort((a, b) => kmFromHome(a) - kmFromHome(b))
       .map((p) => placeCard(p, formatKm(kmFromHome(p)))));
   document.getElementById("day-list").append(...DRIVE_BANDS.flatMap(({ title, over, upTo }) => {
-    const cards = trips.flatMap((p, i) =>
-      p.driveMinutes > over && p.driveMinutes <= upTo ? [placeCard(p, formatDrive(p.driveMinutes), i + 1)] : []);
+    const cards = trips.flatMap((p) =>
+      p.driveMinutes > over && p.driveMinutes <= upTo ? [placeCard(p, formatDrive(p.driveMinutes), p.number)] : []);
     return cards.length ? [el("div", { className: "band" }, el("p", { className: "band-title", textContent: title }), ...cards)] : [];
   }));
   document.querySelector("#day-list .place").open = true;
