@@ -3,48 +3,71 @@
 <head>
 <meta charset="utf-8">
 <title>Places I'll Go</title>
-<meta name="claude:search" content="A small travel guide with a world map of overseas places and a map of day trips around Melbourne. Pick a pin or a name to see things to do, when to go and current closures. Navy maps with gold pins and serif headings.">
-<meta name="description" content="A small travel guide: overseas places on a world map, and day trips from Melbourne.">
+<meta name="claude:search" content="A travel guide to 26 day trips around Victoria, with a numbered map, filters by drive time and type, a saved shortlist to share and an hour by hour plan for each trip. A world map of overseas places follows. Navy maps with gold pins and serif headings.">
+<meta name="description" content="Day trips around Victoria with a map, hour by hour plans and a shortlist to share, plus a few places overseas.">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <link rel="icon" href="assets/icon.svg" type="image/svg+xml">
 <link rel="stylesheet" href="assets/style.css">
 </head>
 <body>
-<a class="skip" href="#overseas">Skip to the places</a>
+<a class="skip" href="#day-list">Skip to the trips</a>
 
 <header class="hero">
   <div class="wrap hero-top">
     <h1>Places I'll Go</h1>
     <nav aria-label="Sections">
+      <a href="#victoria">Victoria</a>
       <a href="#overseas">Overseas</a>
-      <a href="#day-trips">Day trips</a>
     </nav>
   </div>
-  <div class="map map-world" id="world-map"></div>
 </header>
 
 <main>
-  <section class="wrap" id="overseas">
-    <h2>Overseas</h2>
-    <p class="intro">Nearest first, measured in a straight line from <span data-home></span>.</p>
-    <div class="places" id="overseas-list"></div>
-  </section>
-
-  <section class="band" id="day-trips">
+  <section id="victoria">
+    <div class="chooser">
+      <div class="wrap">
+        <h2>Day trips around Victoria</h2>
+        <p class="intro"><span data-trip-count></span> places within about 2 hours of <span data-drive-from></span>. Narrow them down, save the ones you like, then share the shortlist.</p>
+        <fieldset class="chips" id="drive-filter"><legend>How far?</legend></fieldset>
+        <fieldset class="chips" id="type-filter"><legend>What kind of day?</legend></fieldset>
+        <div class="chooser-actions">
+          <button type="button" class="primary" id="pick">Pick one for me</button>
+          <button type="button" id="saved-only" aria-pressed="false">Saved</button>
+          <button type="button" id="share">Share saved trips</button>
+          <button type="button" id="clear" hidden>Clear filters</button>
+          <p id="status" role="status"></p>
+        </div>
+      </div>
+    </div>
     <div class="wrap split">
       <div class="split-map">
-        <h2>Day trips</h2>
-        <p class="intro"><span data-trip-count></span> ideas within about 2 hours. Drive times are estimates each way from <span data-drive-from></span> in light traffic, and beach traffic can add plenty.</p>
         <div class="map map-local" id="local-map"></div>
+        <p class="map-note">Numbers match the list. Drive times are estimates in light traffic, and beach traffic can add plenty.</p>
       </div>
-      <div class="places" id="day-list"></div>
+      <div>
+        <p class="shared-note" id="shared-note" hidden>Someone shared this shortlist with you. <button type="button" id="show-all">Show every trip</button></p>
+        <div class="places" id="day-list"></div>
+        <p class="empty" id="empty" hidden>No trips match. Clear the filters to see them all, or tap a heart to save a trip.</p>
+      </div>
     </div>
+  </section>
+
+  <section id="overseas">
+    <div class="world">
+      <div class="wrap">
+        <h2>Overseas</h2>
+        <p class="intro">For when a day isn't enough. Nearest first, measured in a straight line from <span data-home></span>.</p>
+      </div>
+      <div class="map map-world" id="world-map"></div>
+    </div>
+    <div class="wrap places" id="overseas-list"></div>
   </section>
 </main>
 
 <footer>
   <div class="wrap">
     <p>Closures and warnings last checked <span data-checked></span>. Things change, and many cafes shut by mid-afternoon, so check opening hours and the link on each place before you leave.</p>
+    <p>On hot or windy days, check <a href="https://www.emergency.vic.gov.au/">VicEmergency</a> before heading into the bush.</p>
     <p>Map outlines from Natural Earth.</p>
   </div>
 </footer>

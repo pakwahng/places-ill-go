@@ -12,6 +12,17 @@ window.SITE = {
   home: { name: "Melbourne", lat: -37.8136, lon: 144.9631 },
   driveFrom: "Melbourne's east",
 
+  tripTypes: {
+    coast: "Coast",
+    falls: "Waterfalls",
+    walk: "Bigger walks",
+    easy: "Easy going",
+    food: "Food and wine",
+    animals: "Animals",
+    views: "Big views",
+    history: "History",
+  },
+
   overseas: [
     {
       id: "queenstown",
@@ -118,12 +129,21 @@ window.SITE = {
 
   // Listed on the page by driveMinutes, shortest first. Pins are numbered to match.
   // Drive times are estimates from `driveFrom`, in light traffic.
+  // tags   filters the trip shows under, from `tripTypes`
+  // plan   stops in order: [minutes to drive there, what you do, minutes to stay]
   dayTrips: [
     {
       id: "warrandyte",
       name: "Warrandyte",
       area: "Yarra River",
       lat: -37.742, lon: 145.222, driveMinutes: 15,
+      tags: ["easy", "history"],
+      directionsTo: "Pound Bend Reserve, Warrandyte VIC",
+      plan: [
+        [15, "River walk from Pound Bend", 75],
+        [5, "Lunch in the village", 60],
+      ],
+      driveHome: 15,
       summary: "An easy river walk with gold rush history, close to home.",
       things: [
         ["Pound Bend", "Bushland loop along the Yarra to the old diversion tunnel."],
@@ -137,6 +157,14 @@ window.SITE = {
       name: "Olinda",
       area: "Dandenong Ranges",
       lat: -37.855, lon: 145.372, driveMinutes: 40,
+      tags: ["easy", "food", "views"],
+      directionsTo: "Dandenong Ranges Botanic Garden, Olinda VIC",
+      plan: [
+        [40, "Dandenong Ranges Botanic Garden", 120],
+        [5, "Lunch in Olinda", 60],
+        [5, "Browse the shops in Sassafras", 40],
+      ],
+      driveHome: 40,
       summary: "A hillside botanic garden with big views, and a village for lunch.",
       when: "Spring for about 12 weeks of flowers. Autumn colour usually peaks from mid-April to early May.",
       things: [
@@ -152,6 +180,13 @@ window.SITE = {
       name: "Sherbrooke Forest",
       area: "Dandenong Ranges",
       lat: -37.888, lon: 145.357, driveMinutes: 40,
+      tags: ["easy", "falls", "animals"],
+      directionsTo: "Sherbrooke Picnic Ground, Sherbrooke VIC",
+      plan: [
+        [40, "Walk to Sherbrooke Falls", 75],
+        [10, "Pastries in Sassafras", 45],
+      ],
+      driveHome: 40,
       summary: "Tall mountain ash, tree ferns, a steam train and maybe a lyrebird.",
       when: "Sherbrooke Falls is best after rain.",
       things: [
@@ -168,6 +203,14 @@ window.SITE = {
       name: "Yarra Glen",
       area: "Yarra Valley",
       lat: -37.657, lon: 145.374, driveMinutes: 40,
+      tags: ["food", "views"],
+      directionsTo: "Stag Lane Farm, Yarra Glen VIC",
+      plan: [
+        [40, "Lunch at Stag Lane Farm", 90],
+        [15, "TarraWarra Museum of Art", 75],
+        [10, "One cellar door", 45],
+      ],
+      driveHome: 50,
       summary: "More food than walking, with vineyards and mountain views.",
       things: [
         ["Stag Lane Farm", "A farm cafe and gin distillery looking out to the ranges."],
@@ -182,6 +225,14 @@ window.SITE = {
       name: "Organ Pipes",
       area: "Keilor North",
       lat: -37.668, lon: 144.767, driveMinutes: 40,
+      tags: ["easy"],
+      directionsTo: "Organ Pipes National Park, Keilor North VIC",
+      plan: [
+        [40, "Organ Pipes and Rosette Rock", 75],
+        [15, "Lunch in Sunbury", 60],
+        [30, "Hanging Rock, if you have the legs", 105],
+      ],
+      driveHome: 75,
       summary: "Volcanic columns above a creek. It fills an hour or so, so pair it with a second stop.",
       things: [
         ["The Organ Pipes", "Tall basalt columns above Jacksons Creek."],
@@ -197,6 +248,14 @@ window.SITE = {
       name: "Williamstown",
       area: "Hobsons Bay",
       lat: -37.863, lon: 144.902, driveMinutes: 45,
+      tags: ["easy", "coast", "history"],
+      directionsTo: "Gem Pier, Williamstown VIC",
+      plan: [
+        [45, "Foreshore walk from Gem Pier", 75],
+        [0, "Fish and chips by the water", 60],
+        [0, "HMAS Castlemaine, on weekends", 45],
+      ],
+      driveHome: 45,
       summary: "A flat bayside stroll with city skyline views.",
       things: [
         ["The foreshore", "Walk from Gem Pier along Nelson Place and The Strand."],
@@ -212,6 +271,14 @@ window.SITE = {
       name: "Healesville",
       area: "Yarra Valley",
       lat: -37.676, lon: 145.525, driveMinutes: 50,
+      tags: ["animals", "food"],
+      directionsTo: "Healesville Sanctuary, Badger Creek VIC",
+      plan: [
+        [50, "Healesville Sanctuary", 180],
+        [5, "Lunch in town", 60],
+        [10, "Badger Weir walk", 45],
+      ],
+      driveHome: 55,
       summary: "Koalas, platypus and birds in a bush setting, with a good food town next door.",
       things: [
         ["Healesville Sanctuary", "About 140 native species in 28 hectares. Check tickets before you go."],
@@ -226,6 +293,14 @@ window.SITE = {
       name: "Maroondah Reservoir",
       area: "Near Healesville",
       lat: -37.638, lon: 145.560, driveMinutes: 50,
+      tags: ["easy", "views", "history"],
+      directionsTo: "Maroondah Reservoir Park, Healesville VIC",
+      plan: [
+        [50, "Gardens and Rose Stairway", 75],
+        [0, "Picnic on the lawns", 60],
+        [10, "Browse Healesville", 40],
+      ],
+      driveHome: 50,
       summary: "An old dam wall, formal gardens and wide picnic lawns.",
       things: [
         ["Rose Stairway", "82 steps up through the gardens towards the dam wall."],
@@ -241,6 +316,13 @@ window.SITE = {
       name: "Kinglake",
       area: "Masons Falls",
       lat: -37.498, lon: 145.254, driveMinutes: 50,
+      tags: ["easy", "falls"],
+      directionsTo: "Masons Falls Picnic Area, Kinglake VIC",
+      plan: [
+        [50, "Walk to Masons Falls", 60],
+        [0, "Picnic", 60],
+      ],
+      driveHome: 50,
       summary: "A short bush walk to a waterfall, good for a picnic.",
       things: [
         ["Masons Falls", "An easy walk from the picnic area to the lookout."],
@@ -254,6 +336,14 @@ window.SITE = {
       name: "Mornington",
       area: "Mornington Peninsula",
       lat: -38.214, lon: 145.034, driveMinutes: 65,
+      tags: ["easy", "coast", "food"],
+      directionsTo: "Mothers Beach, Mornington VIC",
+      plan: [
+        [65, "Clifftop walk", 75],
+        [0, "Lunch on Main Street", 75],
+        [0, "Beach time", 60],
+      ],
+      driveHome: 65,
       summary: "A clifftop and beach walk, then Main Street for lunch.",
       things: [
         ["Clifftop walk", "Bay views between small sheltered beaches."],
@@ -267,6 +357,14 @@ window.SITE = {
       name: "Warburton",
       area: "Upper Yarra",
       lat: -37.760, lon: 145.700, driveMinutes: 70,
+      tags: ["easy"],
+      directionsTo: "Redwood Forest, Cement Creek Road, East Warburton VIC",
+      plan: [
+        [75, "Redwood Forest", 75],
+        [15, "Lunch by the river", 75],
+        [0, "Riverside stroll", 45],
+      ],
+      driveHome: 70,
       summary: "Rows of towering redwoods, and a small town on the river.",
       things: [
         ["Redwood Forest", "More than 1,470 Californian redwoods in neat rows, some over 55 m tall."],
@@ -281,6 +379,13 @@ window.SITE = {
       name: "Hanging Rock",
       area: "Macedon Ranges",
       lat: -37.331, lon: 144.595, driveMinutes: 75,
+      tags: ["walk", "views"],
+      directionsTo: "Hanging Rock Reserve, Newham VIC",
+      plan: [
+        [75, "Summit walk", 90],
+        [15, "Bakery stop in Woodend", 45],
+      ],
+      driveHome: 70,
       summary: "A short, steep climb through strange rock formations.",
       things: [
         ["Summit walk", "1.8 km return. Allow 60 to 90 minutes, with time to explore the rocks."],
@@ -294,6 +399,14 @@ window.SITE = {
       name: "Mount Macedon",
       area: "Macedon Ranges",
       lat: -37.386, lon: 144.578, driveMinutes: 75,
+      tags: ["easy", "views", "history"],
+      directionsTo: "Mount Macedon Memorial Cross VIC",
+      plan: [
+        [75, "Memorial Cross and lookout", 45],
+        [0, "A longer bushwalk", 60],
+        [15, "Lunch in Woodend", 60],
+      ],
+      driveHome: 70,
       summary: "Wide views for not much effort.",
       when: "Autumn, when the hill gardens turn red and gold.",
       things: [
@@ -308,6 +421,13 @@ window.SITE = {
       name: "Arthurs Seat",
       area: "Mornington Peninsula",
       lat: -38.354, lon: 144.951, driveMinutes: 75,
+      tags: ["easy", "coast", "views"],
+      directionsTo: "Arthurs Seat Eagle, Dromana VIC",
+      plan: [
+        [75, "Gondola and summit walk", 105],
+        [15, "Lunch in Red Hill", 60],
+      ],
+      driveHome: 80,
       summary: "Bay views from the top, by road or by gondola.",
       things: [
         ["Arthurs Seat Eagle", "A gondola from Dromana to the summit, about 15 minutes each way."],
@@ -322,6 +442,12 @@ window.SITE = {
       name: "Werribee Gorge",
       area: "Near Bacchus Marsh",
       lat: -37.665, lon: 144.362, driveMinutes: 75,
+      tags: ["walk", "views"],
+      directionsTo: "Werribee Gorge State Park, Myers Road VIC",
+      plan: [
+        [75, "Circuit walk, with a picnic stop", 240],
+      ],
+      driveHome: 75,
       summary: "The most challenging walk here: rugged, rocky and worth it.",
       when: "Autumn to spring. The gorge gets very hot in summer.",
       things: [
@@ -336,6 +462,14 @@ window.SITE = {
       name: "Mount Donna Buang",
       area: "Above Warburton",
       lat: -37.707, lon: 145.682, driveMinutes: 85,
+      tags: ["views"],
+      directionsTo: "Mount Donna Buang Summit VIC",
+      plan: [
+        [85, "Summit lookout tower", 45],
+        [15, "Rainforest Gallery", 45],
+        [15, "Lunch in Warburton", 60],
+      ],
+      driveHome: 70,
       summary: "A lookout tower above the forest, and a walkway up in the canopy.",
       when: "Clear days for the view, winter for snow play.",
       things: [
@@ -351,6 +485,14 @@ window.SITE = {
       name: "Marysville",
       area: "Steavenson Falls",
       lat: -37.532, lon: 145.772, driveMinutes: 90,
+      tags: ["falls", "food", "walk"],
+      directionsTo: "Steavenson Falls, Marysville VIC",
+      plan: [
+        [50, "Brunch in Healesville", 45],
+        [45, "Steavenson Falls, base and top", 75],
+        [40, "Pizza and wine at Boat O'Craigo", 75],
+      ],
+      driveHome: 50,
       summary: "One of Victoria's tallest waterfalls, with food and wine on the road there.",
       things: [
         ["Steavenson Falls", "84 m of cascades. An easy 350 m path leads to the base, or climb the stone steps to the top lookout."],
@@ -366,6 +508,14 @@ window.SITE = {
       name: "Cape Schanck",
       area: "And Flinders",
       lat: -38.493, lon: 144.887, driveMinutes: 90,
+      tags: ["coast", "walk", "views"],
+      directionsTo: "Cape Schanck Lighthouse, Cape Schanck VIC",
+      plan: [
+        [90, "Cape Schanck boardwalk", 60],
+        [25, "Pies at Flinders Sourdough", 45],
+        [20, "Bushrangers Bay walk", 120],
+      ],
+      driveHome: 90,
       summary: "Dramatic cliffs, an ocean boardwalk and very good pies.",
       things: [
         ["Cape Schanck boardwalk", "Past the lighthouse to views of Pulpit Rock."],
@@ -380,6 +530,14 @@ window.SITE = {
       name: "Trentham",
       area: "Central Victoria",
       lat: -37.371, lon: 144.322, driveMinutes: 90,
+      tags: ["easy", "falls", "food"],
+      directionsTo: "Trentham Falls, Trentham VIC",
+      plan: [
+        [90, "Trentham Falls lookout", 40],
+        [5, "Slow lunch in town", 75],
+        [0, "Wander the main street", 30],
+      ],
+      driveHome: 90,
       summary: "A waterfall lookout and a small country town for a slow lunch.",
       when: "Winter and spring, when the falls run strongest.",
       things: [
@@ -394,6 +552,14 @@ window.SITE = {
       name: "Sorrento",
       area: "Mornington Peninsula",
       lat: -38.342, lon: 144.741, driveMinutes: 100,
+      tags: ["easy", "coast", "food"],
+      directionsTo: "Millionaires Walk, Sorrento VIC",
+      plan: [
+        [100, "Millionaire's Walk, there and back", 75],
+        [5, "Lunch in Sorrento", 75],
+        [0, "Beach time", 60],
+      ],
+      driveHome: 100,
       summary: "A cliff walk past grand homes and private jetties.",
       things: [
         ["Millionaire's Walk", "An easy 1 km each way, with views across the bay to the city."],
@@ -407,6 +573,15 @@ window.SITE = {
       name: "Noojee",
       area: "West Gippsland",
       lat: -37.895, lon: 145.99, driveMinutes: 100,
+      tags: ["falls", "history", "food"],
+      directionsTo: "Noojee Trestle Bridge, Noojee VIC",
+      plan: [
+        [100, "Trestle Bridge from the near car park", 45],
+        [5, "Pub lunch in Noojee", 75],
+        [15, "Toorongo and Amphitheatre Falls", 75],
+        [35, "Five Aces Brewing, Neerim South", 45],
+      ],
+      driveHome: 85,
       summary: "A historic timber trestle bridge and rainforest waterfalls. Quieter than most.",
       things: [
         ["Trestle Bridge", "21 m high. Park close by, or walk the 3 km rail trail from town, about 2 hours return."],
@@ -422,6 +597,14 @@ window.SITE = {
       name: "Point Nepean",
       area: "Mornington Peninsula",
       lat: -38.312, lon: 144.68, driveMinutes: 105,
+      tags: ["coast", "history", "walk"],
+      directionsTo: "Point Nepean National Park, Portsea VIC",
+      plan: [
+        [100, "Pick up lunch in Portsea", 20],
+        [5, "Quarantine Station", 45],
+        [0, "Fort Nepean and the tunnels", 135],
+      ],
+      driveHome: 105,
       summary: "Old forts and tunnels where the bay meets the ocean.",
       things: [
         ["Fort Nepean", "Gun emplacements and tunnels at the very tip. Walk, cycle or take the shuttle."],
@@ -436,6 +619,15 @@ window.SITE = {
       name: "Daylesford",
       area: "And Hepburn Springs",
       lat: -37.342, lon: 144.142, driveMinutes: 105,
+      tags: ["easy", "food", "history"],
+      directionsTo: "Lake Daylesford, Daylesford VIC",
+      plan: [
+        [105, "Peace Mile around the lake", 60],
+        [5, "Lunch at Cliffy's", 75],
+        [10, "Hepburn mineral springs", 60],
+        [10, "Wombat Hill gardens", 40],
+      ],
+      driveHome: 105,
       summary: "Spa country: mineral springs, galleries and a lake to walk around.",
       when: "Autumn for the leaves, winter for a warm bath on a cold day.",
       things: [
@@ -453,6 +645,14 @@ window.SITE = {
       name: "Torquay",
       area: "And the Great Ocean Road",
       lat: -38.331, lon: 144.326, driveMinutes: 105,
+      tags: ["coast", "walk"],
+      directionsTo: "Point Danger, Torquay VIC",
+      plan: [
+        [105, "Surf Coast Walk, there and back", 120],
+        [5, "Pastries in Torquay", 45],
+        [10, "Bells Beach lookout", 40],
+      ],
+      driveHome: 110,
       summary: "Clifftop walking at the start of the Great Ocean Road.",
       things: [
         ["Surf Coast Walk", "About 6.5 km one way from Point Danger to Bells Beach. Turn back whenever you like."],
@@ -468,6 +668,14 @@ window.SITE = {
       name: "Queenscliff",
       area: "Bellarine Peninsula",
       lat: -38.267, lon: 144.662, driveMinutes: 110,
+      tags: ["easy", "coast", "history"],
+      directionsTo: "Shortland Bluff, Queenscliff VIC",
+      plan: [
+        [110, "Lighthouse and foreshore walk", 75],
+        [0, "Lunch in town", 75],
+        [0, "Harbour tower or the fort", 60],
+      ],
+      driveHome: 110,
       summary: "A seaside town with lighthouses and grand old hotels.",
       things: [
         ["Shortland Bluff", "A foreshore walk to the black lighthouse and views of the heads."],
@@ -483,6 +691,14 @@ window.SITE = {
       name: "Phillip Island",
       area: "Cowes and Cape Woolamai",
       lat: -38.49, lon: 145.2, driveMinutes: 120,
+      tags: ["coast", "animals", "walk"],
+      directionsTo: "Cape Woolamai, Phillip Island VIC",
+      plan: [
+        [120, "Pinnacles walk at Cape Woolamai", 130],
+        [10, "Lunch at Saltwater", 75],
+        [25, "The Nobbies boardwalk", 45],
+      ],
+      driveHome: 130,
       summary: "Wild coastal walking by day, little penguins coming ashore at sunset.",
       when: "Penguins arrive every night of the year. In summer that means a late drive home.",
       things: [
