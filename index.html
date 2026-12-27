@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <title>Places I'll Go</title>
-<meta name="claude:search" content="A travel guide to 56 day trips and weekends around Victoria, with a numbered map, search and filters, weather picks, a saved shortlist to share, private notes and a plan for each trip. Works offline after the first visit. A world map of overseas places follows. Navy maps with gold pins and serif headings.">
+<meta name="claude:search" content="A travel guide to 56 day trips and weekends around Victoria, with a numbered map, search and filters, weather picks, a saved shortlist to share, private notes and a plan for each trip. Works offline after the first visit. A world map of overseas places follows. Large photos first, with magazine style guides that open over the page.">
 <meta name="description" content="Day trips and weekends around Victoria with a map, plans and a shortlist to share, plus a few places overseas.">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <link rel="icon" href="assets/icon.svg" type="image/svg+xml">
@@ -16,15 +16,29 @@
 <body>
 <a class="skip" href="#day-list">Skip to the trips</a>
 
-<header class="hero">
-  <div class="wrap hero-top">
+<header class="cover" id="cover">
+  <img alt="" id="cover-photo" fetchpriority="high">
+  <script>
+    { // A different cover each day. The photos are in photos/cover.
+      const covers = ["twelve-apostles", "warburton", "cape-schanck"];
+      const id = covers[Math.floor((Date.now() + 36e6) / 864e5) % covers.length];
+      const photo = document.getElementById("cover-photo");
+      document.getElementById("cover").dataset.place = id;
+      photo.sizes = "(max-aspect-ratio: 1/1) 130vh, 100vw";
+      photo.srcset = `photos/${id}.jpg 1200w, photos/cover/${id}.jpg 1920w`;
+      photo.src = `photos/${id}.jpg`;
+    }
+  </script>
+  <nav class="wrap" aria-label="Sections">
+    <a href="#features">Full guides</a>
+    <a href="#chooser">All places</a>
+    <a href="#planner">Plan a trip</a>
+    <a href="#overseas">Overseas</a>
+  </nav>
+  <div class="wrap cover-title">
     <h1>Places I'll Go</h1>
-    <nav aria-label="Sections">
-      <a href="#chooser">All places</a>
-      <a href="#planner">Plan a trip</a>
-      <a href="#overseas">Overseas</a>
-    </nav>
     <p>Day trips and weekends around Victoria, from 15 minutes to a few nights away from <span data-drive-from></span>.</p>
+    <button type="button" id="cover-link"></button>
   </div>
 </header>
 
@@ -44,6 +58,14 @@
       <ol class="picks" id="picks"></ol>
       <button type="button" id="more-picks" hidden>Show me others</button>
       <p class="checks">Before you go: <a href="https://www.cfa.vic.gov.au/warnings-restrictions/total-fire-bans-and-ratings">fire bans and danger ratings</a>, <a href="https://www.parks.vic.gov.au/coc-listing">park closures</a>, <a href="https://www.emergency.vic.gov.au/">VicEmergency</a></p>
+    </div>
+    <div class="wrap features" id="features">
+      <div class="section-top">
+        <h2>Worth the drive</h2>
+        <button type="button" id="features-all"></button>
+      </div>
+      <p class="intro">The places people ask about most, with what to see in order, when to go and what to skip.</p>
+      <div id="features-list"></div>
     </div>
     <div class="wrap season" id="season" hidden>
       <h2 id="season-title"></h2>
@@ -122,6 +144,15 @@
   </section>
 </main>
 
+<dialog id="reader" aria-labelledby="reader-title">
+  <div class="reader-bar">
+    <button type="button" id="reader-close">Back to the list</button>
+    <span id="reader-place" aria-hidden="true"></span>
+    <span id="reader-save"></span>
+  </div>
+  <article id="reader-page"></article>
+</dialog>
+
 <dialog id="comparison" aria-labelledby="comparison-title">
   <div class="comparison-top">
     <h2 id="comparison-title">Compare trips</h2>
@@ -140,7 +171,8 @@
       <p id="backup-status" role="status">Moves your hearts, ratings, notes and trip plan to another phone or computer.</p>
     </div>
     <p>Open this page once with reception and the guides will work without it, which helps in the bush. Your hearts, ratings, notes and trip plan stay in this browser, so clearing its data removes them. A backup file holds your private notes, so keep it to yourself.</p>
-    <p>Photos come from Wikimedia Commons and are resized. Each one is credited on its trip.</p>
+    <p>Photos come from Wikimedia Commons and are resized. Each one is credited in its guide.</p>
+    <p id="cover-credit"></p>
     <p>On hot or windy days, check <a href="https://www.emergency.vic.gov.au/">VicEmergency</a> before heading into the bush.</p>
     <p>Forecast by <a href="https://open-meteo.com/">Open-Meteo</a> (<a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>). It is a computer forecast, not an official warning. Street map by OpenStreetMap contributors. Toilets are from OpenStreetMap and can be locked or out of date. Driving times between places are estimates from <a href="https://overturemaps.org/">Overture Maps</a> and <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> roads, in light traffic. Outlines from Natural Earth.</p>
   </div>
@@ -156,6 +188,7 @@
 
 <noscript><p class="wrap">The maps and places on this page need JavaScript turned on.</p></noscript>
 <script src="data/places.js"></script>
+<script src="data/stories.js"></script>
 <script src="data/drives.js"></script>
 <script src="data/toilets.js"></script>
 <script src="assets/planner.js"></script>
