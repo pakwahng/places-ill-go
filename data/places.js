@@ -508,7 +508,7 @@ window.SITE = {
       ],
       walks: [
         ["Memorial Cross", "short, easy and sealed"],
-        ["Camels Hump", "short and steep, to the 1,011 m high point and a view of Hanging Rock"],
+        ["Camels Hump", "about 500 m each way, short and steep, to the 1,011 m high point and a view of Hanging Rock"],
       ],
       cost: "Free.",
       dogs: "Welcome in the regional park.",
@@ -713,7 +713,7 @@ window.SITE = {
       cost: "The walk is free. The Queenscliff ferry is about $42 return on foot at the window, and less online.",
       dogs: "Welcome on the ferry. Beach rules change in summer, so check the signs.",
       wetDay: "Fair. Shops, galleries and long lunches.",
-      eat: "Canteen in Sorrento.",
+      eat: "Toasties and frozen yoghurt at Canteen, in the Sorrento Collective courtyard on Ocean Beach Road.",
       link: ["Visit Mornington Peninsula: the walk", "https://www.visitmorningtonpeninsula.org/Things-To-Do/Walks-Hiking/View/5b59369ba5449ddb7533aeae/millionaires-walk"],
     },
     {
@@ -835,7 +835,7 @@ window.SITE = {
       cost: "Free.",
       dogs: "On a lead in town. Some beaches ban dogs from 9 am to 7 pm in summer.",
       wetDay: "Fair. Surf shops and the surfing museum.",
-      eat: "Pastries at Starter Culture.",
+      eat: "Pastries at Starter Culture, in the Dunes Village in Torquay North.",
       headsUp: "Near Lorne, the lower platform at Erskine Falls and several walks are temporarily closed.",
       link: ["Great Ocean Road: Surf Coast Walk", "https://visitgreatoceanroad.org.au/things-to-do/get-active/surf-coast-walk/"],
     },
@@ -905,6 +905,7 @@ window.SITE = {
     },
     {
       id: "heide",
+      photo: { alt: "A large sculpture on the lawns at Heide", credit: "Nick Carson", licence: "CC BY 3.0", licenceUrl: "https://creativecommons.org/licenses/by/3.0/", source: "https://commons.wikimedia.org/wiki/File:Heide_Park_Sculpture.JPG" },
       number: 27,
       name: "Heide",
       area: "Bulleen",
@@ -934,6 +935,7 @@ window.SITE = {
     },
     {
       id: "montsalvat",
+      photo: { alt: "The stone Great Hall at Montsalvat", credit: "Fernando de Sousa", licence: "CC BY-SA 2.0", licenceUrl: "https://creativecommons.org/licenses/by-sa/2.0/", source: "https://commons.wikimedia.org/wiki/File:Great_Hall_at_Montsalvat.jpg" },
       number: 28,
       name: "Montsalvat",
       area: "Eltham",
@@ -962,6 +964,7 @@ window.SITE = {
     },
     {
       id: "cranbourne-gardens",
+      photo: { alt: "Pale sculpted shapes across the Red Sand Garden at Cranbourne", credit: "John O'Neill", licence: "CC BY-SA 3.0", licenceUrl: "https://creativecommons.org/licenses/by-sa/3.0/", source: "https://commons.wikimedia.org/wiki/File:EphemeralLakeSculpture%2CRBG-CranbourneVIC.jpg" },
       number: 29,
       name: "Cranbourne Gardens",
       area: "South-east Melbourne",
@@ -994,6 +997,7 @@ window.SITE = {
     },
     {
       id: "werribee-park",
+      photo: { alt: "Patterned garden beds on the lawns at Werribee Park", credit: "Rexness", licence: "CC BY-SA 2.0", licenceUrl: "https://creativecommons.org/licenses/by-sa/2.0/", source: "https://commons.wikimedia.org/wiki/File:Werribee_Mansion_Floral_Garden_%284759837991%29.jpg" },
       number: 30,
       name: "Werribee Park",
       area: "West of Melbourne",
@@ -1023,6 +1027,7 @@ window.SITE = {
     },
     {
       id: "toolangi",
+      photo: { alt: "A timber boardwalk through tree ferns on the Wirrawilla walk", credit: "Julia Minicz", licence: "CC BY-SA 4.0", licenceUrl: "https://creativecommons.org/licenses/by-sa/4.0/", source: "https://commons.wikimedia.org/wiki/File:Wirrawilla_Rainforest_Walk.jpg" },
       number: 31,
       name: "Toolangi",
       area: "Yarra Ranges",
@@ -1057,6 +1062,7 @@ window.SITE = {
     },
     {
       id: "you-yangs",
+      photo: { alt: "The wide view over the plains from the You Yangs", credit: "Rexness", licence: "CC BY-SA 2.0", licenceUrl: "https://creativecommons.org/licenses/by-sa/2.0/", source: "https://commons.wikimedia.org/wiki/File:I_can_see_for_miles%2C_You_Yangs%2C_Victoria_Australia_%284641298658%29.jpg" },
       number: 32,
       name: "You Yangs",
       area: "Near Lara",
@@ -1076,7 +1082,7 @@ window.SITE = {
         ["Bunjil", "From Flinders Peak, look for the eagle shape made from rocks on the plain below."],
       ],
       walks: [
-        ["Flinders Peak", "about 3 km return, 1 to 1.5 hours, moderate, with 450 steps"],
+        ["Flinders Peak", "2.9 km return, 1 to 1.5 hours, moderate, with 450 steps"],
         ["Big Rock", "short, about 30 to 45 minutes, easy to moderate"],
       ],
       cost: "Free.",
@@ -1088,6 +1094,7 @@ window.SITE = {
     },
     {
       id: "french-island",
+      photo: { alt: "The quiet west coast of French Island", credit: "Harley Calvert", licence: "CC BY-SA 4.0", licenceUrl: "https://creativecommons.org/licenses/by-sa/4.0/", source: "https://commons.wikimedia.org/wiki/File:West_Coast_of_French_Island%2C_looking_south.jpg" },
       number: 33,
       name: "French Island",
       area: "Western Port",
@@ -1120,6 +1127,7 @@ window.SITE = {
     },
     {
       id: "geelong",
+      photo: { alt: "The boardwalk at Eastern Beach in Geelong", credit: "Randy Escalada", licence: "CC BY-SA 2.0", licenceUrl: "https://creativecommons.org/licenses/by-sa/2.0/", source: "https://commons.wikimedia.org/wiki/File:Eastern_beach_boardwalk_geelong.jpg" },
       number: 34,
       name: "Geelong waterfront",
       area: "Corio Bay",
@@ -1150,6 +1158,7 @@ window.SITE = {
     },
     {
       id: "cathedral-range",
+      photo: { alt: "The long, sharp ridge of the Cathedral Range", credit: "Diliff", licence: "CC BY-SA 3.0", licenceUrl: "https://creativecommons.org/licenses/by-sa/3.0/", source: "https://commons.wikimedia.org/wiki/File:Cathedral_Range%2C_Vic%2C_Australia_-_Mar_2012.jpg" },
       number: 35,
       name: "Cathedral Range",
       area: "Near Taggerty",
@@ -1183,6 +1192,7 @@ window.SITE = {
     },
     {
       id: "ballarat",
+      photo: { alt: "A horse-drawn coach in Ballarat", credit: "Bukvoed", licence: "CC BY 4.0", licenceUrl: "https://creativecommons.org/licenses/by/4.0/", source: "https://commons.wikimedia.org/wiki/File:Ballarat-coach.jpg" },
       number: 36,
       name: "Ballarat",
       area: "Goldfields",
@@ -1210,6 +1220,7 @@ window.SITE = {
     },
     {
       id: "castlemaine-maldon",
+      photo: { alt: "A steam locomotive at Maldon on the Victorian Goldfields Railway", credit: "nzsteam", licence: "CC BY 2.0", licenceUrl: "https://creativecommons.org/licenses/by/2.0/", source: "https://commons.wikimedia.org/wiki/File:Loco_K190_1_Maldon_2014-05-07.jpg" },
       number: 37,
       name: "Castlemaine and Maldon",
       area: "Goldfields",
@@ -1240,6 +1251,7 @@ window.SITE = {
     },
     {
       id: "inverloch",
+      photo: { alt: "The Eagles Nest rock stack on the coast near Inverloch", credit: "TheOldHospital", licence: "CC BY-SA 4.0", licenceUrl: "https://creativecommons.org/licenses/by-sa/4.0/", source: "https://commons.wikimedia.org/wiki/File:Eagles_Nest%2C_Inverloch.jpg" },
       number: 38,
       name: "Inverloch and the Bunurong coast",
       area: "South Gippsland",
@@ -1270,6 +1282,7 @@ window.SITE = {
     },
     {
       id: "lake-mountain",
+      photo: { alt: "A Lake Mountain trail after fresh snow", credit: "Shogun", licence: "CC BY-SA 3.0", licenceUrl: "https://creativecommons.org/licenses/by-sa/3.0/", source: "https://commons.wikimedia.org/wiki/File:Lake-Mountain-trail.jpg" },
       number: 39,
       name: "Lake Mountain",
       area: "Above Marysville",
@@ -1299,6 +1312,7 @@ window.SITE = {
     },
     {
       id: "bendigo",
+      photo: { alt: "Bendigo Creek running past the Conservatory Gardens in Rosalind Park", credit: "Matty Sievers", licence: "CC0", licenceUrl: "https://creativecommons.org/publicdomain/zero/1.0/", source: "https://commons.wikimedia.org/wiki/File:Bendigo_Creek_and_Conservatory_Gardens%2C_Rosalind_Park_-_Matty_Sievers_2015_%28Unsplash%29.jpg" },
       number: 40,
       name: "Bendigo",
       area: "Goldfields",
@@ -1328,6 +1342,7 @@ window.SITE = {
     },
     {
       id: "lorne",
+      photo: { alt: "Water cascading over mossy rocks at Erskine Falls", credit: "Ed Dunens", licence: "CC BY 2.0", licenceUrl: "https://creativecommons.org/licenses/by/2.0/", source: "https://commons.wikimedia.org/wiki/File:Erskine_Falls_%2815229173188%29.jpg" },
       number: 41,
       name: "Lorne",
       area: "Great Ocean Road",
@@ -1359,6 +1374,7 @@ window.SITE = {
     },
     {
       id: "walhalla",
+      photo: { alt: "The old bandstand in Walhalla", credit: "Tim Sabo", licence: "CC BY-SA 4.0", licenceUrl: "https://creativecommons.org/licenses/by-sa/4.0/", source: "https://commons.wikimedia.org/wiki/File:Walhalla_Bandstand.jpg" },
       number: 42,
       name: "Walhalla",
       area: "Gippsland",
@@ -1388,6 +1404,7 @@ window.SITE = {
     },
     {
       id: "echuca",
+      photo: { alt: "The paddle steamer Emmylou on the Murray River at Echuca", credit: "Willem van Aken, CSIRO", licence: "CC BY 3.0", licenceUrl: "https://creativecommons.org/licenses/by/3.0/", source: "https://commons.wikimedia.org/wiki/File:CSIRO_ScienceImage_4620_Paddlesteamer_Emmylou_on_a_pleasure_cruise_down_the_Murray_River_steaming_past_the_old_wharf_at_Echuca_VIC.jpg" },
       number: 43,
       name: "Echuca",
       area: "Murray River",
@@ -1416,6 +1433,7 @@ window.SITE = {
     },
     {
       id: "wilsons-promontory",
+      photo: { alt: "Norman Beach and Tidal River from the top of Mount Oberon", credit: "Emanuele.ancona", licence: "CC BY-SA 4.0", licenceUrl: "https://creativecommons.org/licenses/by-sa/4.0/", source: "https://commons.wikimedia.org/wiki/File:Norman_Beach%2C_Tidal_River%2C_and_squeaky_beach_from_Mt_Oberon_summit.jpg" },
       number: 44,
       name: "Wilsons Promontory",
       area: "South Gippsland",
@@ -1450,6 +1468,7 @@ window.SITE = {
     },
     {
       id: "mount-buller",
+      photo: { alt: "The west ridge of Mount Buller in late spring", credit: "Bill Bowden", licence: "CC BY-SA 4.0", licenceUrl: "https://creativecommons.org/licenses/by-sa/4.0/", source: "https://commons.wikimedia.org/wiki/File:The_West_Ridge_of_Mt_Buller%2C_Nov_2017.jpeg" },
       number: 45,
       name: "Mansfield and Mount Buller",
       area: "High Country",
@@ -1481,6 +1500,7 @@ window.SITE = {
     },
     {
       id: "beechworth",
+      photo: { alt: "The Burke Museum in Beechworth", credit: "Mattinbgn", licence: "CC BY-SA 3.0", licenceUrl: "https://creativecommons.org/licenses/by-sa/3.0/", source: "https://commons.wikimedia.org/wiki/File:BeechworthBurkeMuseum.JPG" },
       number: 46,
       name: "Beechworth",
       area: "High Country",
@@ -1507,11 +1527,12 @@ window.SITE = {
       cost: "Burke Museum: adult $8, family $21. The gaol tour has its own ticket.",
       wetDay: "Good. Museum, gaol, brewery and bakery.",
       when: "Autumn for colour. Evenings are cool all year.",
-      eat: "Beechworth Bakery, Bridge Road Brewers for pizza, and Billson's for old-fashioned cordials.",
+      eat: "Beechworth Bakery, Bridge Road Brewers for pizza, and Last St Brewery (formerly Billson's) for old-fashioned cordials.",
       link: ["Explore Beechworth: Historic Precinct", "https://www.explorebeechworth.com.au/burke-museum-and-historic-precinct"],
     },
     {
       id: "rutherglen",
+      photo: { alt: "Rutherglen's Main Street", credit: "Ymblanter", licence: "CC BY-SA 4.0", licenceUrl: "https://creativecommons.org/licenses/by-sa/4.0/", source: "https://commons.wikimedia.org/wiki/File:Rutherglen_Main_Street_seen_from_High_Street_to_the_northwest.jpg" },
       number: 47,
       name: "Rutherglen",
       area: "Murray wine country",
@@ -1534,12 +1555,13 @@ window.SITE = {
       cost: "Tastings are about $10 to $15. E-bike hire is about $85 a day.",
       wetDay: "Good. Cellar doors don't mind the rain.",
       when: "Autumn and spring. Summer days are hot for riding.",
-      eat: "Parker Pies on Main Street, Bonnie at All Saints for pizza, or The Pickled Sisters.",
+      eat: "Parker Pies on Main Street, or pizza by the lake at Bonnie, at All Saints Estate (lunch, Wednesday to Sunday).",
       headsUp: "Choose a driver, or ride. Tastings add up quickly.",
       link: ["Explore Rutherglen: itinerary", "https://www.explorerutherglen.com.au/rutherglen-itinerary/"],
     },
     {
       id: "cape-otway",
+      photo: { alt: "The white tower of Cape Otway Lighthouse", credit: "Ymblanter", licence: "CC BY-SA 4.0", licenceUrl: "https://creativecommons.org/licenses/by-sa/4.0/", source: "https://commons.wikimedia.org/wiki/File:Cape_Otway_Lighthouse_seen_from_the_northeast_1.jpg", focus: "50% 35%" },
       number: 48,
       name: "Apollo Bay and Cape Otway",
       area: "Great Ocean Road",
@@ -1561,7 +1583,7 @@ window.SITE = {
       ],
       walks: [
         ["Maits Rest", "800 m loop, about 30 minutes, easy"],
-        ["Marriners Lookout", "about 1 km return, 30 minutes, short but steep"],
+        ["Marriners Lookout", "1 km return, 20 to 30 minutes, easy to moderate"],
       ],
       cost: "Lightstation: adult $11, child $5, family $28, half price while the tower is shut.",
       dogs: "Not in the national park.",
@@ -1572,6 +1594,7 @@ window.SITE = {
     },
     {
       id: "grampians",
+      photo: { alt: "The Pinnacle lookout on top of a sandstone cliff in the Grampians", credit: "Faj2323", licence: "CC BY-SA 4.0", licenceUrl: "https://creativecommons.org/licenses/by-sa/4.0/", source: "https://commons.wikimedia.org/wiki/File:150816-015_The_Pinnacle.jpg" },
       number: 49,
       name: "Grampians (Gariwerd)",
       area: "Western Victoria",
@@ -1604,6 +1627,7 @@ window.SITE = {
     },
     {
       id: "twelve-apostles",
+      photo: { alt: "Loch Ard Gorge at sunset, a few minutes from the Twelve Apostles", credit: "Kegzy75", licence: "CC BY-SA 4.0", licenceUrl: "https://creativecommons.org/licenses/by-sa/4.0/", source: "https://commons.wikimedia.org/wiki/File:Great_Ocean_Road_Apostles.jpg" },
       number: 50,
       name: "Twelve Apostles and Port Campbell",
       area: "Great Ocean Road",
@@ -1633,6 +1657,7 @@ window.SITE = {
     },
     {
       id: "bright",
+      photo: { alt: "Autumn leaves along the Ovens River at the start of the Canyon Walk", credit: "Khlim28", licence: "CC BY-SA 4.0", licenceUrl: "https://creativecommons.org/licenses/by-sa/4.0/", source: "https://commons.wikimedia.org/wiki/File:Autumn_at_Canyon_walk.jpg" },
       number: 51,
       name: "Bright",
       area: "High Country",
@@ -1663,6 +1688,7 @@ window.SITE = {
     },
     {
       id: "warrnambool",
+      photo: { alt: "The maritime village at Flagstaff Hill reflected in its lake", credit: "inas", licence: "Public domain", licenceUrl: "https://commons.wikimedia.org/wiki/File:Victoria_warrnambool_flagstaff_hill.jpg", source: "https://commons.wikimedia.org/wiki/File:Victoria_warrnambool_flagstaff_hill.jpg" },
       number: 52,
       name: "Warrnambool and Tower Hill",
       area: "South-west coast",
@@ -1682,7 +1708,7 @@ window.SITE = {
         ["Logans Beach", "A free platform for watching southern right whales, June to October."],
       ],
       walks: [
-        ["Tower Hill Peak", "short and steep, about 30 minutes"],
+        ["Tower Hill Peak", "0.9 km return, about 30 minutes, short but steep"],
         ["Last Volcano and Lava Tongue", "short, easy to moderate loops in the crater"],
         ["Foreshore promenade", "sealed and flat, breakwater to Point Ritchie"],
       ],
@@ -1695,6 +1721,7 @@ window.SITE = {
     },
     {
       id: "mount-buffalo",
+      photo: { alt: "The view from The Horn at Mount Buffalo", credit: "Iwanttobeanomad", licence: "CC BY-SA 4.0", licenceUrl: "https://creativecommons.org/licenses/by-sa/4.0/", source: "https://commons.wikimedia.org/wiki/File:Mount_Buffalo_National_Park_-_The_Horn.jpg" },
       number: 53,
       name: "Mount Buffalo",
       area: "High Country",
@@ -1729,6 +1756,7 @@ window.SITE = {
     },
     {
       id: "gippsland-lakes",
+      photo: { alt: "The Raymond Island ferry at its landing", credit: "Jpatokal", licence: "CC BY-SA 4.0", licenceUrl: "https://creativecommons.org/licenses/by-sa/4.0/", source: "https://commons.wikimedia.org/wiki/File:Raymond_Island_Ferry_2024.jpg" },
       number: 54,
       name: "Raymond Island and Lakes Entrance",
       area: "Gippsland Lakes",
@@ -1759,6 +1787,7 @@ window.SITE = {
     },
     {
       id: "port-fairy",
+      photo: { alt: "Boats moored on the Moyne River at Port Fairy", credit: "Ed Dunens", licence: "CC BY 2.0", licenceUrl: "https://creativecommons.org/licenses/by/2.0/", source: "https://commons.wikimedia.org/wiki/File:Boats_on_the_Moyne_River_%2833420059582%29.jpg" },
       number: 55,
       name: "Port Fairy",
       area: "South-west coast",
@@ -1788,6 +1817,7 @@ window.SITE = {
     },
     {
       id: "buchan-caves",
+      photo: { alt: "Lit limestone formations inside the Buchan Caves", credit: "Amanda m wilson", licence: "CC BY-SA 4.0", licenceUrl: "https://creativecommons.org/licenses/by-sa/4.0/", source: "https://commons.wikimedia.org/wiki/File:Buchan_Caves_Victoria.jpg" },
       number: 56,
       name: "Buchan Caves",
       area: "East Gippsland",
