@@ -68,6 +68,7 @@ a.pin:focus-visible span { outline: 3px solid var(--gold); border-radius: 3px; }
 .map-local { z-index: 0; font: inherit; }
 .trip-pin { display: grid; place-items: center; border: 2px solid #fff; border-radius: 50%; background: var(--navy); color: var(--gold-light); font: 600 13px/1 var(--body); box-shadow: 0 1px 4px rgb(13 27 42 / .5); }
 .trip-pin:hover, .trip-pin.is-on { background: var(--gold-light); color: var(--navy); border-color: var(--navy); z-index: 1000 !important; }
+.trip-pin.is-dot { width: 14px !important; height: 14px !important; margin: -7px 0 0 -7px !important; font-size: 0; }
 .leaflet-container a { color: var(--navy); }
 .leaflet-touch .leaflet-bar a { width: 40px; height: 40px; line-height: 40px; }
 .map-reset { min-height: 40px; background: #fff; color: var(--navy); font: 600 14px/1 var(--body); }
@@ -92,6 +93,7 @@ a.pin:focus-visible span { outline: 3px solid var(--gold); border-radius: 3px; }
 .chips legend { float: left; min-width: 205px; padding: 0; font-weight: 600; }
 button, .chips label, .button { display: inline-flex; align-items: center; min-height: 44px; padding: 8px 16px; border: 1px solid #6f8399; border-radius: 22px; background: transparent; color: inherit; font: inherit; line-height: 1.2; cursor: pointer; }
 button:hover, .chips label:hover { border-color: var(--gold-light); }
+.chips label { position: relative; }
 .chips input { position: absolute; opacity: 0; }
 .chips label:has(:checked), button[aria-pressed="true"] { background: var(--gold-light); border-color: var(--gold-light); color: var(--navy); font-weight: 600; }
 .chips label:has(:focus-visible) { outline: 3px solid #fff; outline-offset: 2px; }
@@ -136,6 +138,7 @@ summary:hover h3 { text-decoration: underline; text-decoration-color: var(--gold
 h4 { margin: 0 0 8px; font-size: 16px; font-weight: 600; color: var(--navy); }
 .things { margin: 0; padding: 0; list-style: none; }
 .things li { padding: 8px 0 8px 20px; position: relative; }
+.things + h4 { margin-top: 18px; }
 .things strong { display: block; }
 .things li::before { content: ""; position: absolute; left: 0; top: 17px; width: 8px; height: 8px; border-radius: 50%; background: var(--gold); }
 .facts { margin: 0 0 16px; display: grid; gap: 14px; }
