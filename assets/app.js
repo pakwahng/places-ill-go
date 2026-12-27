@@ -58,7 +58,6 @@
         el("dt", { textContent: "Heads up" }), el("dd", { textContent: place.headsUp })));
     }
 
-    const photo = place.photo;
     const actions = el("p", { className: "actions" });
     if (place.directionsTo) {
       actions.append(el("a", {
@@ -86,7 +85,7 @@
         ...(number ? [saveButton(place)] : []),
         el("span", { className: "blurb", textContent: place.summary })),
       el("div", { className: "place-body" },
-        ...(photo ? [photoFigure(photo)] : picture(place, "scene")),
+        ...(place.photo ? [photoFigure(place)] : drawingOf(place, "scene")),
         el("div", {}, el("h4", { textContent: "Things to do and see" }), things),
         el("div", {}, facts),
         ...(place.plan ? [dayPlan(place)] : []),
@@ -101,18 +100,28 @@
     return card;
   }
 
-  // The trip's photo, or its drawing until it has one. Overseas places may have neither.
-  function picture(place, className) {
-    if (place.photo) return [el("img", { className, src: place.photo.src, alt: "", loading: "lazy" })];
+  function drawingOf(place, className) {
     const drawing = window.SCENES[place.id];
     return drawing ? [el("div", { className, innerHTML: drawing })] : [];
   }
 
-  function photoFigure({ src, alt, credit, licence, licenceUrl, source }) {
-    return el("figure", {},
-      el("img", { src, alt, loading: "lazy" }),
+  // A small copy of the trip's photo. Its drawing steps in if there is no photo or it can't load.
+  function picture(place, className) {
+    if (!place.photo) return drawingOf(place, className);
+    const img = el("img", { className, alt: "", loading: "lazy", src: `photos/small/${place.id}.jpg` });
+    img.style.objectPosition = place.photo.focus ?? "";
+    img.addEventListener("error", () => img.replaceWith(...drawingOf(place, className)));
+    return [img];
+  }
+
+  function photoFigure(place) {
+    const { alt, focus, credit, licence, licenceUrl, source, cropped } = place.photo;
+    const img = el("img", { alt, loading: "lazy", src: `photos/${place.id}.jpg` });
+    img.style.objectPosition = focus ?? "";
+    img.addEventListener("error", () => img.parentNode.replaceWith(...drawingOf(place, "scene")));
+    return el("figure", {}, img,
       el("figcaption", {}, "Photo: ", el("a", { href: source, textContent: credit }), ", ",
-        el("a", { href: licenceUrl, textContent: licence })));
+        el("a", { href: licenceUrl, textContent: licence }), cropped ? ", cropped" : ""));
   }
 
   /* ---------- Hour by hour plans ---------- */

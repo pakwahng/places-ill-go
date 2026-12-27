@@ -9,8 +9,8 @@ It is a plain static site with no build step. Open `index.html` in a browser to 
 Everything comes from [`data/places.js`](data/places.js):
 
 - **Add a place:** copy an existing block in `overseas` or `dayTrips`, give it a new `id`, and set its `lat` and `lon`. The pins and list follow. Day trips also need `driveMinutes` (sets their order and number), `tags`, `directionsTo`, `plan` and `driveHome`, all explained in the file.
-- **Drawings:** each day trip has one in [`assets/scenes.js`](assets/scenes.js), matched by `id`. A trip without one simply shows no picture.
-- **Add a photo:** it replaces the drawing. Put the file in `photos/` and give the trip a `photo` with `src`, `alt`, `credit`, `licence`, `licenceUrl` and `source`. Only use photos whose licence allows reuse.
+- **Add a photo:** save it as `photos/<id>.jpg` (up to 1200 px) with a small copy at `photos/small/<id>.jpg` (up to 480 px). Then give the trip a `photo` with `alt`, `credit`, `licence`, `licenceUrl` and `source`. Only use photos whose licence allows reuse, and add `cropped: true` if you cropped it.
+- **Drawings:** [`assets/scenes.js`](assets/scenes.js) holds one per day trip, matched by `id`. It shows when a trip has no photo, or the photo can't load.
 - **Move home:** change `home`. Overseas distances are measured from it. The day trips and their drive times are written for `driveFrom`, so swap those too.
 - **Move home to another country:** rebuild the detailed outline with `tools/build-geo.mjs` (instructions are at the top of the file).
 - **Closures:** they live in `headsUp`. Update `checked` when you review them.
@@ -27,4 +27,4 @@ In the repository's Settings, open Pages, choose "Deploy from a branch", then `m
 
 ## Credits
 
-Map outlines: [Natural Earth](https://www.naturalearthdata.com/) (public domain). Street map: [OpenStreetMap](https://www.openstreetmap.org/copyright) contributors, shown with [Leaflet](https://leafletjs.com/) (BSD licence, copy in `assets/leaflet`). Projections: [d3-geo](https://github.com/d3/d3-geo) (ISC licence). Fonts: Playfair Display and Inter (SIL Open Font Licence, copies in `assets/fonts`).
+Map outlines: [Natural Earth](https://www.naturalearthdata.com/) (public domain). Street map: [OpenStreetMap](https://www.openstreetmap.org/copyright) contributors, shown with [Leaflet](https://leafletjs.com/) (BSD licence, copy in `assets/leaflet`). Projections: [d3-geo](https://github.com/d3/d3-geo) (ISC licence). Photos: Wikimedia Commons contributors, resized, with the photographer, licence and source for each in `data/places.js`. They keep their own licences. Fonts: Playfair Display and Inter (SIL Open Font Licence, copies in `assets/fonts`).

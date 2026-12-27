@@ -3,6 +3,7 @@
 // This repository is public: keep travel dates, bookings, addresses and names out.
 //
 // label    overseas only: which side of the pin its name sits on ("left", "right", "top" or "bottom")
+// photo    day trips only: who took photos/<id>.jpg and its licence, plus an optional `focus` for cropping ("50% 35%")
 // headsUp  closures and warnings, last confirmed on the date in `checked`
 
 window.SITE = {
@@ -134,6 +135,7 @@ window.SITE = {
   dayTrips: [
     {
       id: "warrandyte",
+      photo: { alt: "The Yarra River curving between gum trees at Pound Bend", credit: "Nick Carson", licence: "CC BY 3.0", licenceUrl: "https://creativecommons.org/licenses/by/3.0/", source: "https://commons.wikimedia.org/wiki/File:Yarra_River_Pound_Bend.JPG" },
       name: "Warrandyte",
       area: "Yarra River",
       lat: -37.742, lon: 145.222, driveMinutes: 15,
@@ -154,6 +156,7 @@ window.SITE = {
     },
     {
       id: "olinda",
+      photo: { alt: "Trees and shrubs reflected in the garden's lake", credit: "Alpha", licence: "CC BY-SA 2.0", licenceUrl: "https://creativecommons.org/licenses/by-sa/2.0/", source: "https://commons.wikimedia.org/wiki/File:Lake_reflections_at_Dandenong_Ranges_Botanic_Garden.jpg" },
       name: "Olinda",
       area: "Dandenong Ranges",
       lat: -37.855, lon: 145.372, driveMinutes: 40,
@@ -177,6 +180,7 @@ window.SITE = {
     },
     {
       id: "sherbrooke-forest",
+      photo: { alt: "Water spilling over mossy rocks at Sherbrooke Falls", credit: "Rexness", licence: "CC BY-SA 2.0", licenceUrl: "https://creativecommons.org/licenses/by-sa/2.0/", source: "https://commons.wikimedia.org/wiki/File:Cascade_at_Sherbrook_Falls_%284782578122%29.jpg" },
       name: "Sherbrooke Forest",
       area: "Dandenong Ranges",
       lat: -37.888, lon: 145.357, driveMinutes: 40,
@@ -200,6 +204,7 @@ window.SITE = {
     },
     {
       id: "yarra-glen",
+      photo: { alt: "Rows of vines in the Yarra Valley", credit: "DearEdward", licence: "CC BY 2.0", licenceUrl: "https://creativecommons.org/licenses/by/2.0/", source: "https://commons.wikimedia.org/wiki/File:Yarra_Valley_vines_%2812740490444%29.jpg" },
       name: "Yarra Glen",
       area: "Yarra Valley",
       lat: -37.657, lon: 145.374, driveMinutes: 40,
@@ -222,6 +227,7 @@ window.SITE = {
     },
     {
       id: "organ-pipes",
+      photo: { alt: "A cliff of tall basalt columns", credit: "Nick Carson", licence: "CC BY-SA 3.0", licenceUrl: "https://creativecommons.org/licenses/by-sa/3.0/", source: "https://commons.wikimedia.org/wiki/File:Organ_Pipes_Geological_Feature_Melbourne_Australia.JPG" },
       name: "Organ Pipes",
       area: "Keilor North",
       lat: -37.668, lon: 144.767, driveMinutes: 40,
@@ -245,6 +251,7 @@ window.SITE = {
     },
     {
       id: "williamstown",
+      photo: { alt: "Boats moored off Williamstown with the city skyline behind", credit: "MelbourneStar", licence: "CC BY-SA 4.0", licenceUrl: "https://creativecommons.org/licenses/by-sa/4.0/", source: "https://commons.wikimedia.org/wiki/File:Melbourne_city_skyline%2C_viewed_from_Williamstown_in_May_2017.jpg" },
       name: "Williamstown",
       area: "Hobsons Bay",
       lat: -37.863, lon: 144.902, driveMinutes: 45,
@@ -268,6 +275,7 @@ window.SITE = {
     },
     {
       id: "healesville",
+      photo: { alt: "A dingo resting in a den at Healesville Sanctuary", credit: "Brett", licence: "CC BY 2.0", licenceUrl: "https://creativecommons.org/licenses/by/2.0/", source: "https://commons.wikimedia.org/wiki/File:Canis_lupus_dingo_-Healesville_Sanctuary%2C_Victoria%2C_Australia-8a.jpg", cropped: true },
       name: "Healesville",
       area: "Yarra Valley",
       lat: -37.676, lon: 145.525, driveMinutes: 50,
@@ -290,6 +298,7 @@ window.SITE = {
     },
     {
       id: "maroondah-reservoir",
+      photo: { alt: "Forested hills reflected in Maroondah Reservoir", credit: "BennyG3255", licence: "CC BY-SA 4.0", licenceUrl: "https://creativecommons.org/licenses/by-sa/4.0/", source: "https://commons.wikimedia.org/wiki/File:Maroondah_Reservoir%2C_Yarra_Ranges_National_Park.jpg" },
       name: "Maroondah Reservoir",
       area: "Near Healesville",
       lat: -37.638, lon: 145.560, driveMinutes: 50,
@@ -313,6 +322,7 @@ window.SITE = {
     },
     {
       id: "kinglake",
+      photo: { alt: "Masons Falls stepping down a rock face between trees", credit: "FedLawyer", licence: "CC BY-SA 3.0", licenceUrl: "https://creativecommons.org/licenses/by-sa/3.0/", source: "https://commons.wikimedia.org/wiki/File:Masons_Falls.JPG" },
       name: "Kinglake",
       area: "Masons Falls",
       lat: -37.498, lon: 145.254, driveMinutes: 50,
@@ -333,6 +343,7 @@ window.SITE = {
     },
     {
       id: "mornington",
+      photo: { alt: "Painted timber beach huts on the sand", credit: "Michael Rowe", licence: "CC BY-SA 3.0", licenceUrl: "https://creativecommons.org/licenses/by-sa/3.0/", source: "https://commons.wikimedia.org/wiki/File:Beach_huts_2.jpg" },
       name: "Mornington",
       area: "Mornington Peninsula",
       lat: -38.214, lon: 145.034, driveMinutes: 65,
@@ -354,6 +365,7 @@ window.SITE = {
     },
     {
       id: "warburton",
+      photo: { alt: "Looking straight up through tall redwoods", credit: "Arnaud Mesureur", licence: "CC0", licenceUrl: "https://creativecommons.org/publicdomain/zero/1.0/", source: "https://commons.wikimedia.org/wiki/File:Warburton%2C_Australia_%28Unsplash%29.jpg" },
       name: "Warburton",
       area: "Upper Yarra",
       lat: -37.760, lon: 145.700, driveMinutes: 70,
@@ -376,6 +388,7 @@ window.SITE = {
     },
     {
       id: "hanging-rock",
+      photo: { alt: "Weathered rock pillars at the top of Hanging Rock", credit: "Anne-Marie Steenbergen", licence: "CC BY-SA 4.0", licenceUrl: "https://creativecommons.org/licenses/by-sa/4.0/", source: "https://commons.wikimedia.org/wiki/File:Hanging_Rock_2001-11-16_D1020005.jpg" },
       name: "Hanging Rock",
       area: "Macedon Ranges",
       lat: -37.331, lon: 144.595, driveMinutes: 75,
@@ -396,6 +409,7 @@ window.SITE = {
     },
     {
       id: "mount-macedon",
+      photo: { alt: "The Memorial Cross against a blue sky", credit: "Saxon Brooker", licence: "CC BY-SA 4.0", licenceUrl: "https://creativecommons.org/licenses/by-sa/4.0/", source: "https://commons.wikimedia.org/wiki/File:Christian_Cross_Mount_Macedon.jpg", focus: "50% 35%" },
       name: "Mount Macedon",
       area: "Macedon Ranges",
       lat: -37.386, lon: 144.578, driveMinutes: 75,
@@ -418,6 +432,7 @@ window.SITE = {
     },
     {
       id: "arthurs-seat",
+      photo: { alt: "Port Phillip and the peninsula from the top of Arthurs Seat", credit: "Slyronit", licence: "CC BY-SA 4.0", licenceUrl: "https://creativecommons.org/licenses/by-sa/4.0/", source: "https://commons.wikimedia.org/wiki/File:Mornington_Peninsula_from_Arthur%27s_Seat.jpg", focus: "50% 60%" },
       name: "Arthurs Seat",
       area: "Mornington Peninsula",
       lat: -38.354, lon: 144.951, driveMinutes: 75,
@@ -439,6 +454,7 @@ window.SITE = {
     },
     {
       id: "werribee-gorge",
+      photo: { alt: "A still pool on the Werribee River below rocky banks", credit: "Rexness", licence: "CC BY-SA 2.0", licenceUrl: "https://creativecommons.org/licenses/by-sa/2.0/", source: "https://commons.wikimedia.org/wiki/File:Quiet_pool_on_Werribee_River%2C_Werribee_Gorge_State_Park%2C_Victoria_Australia_%286221201201%29.jpg" },
       name: "Werribee Gorge",
       area: "Near Bacchus Marsh",
       lat: -37.665, lon: 144.362, driveMinutes: 75,
@@ -459,6 +475,7 @@ window.SITE = {
     },
     {
       id: "mount-donna-buang",
+      photo: { alt: "The Mount Donna Buang summit clearing and tower from the air", credit: "Bob Tan", licence: "CC BY 4.0", licenceUrl: "https://creativecommons.org/licenses/by/4.0/", source: "https://commons.wikimedia.org/wiki/File:Mount_Donna_Buang_with_its_21m_high_observation_tower.jpg" },
       name: "Mount Donna Buang",
       area: "Above Warburton",
       lat: -37.707, lon: 145.682, driveMinutes: 85,
@@ -482,6 +499,7 @@ window.SITE = {
     },
     {
       id: "marysville",
+      photo: { alt: "Steavenson Falls tumbling down through forest", credit: "Stephen Bain", licence: "CC BY-SA 4.0", licenceUrl: "https://creativecommons.org/licenses/by-sa/4.0/", source: "https://commons.wikimedia.org/wiki/File:Steavenson_Falls.jpg" },
       name: "Marysville",
       area: "Steavenson Falls",
       lat: -37.532, lon: 145.772, driveMinutes: 90,
@@ -505,6 +523,7 @@ window.SITE = {
     },
     {
       id: "cape-schanck",
+      photo: { alt: "Pulpit Rock at Cape Schanck at dawn, framed by coastal trees", credit: "Marshlung", licence: "CC BY-SA 4.0", licenceUrl: "https://creativecommons.org/licenses/by-sa/4.0/", source: "https://commons.wikimedia.org/wiki/File:Cape_schanck_looking_towards_pulpit_rock_at_dawn.jpg" },
       name: "Cape Schanck",
       area: "And Flinders",
       lat: -38.493, lon: 144.887, driveMinutes: 90,
@@ -527,6 +546,7 @@ window.SITE = {
     },
     {
       id: "trentham",
+      photo: { alt: "Trentham Falls dropping over a basalt cliff", credit: "Mattinbgn", licence: "CC BY-SA 4.0", licenceUrl: "https://creativecommons.org/licenses/by-sa/4.0/", source: "https://commons.wikimedia.org/wiki/File:Trentham_Falls_September_2018.jpg", focus: "50% 38%" },
       name: "Trentham",
       area: "Central Victoria",
       lat: -37.371, lon: 144.322, driveMinutes: 90,
@@ -549,6 +569,7 @@ window.SITE = {
     },
     {
       id: "sorrento",
+      photo: { alt: "Private jetties and boats below the clifftop walk", credit: "Stephen Digby", licence: "CC BY-SA 3.0", licenceUrl: "https://creativecommons.org/licenses/by-sa/3.0/", source: "https://commons.wikimedia.org/wiki/File:Sorrento_Artists_Walk_-_Millionaires_Walk_-_Jettys_-_panoramio_%281%29.jpg" },
       name: "Sorrento",
       area: "Mornington Peninsula",
       lat: -38.342, lon: 144.741, driveMinutes: 100,
@@ -570,6 +591,7 @@ window.SITE = {
     },
     {
       id: "noojee",
+      photo: { alt: "The timber trestle bridge at Noojee among tall trees", credit: "Mattinbgn", licence: "CC BY 3.0", licenceUrl: "https://creativecommons.org/licenses/by/3.0/", source: "https://commons.wikimedia.org/wiki/File:Noojee_Trestle_Bridge_001.JPG" },
       name: "Noojee",
       area: "West Gippsland",
       lat: -37.895, lon: 145.99, driveMinutes: 100,
@@ -594,6 +616,7 @@ window.SITE = {
     },
     {
       id: "point-nepean",
+      photo: { alt: "A concrete lookout above the surf at Point Nepean", credit: "Ottre", licence: "Public domain", licenceUrl: "https://commons.wikimedia.org/wiki/File:Port_Phillip_Bay_from_Point_Nepean_1.jpg", source: "https://commons.wikimedia.org/wiki/File:Port_Phillip_Bay_from_Point_Nepean_1.jpg" },
       name: "Point Nepean",
       area: "Mornington Peninsula",
       lat: -38.312, lon: 144.68, driveMinutes: 105,
@@ -616,6 +639,7 @@ window.SITE = {
     },
     {
       id: "daylesford",
+      photo: { alt: "Clouds reflected in Lake Daylesford", credit: "Canberranone", licence: "CC BY-SA 4.0", licenceUrl: "https://creativecommons.org/licenses/by-sa/4.0/", source: "https://commons.wikimedia.org/wiki/File:Lake_Daylesford_2.jpg" },
       name: "Daylesford",
       area: "And Hepburn Springs",
       lat: -37.342, lon: 144.142, driveMinutes: 105,
@@ -642,6 +666,7 @@ window.SITE = {
     },
     {
       id: "torquay",
+      photo: { alt: "Waves running up the sand below the cliffs at Bells Beach", credit: "Alex Proimos", licence: "CC BY 2.0", licenceUrl: "https://creativecommons.org/licenses/by/2.0/", source: "https://commons.wikimedia.org/wiki/File:Bells_Beach%2C_Victoria_Australia_%286758794277%29.jpg" },
       name: "Torquay",
       area: "And the Great Ocean Road",
       lat: -38.331, lon: 144.326, driveMinutes: 105,
@@ -665,6 +690,7 @@ window.SITE = {
     },
     {
       id: "queenscliff",
+      photo: { alt: "Queenscliff's lighthouses on the headland above the water", credit: "Maias", licence: "CC BY-SA 3.0", licenceUrl: "https://creativecommons.org/licenses/by-sa/3.0/", source: "https://commons.wikimedia.org/wiki/File:Queenscliff_lighthouses.jpg" },
       name: "Queenscliff",
       area: "Bellarine Peninsula",
       lat: -38.267, lon: 144.662, driveMinutes: 110,
@@ -688,6 +714,7 @@ window.SITE = {
     },
     {
       id: "phillip-island",
+      photo: { alt: "The Nobbies boardwalk running along the coast", credit: "KeepActive Australia", licence: "CC BY-SA 4.0", licenceUrl: "https://creativecommons.org/licenses/by-sa/4.0/", source: "https://commons.wikimedia.org/wiki/File:The_Nobbies_Walk_at_Phillip_Island_VIC_Australia.jpg" },
       name: "Phillip Island",
       area: "Cowes and Cape Woolamai",
       lat: -38.49, lon: 145.2, driveMinutes: 120,
