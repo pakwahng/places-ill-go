@@ -27,6 +27,15 @@
   const VISITS_KEY = "places-ill-go:visits";
   const trips = [...dayTrips].sort((a, b) => a.driveMinutes - b.driveMinutes);
 
+  // "Paysanne is usually closed on Mondays.", for a date like 2026-12-28.
+  function shutNote(trip, date) {
+    const at = new Date(`${date}T12:00Z`);
+    const names = Object.entries(trip.shut ?? {}).filter(([, days]) => days.includes(at.getUTCDay())).map(([name]) => name);
+    if (!names.length) return "";
+    const weekday = new Intl.DateTimeFormat("en-AU", { weekday: "long", timeZone: "UTC" }).format(at);
+    return `${names.join(" and ")} ${names.length > 1 ? "are" : "is"} usually closed on ${weekday}s.`;
+  }
+
   const melbourneToday = () => new Intl.DateTimeFormat("en-CA", { timeZone: "Australia/Melbourne" }).format(new Date()); // 2026-12-27
   const lonLat = (p) => [p.lon, p.lat];
   function kmBetween(a, b) {
@@ -72,6 +81,7 @@
     fact("Getting around", place.gettingAround);
     fact("Eat", place.eat);
     fact("Cost", place.cost);
+    fact("Parking", place.parking);
     fact("Dogs", place.dogs);
     fact("If it rains", place.wetDay);
     if (number) facts.append(toiletFact(place));
@@ -417,6 +427,7 @@
         el("p", { className: "stop-drive", textContent: `${formatDrive(leg.drive)} ${leg.ferry ? "with the Sorrento to Queenscliff car ferry. Check its times and fares" : "drive"}` }),
         name,
         ...(f ? [el("p", { className: `weather${window.WEATHER.isRough(f) ? " is-rough" : ""}`, textContent: window.WEATHER.describe(f) })] : []),
+        ...(plan.date && !isWeekend(trip) ? [shutNote(trip, dateOf(day.day).toISOString().slice(0, 10))].filter(Boolean).map((text) => el("p", { className: "stop-note", textContent: text })) : []),
         ...(trip.headsUp ? [el("p", { className: "stop-note", textContent: trip.headsUp })] : []),
         el("div", { className: "stop-choices" },
           choose("Time", leg.stay, stays.map((m) => [m, formatDrive(m)]), (stay) => change({ stay })),
@@ -698,7 +709,8 @@
     document.getElementById("picks").replaceChildren(...picks.map((trip) => {
       const open = el("button", { type: "button", className: "pick" }, ...picture(trip, "pick-picture"),
         el("span", {}, el("strong", { textContent: numbered(trip) }), trip.summary,
-          el("span", { className: "pick-facts", textContent: `${forecast ? `${window.WEATHER.describe(forecastFor(trip))}. ` : ""}${formatDrive(trip.driveMinutes)} drive, ${lengthOf(trip)}.` })));
+          el("span", { className: "pick-facts", textContent: `${forecast ? `${window.WEATHER.describe(forecastFor(trip))}. ` : ""}${formatDrive(trip.driveMinutes)} drive, ${lengthOf(trip)}.` }),
+          ...[forecast && !isWeekend(trip) ? shutNote(trip, forecast[weatherDay].date) : ""].filter(Boolean).map((text) => el("span", { className: "pick-shut", textContent: text }))));
       open.addEventListener("click", () => openPlace(trip.id));
       return el("li", {}, open);
     }));
@@ -889,6 +901,7 @@
       ["Things to do", (t) => t.things.map(([name]) => name).join(", ")],
       ["Eat", (t) => t.eat],
       ["Cost", (t) => t.cost ?? "Not noted"],
+      ["Parking", (t) => t.parking ?? "Not noted"],
       ["Dogs", (t) => t.dogs ?? "Not noted, so check first"],
       ["If it rains", (t) => t.wetDay ?? "Not noted"],
       ["Heads up", (t) => t.headsUp ?? "Nothing noted"],

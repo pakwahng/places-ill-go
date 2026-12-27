@@ -200,6 +200,7 @@ select { min-height: 44px; padding: 6px 10px; border: 1px solid #8a97a6; border-
 .pick { width: 100%; height: 100%; align-items: flex-start; gap: 14px; padding: 10px; border-color: #cfc8ba; border-radius: 8px; text-align: left; line-height: 1.45; }
 .pick:hover { border-color: var(--gold); }
 .pick strong { display: block; font: 400 21px/1.2 var(--display); color: var(--navy); }
+.pick-shut { display: block; margin-top: 2px; font-size: 15px; color: #a3361f; }
 .pick-picture { flex: none; width: 96px; height: 76px; object-fit: cover; border-radius: 4px; overflow: hidden; }
 .checks { margin: 14px 0 0; }
 .weather { grid-column: 1 / -1; color: var(--navy); font-size: 15px; }
