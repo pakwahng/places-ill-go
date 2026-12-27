@@ -320,4 +320,279 @@ window.STORIES = {
     ],
     skip: "Driving the coast road both ways. Go out by the sea and come home through Forrest and Colac.",
   },
+  "warrandyte": {
+    intro: [
+      "Gold was found here in 1851, before the rushes that made Ballarat and Bendigo famous. Today it's a bush village on a bend of the Yarra, close enough for a slow morning rather than a whole day.",
+      "The best part is the river itself, with kangaroos on the flats and tall manna gums along the bank.",
+    ],
+    stops: [
+      ["Pound Bend", "Start here while there's parking. The river walk is an easy 2.4 km return, with signs about Wurundjeri life along the way."],
+      ["The diversion tunnel", "In the early 1870s, miners cut a 145 m tunnel through the hill to drain the river bend and search its bed for gold. The Yarra still pours through it."],
+      ["Yarra Street", "Coffee or lunch in the village, then down to the riverbank behind the shops."],
+      ["The Post Office Museum", "A tiny local museum at 111 Yarra Street, usually open 1 pm to 4 pm on weekends and public holidays."],
+      ["Fourth Hill", "If you have energy left, this loop passes old mine sites in dry, stony bush. It feels nothing like the river."],
+    ],
+    best: "Early morning, for wildlife, a parking spot and cooler walking.",
+    tips: [
+      "Wear shoes with grip for Fourth Hill. The gravel is loose.",
+      "Bring the dog to Norman, Taroona or Koornong reserve, because Pound Bend doesn't allow them.",
+    ],
+    skip: "Swimming near the tunnel. The river is deep there, with strong currents and hidden snags.",
+  },
+  "heide": {
+    intro: [
+      "John and Sunday Reed bought an old dairy farm here in 1934 and filled it with artists. Sidney Nolan painted most of his first Ned Kelly series at their dining table.",
+      "It's now a museum in a park, and you can enjoy half of it without a ticket.",
+    ],
+    stops: [
+      ["The sculpture park", "Pick up a map and follow the numbered trail. Look for Inge King's big black Rings of Saturn and Anish Kapoor's In the Presence of Form II."],
+      ["The main galleries", "The changing exhibitions are here, and it's where you buy a ticket."],
+      ["Heide Modern", "The Reeds' 1960s limestone house, built as a gallery to be lived in. It's worth the ticket when it's open."],
+      ["Heide Cottage and the kitchen garden", "The farmhouse where it all began, with Sunday Reed's vegetables, roses and herbs beside it."],
+      ["Down to the river", "The lawns run to the Yarra, with old river red gums and a scar tree on the way."],
+    ],
+    best: "A mild weekday morning. The galleries open at 10 am from Tuesday to Friday.",
+    tips: [
+      "Check which buildings are open before you buy a ticket, because they close between exhibitions.",
+      "With children, ask at the ticket desk about the hunt for Nudgie, the Heide cat.",
+    ],
+    skip: "The galleries, if you only have an hour and the sun is out. The park and gardens are free and make a good visit alone.",
+  },
+  "montsalvat": {
+    intro: [
+      "Justus Jorgensen and his followers started building this place in the 1930s, using mud brick, local stone and pieces rescued from old Melbourne buildings. They were artists rather than builders, and that's its charm: nothing is quite straight.",
+      "It covers about 12 acres, and artists still work on site.",
+    ],
+    stops: [
+      ["The Barn and Long galleries", "Start near the entrance with whatever is showing. Entry includes the exhibitions."],
+      ["Village Square and the studios", "Stone cottages and workshops around a courtyard. Peek in where a door is open."],
+      ["The Great Hall", "At the bottom of the hill, and only reached by stairs. Look for the salvaged windows and the galleries above the main room."],
+      ["The Chapel", "Small, quiet and close to the hall."],
+      ["The gardens", "Take the long way back up past the ponds, the geese and the peacocks."],
+    ],
+    best: "A weekday from Wednesday to Friday, when the peacocks roam freely. They stay in enclosures on weekends.",
+    tips: [
+      "Allow at least an hour, and longer if you like to draw. You can bring your own materials.",
+      "Join a guided tour if the dates suit. They run every second Sunday at 11 am and need booking.",
+      "Order lunch before 3 pm, when the kitchen stops.",
+    ],
+    skip: "A Saturday visit without checking first, if the Great Hall is your reason for going. It can close for weddings and other bookings.",
+  },
+  "olinda": {
+    intro: [
+      "The garden falls away down a hillside, so every path ends in a view of the Yarra Valley and the ranges behind it. It's famous for 15,000 rhododendrons in spring, but there's something out in every season and entry is always free.",
+      "Up here it's about five degrees cooler than the city, which makes it a good choice on a warm day.",
+    ],
+    stops: [
+      ["Chelsea Australian Garden", "A larger version of the garden that won best in show at London's Chelsea Flower Show in 2013. It has a waterfall, a billabong and a 9 m waratah sculpture."],
+      ["The Kurume Bowl", "A natural bowl planted with thousands of azaleas. It's a wall of pink in spring and a quiet green dip the rest of the year."],
+      ["Serenity Point", "Keep going to the far end, where a leaf-shaped shelter has the best view in the garden."],
+      ["Olinda village", "Lunch and a browse, only a few minutes away."],
+      ["Alfred Nicholas Memorial Garden", "Finish at Sherbrooke, on the way home. The path winds down to a lake with an old boathouse, and it's the one people photograph in autumn."],
+    ],
+    best: "A weekday when the garden opens at 10 am. For flowers, come in September and October.",
+    tips: [
+      "Bring a warm layer, even in summer.",
+      "In summer, look for the hydrangeas. They are at their best when the rest has finished.",
+      "Save some energy for the way back. The garden drops downhill from the gate.",
+    ],
+    skip: "Weekend lunch in Sassafras during autumn colour. The ridge road jams, so eat in Olinda or bring a picnic.",
+  },
+  "sherbrooke-forest": {
+    intro: [
+      "Mountain ash is the tallest flowering plant in the world, and this is one of the easiest places to stand underneath it. The forest floor is all tree ferns, damp air and birdsong.",
+      "Some of that birdsong is a lyrebird copying everyone else. They live here all year, and patience gives you a fair chance of seeing one.",
+    ],
+    stops: [
+      ["Sherbrooke Falls", "Start from Sherbrooke Picnic Ground for an easy 2.4 km return walk. The falls are small, and the forest on the way is the real attraction."],
+      ["Lyrebird loop from Grants", "For a longer walk, this circuit of about 5.5 km takes roughly an hour and a half. Stop often and listen for scratching in the leaf litter."],
+      ["Alfred Nicholas Memorial Garden", "A steep garden with a lake and boathouse, right beside the forest."],
+      ["Puffing Billy", "Even if you don't ride it, watch it cross the old timber trestle bridge near Belgrave. Check the timetable first."],
+    ],
+    best: "Early on a winter morning for lyrebirds. The males sing and dance from about June to August.",
+    tips: [
+      "Walk slowly and keep your voice down. Lyrebirds are easier to hear than to see.",
+      "The tracks stay muddy long after rain.",
+      "Wind brings down limbs in tall forest, so choose another day if it's blowing.",
+    ],
+    skip: "The 1000 Steps, unless you want a workout. It's a busy fitness climb, not a quiet forest walk.",
+  },
+  "yarra-glen": {
+    intro: [
+      "This is the lazy end of the Yarra Valley: cheese, chocolate, gin and lunch, all a few minutes apart. The distances are short, so resist the urge to see everything.",
+      "Pick one long lunch and put two small stops around it.",
+    ],
+    stops: [
+      ["Yarra Valley Dairy", "Start with cheese, in an old milking shed. Buy extra for a picnic or for the trip home."],
+      ["Yering Station", "The first vineyard in Victoria, planted in 1838. Taste, then walk through the garden to the old buildings."],
+      ["A long lunch", "Zonzo Estate for Italian, or Stag Lane Farm for something casual with a view of the ranges."],
+      ["TarraWarra Museum of Art", "Australian art in a long, low building among the vines. The view through its end window is half the point."],
+      ["Yarra Valley Chocolaterie", "Best saved for last with children. You can watch the chocolate being made and taste some."],
+    ],
+    best: "A Thursday or Friday, when the kitchens are open and tables are easier to find. The vines colour up in April.",
+    tips: [
+      "Book lunch first and plan the rest around it.",
+      "If everyone wants to taste, use a driver or a wine shuttle.",
+      "History fans should aim for Gulf Station, an 1840s farm that opens on the first Thursday and last Sunday of each month.",
+    ],
+    skip: "A fourth cellar door. After three, they blur together.",
+  },
+  "organ-pipes": {
+    intro: [
+      "About a million years ago, lava filled an old creek valley and cracked into columns as it cooled. Jacksons Creek has since cut the hillside open, so you can walk up to them.",
+      "It's a small park and you'll see it all in an hour and a half. The surprise is how completely the plains and the freeway noise disappear once you're down in the valley.",
+    ],
+    stops: [
+      ["The lookout and the scoria cone", "The car park sits on the edge of an old volcano. Take in the view before you head down."],
+      ["The Organ Pipes", "The sealed path drops steeply to the creek and the tall basalt columns."],
+      ["Rosette Rock", "Carry on along the creek to a fan of columns, like the spokes of a wheel. Many people turn back too soon and miss it."],
+      ["The Tessellated Pavement", "A little further on, where the creek has worn the tops of the columns into flat tiles."],
+    ],
+    best: "The morning in summer, before the valley heats up. In winter the creek runs well, and wattle flowers in early spring.",
+    tips: [
+      "Save your legs and your water. All of the climbing comes at the end.",
+      "Eat in Sunbury afterwards. There's nothing to buy in the park.",
+      "Stay off the columns themselves.",
+    ],
+    skip: "Making a special trip for this alone. Pair it with Hanging Rock or lunch in Sunbury.",
+  },
+  "williamstown": {
+    intro: [
+      "Williamstown was Melbourne's first port, and it still feels like a separate seaside town. The city skyline sits right across the water, which makes this the best place to look back at it.",
+      "Everything is flat and close together, so park once or come by ferry and walk.",
+    ],
+    stops: [
+      ["Gem Pier", "Start by the boats. HMAS Castlemaine, a wartime minesweeper, opens on weekends and public holidays. Allow about an hour on board."],
+      ["Nelson Place and Commonwealth Reserve", "Old bank and pub buildings face the park and the water. A craft market usually fills the reserve on the third Sunday of the month."],
+      ["Point Gellibrand and the Timeball Tower", "Follow the shore to a bluestone tower that began as a lighthouse in 1849. From 1861 it dropped a ball at 1 pm each day so ships could set their clocks."],
+      ["Williamstown Botanic Gardens", "Small and formal, opened in 1860, with an avenue of palms leading towards the sea."],
+      ["Williamstown Beach", "A sandy bay beach just beyond the gardens, for a swim or an ice cream."],
+      ["Jawbone Reserve", "Keep walking if you like birds. There are hides and wetlands a little further round."],
+    ],
+    best: "Late afternoon into evening, when the sun lights up the city across the bay.",
+    tips: [
+      "Take the ferry one way for the view of the docks and the West Gate Bridge from below. Check the timetable on the day.",
+      "For lunch with your feet over the water, Gem Pier Seafood ties up at the pier from Friday to Sunday.",
+      "The train takes about 30 minutes from the city, which beats weekend parking.",
+    ],
+    skip: "Driving between the stops. You'd spend longer parking than walking.",
+  },
+  "maroondah-reservoir": {
+    intro: [
+      "A 41 m dam wall, finished in 1927, with a formal garden laid out below it. Old valve houses, rotundas and huge exotic trees make it feel more like a country estate than a waterworks.",
+      "It's the easiest picnic in the Healesville area: free, shady and big enough to find your own corner.",
+    ],
+    stops: [
+      ["The lower gardens", "Claim a table first. The spot near the Watts River Rotunda is the quietest."],
+      ["The Rose Stairway", "Climb the 82 steps through the gardens towards the wall. The view back down is the postcard one."],
+      ["The dam wall lookout", "Forest and water on one side, lawns on the other. Check that the top of the wall has reopened before you count on it."],
+      ["Forest walk back", "Return by the 800 m Maroondah Forest Track instead of the stairs. It's moderately steep and drops you at Hendersons Picnic Area."],
+    ],
+    best: "April and May, when the old trees turn gold. In summer, come for a late picnic, as the gates stay open until 8 pm.",
+    tips: [
+      "Bring everything, including a bag for rubbish. There are no bins.",
+      "Watch the clock. The gates close automatically, and a late exit can cost you a fee.",
+      "It's a few minutes from Healesville, so it pairs well with the sanctuary or a brewery lunch.",
+    ],
+    skip: "Coming just to see the spillway run. That usually happens only once or twice a year.",
+  },
+  "kinglake": {
+    intro: [
+      "Kinglake sits on top of the Great Dividing Range, with fern gullies on one side and views back to the city on the other. The forest burned in 2009 and has grown back thick and green.",
+      "Masons Falls is the main stop, and there are two lookouts nearby that most visitors drive straight past.",
+    ],
+    stops: [
+      ["Masons Falls", "A 700 m walk leads to a platform facing the drop. Picnic tables and toilets are back at the car park."],
+      ["Lyrebird Circuit", "A level 500 m loop from the same picnic ground, good for small children or tired legs."],
+      ["Frank Thomson Reserve", "The highest point in the district, with the city skyline in the distance. Best on a clear day."],
+      ["Mount Sugarloaf", "You can drive to this one. The view runs south across the plains to Melbourne."],
+      ["Wombelano Falls", "For the keen. A 1.5 km circuit through tall forest to a lookout over a 90 m drop, further along towards Toolangi."],
+    ],
+    best: "The day after good rain, from winter to spring. The falls can be a trickle by late summer.",
+    tips: [
+      "Carry water and lunch, as there's no drinking water in the park.",
+      "Dress for a couple of degrees cooler than the suburbs, and for mist in winter.",
+      "In winter, listen for lyrebirds around the picnic ground.",
+    ],
+    skip: "Climbing past the barriers for a better photo. People have been badly hurt at these falls.",
+  },
+  "cranbourne-gardens": {
+    intro: [
+      "This is a botanic garden built like a work of art, on the site of an old sand mine. It follows water through Australia, from a red desert at the front door to a coast at the far end, using about 1,900 kinds of native plants.",
+      "The New York Times put it on a list of must-see gardens in 2025. Entry is free.",
+    ],
+    stops: [
+      ["The Red Sand Garden", "Look at it from the terrace first. The circles of saltbush and the long, pale sculpture make the most sense from above."],
+      ["The display gardens", "Smaller gardens built around a theme, with plenty of ideas you could copy at home."],
+      ["The Weird and Wonderful Garden", "Bottle trees and other odd shapes among big slabs of rock. Children like this one."],
+      ["The lakeside lawn", "Open grass above the water, and the place for a picnic."],
+      ["The Gondwana Garden", "Cool, shady and full of ancient plant families."],
+      ["The bushland", "Finish with a short loop outside the garden. Early or late, you may see a swamp wallaby or a bandicoot."],
+    ],
+    best: "September and October for wildflowers. In summer, be there at 9 am, because the red sand throws back a lot of heat.",
+    tips: [
+      "Wear a hat. Much of the garden has little shade.",
+      "On Extreme fire danger days the bushland shuts, but the Australian Garden and cafe stay open.",
+      "It's on the way to Phillip Island or the peninsula, so it breaks up either drive.",
+    ],
+    skip: "Hoping for the lookout tower or the Rockpool Waterway. Both are closed.",
+  },
+  "werribee-park": {
+    intro: [
+      "The Chirnside brothers made a fortune from sheep and spent it on a 60 room mansion, finished in the 1870s to show everyone how well they'd done. It's still surrounded by about 10 hectares of formal gardens.",
+      "You can see the gardens and roses for nothing, then decide whether you want to go inside.",
+    ],
+    stops: [
+      ["The mansion", "Go in first, while it's quiet. The main hall and grand staircase are the showpieces, along with the dining room."],
+      ["The grotto and lake", "Cross to the little island behind the house. The grotto was built in 1877 for the family's picnics."],
+      ["State Rose Garden", "Around 5,000 roses, planted in the shape of a Tudor rose."],
+      ["The orchard and farm", "The oldest part of the estate. Volunteers have brought the 1870s orchard back to life."],
+    ],
+    best: "November, when the roses are at their peak. For the rest of summer, come in the morning while the scent is strong.",
+    tips: [
+      "Prams can't go in the mansion, so bring a carrier.",
+      "The 1.5 km lake walk is flat and takes in the main sights.",
+      "On the way home, stop at the K Road Cliffs above the river. They glow red at sunset.",
+    ],
+    skip: "Doing the zoo on the same day. It deserves most of a day to itself.",
+  },
+  "mornington": {
+    intro: [
+      "The first real beach town on the peninsula, and the one you can reach without the long crawl to Sorrento. Main Street runs straight down to a harbour, so coffee, shops and a swim are all on one walk.",
+      "The coast is a string of small, sheltered coves under low cliffs, which suits a calm bay swim more than surf.",
+    ],
+    stops: [
+      ["The pier and Schnapper Point", "Start at the harbour, with the yachts, the fishing lines and a view back towards the city."],
+      ["Mothers Beach", "Right beside the pier, sandy and sheltered. It's the easy choice with children."],
+      ["The foreshore walk", "Head north along the cliffs to Mills Beach, with its row of painted bathing boxes."],
+      ["Main Street", "Lunch, then the shops. On Wednesdays a market runs along the street."],
+      ["The regional gallery", "Works on paper and changing shows on Dunns Road, for a hot or wet afternoon. Check its hours first."],
+    ],
+    best: "Wednesday for the market, or any morning before 10 am in January.",
+    tips: [
+      "Park once near the top of Main Street and walk down.",
+      "Carry on towards Mount Martha for quieter sand.",
+      "Small vineyards in Moorooduc are close by if you'd like a tasting on the way home.",
+    ],
+    skip: "Leaving for home between 3 pm and 6 pm on a hot Sunday. Stay for fish and chips instead.",
+  },
+  "toolangi": {
+    intro: [
+      "Most of this forest grew back after the 1939 fires, but a few giants survived. The Kalatha Giant is one of them, and it was already old when the First Fleet arrived.",
+      "Both main walks take about 20 minutes, so the drive through the trees is as much of the day as the walking.",
+    ],
+    stops: [
+      ["Wirrawilla Rainforest Walk", "A wide boardwalk under old myrtle beech and sassafras. It's cool in here on the hottest day."],
+      ["Tanglefoot Picnic Area", "About 8 minutes further on, with tables and a big grassy clearing. The long walks start here too."],
+      ["The Kalatha Giant", "A 500 m walk to a mountain ash 73 m tall and 16 m around the base. You can't get it all in one photo."],
+      ["Home over the Black Spur", "Loop back through Narbethong. The road to Healesville winds between tall trunks and tree ferns, and is one of the prettiest drives in the state."],
+    ],
+    best: "A still, warm day, when the rest of the state is baking and the forest isn't.",
+    tips: [
+      "Fill the tank and download a map first. Reception drops out quickly.",
+      "Take it slowly on the gravel, and give way to log trucks.",
+      "Wear closed shoes. Leeches like the damp tracks.",
+    ],
+    skip: "The forest on a windy day or when fire danger is high. Falling limbs are a real risk under trees this tall.",
+  },
 };
