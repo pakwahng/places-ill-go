@@ -4,6 +4,7 @@
 //
 // label    overseas only: which side of the pin its name sits on ("left", "right", "top" or "bottom")
 // photo    day trips only: who took photos/<id>.jpg and its licence, plus an optional `focus` for cropping ("50% 35%")
+// secondPhoto  day trips only: the same as photo, saved as photos/<id>-2.jpg
 // fireDistrict  day trips only, when it is not Central (CFA lists districts by council)
 // headsUp  closures and warnings, last confirmed on the date in `checked`
 
@@ -42,6 +43,16 @@ window.SITE = {
       { id: "healesville", until: "2027-01-27", name: "Healesville Sanctuary", text: "Open 9 am to 5 pm every day of the year. Go early, before the animals settle down in the heat." },
     ],
   },
+
+  // Ready-made trips for the planner. Nights are spent at that stop.
+  ideas: [
+    { name: "Waterfalls and wine", stops: [["healesville", 120], ["marysville", 150]] },
+    { name: "Spa country", stops: [["trentham", 60], ["daylesford", 150], ["castlemaine-maldon", 120]] },
+    { name: "Both sides of the bay by ferry", stops: [["sorrento", 150], ["queenscliff", 120]] },
+    { name: "Great Ocean Road", stops: [["torquay", 60], ["lorne", 90], ["cape-otway", 180, 1], ["twelve-apostles", 150]] },
+    { name: "High Country", stops: [["beechworth", 180, 1], ["bright", 240, 1], ["mount-buffalo", 240]] },
+    { name: "Volcanoes and lighthouses", stops: [["twelve-apostles", 150], ["port-fairy", 180, 1], ["warrnambool", 180]] },
+  ],
 
   overseas: [
     {
@@ -159,6 +170,7 @@ window.SITE = {
       id: "warrandyte",
       number: 1,
       photo: { alt: "The Yarra River curving between gum trees at Pound Bend", credit: "Nick Carson", licence: "CC BY 3.0", licenceUrl: "https://creativecommons.org/licenses/by/3.0/", source: "https://commons.wikimedia.org/wiki/File:Yarra_River_Pound_Bend.JPG" },
+      secondPhoto: { alt: "The Yarra at Warrandyte", credit: "Nick Carson", licence: "Public domain", licenceUrl: "https://commons.wikimedia.org/wiki/File:Yarra_River_at_Warrandyte.jpg", source: "https://commons.wikimedia.org/wiki/File:Yarra_River_at_Warrandyte.jpg" },
       name: "Warrandyte",
       area: "Yarra River",
       lat: -37.742, lon: 145.222, driveMinutes: 15,
@@ -191,6 +203,7 @@ window.SITE = {
       id: "olinda",
       number: 2,
       photo: { alt: "Trees and shrubs reflected in the garden's lake", credit: "Alpha", licence: "CC BY-SA 2.0", licenceUrl: "https://creativecommons.org/licenses/by-sa/2.0/", source: "https://commons.wikimedia.org/wiki/File:Lake_reflections_at_Dandenong_Ranges_Botanic_Garden.jpg" },
+      secondPhoto: { alt: "A sculpture in the Dandenong Ranges Botanic Garden", credit: "Takeshi Aida", licence: "CC BY-SA 2.0", licenceUrl: "https://creativecommons.org/licenses/by-sa/2.0/", source: "https://commons.wikimedia.org/wiki/File:Dandenong_Ranges_Botanic_Garden_%2820230927a%29_%2853321571352%29.jpg" },
       name: "Olinda",
       area: "Dandenong Ranges",
       lat: -37.855, lon: 145.372, driveMinutes: 40,
@@ -220,6 +233,7 @@ window.SITE = {
       id: "sherbrooke-forest",
       number: 3,
       photo: { alt: "Water spilling over mossy rocks at Sherbrooke Falls", credit: "Rexness", licence: "CC BY-SA 2.0", licenceUrl: "https://creativecommons.org/licenses/by-sa/2.0/", source: "https://commons.wikimedia.org/wiki/File:Cascade_at_Sherbrook_Falls_%284782578122%29.jpg" },
+      secondPhoto: { alt: "Mountain ash trees in Sherbrooke Forest", credit: "Rexness", licence: "CC BY-SA 2.0", licenceUrl: "https://creativecommons.org/licenses/by-sa/2.0/", source: "https://commons.wikimedia.org/wiki/File:Tall_Trees_%284781937977%29.jpg", focus: "50% 50%" },
       name: "Sherbrooke Forest",
       area: "Dandenong Ranges",
       lat: -37.888, lon: 145.357, driveMinutes: 40,
@@ -248,6 +262,7 @@ window.SITE = {
       id: "yarra-glen",
       number: 4,
       photo: { alt: "Rows of vines in the Yarra Valley", credit: "DearEdward", licence: "CC BY 2.0", licenceUrl: "https://creativecommons.org/licenses/by/2.0/", source: "https://commons.wikimedia.org/wiki/File:Yarra_Valley_vines_%2812740490444%29.jpg" },
+      secondPhoto: { alt: "Yarra Valley hills framed by rammed earth walls", credit: "cogdogblog", licence: "CC BY 2.0", licenceUrl: "https://creativecommons.org/licenses/by/2.0/", source: "https://commons.wikimedia.org/wiki/File:Yarra_Valley_Country_View_%286452490621%29.jpg" },
       name: "Yarra Glen",
       area: "Yarra Valley",
       lat: -37.657, lon: 145.374, driveMinutes: 40,
@@ -333,6 +348,7 @@ window.SITE = {
       id: "healesville",
       number: 7,
       photo: { alt: "A dingo resting in a den at Healesville Sanctuary", credit: "Brett", licence: "CC BY 2.0", licenceUrl: "https://creativecommons.org/licenses/by/2.0/", source: "https://commons.wikimedia.org/wiki/File:Canis_lupus_dingo_-Healesville_Sanctuary%2C_Victoria%2C_Australia-8a.jpg", cropped: true },
+      secondPhoto: { alt: "Tree ferns beside Badger Creek in Healesville Sanctuary", credit: "Ymblanter", licence: "CC BY-SA 4.0", licenceUrl: "https://creativecommons.org/licenses/by-sa/4.0/", source: "https://commons.wikimedia.org/wiki/File:Healesville_Badger_Creek_and_Dicksonia_antarctica_in_Healesville_Sanctuary_seen_from_the_bridge.jpg", focus: "50% 40%" },
       name: "Healesville",
       area: "Yarra Valley",
       lat: -37.676, lon: 145.525, driveMinutes: 50,
@@ -361,6 +377,7 @@ window.SITE = {
       id: "maroondah-reservoir",
       number: 8,
       photo: { alt: "Forested hills reflected in Maroondah Reservoir", credit: "BennyG3255", licence: "CC BY-SA 4.0", licenceUrl: "https://creativecommons.org/licenses/by-sa/4.0/", source: "https://commons.wikimedia.org/wiki/File:Maroondah_Reservoir%2C_Yarra_Ranges_National_Park.jpg" },
+      secondPhoto: { alt: "The path to the dam wall at Maroondah Reservoir", credit: "Asfridhr", licence: "CC BY-SA 4.0", licenceUrl: "https://creativecommons.org/licenses/by-sa/4.0/", source: "https://commons.wikimedia.org/wiki/File:Maroondah_Reservoir_Park.jpg", focus: "50% 65%" },
       name: "Maroondah Reservoir",
       area: "Near Healesville",
       lat: -37.638, lon: 145.560, driveMinutes: 50,
@@ -394,6 +411,7 @@ window.SITE = {
       id: "kinglake",
       number: 9,
       photo: { alt: "Masons Falls stepping down a rock face between trees", credit: "FedLawyer", licence: "CC BY-SA 3.0", licenceUrl: "https://creativecommons.org/licenses/by-sa/3.0/", source: "https://commons.wikimedia.org/wiki/File:Masons_Falls.JPG" },
+      secondPhoto: { alt: "A cascade in Kinglake National Park", credit: "Sandeepparekh9", licence: "CC BY-SA 4.0", licenceUrl: "https://creativecommons.org/licenses/by-sa/4.0/", source: "https://commons.wikimedia.org/wiki/File:Kinglake_National_Park_Waterfall.jpg" },
       name: "Kinglake",
       area: "Masons Falls",
       lat: -37.498, lon: 145.254, driveMinutes: 50,
@@ -424,6 +442,7 @@ window.SITE = {
       id: "mornington",
       number: 10,
       photo: { alt: "Painted timber beach huts on the sand", credit: "Michael Rowe", licence: "CC BY-SA 3.0", licenceUrl: "https://creativecommons.org/licenses/by-sa/3.0/", source: "https://commons.wikimedia.org/wiki/File:Beach_huts_2.jpg" },
+      secondPhoto: { alt: "Bathing boxes below the houses at Mornington", credit: "Simon, Mandy, Joshua, Bradley and baby Karla Yeo from Pakenham, Australia", licence: "CC BY 2.0", licenceUrl: "https://creativecommons.org/licenses/by/2.0/", source: "https://commons.wikimedia.org/wiki/File:Mornington%2C_Victoria_Bathing_boxes_1.jpg" },
       name: "Mornington",
       area: "Mornington Peninsula",
       lat: -38.214, lon: 145.034, driveMinutes: 65,
@@ -450,6 +469,7 @@ window.SITE = {
       id: "warburton",
       number: 11,
       photo: { alt: "Looking straight up through tall redwoods", credit: "Arnaud Mesureur", licence: "CC0", licenceUrl: "https://creativecommons.org/publicdomain/zero/1.0/", source: "https://commons.wikimedia.org/wiki/File:Warburton%2C_Australia_%28Unsplash%29.jpg" },
+      secondPhoto: { alt: "A timber bridge over the Yarra near Warburton", credit: "Peterdownunder", licence: "CC BY-SA 3.0", licenceUrl: "https://creativecommons.org/licenses/by-sa/3.0/", source: "https://commons.wikimedia.org/wiki/File:Redwood_bridge_Warburton.JPG" },
       name: "Warburton",
       area: "Upper Yarra",
       lat: -37.760, lon: 145.700, driveMinutes: 70,
@@ -477,6 +497,7 @@ window.SITE = {
       id: "hanging-rock",
       number: 12,
       photo: { alt: "Weathered rock pillars at the top of Hanging Rock", credit: "Anne-Marie Steenbergen", licence: "CC BY-SA 4.0", licenceUrl: "https://creativecommons.org/licenses/by-sa/4.0/", source: "https://commons.wikimedia.org/wiki/File:Hanging_Rock_2001-11-16_D1020005.jpg" },
+      secondPhoto: { alt: "Hanging Rock across a farm dam", credit: "Matinerahmani", licence: "CC BY-SA 4.0", licenceUrl: "https://creativecommons.org/licenses/by-sa/4.0/", source: "https://commons.wikimedia.org/wiki/File:Hanging_Rock%2C_Victoria_Australia.jpg" },
       name: "Hanging Rock",
       area: "Macedon Ranges",
       lat: -37.331, lon: 144.595, driveMinutes: 75,
@@ -562,6 +583,7 @@ window.SITE = {
       id: "werribee-gorge",
       number: 15,
       photo: { alt: "A still pool on the Werribee River below rocky banks", credit: "Rexness", licence: "CC BY-SA 2.0", licenceUrl: "https://creativecommons.org/licenses/by-sa/2.0/", source: "https://commons.wikimedia.org/wiki/File:Quiet_pool_on_Werribee_River%2C_Werribee_Gorge_State_Park%2C_Victoria_Australia_%286221201201%29.jpg" },
+      secondPhoto: { alt: "The Daintree Cliffs in Werribee Gorge", credit: "Rexness", licence: "CC BY-SA 2.0", licenceUrl: "https://creativecommons.org/licenses/by-sa/2.0/", source: "https://commons.wikimedia.org/wiki/File:Daintree_Cliffs%2C_Werribee_Gorge_State_Park%2C_Victoria_Australia_%286221218343%29.jpg", focus: "50% 45%" },
       name: "Werribee Gorge",
       area: "Near Bacchus Marsh",
       lat: -37.665, lon: 144.362, driveMinutes: 75,
@@ -587,6 +609,7 @@ window.SITE = {
       id: "mount-donna-buang",
       number: 16,
       photo: { alt: "The Mount Donna Buang summit clearing and tower from the air", credit: "Bob Tan", licence: "CC BY 4.0", licenceUrl: "https://creativecommons.org/licenses/by/4.0/", source: "https://commons.wikimedia.org/wiki/File:Mount_Donna_Buang_with_its_21m_high_observation_tower.jpg" },
+      secondPhoto: { alt: "Tree ferns and mountain ash on the road up Mount Donna Buang", credit: "MDRX", licence: "CC BY-SA 4.0", licenceUrl: "https://creativecommons.org/licenses/by-sa/4.0/", source: "https://commons.wikimedia.org/wiki/File:Mount_Donna_Buang_01.jpg" },
       name: "Mount Donna Buang",
       area: "Above Warburton",
       lat: -37.707, lon: 145.682, driveMinutes: 85,
@@ -649,6 +672,7 @@ window.SITE = {
       id: "cape-schanck",
       number: 18,
       photo: { alt: "Pulpit Rock at Cape Schanck at dawn, framed by coastal trees", credit: "Marshlung", licence: "CC BY-SA 4.0", licenceUrl: "https://creativecommons.org/licenses/by-sa/4.0/", source: "https://commons.wikimedia.org/wiki/File:Cape_schanck_looking_towards_pulpit_rock_at_dawn.jpg" },
+      secondPhoto: { alt: "The boardwalk stairs at Cape Schanck", credit: "DenisFrolow", licence: "CC BY-SA 4.0", licenceUrl: "https://creativecommons.org/licenses/by-sa/4.0/", source: "https://commons.wikimedia.org/wiki/File:Cape_Schanck_walking_trail.jpg" },
       name: "Cape Schanck",
       area: "And Flinders",
       lat: -38.493, lon: 144.887, driveMinutes: 90,
@@ -680,6 +704,7 @@ window.SITE = {
       id: "trentham",
       number: 19,
       photo: { alt: "Trentham Falls dropping over a basalt cliff", credit: "Mattinbgn", licence: "CC BY-SA 4.0", licenceUrl: "https://creativecommons.org/licenses/by-sa/4.0/", source: "https://commons.wikimedia.org/wiki/File:Trentham_Falls_September_2018.jpg", focus: "50% 38%" },
+      secondPhoto: { alt: "Basalt columns beside Trentham Falls", credit: "Hossein Agheshlui", licence: "CC BY-SA 4.0", licenceUrl: "https://creativecommons.org/licenses/by-sa/4.0/", source: "https://commons.wikimedia.org/wiki/File:Trentham_falls.jpg" },
       name: "Trentham",
       area: "Central Victoria",
       lat: -37.371, lon: 144.322, driveMinutes: 90,
@@ -708,6 +733,7 @@ window.SITE = {
       id: "sorrento",
       number: 20,
       photo: { alt: "Private jetties and boats below the clifftop walk", credit: "Stephen Digby", licence: "CC BY-SA 3.0", licenceUrl: "https://creativecommons.org/licenses/by-sa/3.0/", source: "https://commons.wikimedia.org/wiki/File:Sorrento_Artists_Walk_-_Millionaires_Walk_-_Jettys_-_panoramio_%281%29.jpg" },
+      secondPhoto: { alt: "Morning light on the bay at Sorrento", credit: "Alan Travers", licence: "CC0", licenceUrl: "https://creativecommons.org/publicdomain/zero/1.0/", source: "https://commons.wikimedia.org/wiki/File:Bright_morning_Sorrento_Victoria_%2851527287664%29.jpg" },
       name: "Sorrento",
       area: "Mornington Peninsula",
       lat: -38.342, lon: 144.741, driveMinutes: 100,
@@ -735,6 +761,7 @@ window.SITE = {
       id: "noojee",
       number: 21,
       photo: { alt: "The timber trestle bridge at Noojee among tall trees", credit: "Mattinbgn", licence: "CC BY 3.0", licenceUrl: "https://creativecommons.org/licenses/by/3.0/", source: "https://commons.wikimedia.org/wiki/File:Noojee_Trestle_Bridge_001.JPG" },
+      secondPhoto: { alt: "The Noojee trestle bridge from below", credit: "Zzrbiker", licence: "CC BY-SA 3.0", licenceUrl: "https://creativecommons.org/licenses/by-sa/3.0/", source: "https://commons.wikimedia.org/wiki/File:Noojee_trestle.jpg" },
       name: "Noojee",
       area: "West Gippsland",
       lat: -37.895, lon: 145.99, driveMinutes: 100,
@@ -858,6 +885,7 @@ window.SITE = {
       id: "queenscliff",
       number: 25,
       photo: { alt: "Queenscliff's lighthouses on the headland above the water", credit: "Maias", licence: "CC BY-SA 3.0", licenceUrl: "https://creativecommons.org/licenses/by-sa/3.0/", source: "https://commons.wikimedia.org/wiki/File:Queenscliff_lighthouses.jpg" },
+      secondPhoto: { alt: "The black lighthouse at Queenscliff", credit: "Stephen Bain", licence: "CC BY-SA 3.0", licenceUrl: "https://creativecommons.org/licenses/by-sa/3.0/", source: "https://commons.wikimedia.org/wiki/File:Queenscliff_Black_Lighthouse.jpg", focus: "50% 20%" },
       name: "Queenscliff",
       area: "Bellarine Peninsula",
       lat: -38.267, lon: 144.662, driveMinutes: 110,
@@ -888,6 +916,7 @@ window.SITE = {
       id: "phillip-island",
       number: 26,
       photo: { alt: "The Nobbies boardwalk running along the coast", credit: "KeepActive Australia", licence: "CC BY-SA 4.0", licenceUrl: "https://creativecommons.org/licenses/by-sa/4.0/", source: "https://commons.wikimedia.org/wiki/File:The_Nobbies_Walk_at_Phillip_Island_VIC_Australia.jpg" },
+      secondPhoto: { alt: "Little penguins under a boardwalk at Phillip Island", credit: "Genet", licence: "CC BY-SA 4.0", licenceUrl: "https://creativecommons.org/licenses/by-sa/4.0/", source: "https://commons.wikimedia.org/wiki/File:Australia_-_Phillip_Island_-_Penguin_%28Eudyptula_minor%29.jpg" },
       name: "Phillip Island",
       area: "Cowes and Cape Woolamai",
       lat: -38.49, lon: 145.2, driveMinutes: 120,
@@ -921,6 +950,7 @@ window.SITE = {
     {
       id: "heide",
       photo: { alt: "A large sculpture on the lawns at Heide", credit: "Nick Carson", licence: "CC BY 3.0", licenceUrl: "https://creativecommons.org/licenses/by/3.0/", source: "https://commons.wikimedia.org/wiki/File:Heide_Park_Sculpture.JPG" },
+      secondPhoto: { alt: "The gardens and entrance at Heide", credit: "Rory Hyde", licence: "CC BY-SA 2.0", licenceUrl: "https://creativecommons.org/licenses/by-sa/2.0/", source: "https://commons.wikimedia.org/wiki/File:Heide_Museum_%26_Garden.jpg" },
       number: 27,
       name: "Heide",
       area: "Bulleen",
@@ -951,6 +981,7 @@ window.SITE = {
     {
       id: "montsalvat",
       photo: { alt: "The stone Great Hall at Montsalvat", credit: "Fernando de Sousa", licence: "CC BY-SA 2.0", licenceUrl: "https://creativecommons.org/licenses/by-sa/2.0/", source: "https://commons.wikimedia.org/wiki/File:Great_Hall_at_Montsalvat.jpg" },
+      secondPhoto: { alt: "The chapel at Montsalvat", credit: "Lankyrider", licence: "CC BY-SA 4.0", licenceUrl: "https://creativecommons.org/licenses/by-sa/4.0/", source: "https://commons.wikimedia.org/wiki/File:A_Corner_of_Montsalvat.jpg" },
       number: 28,
       name: "Montsalvat",
       area: "Eltham",
@@ -980,6 +1011,7 @@ window.SITE = {
     {
       id: "cranbourne-gardens",
       photo: { alt: "Pale sculpted shapes across the Red Sand Garden at Cranbourne", credit: "John O'Neill", licence: "CC BY-SA 3.0", licenceUrl: "https://creativecommons.org/licenses/by-sa/3.0/", source: "https://commons.wikimedia.org/wiki/File:EphemeralLakeSculpture%2CRBG-CranbourneVIC.jpg" },
+      secondPhoto: { alt: "The lake and rock garden at Cranbourne", credit: "Robert (Bic) Bicknell", licence: "CC BY-SA 4.0", licenceUrl: "https://creativecommons.org/licenses/by-sa/4.0/", source: "https://commons.wikimedia.org/wiki/File:Cranbourne_Botonic_Gardens_-_Lake_IMG_0358.jpg" },
       number: 29,
       name: "Cranbourne Gardens",
       area: "South-east Melbourne",
@@ -1078,6 +1110,7 @@ window.SITE = {
     {
       id: "you-yangs",
       photo: { alt: "The wide view over the plains from the You Yangs", credit: "Rexness", licence: "CC BY-SA 2.0", licenceUrl: "https://creativecommons.org/licenses/by-sa/2.0/", source: "https://commons.wikimedia.org/wiki/File:I_can_see_for_miles%2C_You_Yangs%2C_Victoria_Australia_%284641298658%29.jpg" },
+      secondPhoto: { alt: "The You Yangs from above", credit: "BobTanGo", licence: "CC BY 4.0", licenceUrl: "https://creativecommons.org/licenses/by/4.0/", source: "https://commons.wikimedia.org/wiki/File:You_Yangs_panorama._Spring_2024.jpg" },
       number: 32,
       name: "You Yangs",
       area: "Near Lara",
@@ -1143,6 +1176,7 @@ window.SITE = {
     {
       id: "geelong",
       photo: { alt: "The boardwalk at Eastern Beach in Geelong", credit: "Randy Escalada", licence: "CC BY-SA 2.0", licenceUrl: "https://creativecommons.org/licenses/by-sa/2.0/", source: "https://commons.wikimedia.org/wiki/File:Eastern_beach_boardwalk_geelong.jpg" },
+      secondPhoto: { alt: "The promenade at Eastern Beach, Geelong", credit: "DXR", licence: "CC BY-SA 4.0", licenceUrl: "https://creativecommons.org/licenses/by-sa/4.0/", source: "https://commons.wikimedia.org/wiki/File:Eastern_Beach_Promenade%2C_Geelong%2C_west_view_20230218_1.jpg" },
       number: 34,
       name: "Geelong waterfront",
       area: "Corio Bay",
@@ -1174,6 +1208,7 @@ window.SITE = {
     {
       id: "cathedral-range",
       photo: { alt: "The long, sharp ridge of the Cathedral Range", credit: "Diliff", licence: "CC BY-SA 3.0", licenceUrl: "https://creativecommons.org/licenses/by-sa/3.0/", source: "https://commons.wikimedia.org/wiki/File:Cathedral_Range%2C_Vic%2C_Australia_-_Mar_2012.jpg" },
+      secondPhoto: { alt: "The rocky crest of the Cathedral Range", credit: "Joshua Hibbert", licence: "CC0", licenceUrl: "https://creativecommons.org/publicdomain/zero/1.0/", source: "https://commons.wikimedia.org/wiki/File:Prickly_mountain_peaks_%28Unsplash%29.jpg" },
       number: 35,
       name: "Cathedral Range",
       area: "Near Taggerty",
@@ -1208,6 +1243,7 @@ window.SITE = {
     {
       id: "ballarat",
       photo: { alt: "A horse-drawn coach in Ballarat", credit: "Bukvoed", licence: "CC BY 4.0", licenceUrl: "https://creativecommons.org/licenses/by/4.0/", source: "https://commons.wikimedia.org/wiki/File:Ballarat-coach.jpg" },
+      secondPhoto: { alt: "Sovereign Hill's main street from above", credit: "Bukvoed", licence: "CC BY 4.0", licenceUrl: "https://creativecommons.org/licenses/by/4.0/", source: "https://commons.wikimedia.org/wiki/File:Ballarat-panorama-1.jpg" },
       number: 36,
       name: "Ballarat",
       area: "Goldfields",
@@ -1236,6 +1272,7 @@ window.SITE = {
     {
       id: "castlemaine-maldon",
       photo: { alt: "A steam locomotive at Maldon on the Victorian Goldfields Railway", credit: "nzsteam", licence: "CC BY 2.0", licenceUrl: "https://creativecommons.org/licenses/by/2.0/", source: "https://commons.wikimedia.org/wiki/File:Loco_K190_1_Maldon_2014-05-07.jpg" },
+      secondPhoto: { alt: "Maldon's main street in autumn", credit: "Mattinbgn", licence: "CC BY 3.0", licenceUrl: "https://creativecommons.org/licenses/by/3.0/", source: "https://commons.wikimedia.org/wiki/File:Maldon_Main_Street_001.JPG" },
       number: 37,
       name: "Castlemaine and Maldon",
       area: "Goldfields",
@@ -1267,6 +1304,7 @@ window.SITE = {
     {
       id: "inverloch",
       photo: { alt: "The Eagles Nest rock stack on the coast near Inverloch", credit: "TheOldHospital", licence: "CC BY-SA 4.0", licenceUrl: "https://creativecommons.org/licenses/by-sa/4.0/", source: "https://commons.wikimedia.org/wiki/File:Eagles_Nest%2C_Inverloch.jpg" },
+      secondPhoto: { alt: "Stacked stones on a Bunurong beach", credit: "Sandeepparekh9", licence: "CC BY-SA 4.0", licenceUrl: "https://creativecommons.org/licenses/by-sa/4.0/", source: "https://commons.wikimedia.org/wiki/File:Bunurong_Marine_National_Park2.jpg" },
       number: 38,
       name: "Inverloch and the Bunurong coast",
       area: "South Gippsland",
@@ -1328,6 +1366,7 @@ window.SITE = {
     {
       id: "bendigo",
       photo: { alt: "Bendigo Creek running past the Conservatory Gardens in Rosalind Park", credit: "Matty Sievers", licence: "CC0", licenceUrl: "https://creativecommons.org/publicdomain/zero/1.0/", source: "https://commons.wikimedia.org/wiki/File:Bendigo_Creek_and_Conservatory_Gardens%2C_Rosalind_Park_-_Matty_Sievers_2015_%28Unsplash%29.jpg" },
+      secondPhoto: { alt: "Bendigo Town Hall", credit: "Viatori", licence: "CC BY-SA 4.0", licenceUrl: "https://creativecommons.org/licenses/by-sa/4.0/", source: "https://commons.wikimedia.org/wiki/File:Bendigo_Town_Hall_June_2022.jpg" },
       number: 40,
       name: "Bendigo",
       area: "Goldfields",
@@ -1390,6 +1429,7 @@ window.SITE = {
     {
       id: "walhalla",
       photo: { alt: "The old bandstand in Walhalla", credit: "Tim Sabo", licence: "CC BY-SA 4.0", licenceUrl: "https://creativecommons.org/licenses/by-sa/4.0/", source: "https://commons.wikimedia.org/wiki/File:Walhalla_Bandstand.jpg" },
+      secondPhoto: { alt: "The old post office in Walhalla", credit: "Banfield48", licence: "CC BY-SA 4.0", licenceUrl: "https://creativecommons.org/licenses/by-sa/4.0/", source: "https://commons.wikimedia.org/wiki/File:Walhalla_Post_Office_and_Residence.jpg" },
       number: 42,
       name: "Walhalla",
       area: "Gippsland",
@@ -1420,6 +1460,7 @@ window.SITE = {
     {
       id: "echuca",
       photo: { alt: "The paddle steamer Emmylou on the Murray River at Echuca", credit: "Willem van Aken, CSIRO", licence: "CC BY 3.0", licenceUrl: "https://creativecommons.org/licenses/by/3.0/", source: "https://commons.wikimedia.org/wiki/File:CSIRO_ScienceImage_4620_Paddlesteamer_Emmylou_on_a_pleasure_cruise_down_the_Murray_River_steaming_past_the_old_wharf_at_Echuca_VIC.jpg" },
+      secondPhoto: { alt: "A dirt street in the old Port of Echuca", credit: "MartinHansV", licence: "Public domain", licenceUrl: "https://commons.wikimedia.org/wiki/File:MHV_Port-of-Echuca_01.jpg", source: "https://commons.wikimedia.org/wiki/File:MHV_Port-of-Echuca_01.jpg" },
       number: 43,
       name: "Echuca",
       area: "Murray River",
@@ -1449,6 +1490,7 @@ window.SITE = {
     {
       id: "wilsons-promontory",
       photo: { alt: "Norman Beach and Tidal River from the top of Mount Oberon", credit: "Emanuele.ancona", licence: "CC BY-SA 4.0", licenceUrl: "https://creativecommons.org/licenses/by-sa/4.0/", source: "https://commons.wikimedia.org/wiki/File:Norman_Beach%2C_Tidal_River%2C_and_squeaky_beach_from_Mt_Oberon_summit.jpg" },
+      secondPhoto: { alt: "Squeaky Beach at Wilsons Promontory", credit: "FemmeVulpes", licence: "CC BY-SA 4.0", licenceUrl: "https://creativecommons.org/licenses/by-sa/4.0/", source: "https://commons.wikimedia.org/wiki/File:Squeaky_Beach%2C_Wilsons_Promontory_National_Park.jpg" },
       number: 44,
       name: "Wilsons Promontory",
       area: "South Gippsland",
@@ -1548,6 +1590,7 @@ window.SITE = {
     {
       id: "rutherglen",
       photo: { alt: "Rutherglen's Main Street", credit: "Ymblanter", licence: "CC BY-SA 4.0", licenceUrl: "https://creativecommons.org/licenses/by-sa/4.0/", source: "https://commons.wikimedia.org/wiki/File:Rutherglen_Main_Street_seen_from_High_Street_to_the_northwest.jpg" },
+      secondPhoto: { alt: "The castle and gardens at All Saints Estate", credit: "Matt Gillman", licence: "CC BY 2.0", licenceUrl: "https://creativecommons.org/licenses/by/2.0/", source: "https://commons.wikimedia.org/wiki/File:All_Saints_Rutherglen.jpg", focus: "50% 45%" },
       number: 47,
       name: "Rutherglen",
       area: "Murray wine country",
@@ -1577,6 +1620,7 @@ window.SITE = {
     {
       id: "cape-otway",
       photo: { alt: "The white tower of Cape Otway Lighthouse", credit: "Ymblanter", licence: "CC BY-SA 4.0", licenceUrl: "https://creativecommons.org/licenses/by-sa/4.0/", source: "https://commons.wikimedia.org/wiki/File:Cape_Otway_Lighthouse_seen_from_the_northeast_1.jpg", focus: "50% 35%" },
+      secondPhoto: { alt: "A rowboat in Apollo Bay harbour", credit: "Bernard Spragg", licence: "CC0", licenceUrl: "https://creativecommons.org/publicdomain/zero/1.0/", source: "https://commons.wikimedia.org/wiki/File:Apollo_Bay_Harbour_%288653735055%29.jpg" },
       number: 48,
       name: "Apollo Bay and Cape Otway",
       area: "Great Ocean Road",
@@ -1610,6 +1654,7 @@ window.SITE = {
     {
       id: "grampians",
       photo: { alt: "The Pinnacle lookout on top of a sandstone cliff in the Grampians", credit: "Faj2323", licence: "CC BY-SA 4.0", licenceUrl: "https://creativecommons.org/licenses/by-sa/4.0/", source: "https://commons.wikimedia.org/wiki/File:150816-015_The_Pinnacle.jpg" },
+      secondPhoto: { alt: "Halls Gap and Lake Bellfield from Boroka Lookout", credit: "BriMiDra", licence: "CC BY-SA 4.0", licenceUrl: "https://creativecommons.org/licenses/by-sa/4.0/", source: "https://commons.wikimedia.org/wiki/File:80._Halls_Gap_and_Lake_Belfield_from_Boroka_Lookout.jpg" },
       number: 49,
       name: "Grampians (Gariwerd)",
       area: "Western Victoria",
@@ -1643,6 +1688,7 @@ window.SITE = {
     {
       id: "twelve-apostles",
       photo: { alt: "Loch Ard Gorge at sunset, a few minutes from the Twelve Apostles", credit: "Kegzy75", licence: "CC BY-SA 4.0", licenceUrl: "https://creativecommons.org/licenses/by-sa/4.0/", source: "https://commons.wikimedia.org/wiki/File:Great_Ocean_Road_Apostles.jpg" },
+      secondPhoto: { alt: "The coast around Loch Ard Gorge from the air", credit: "Chris Brown", licence: "CC BY-SA 2.0", licenceUrl: "https://creativecommons.org/licenses/by-sa/2.0/", source: "https://commons.wikimedia.org/wiki/File:Loch_Ard_Gorge_from_the_air.jpg" },
       number: 50,
       name: "Twelve Apostles and Port Campbell",
       area: "Great Ocean Road",
@@ -1704,6 +1750,7 @@ window.SITE = {
     {
       id: "warrnambool",
       photo: { alt: "The maritime village at Flagstaff Hill reflected in its lake", credit: "inas", licence: "Public domain", licenceUrl: "https://commons.wikimedia.org/wiki/File:Victoria_warrnambool_flagstaff_hill.jpg", source: "https://commons.wikimedia.org/wiki/File:Victoria_warrnambool_flagstaff_hill.jpg" },
+      secondPhoto: { alt: "Logans Beach, Warrnambool, from the whale platform", credit: "509408lonsdale", licence: "CC BY-SA 4.0", licenceUrl: "https://creativecommons.org/licenses/by-sa/4.0/", source: "https://commons.wikimedia.org/wiki/File:20230820_WarrnamboolLogansBeach.jpg" },
       number: 52,
       name: "Warrnambool and Tower Hill",
       area: "South-west coast",
@@ -1737,6 +1784,7 @@ window.SITE = {
     {
       id: "mount-buffalo",
       photo: { alt: "The view from The Horn at Mount Buffalo", credit: "Iwanttobeanomad", licence: "CC BY-SA 4.0", licenceUrl: "https://creativecommons.org/licenses/by-sa/4.0/", source: "https://commons.wikimedia.org/wiki/File:Mount_Buffalo_National_Park_-_The_Horn.jpg" },
+      secondPhoto: { alt: "Granite cliffs at Mount Buffalo", credit: "Zimeng Ye", licence: "CC BY-SA 4.0", licenceUrl: "https://creativecommons.org/licenses/by-sa/4.0/", source: "https://commons.wikimedia.org/wiki/File:Mountain_range_in_Mount_Buffalo_National_Park.jpg" },
       number: 53,
       name: "Mount Buffalo",
       area: "High Country",
@@ -1803,6 +1851,7 @@ window.SITE = {
     {
       id: "port-fairy",
       photo: { alt: "Boats moored on the Moyne River at Port Fairy", credit: "Ed Dunens", licence: "CC BY 2.0", licenceUrl: "https://creativecommons.org/licenses/by/2.0/", source: "https://commons.wikimedia.org/wiki/File:Boats_on_the_Moyne_River_%2833420059582%29.jpg" },
+      secondPhoto: { alt: "Sunset over Griffiths Island", credit: "Ed Dunens", licence: "CC BY 2.0", licenceUrl: "https://creativecommons.org/licenses/by/2.0/", source: "https://commons.wikimedia.org/wiki/File:Griffiths_Island_-_Port_Fairy.jpg" },
       number: 55,
       name: "Port Fairy",
       area: "South-west coast",

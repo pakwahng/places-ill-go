@@ -9,7 +9,7 @@ It is a plain static site with no build step. Open `index.html` in a browser to 
 Everything comes from [`data/places.js`](data/places.js):
 
 - **Add a place:** copy an existing block in `overseas` or `dayTrips`, give it a new `id`, and set its `lat` and `lon`. The pins and list follow. Day trips also need `driveMinutes` (sets their order), a `number` that never changes, `tags`, `directionsTo`, `plan` and `driveHome`, all explained in the file. Places more than 2 hours away are weekends, with `weekend` and `nights` in place of a day plan.
-- **Add a photo:** save it as `photos/<id>.jpg` (up to 1200 px) with a small copy at `photos/small/<id>.jpg` (up to 480 px). Then give the trip a `photo` with `alt`, `credit`, `licence`, `licenceUrl` and `source`. Only use photos whose licence allows reuse, and add `cropped: true` if you cropped it.
+- **Add a photo:** save it as `photos/<id>.jpg` (up to 1200 px) with a small copy at `photos/small/<id>.jpg` (up to 480 px). Then give the trip a `photo` with `alt`, `credit`, `licence`, `licenceUrl` and `source`. A `secondPhoto` works the same way, saved as `photos/<id>-2.jpg`. Only use photos whose licence allows reuse, and add `cropped: true` if you cropped it.
 - **Drawings:** [`assets/scenes.js`](assets/scenes.js) holds one per day trip, matched by `id`. It shows when a trip has no photo, or the photo can't load.
 - **Move home:** change `home`. Overseas distances are measured from it. The day trips and their drive times are written for `driveFrom`, so swap those too.
 - **Move home to another country:** rebuild the detailed outline with `tools/build-geo.mjs` (instructions are at the top of the file).
@@ -27,9 +27,13 @@ If the service can't be reached, the last saved forecast shows with its age.
 
 `season` in `data/places.js` holds the "Good this summer" row. Each idea disappears after its `until` date, so check the source again before reusing one.
 
+## Trip planner
+
+[`assets/planner.js`](assets/planner.js) works out the times, the quickest order and the calendar file. Driving times between places are in `data/drives.js`. After adding a place, rebuild them with `python3 tools/build-drives.py` (instructions are at the top of the file). `ideas` in `data/places.js` holds the ready-made trips. A shared plan link holds the stops and leaving time, but not the date.
+
 ## Been there, ratings and notes
 
-These are saved in the visitor's own browser, like hearts. They never leave the device and aren't part of shared links.
+These are saved in the visitor's own browser, like hearts. They aren't part of shared links. "Save a backup" at the bottom of the page makes a file that another device can restore, notes included.
 
 ## Without reception
 
@@ -45,4 +49,4 @@ In the repository's Settings, open Pages, choose "Deploy from a branch", then `m
 
 ## Credits
 
-Map outlines: [Natural Earth](https://www.naturalearthdata.com/) (public domain). Street map: [OpenStreetMap](https://www.openstreetmap.org/copyright) contributors, shown with [Leaflet](https://leafletjs.com/) (BSD licence, copy in `assets/leaflet`). Projections: [d3-geo](https://github.com/d3/d3-geo) (ISC licence). Photos: Wikimedia Commons contributors, resized, with the photographer, licence and source for each in `data/places.js`. They keep their own licences. Fonts: Playfair Display and Inter (SIL Open Font Licence, copies in `assets/fonts`).
+Map outlines: [Natural Earth](https://www.naturalearthdata.com/) (public domain). Street map: [OpenStreetMap](https://www.openstreetmap.org/copyright) contributors, shown with [Leaflet](https://leafletjs.com/) (BSD licence, copy in `assets/leaflet`). Driving times: [Overture Maps](https://overturemaps.org/) and OpenStreetMap roads (ODbL). Projections: [d3-geo](https://github.com/d3/d3-geo) (ISC licence). Photos: Wikimedia Commons contributors, resized, with the photographer, licence and source for each in `data/places.js`. They keep their own licences. Fonts: Playfair Display and Inter (SIL Open Font Licence, copies in `assets/fonts`).
