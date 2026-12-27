@@ -8,6 +8,8 @@
 // fireDistrict  day trips only, when it is not Central (CFA lists districts by council)
 // parking  day trips only, where it is worth knowing
 // shut     day trips only: food named in `eat` and the days it is usually closed (0 is Sunday, 6 is Saturday)
+// hotDay   why it suits the heat. Give the trip the "hot" tag too
+// holidays opening hours and events for a set period, each hidden after its `until` date
 // headsUp  closures and warnings, last confirmed on the date in `checked`
 // notices  dated warnings at the top of the page, which disappear after `until`. `places` also shows it in those guides
 
@@ -40,12 +42,16 @@ window.SITE = {
     art: "Art",
     dogs: "Dogs welcome",
     rain: "Good in the rain",
+    hot: "Good on a hot day",
   },
 
   // Seasonal ideas. Each one hides itself after its last day (`until`), and the whole section goes when none are left.
   season: {
     title: "Good this summer",
     picks: [
+      { id: "geelong", until: "2026-12-31", name: "New Year's Eve fireworks", text: "Free over the bay at 9:30 pm and midnight. Eastern Beach Road closes from 6 pm. Weather could change the plan, so check on the day." },
+      { id: "hanging-rock", until: "2027-01-01", name: "New Year's Day races", text: "On Friday 1 January from 11 am. The rock is closed that day unless you have a race ticket." },
+      { id: "arthurs-seat", until: "2027-01-26", name: "Longer gondola hours", text: "9 am to 7 pm daily until 3 January, then 10 am to 6 pm. Go late for softer light." },
       { id: "warburton", until: "2027-01-17", name: "Lavender in bloom", text: "Warratina Lavender Farm in Wandin North is on the way. Open Wednesday to Sunday, plus 28 and 29 December, 10 am to 4 pm. Adults $16.50, under 16s free." },
       { id: "cape-schanck", until: "2027-02-14", name: "Pick your own berries", text: "Rocky Creek Strawberry Farm in Main Ridge has picking from 10 am, last entry 4:30 pm. Closed New Year's Day. Strawberries from $12 for adults." },
       { id: "lorne", until: "2027-02-13", name: "Swim between the flags", text: "The main beach is patrolled every day. Expect big crowds on 8 and 9 January, when the Mountain to Surf and Pier to Pub are on." },
@@ -304,6 +310,9 @@ window.SITE = {
       wetDay: "Very good. It is mostly eating, drinking and art.",
       eat: "Stag Lane Farm for pizzas and sausage rolls, usually open Thursday to Monday, 9:30 am to 4:30 pm. Zonzo Estate does Italian lunches Wednesday to Sunday. Book Zonzo ahead.",
       shut: {"Stag Lane Farm": [2, 3], "Zonzo Estate": [1, 2]},
+      holidays: [
+        { until: "2027-01-01", text: "TarraWarra Museum of Art is closed on New Year's Day." },
+      ],
       link: ["Australian Traveller: Yarra Valley", "https://www.australiantraveller.com/vic/yarra-valley/top-10-things-to-do-in-the-yarra-valley/"],
     },
     {
@@ -345,7 +354,7 @@ window.SITE = {
       name: "Williamstown",
       area: "Hobsons Bay",
       lat: -37.863, lon: 144.902, driveMinutes: 45,
-      tags: ["easy", "coast", "history", "dogs"],
+      tags: ["easy", "coast", "history", "dogs", "hot"],
       directionsTo: "Gem Pier, Williamstown VIC",
       plan: [
         [45, "Foreshore walk from Gem Pier", 75],
@@ -366,6 +375,7 @@ window.SITE = {
       wetDay: "Fair. The museum ship and cafes are under cover.",
       eat: "Fish and chips by the water.",
       parking: "Street parking, a mix of free timed spots and paid spots near the water.",
+      hotDay: "Good. The beach is on the train line, and there's usually a breeze off the bay.",
       link: ["Hobsons Bay: a day in Williamstown", "https://hobsonsbay.vic.gov.au/visit/Blog/Family-Day-Out-in-Williamstown"],
     },
     {
@@ -474,7 +484,7 @@ window.SITE = {
       name: "Mornington",
       area: "Mornington Peninsula",
       lat: -38.214, lon: 145.034, driveMinutes: 65,
-      tags: ["easy", "coast", "food", "dogs", "rain"],
+      tags: ["easy", "coast", "food", "dogs", "rain", "hot"],
       directionsTo: "Mothers Beach, Mornington VIC",
       plan: [
         [65, "Clifftop walk", 75],
@@ -494,6 +504,7 @@ window.SITE = {
       dogs: "On a lead. Beach rules change in summer, so check the signs.",
       wetDay: "Good. Main Street is all shops and cafes.",
       eat: "Plenty of choice along Main Street.",
+      hotDay: "Good. Mothers Beach is sheltered, and Main Street has cool cafes. Go early for a park.",
       link: ["RACV: Mornington Peninsula guide", "https://www.racv.com.au/royalauto/travel/victoria/mornington-peninsula-local-guide.html"],
     },
     {
@@ -557,6 +568,9 @@ window.SITE = {
       headsUp: "The summit walk shuts when winds over 40 km/h are forecast.",
       when: "Opens at 9 am. From September to mid-April, last entry is 3:30 pm and everyone is out by 5 pm. Earlier in winter.",
       parking: "$15 a car, card only. The main car park is by the Discovery Centre.",
+      holidays: [
+        { until: "2027-01-01", text: "Closed to walkers on Friday 1 January for the New Year's Day races. Race tickets are separate, and gates open at 11 am." },
+      ],
       link: ["Visit Macedon Ranges: summit walk", "https://www.visitmacedonranges.com/blog/guide-hanging-rock-summit-walking-trail/"],
     },
     {
@@ -619,6 +633,9 @@ window.SITE = {
       wetDay: "Poor for the view. Red Hill cellar doors are the fallback.",
       eat: "Brunch at Nordie Cafe in Red Hill, open daily until about 3 pm.",
       headsUp: "The gondola can close for high wind, lightning or maintenance.",
+      holidays: [
+        { until: "2027-01-26", text: "The gondola runs 9 am to 7 pm daily until 3 January, then 10 am to 6 pm until 26 January." },
+      ],
       link: ["Arthurs Seat Eagle", "https://aseagle.com.au/faq/"],
     },
     {
@@ -791,7 +808,7 @@ window.SITE = {
       name: "Sorrento",
       area: "Mornington Peninsula",
       lat: -38.342, lon: 144.741, driveMinutes: 100,
-      tags: ["easy", "coast", "food"],
+      tags: ["easy", "coast", "food", "hot"],
       directionsTo: "Millionaires Walk, Sorrento VIC",
       plan: [
         [100, "Millionaire's Walk, there and back", 75],
@@ -809,6 +826,10 @@ window.SITE = {
       dogs: "Welcome on the ferry. Beach rules change in summer, so check the signs.",
       wetDay: "Fair. Shops, galleries and long lunches.",
       eat: "Toasties and frozen yoghurt at Canteen, in the Sorrento Collective courtyard on Ocean Beach Road.",
+      hotDay: "Good. The front beach is calm and shallow. Traffic builds fast, so leave early.",
+      holidays: [
+        { until: "2027-01-16", text: "The Portsea Swim Classic is on Saturday 16 January, so expect heavy traffic." },
+      ],
       link: ["Visit Mornington Peninsula: the walk", "https://www.visitmorningtonpeninsula.org/Things-To-Do/Walks-Hiking/View/5b59369ba5449ddb7533aeae/millionaires-walk"],
     },
     {
@@ -880,6 +901,9 @@ window.SITE = {
       headsUp: "Parts of Fort Nepean are closed for restoration, expected to finish by May 2027. There is no drinking water past the Quarantine Station.",
       when: "The shuttle runs daily except Christmas Day, from 10:25 am.",
       parking: "At the front entrance, the Quarantine Station and Gunners Cottage.",
+      holidays: [
+        { until: "2027-01-16", text: "The Portsea Swim Classic is on Saturday 16 January, so expect heavy traffic." },
+      ],
       link: ["Parks Victoria: Fort Nepean", "https://www.parks.vic.gov.au/places-to-see/parks/point-nepean-national-park/attractions/fort-nepean"],
     },
     {
@@ -924,7 +948,7 @@ window.SITE = {
       name: "Torquay",
       area: "And the Great Ocean Road",
       lat: -38.331, lon: 144.326, driveMinutes: 105,
-      tags: ["coast", "walk"],
+      tags: ["coast", "walk", "hot"],
       directionsTo: "Point Danger, Torquay VIC",
       plan: [
         [105, "Surf Coast Walk, there and back", 120],
@@ -944,6 +968,7 @@ window.SITE = {
       wetDay: "Fair. Surf shops and the surfing museum.",
       eat: "Pastries at Starter Culture, in the Dunes Village in Torquay North.",
       headsUp: "Near Lorne, the lower platform at Erskine Falls and several walks are temporarily closed.",
+      hotDay: "Good for a swim. Do the clifftop walk before 10 am, as it has little shade.",
       link: ["Great Ocean Road: Surf Coast Walk", "https://visitgreatoceanroad.org.au/things-to-do/get-active/surf-coast-walk/"],
     },
     {
@@ -954,7 +979,7 @@ window.SITE = {
       name: "Queenscliff",
       area: "Bellarine Peninsula",
       lat: -38.267, lon: 144.662, driveMinutes: 110,
-      tags: ["easy", "coast", "history", "rain"],
+      tags: ["easy", "coast", "history", "rain", "hot"],
       directionsTo: "Shortland Bluff, Queenscliff VIC",
       plan: [
         [110, "Lighthouse and foreshore walk", 75],
@@ -976,6 +1001,10 @@ window.SITE = {
       eat: "Willow Tree Cafe on Hesse Street, 7 am to 4 pm except Wednesdays.",
       when: "Fort tours take about 1.25 hours and run every day in school holidays.",
       shut: {"Willow Tree Cafe": [3]},
+      hotDay: "Good. The bay beach is calm, and the fort and museum are out of the sun.",
+      holidays: [
+        { until: "2026-12-31", text: "The harbour has a ticketed New Year's Eve party from 6 pm, with fireworks at 9:30 pm and midnight." },
+      ],
       link: ["Visit Geelong and the Bellarine", "https://www.visitgeelongbellarine.com.au/destinations/queenscliff/"],
     },
     {
@@ -986,7 +1015,7 @@ window.SITE = {
       name: "Phillip Island",
       area: "Cowes and Cape Woolamai",
       lat: -38.49, lon: 145.2, driveMinutes: 120,
-      tags: ["coast", "animals", "walk"],
+      tags: ["coast", "animals", "walk", "hot"],
       directionsTo: "Cape Woolamai, Phillip Island VIC",
       plan: [
         [120, "Pinnacles walk at Cape Woolamai", 130],
@@ -1013,6 +1042,10 @@ window.SITE = {
       headsUp: "The Nobbies Centre, cafe and toilets are closed, but the boardwalk and car park are open. Traffic is heavy from mid-December to late January.",
       shut: {"Saltwater": [1, 2]},
       parking: "Free at the Penguin Parade.",
+      hotDay: "Good. Swim by day at Cowes, where the water is calm, and save the walking for evening.",
+      holidays: [
+        { until: "2027-01-27", text: "The Penguin Parade centre opens at noon. Everyone needs a ticket, babies included, and it's the busiest time of year, so book first." },
+      ],
       link: ["Phillip Island Nature Parks", "https://penguins.org.au/attractions/penguin-parade"],
     },
     {
@@ -1023,7 +1056,7 @@ window.SITE = {
       name: "Heide",
       area: "Bulleen",
       lat: -37.7585, lon: 145.0835, driveMinutes: 15,
-      tags: ["easy", "art", "food", "dogs", "rain"],
+      tags: ["easy", "art", "food", "dogs", "rain", "hot"],
       directionsTo: "Heide Museum of Modern Art, Bulleen VIC",
       plan: [
         [15, "Sculpture park and gardens", 60],
@@ -1044,6 +1077,7 @@ window.SITE = {
       when: "Tuesday to Friday 10 am to 4 pm, weekends until 5 pm. Closed Mondays, except public holidays.",
       eat: "Heide Kitchen, on site.",
       headsUp: "Roadworks for the North East Link are changing traffic around Bulleen, so follow live directions.",
+      hotDay: "Good. The galleries are indoors, and the river gums give some shade outside.",
       link: ["Heide: plan your visit", "https://www.heide.com.au/visit/"],
     },
     {
@@ -1256,7 +1290,7 @@ window.SITE = {
       name: "Geelong waterfront",
       area: "Corio Bay",
       lat: -38.1465, lon: 144.372, driveMinutes: 85,
-      tags: ["coast", "easy", "food", "art", "dogs", "rain"],
+      tags: ["coast", "easy", "food", "art", "dogs", "rain", "hot"],
       directionsTo: "Eastern Beach Reserve, Geelong VIC",
       plan: [
         [85, "Bollard trail and Eastern Beach", 105],
@@ -1278,6 +1312,10 @@ window.SITE = {
       when: "Lifeguards are on daily 10 am to 7 pm from 21 December to 28 February.",
       eat: "Cafes and restaurants from Cunningham Pier to Eastern Beach, or delis on Pakington Street.",
       headsUp: "The pool can close at short notice for maintenance.",
+      hotDay: "Very good. Eastern Beach has a shaded lawn and an enclosed sea pool, and the gallery is indoors.",
+      holidays: [
+        { until: "2026-12-31", text: "Free New Year's Eve fireworks over the bay at 9:30 pm and midnight. Eastern Beach Road closes from 6 pm to 1 am." },
+      ],
       link: ["City of Greater Geelong: Eastern Beach", "https://www.geelongcity.vic.gov.au/services/parks-and-outdoor-spaces/parks-and-reserves/eastern-beach-reserve"],
     },
     {
@@ -1345,6 +1383,9 @@ window.SITE = {
       when: "Sovereign Hill opens 10 am to 5 pm, Tuesday to Sunday, and every day in school holidays. Ballarat is often colder than Melbourne.",
       eat: "Inside Sovereign Hill, which has a bakery, cafe and restaurant, or cafes on Sturt and Armstrong streets.",
       parking: "Free at Sovereign Hill, with electric car charging.",
+      holidays: [
+        { until: "2026-12-31", text: "New Year's Eve fireworks are planned over Lake Wendouree at 9:30 pm." },
+      ],
       link: ["Sovereign Hill: visitor information", "https://www.sovereignhill.com.au/visit/visitor-information/"],
     },
     {
@@ -1387,7 +1428,7 @@ window.SITE = {
       name: "Inverloch and the Bunurong coast",
       area: "South Gippsland",
       lat: -38.634, lon: 145.728, driveMinutes: 115,
-      tags: ["coast", "easy", "history"],
+      tags: ["coast", "easy", "history", "hot"],
       directionsTo: "Eagles Nest, Inverloch VIC",
       plan: [
         [115, "Eagles Nest and the coast road", 60],
@@ -1409,6 +1450,10 @@ window.SITE = {
       when: "Go within an hour of low tide for the rock pools.",
       eat: "Cafes and fish and chips on A'Beckett Street, Inverloch, or the cafe at the mine.",
       headsUp: "Hooded plovers nest on the sand from late August to March, so keep clear of fenced areas.",
+      hotDay: "Good. Swim at the surf beach between the flags, or go underground at the coal mine.",
+      holidays: [
+        { until: "2027-01-27", text: "The State Coal Mine opens 10 am to 4 pm daily. Underground tours are in high demand, so book ahead." },
+      ],
       link: ["Parks Victoria: State Coal Mine", "https://www.parks.vic.gov.au/places-to-see/parks/state-coal-mine-heritage-area"],
     },
     {
@@ -1450,7 +1495,7 @@ window.SITE = {
       name: "Bendigo",
       area: "Goldfields",
       lat: -36.758, lon: 144.280, driveMinutes: 120,
-      tags: ["history", "food", "easy", "rain"],
+      tags: ["history", "food", "easy", "rain", "hot"],
       directionsTo: "Pall Mall, Bendigo VIC",
       plan: [
         [120, "Central Deborah Gold Mine", 90],
@@ -1474,6 +1519,11 @@ window.SITE = {
       when: "The dragon museum closes on Mondays. The mine is open daily except 25 and 26 December.",
       eat: "Laneway cafes and wine bars around Bull Street and View Street.",
       headsUp: "Bendigo Art Gallery is closed for a two year rebuild that began in 2026.",
+      hotDay: "Very good underground, where the mine stays about 14 degrees. The streets above get very hot.",
+      holidays: [
+        { until: "2026-12-31", text: "New Year's Eve fireworks are planned for about 9:15 pm and midnight." },
+        { until: "2027-01-27", text: "The mine opens 9:30 am to 5 pm until 3 January, then until 4:30 pm. The dragon museum opens every day of the school holidays, 9:30 am to 5 pm." },
+      ],
       link: ["Central Deborah: tours and prices", "https://www.central-deborah.com/visit/tour-times-admission"],
     },
     {
@@ -1484,7 +1534,7 @@ window.SITE = {
       name: "Lorne",
       area: "Great Ocean Road",
       lat: -38.541, lon: 143.975, driveMinutes: 135,
-      tags: ["coast", "falls", "food"],
+      tags: ["coast", "falls", "food", "hot"],
       directionsTo: "Lorne Visitor Centre, Lorne VIC",
       weekend: [
         ["Day one", "Drive down through Torquay and Anglesea, and stop at the Memorial Arch at Eastern View. Swim or walk the beach in Lorne, then see the coast from Teddys Lookout before dinner."],
@@ -1508,6 +1558,7 @@ window.SITE = {
       eat: "Cafes and restaurants all along Mountjoy Parade.",
       headsUp: "Floods in January 2026 closed the base of Erskine Falls and the river track until further notice. Upper Kalimna Falls and the Cora Lynn track are closed too.",
       parking: "Close to the top platform at Erskine Falls.",
+      hotDay: "Good for a swim between the flags. Leave the waterfall walks for a cooler day.",
       link: ["Parks Victoria: Erskine Falls", "https://www.parks.vic.gov.au/places-to-see/parks/great-otway-national-park/attractions/lorne/things-to-do/erskine-falls"],
     },
     {
@@ -1539,6 +1590,9 @@ window.SITE = {
       when: "Autumn for colour. Mine tours run at 12, 1:30 and 3 pm on weekends and in school holidays, and 1:30 pm on most other days.",
       eat: "A pub and a small cafe in town. Choice is limited midweek, so bring supplies.",
       headsUp: "Phone reception is poor, so download maps and tickets first.",
+      holidays: [
+        { until: "2027-01-27", text: "Mine tours run at 12, 1:30 and 3 pm every day of the school holidays. Check the railway's site for January train times." },
+      ],
       link: ["Walhalla Goldfields Railway: bookings", "https://www.walhallarail.com.au/bookings/"],
     },
     {
@@ -1574,6 +1628,9 @@ window.SITE = {
       eat: "Plenty along High Street and by the port.",
       headsUp: "Murray Esplanade at the port is closed to cars by day, so park nearby and walk in.",
       parking: "The port end of Murray Esplanade is shut to cars by day, so park a block back.",
+      holidays: [
+        { until: "2027-01-17", text: "The port opens 9 am to 5 pm daily, with free Summer Fun activities until 17 January." },
+      ],
       link: ["Echuca Moama: Discovery Centre", "https://echucamoama.com/port-of-echuca-discovery-centre"],
     },
     {
@@ -1858,7 +1915,7 @@ window.SITE = {
       name: "Warrnambool and Tower Hill",
       area: "South-west coast",
       lat: -38.323, lon: 142.357, driveMinutes: 205,
-      tags: ["animals", "coast", "history", "walk"],
+      tags: ["animals", "coast", "history", "walk", "hot"],
       directionsTo: "Tower Hill Wildlife Reserve VIC",
       fireDistrict: "South West",
       weekend: [
@@ -1883,6 +1940,10 @@ window.SITE = {
       wetDay: "Fair. Flagstaff Hill's museum is indoors.",
       when: "June to October for whales.",
       eat: "Liebig Street in Warrnambool has the most choice.",
+      hotDay: "Good. Lady Bay is a sheltered swim, and the coast is often cooler than inland.",
+      holidays: [
+        { until: "2026-12-31", text: "New Year's Eve fireworks from the breakwater at 9:30 pm and midnight." },
+      ],
       link: ["Parks Victoria: Tower Hill", "https://www.parks.vic.gov.au/places-to-see/parks/tower-hill-wildlife-reserve"],
     },
     {
@@ -1929,7 +1990,7 @@ window.SITE = {
       name: "Raymond Island and Lakes Entrance",
       area: "Gippsland Lakes",
       lat: -37.918, lon: 147.735, driveMinutes: 215,
-      tags: ["animals", "coast", "easy"],
+      tags: ["animals", "coast", "easy", "hot"],
       directionsTo: "Raymond Island Ferry, Paynesville VIC",
       fireDistrict: "East Gippsland",
       weekend: [
@@ -1952,6 +2013,10 @@ window.SITE = {
       wetDay: "Poor. Nearly everything is outdoors.",
       eat: "Fresh fish straight off the boats in Lakes Entrance, and cafes in Paynesville.",
       parking: "Leave the car in Paynesville and walk onto the Raymond Island ferry.",
+      hotDay: "Good. Swim in the lakes. Ninety Mile Beach has strong rips, so stay between the flags there.",
+      holidays: [
+        { until: "2026-12-31", text: "New Year's Eve fireworks at Lakes Entrance at 9:30 pm and midnight, and at Paynesville at 10 pm." },
+      ],
       link: ["East Gippsland: Raymond Island koala trail", "https://www.visiteastgippsland.com.au/raymond-island-koala-trail"],
     },
     {
@@ -1962,7 +2027,7 @@ window.SITE = {
       name: "Port Fairy",
       area: "South-west coast",
       lat: -38.385, lon: 142.237, driveMinutes: 220,
-      tags: ["coast", "history", "easy", "animals"],
+      tags: ["coast", "history", "easy", "animals", "hot"],
       directionsTo: "Port Fairy Visitor Information Centre, Port Fairy VIC",
       fireDistrict: "South West",
       weekend: [
@@ -1984,6 +2049,10 @@ window.SITE = {
       eat: "Cafes and pubs around Sackville and Bank streets.",
       headsUp: "Stay on the island's tracks, as birds nest in burrows beside them. Rough seas can cover the causeway.",
       parking: "By the causeway at Martins Point, with toilets.",
+      hotDay: "Good. East Beach is long and gentle, and the coast is often cooler than inland.",
+      holidays: [
+        { until: "2026-12-31", text: "New Year's Eve starts at 6 pm at Fiddler's Green, with a parade at 7 pm and fireworks at midnight." },
+      ],
       link: ["Walking Maps: Griffiths Island", "https://walkingmaps.com.au/walk/3972"],
     },
     {
@@ -1994,7 +2063,7 @@ window.SITE = {
       name: "Buchan Caves",
       area: "East Gippsland",
       lat: -37.498, lon: 148.172, driveMinutes: 260,
-      tags: ["history", "animals", "easy", "rain"],
+      tags: ["history", "animals", "easy", "rain", "hot"],
       directionsTo: "Buchan Caves Reserve, Buchan VIC",
       fireDistrict: "East Gippsland",
       weekend: [
@@ -2015,6 +2084,7 @@ window.SITE = {
       when: "Cave tours run every day except Christmas Day, with extra times at weekends. Book online at least a day ahead. Works in both caves mean the usual tours have been altered.",
       eat: "A pub and a small store in Buchan. Bring a picnic.",
       headsUp: "The visitor centre is being rebuilt after floods, so a temporary one is open and some areas may close.",
+      hotDay: "The caves stay cool all year, but the drive is long and through forest. Don't go on a day of high fire danger.",
       link: ["Parks Victoria: book cave tours", "https://bookings.parks.vic.gov.au/buchan-caves-tours"],
     },
   ],

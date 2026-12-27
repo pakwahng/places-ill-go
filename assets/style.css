@@ -41,6 +41,8 @@ a { color: inherit; text-underline-offset: 3px; }
 .cover-title { display: grid; grid-template-columns: 1fr auto; gap: 8px 40px; align-items: end; padding-bottom: 36px; }
 h1 { grid-column: 1 / -1; font-size: clamp(56px, 12.5vw, 184px); line-height: .92; letter-spacing: -.02em; }
 .cover p { margin: 10px 0 0; max-width: 46ch; font-size: 19px; }
+.cover-actions { display: flex; flex-wrap: wrap; gap: 10px; }
+.cover .cover-start { background: var(--gold-light); border-color: var(--gold-light); color: var(--navy); font-weight: 600; text-decoration: none; }
 .cover button { border-color: #fff; background: rgb(13 27 42 / .5); }
 
 /* Maps */
@@ -96,8 +98,8 @@ a.pin:focus-visible span { outline: 3px solid var(--gold); border-radius: 3px; }
 .world { padding-top: 56px; }
 .chooser h2, .world h2 { color: #fff; }
 .chooser .intro, .world .intro { color: #d5dde6; margin-bottom: 20px; }
-.chips { min-width: 0; display: flex; flex-wrap: wrap; align-items: center; gap: 8px; margin: 0 0 14px; padding: 0; border: 0; }
-.chips legend { float: left; min-width: 205px; padding: 0; font-weight: 600; }
+.chips { position: relative; min-width: 0; display: flex; flex-wrap: wrap; align-items: center; gap: 8px; margin: 0 0 14px; padding: 0 0 0 205px; border: 0; }
+.chips legend { position: absolute; left: 0; top: 10px; padding: 0; font-weight: 600; }
 button, .chips label, .button { display: inline-flex; align-items: center; min-height: 44px; padding: 8px 16px; border: 1px solid #6f8399; border-radius: 22px; background: transparent; color: inherit; font: inherit; line-height: 1.2; cursor: pointer; }
 button:hover, .chips label:hover { border-color: var(--gold-light); }
 .chips label { position: relative; }
@@ -124,6 +126,8 @@ h2 { font-size: clamp(30px, 4vw, 40px); color: var(--navy); }
 .places { container-type: inline-size; }
 .band { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 32px 20px; }
 .band + .band { margin-top: 48px; }
+.places:not(.is-narrowed) .is-short .is-extra, .is-narrowed .band-more { display: none; }
+.band-more { grid-column: 1 / -1; justify-self: start; }
 .band-title { grid-column: 1 / -1; margin: 0; font: 400 26px/1.2 var(--display); color: var(--navy); }
 .place { position: relative; scroll-margin-top: 20px; }
 .place p { margin: 0; }
@@ -278,7 +282,7 @@ th .primary { background: var(--navy); border-color: var(--navy); color: #fff; }
 #forecast-age { margin: 0 0 14px; font-weight: 600; }
 
 /* Good right now */
-.features { padding-top: 72px; }
+.features { padding-block: 48px 64px; }
 .section-top { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 12px 24px; }
 .features .intro { margin: 8px 0 24px; }
 #features-list { display: grid; grid-template-columns: 2fr 1fr 1fr; gap: 28px 24px; }
@@ -368,12 +372,12 @@ footer p { margin: 0 0 6px; max-width: 75ch; }
   .cover-title { grid-template-columns: 1fr; padding-bottom: 24px; }
   h1 { font-size: 21vw; }
   .cover p { font-size: 17px; }
-  .cover button { justify-self: start; margin-top: 8px; }
+  .cover-actions { margin-top: 8px; }
   .forecast { padding-top: 36px; }
   /* Suggestions swipe sideways, so the photos stay large. */
   .picks, .nearby .row { display: flex; gap: 14px; margin-inline: -20px; padding-inline: 20px; overflow-x: auto; scroll-snap-type: x proximity; scroll-padding-inline: 20px; }
   .picks li, .nearby .row > * { flex: 0 0 80%; scroll-snap-align: start; }
-  .features { padding-top: 52px; }
+  .features { padding-block: 24px 44px; }
   #features-list { gap: 26px 14px; }
   #features-list .photo-button strong { font-size: 21px; }
   #features-list > :first-child strong { font-size: 34px; }
@@ -418,7 +422,7 @@ footer p { margin: 0 0 6px; max-width: 75ch; }
   .stop-choices select { font-size: 15px; max-width: 112px; padding-inline: 0; }
   .ideas button { padding: 12px 14px; }
   #local-map { scroll-margin-top: 12px; }
-  .chips legend { float: none; margin-bottom: 6px; }
+  .chips legend { position: static; margin-bottom: 6px; }
   /* One swipeable row each, so the map sits higher on a phone. */
   .chips { flex-wrap: nowrap; overflow-x: auto; margin-inline: -20px; padding-inline: 20px; scrollbar-width: none; }
   .chips button, .chips label { flex: none; }
