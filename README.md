@@ -17,6 +17,8 @@ Everything comes from [`data/places.js`](data/places.js):
 - **Move home:** change `home`. Overseas distances are measured from it. The day trips and their drive times are written for `driveFrom`, so swap those too.
 - **Move home to another country:** rebuild the detailed outline with `tools/build-geo.mjs` (instructions are at the top of the file).
 - **Closures:** they live in `headsUp`. Update `checked` when you review them.
+- **Months and collections:** `months` lists what each month is good for, and `collections` holds the themed fives in "Worth the drive".
+- **Printing:** an open guide or a trip plan prints as one A4 page, drawn by `fillSheet` in `assets/app.js`.
 - **Warnings and holiday hours:** `notices` shows a dated warning at the top of the page, and `holidays` adds hours or events to one guide. Both disappear after their `until` date.
 
 This repository is public, so keep travel dates, bookings, addresses and names out of it.

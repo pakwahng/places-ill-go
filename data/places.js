@@ -46,8 +46,108 @@ window.SITE = {
   },
 
   // Seasonal ideas. Each one hides itself after its last day (`until`), and the whole section goes when none are left.
+  // What each month is good for, by place. The month picker shows these after any dated picks in `season`.
+  months: {
+    1: [
+      ["mount-buller", "Wildflowers on the high plains, and cooler air than the valleys."],
+      ["daylesford", "Lavender time at Lavandula, up the road, plus the lake for a swim."],
+      ["port-fairy", "Swim by day, then watch the shearwaters fly in at dusk."],
+      ["gippsland-lakes", "Lake swimming, and koalas late in the afternoon."],
+      ["mount-buffalo", "High, cool walking. Stay for sunset at the Horn."],
+    ],
+    2: [
+      ["wilsons-promontory", "The water is at its warmest, and the crowds thin once school is back."],
+      ["bright", "River swimming before the autumn rush."],
+      ["echuca", "The Riverboats Music Festival is on from 19 to 21 February 2027."],
+      ["mount-buller", "The last of the wildflowers, and long days for the summit."],
+      ["lake-mountain", "Snow gums and wildflowers, often 10 degrees cooler than Melbourne."],
+    ],
+    3: [
+      ["torquay", "Clean swell, warm water and fewer people."],
+      ["lorne", "The water is still warm, and the crowds have gone."],
+      ["port-fairy", "The folk festival fills the town."],
+      ["wilsons-promontory", "Settled weather for the big walks and beaches."],
+      ["phillip-island", "Mild days, lighter traffic and earlier penguins."],
+    ],
+    4: [
+      ["bright", "The famous colour starts late in the month. Book early."],
+      ["mount-macedon", "The hill gardens turn red and gold."],
+      ["olinda", "Autumn colour from about the middle of the month."],
+      ["yarra-glen", "The vines turn gold."],
+      ["castlemaine-maldon", "Autumn leaves, galleries and a steam train."],
+    ],
+    5: [
+      ["maroondah-reservoir", "The old trees below the dam turn gold."],
+      ["walhalla", "Autumn trees in a deep, quiet valley."],
+      ["beechworth", "Colour in the streets and crisp evenings."],
+      ["rutherglen", "Mild days for riding between cellar doors."],
+      ["werribee-gorge", "Cool enough for the rocky gorge walk."],
+    ],
+    6: [
+      ["sherbrooke-forest", "Lyrebirds start to sing and dance. Go early."],
+      ["trentham", "The falls start to run hard."],
+      ["daylesford", "A warm mineral bath on a cold day."],
+      ["warrnambool", "The first whales arrive off Logans Beach."],
+      ["port-fairy", "Whales, wild seas and open fires."],
+    ],
+    7: [
+      ["warrnambool", "One of the two best months for whales."],
+      ["mount-buller", "Snow, with the village lifts running."],
+      ["marysville", "Steavenson Falls at full flow, lit after dark."],
+      ["sherbrooke-forest", "Lyrebird season is at its height."],
+      ["bendigo", "The gold mine stays about 14 degrees, whatever the weather."],
+    ],
+    8: [
+      ["grampians", "The wildflowers begin."],
+      ["warrnambool", "Whales and their calves close to shore."],
+      ["kinglake", "Masons Falls is best the day after rain."],
+      ["noojee", "Toorongo Falls runs strong in a misty forest."],
+      ["you-yangs", "Clear air, and the first wildflowers."],
+    ],
+    9: [
+      ["grampians", "Wildflowers across the range, and good walking weather."],
+      ["cranbourne-gardens", "Australian wildflowers at their brightest."],
+      ["olinda", "Blossom, then rhododendrons and azaleas."],
+      ["organ-pipes", "Wattle in flower, with the creek still running."],
+      ["echuca", "Warm river days before the summer heat."],
+    ],
+    10: [
+      ["cranbourne-gardens", "The gardens are still in full flower."],
+      ["french-island", "More than 100 kinds of orchid flower in spring."],
+      ["olinda", "Peak time for the big spring flowers."],
+      ["rutherglen", "Green vineyards and mild days for riding."],
+      ["cathedral-range", "Dry, mild days for the ridge walk."],
+    ],
+    11: [
+      ["werribee-park", "The roses are at their peak."],
+      ["queenscliff", "Warm enough to wander, before the summer crowds."],
+      ["phillip-island", "Mild days, with lighter traffic than midsummer."],
+      ["gippsland-lakes", "Koalas and boat trips before the holidays."],
+      ["mount-buffalo", "The high walks open up again after winter."],
+    ],
+    12: [
+      ["lake-mountain", "Wildflowers among the snow gums."],
+      ["geelong", "Lifeguards watch Eastern Beach from 21 December."],
+      ["port-fairy", "Swim, then watch the shearwaters fly in at dusk."],
+      ["mount-buffalo", "Cool air and long evenings above the valley."],
+      ["maroondah-reservoir", "Late picnics on the lawns, with the gates open until 8 pm."],
+    ],
+  },
+
+  // Five places each, for "Worth the drive". The first gets the large photo.
+  collections: [
+    ["Waterfalls", ["marysville", "trentham", "sherbrooke-forest", "noojee", "kinglake"]],
+    ["Beaches", ["wilsons-promontory", "sorrento", "mornington", "geelong", "lorne"]],
+    ["Gardens", ["olinda", "cranbourne-gardens", "werribee-park", "mount-macedon", "heide"]],
+    ["Wine and long lunches", ["yarra-glen", "daylesford", "rutherglen", "beechworth", "trentham"]],
+    ["Gold rush towns", ["walhalla", "ballarat", "castlemaine-maldon", "bendigo", "warrandyte"]],
+    ["Wildlife", ["phillip-island", "healesville", "warrnambool", "gippsland-lakes", "french-island"]],
+    ["Easy walks", ["warburton", "queenscliff", "williamstown", "sherbrooke-forest", "organ-pipes"]],
+    ["With kids", ["ballarat", "healesville", "phillip-island", "geelong", "bendigo"]],
+    ["Fewer people", ["toolangi", "french-island", "inverloch", "walhalla", "noojee"]],
+  ],
+
   season: {
-    title: "Good this summer",
     picks: [
       { id: "geelong", until: "2026-12-31", name: "New Year's Eve fireworks", text: "Free over the bay at 9:30 pm and midnight. Eastern Beach Road closes from 6 pm. Weather could change the plan, so check on the day." },
       { id: "hanging-rock", until: "2027-01-01", name: "New Year's Day races", text: "On Friday 1 January from 11 am. The rock is closed that day unless you have a race ticket." },
