@@ -105,6 +105,7 @@
     const facts = el("dl", { className: "facts" });
     const fact = (term, text) => text && facts.append(el("div", {}, el("dt", { textContent: term }), el("dd", { textContent: text })));
     if (place.headsUp) facts.append(el("div", { className: "heads-up" }, el("dt", { textContent: "Heads up" }), el("dd", { textContent: place.headsUp })));
+    fact("This holiday", (place.holidays ?? []).filter((h) => h.until >= melbourneToday()).map((h) => h.text).join(" "));
     fact("When to go", place.when);
     fact("Getting around", place.gettingAround);
     fact("Eat", place.eat);
@@ -112,6 +113,7 @@
     fact("Parking", place.parking);
     fact("Dogs", place.dogs);
     fact("If it rains", place.wetDay);
+    fact("If it's hot", place.hotDay);
     if (number) facts.append(toiletFact(place));
     if (number) fact("Fire district", place.fireDistrict ?? "Central");
     const [linkText, url] = place.link;
@@ -799,7 +801,7 @@
   }
 
   const TIMES = [["Half a day", (t) => dayMinutes(t) <= 300], ["A full day", (t) => !isWeekend(t)], ["A weekend", isWeekend]];
-  const MOODS = [["Anything", []], ["An easy wander", ["easy"]], ["A big walk", ["walk"]], ["The coast", ["coast"]], ["Waterfalls", ["falls"]],
+  const MOODS = [["Anything", []], ["An easy wander", ["easy"]], ["A big walk", ["walk"]], ["Somewhere cool", ["hot"]], ["The coast", ["coast"]], ["Waterfalls", ["falls"]],
     ["Animals", ["animals"]], ["Food and wine", ["food"]], ["History and art", ["history", "art"]], ["A day with the dog", ["dogs"]]];
   const PICKS = 3;
   const wish = { time: TIMES[1][1], mood: MOODS[0][1], page: 0 };
@@ -936,11 +938,30 @@
     byId("compare").hidden = saved.size < 2;
     byId("compare-shared").hidden = filter.shared?.size < 2;
     byId("empty").hidden = shown.size > 0;
+    byId("day-list").classList.toggle("is-narrowed", shown.size < trips.length);
     byId("shared-note").hidden = !filter.shared;
     byId("clear").hidden = !(filter.types.size || filter.savedOnly || filter.words.length || filter.been !== BEEN_CHOICES[0][1] || filter.drive !== DRIVE_CHOICES[0][1] || filter.maxDay !== Infinity);
     const narrowed = filter.types.size + (filter.been !== BEEN_CHOICES[0][1]) + (filter.drive !== DRIVE_CHOICES[0][1]) + (filter.maxDay !== Infinity);
     byId("filter-toggle").textContent = narrowed ? `Filters (${narrowed})` : "Filters";
     byId("status").textContent = shown.size === trips.length ? "" : `Showing ${shown.size} of ${trips.length}`;
+  }
+
+  // Each distance group starts with its first few places, so the page isn't endless. Any filter shows every match.
+  const BAND_START = 6;
+
+  function drawBand(title, cards) {
+    const band = el("div", { className: "band is-short" }, el("p", { className: "band-title", textContent: title }), ...cards);
+    cards.slice(BAND_START).forEach((card) => card.classList.add("is-extra"));
+    if (cards.length > BAND_START) {
+      const more = el("button", { type: "button", className: "band-more", textContent: `Show ${cards.length - BAND_START} more` });
+      more.addEventListener("click", () => {
+        band.classList.remove("is-short");
+        more.remove();
+        cards[BAND_START].querySelector("a").focus({ preventScroll: true });
+      });
+      band.append(more);
+    }
+    return band;
   }
 
   function clearFilters() {
@@ -1319,7 +1340,7 @@
   document.getElementById("day-list").append(...DRIVE_BANDS.flatMap(({ title, over, upTo }) => {
     const cards = trips.flatMap((p) =>
       p.driveMinutes > over && p.driveMinutes <= upTo ? [placeCard(p, formatDrive(p.driveMinutes), p.number)] : []);
-    return cards.length ? [el("div", { className: "band" }, el("p", { className: "band-title", textContent: title }), ...cards)] : [];
+    return cards.length ? [drawBand(title, cards)] : [];
   }));
   trips.forEach(drawVisit);
   setUpReader();

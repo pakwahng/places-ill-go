@@ -75,7 +75,7 @@ window.WEATHER = (() => {
   function score(trip, f) {
     const has = (tag) => trip.tags.includes(tag);
     const rainCost = has("falls") ? 0.3 : has("food") || has("history") ? 0.4 : has("views") || has("walk") ? 0.7 : 0.55;
-    const heatCost = has("coast") ? 1.5 : has("walk") ? 6 : 4;
+    const heatCost = has("hot") ? 1 : has("coast") ? 1.5 : has("walk") ? 6 : 4;
     const windCost = has("coast") || has("views") ? 0.9 : 0.6;
     return 100 - f.rain * rainCost - Math.min(f.mm, 15) * 2
       - Math.max(0, f.max - 27) * heatCost - Math.max(0, 18 - f.max) * (has("coast") ? 4 : 2)

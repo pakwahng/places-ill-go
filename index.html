@@ -38,7 +38,10 @@
   <div class="wrap cover-title">
     <h1>Places I'll Go</h1>
     <p>Day trips and weekends around Victoria, from 15 minutes to a few nights away from <span data-drive-from></span>.</p>
-    <button type="button" id="cover-link"></button>
+    <div class="cover-actions">
+      <a class="button cover-start" href="#forecast">Help me choose</a>
+      <button type="button" id="cover-link"></button>
+    </div>
   </div>
 </header>
 
@@ -61,6 +64,10 @@
       <button type="button" id="more-picks" hidden>Show me others</button>
       <p class="checks">Before you go: <a href="https://www.cfa.vic.gov.au/warnings-restrictions/total-fire-bans-and-ratings">fire bans and danger ratings</a>, <a href="https://www.parks.vic.gov.au/coc-listing">park closures</a>, <a href="https://www.emergency.vic.gov.au/">VicEmergency</a></p>
     </div>
+    <div class="wrap season" id="season" hidden>
+      <h2 id="season-title"></h2>
+      <ul id="season-picks"></ul>
+    </div>
     <div class="wrap features" id="features">
       <div class="section-top">
         <h2>Worth the drive</h2>
@@ -68,10 +75,6 @@
       </div>
       <p class="intro">A fresh five each day. Every guide has what to see in order, when to go and what to skip.</p>
       <div id="features-list"></div>
-    </div>
-    <div class="wrap season" id="season" hidden>
-      <h2 id="season-title"></h2>
-      <ul id="season-picks"></ul>
     </div>
     <div class="chooser" id="chooser">
       <div class="wrap">
