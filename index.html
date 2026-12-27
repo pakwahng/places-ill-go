@@ -50,6 +50,7 @@
           <button type="button" id="saved-only" aria-pressed="false">Saved</button>
           <button type="button" id="compare">Compare saved</button>
           <button type="button" id="share">Share saved</button>
+          <button type="button" id="plan-saved">Plan a trip with saved</button>
           <button type="button" id="clear" hidden>Clear filters</button>
           <p id="status" role="status"></p>
         </div>
@@ -68,6 +69,30 @@
     <div class="wrap season" id="season" hidden>
       <h3 id="season-title"></h3>
       <ul id="season-picks"></ul>
+    </div>
+    <div class="planner" id="planner">
+      <div class="wrap">
+        <h3>Plan a trip</h3>
+        <p id="plan-intro">Join up to eight places into one trip. Open a place and choose "Add to my trip", or start with one of these.</p>
+        <div class="ideas" id="ideas"></div>
+        <p class="shared-note" id="plan-shared" hidden>Someone shared this plan with you. <button type="button" id="plan-keep">Keep it</button> <button type="button" id="plan-back">Back to my own</button></p>
+        <div id="plan" hidden>
+          <div class="plan-settings">
+            <label>Date <input type="date" id="plan-date"></label>
+            <label>Leave at <select id="plan-leave"></select></label>
+            <button type="button" id="plan-order">Quickest order</button>
+          </div>
+          <div id="plan-days"></div>
+          <p id="plan-total"></p>
+          <div class="plan-actions">
+            <button type="button" class="primary" id="plan-share">Share this plan</button>
+            <button type="button" id="plan-calendar">Add to calendar</button>
+            <button type="button" id="plan-map">Show on the map</button>
+            <button type="button" id="plan-clear">Start again</button>
+          </div>
+        </div>
+        <p id="plan-status" role="status"></p>
+      </div>
     </div>
     <div class="wrap split">
       <div class="split-map">
@@ -105,10 +130,16 @@
 <footer>
   <div class="wrap">
     <p>Closures and warnings last checked <span data-checked></span>. Things change, and many cafes shut by mid-afternoon, so check opening hours and the link on each place before you leave.</p>
-    <p>Open this page once with reception and the guides will work without it, which helps in the bush. Your hearts, ratings and notes stay in this browser, so clearing its data removes them.</p>
+    <div class="backup">
+      <button type="button" id="backup">Save a backup</button>
+      <button type="button" id="restore">Restore a backup</button>
+      <input type="file" id="restore-file" accept=".json,application/json" hidden>
+      <p id="backup-status" role="status">Moves your hearts, ratings, notes and trip plan to another phone or computer.</p>
+    </div>
+    <p>Open this page once with reception and the guides will work without it, which helps in the bush. Your hearts, ratings, notes and trip plan stay in this browser, so clearing its data removes them. A backup file holds your private notes, so keep it to yourself.</p>
     <p>Photos come from Wikimedia Commons and are resized. Each one is credited on its trip.</p>
     <p>On hot or windy days, check <a href="https://www.emergency.vic.gov.au/">VicEmergency</a> before heading into the bush.</p>
-    <p>Forecast by <a href="https://open-meteo.com/">Open-Meteo</a> (<a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>). It is a computer forecast, not an official warning. Street map by OpenStreetMap contributors. Outlines from Natural Earth.</p>
+    <p>Forecast by <a href="https://open-meteo.com/">Open-Meteo</a> (<a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>). It is a computer forecast, not an official warning. Street map by OpenStreetMap contributors. Driving times between places are estimates from <a href="https://overturemaps.org/">Overture Maps</a> and <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> roads, in light traffic. Outlines from Natural Earth.</p>
   </div>
 </footer>
 
@@ -117,10 +148,13 @@
   <a href="#forecast">Weather</a>
   <a href="#local-map">Map</a>
   <a href="#day-list">List</a>
+  <a href="#planner" id="bar-plan">Trip</a>
 </nav>
 
 <noscript><p class="wrap">The maps and places on this page need JavaScript turned on.</p></noscript>
 <script src="data/places.js"></script>
+<script src="data/drives.js"></script>
+<script src="assets/planner.js"></script>
 <script src="assets/d3-geo.js"></script>
 <script src="assets/leaflet/leaflet.js"></script>
 <script src="assets/geo.js"></script>

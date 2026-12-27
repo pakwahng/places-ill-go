@@ -1,5 +1,5 @@
 {
-  const { home, overseas, dayTrips, tripTypes, driveFrom, checked, season } = window.SITE;
+  const { home, overseas, dayTrips, tripTypes, driveFrom, checked, season, ideas } = window.SITE;
   const GEO = window.GEO;
   const geo = window.d3geo;
   const SVG = "http://www.w3.org/2000/svg";
@@ -21,9 +21,14 @@
   const LEAVE_TIMES = [420, 450, 480, 510, 540, 570, 600, 630, 660, 690, 720]; // minutes after midnight
   const BEEN_CHOICES = [["All places", () => true], ["Not yet", (trip) => !visits[trip.id]?.been], ["Been there", (trip) => visits[trip.id]?.been]];
   const SAVED_KEY = "places-ill-go:saved";
+  const PLAN_KEY = "places-ill-go:plan";
+  const PLANNER = window.PLANNER;
+  const STAY_CHOICES = [30, 45, 60, 90, 120, 150, 180, 210, 240, 300, 360, 420, 480];
+  const LATE = 1200; // 8 pm
   const VISITS_KEY = "places-ill-go:visits";
   const trips = [...dayTrips].sort((a, b) => a.driveMinutes - b.driveMinutes);
 
+  const melbourneToday = () => new Intl.DateTimeFormat("en-CA", { timeZone: "Australia/Melbourne" }).format(new Date()); // 2026-12-27
   const lonLat = (p) => [p.lon, p.lat];
   const kmFromHome = (p) => geo.geoDistance(lonLat(home), lonLat(p)) * EARTH_KM;
   const formatKm = (km) => `${(Math.round(km / 10) * 10).toLocaleString("en-AU")} km`;
@@ -84,7 +89,7 @@
     if (number) {
       const toMap = el("button", { type: "button", className: "to-map", textContent: "Show on the map" });
       toMap.addEventListener("click", () => showOnMap(place.id));
-      actions.append(toMap);
+      actions.append(planButton(place), toMap);
     }
     const close = el("button", { type: "button", textContent: "Close" });
     close.addEventListener("click", () => {
@@ -106,14 +111,14 @@
         el("span", { className: "blurb", textContent: place.summary }),
         ...(number ? [weatherLine(place), visitLine(place)] : [])),
       el("div", { className: "place-body" },
-        ...(place.photo ? [photoFigure(place)] : drawingOf(place, "scene")),
+        ...(place.photo ? [photos(place)] : drawingOf(place, "scene")),
         el("div", {}, el("h4", { textContent: "Things to do and see" }), things,
           ...(place.walks ? [el("h4", { textContent: "Walks" }), el("ul", { className: "things" },
             ...place.walks.map(([name, text]) => el("li", {}, el("strong", { textContent: name }), text)))] : [])),
         el("div", {}, facts),
         ...(place.plan ? [dayPlan(place)] : []),
         ...(place.weekend ? [weekendPlan(place)] : []),
-        ...(number ? [visitNotes(place)] : []),
+        ...(number ? [nearby(place), visitNotes(place)] : []),
         actions));
     const thumb = picture(place, "thumb");
     if (thumb.length) {
@@ -139,11 +144,16 @@
     return [img];
   }
 
-  function photoFigure(place) {
-    const { alt, focus, credit, licence, licenceUrl, source, cropped } = place.photo;
-    const img = el("img", { alt, loading: "lazy", src: `photos/${place.id}.jpg` });
+  function photos(place) {
+    return el("div", { className: "photos" },
+      photoFigure(place.photo, `photos/${place.id}.jpg`, () => drawingOf(place, "scene")),
+      ...(place.secondPhoto ? [photoFigure(place.secondPhoto, `photos/${place.id}-2.jpg`, () => [])] : []));
+  }
+
+  function photoFigure({ alt, focus, credit, licence, licenceUrl, source, cropped }, src, instead) {
+    const img = el("img", { alt, loading: "lazy", src });
     img.style.objectPosition = focus ?? "";
-    img.addEventListener("error", () => img.parentNode.replaceWith(...drawingOf(place, "scene")));
+    img.addEventListener("error", () => img.parentNode.replaceWith(...instead()));
     return el("figure", {}, img,
       el("figcaption", {}, "Photo: ", el("a", { href: source, textContent: credit }), ", ",
         el("a", { href: licenceUrl, textContent: licence }), cropped ? ", cropped" : ""));
@@ -293,9 +303,300 @@
       el("p", { textContent: "Only you can see these. They stay in this browser and aren't shared with your shortlist." }));
   }
 
+  /* ---------- Trip planner ---------- */
+
+  const tripById = new Map(trips.map((t) => [t.id, t]));
+  const fromHome = (id) => tripById.get(id).driveMinutes;
+  const linked = new URLSearchParams(location.search);
+  const emptyPlan = () => ({ stops: [], leave: 540, date: "" });
+  const readPlan = ({ stops, leave, date } = {}) => ({
+    stops: PLANNER.decode(typeof stops === "string" ? stops : ""),
+    leave: LEAVE_TIMES.includes(Number(leave)) ? Number(leave) : 540,
+    date: /^\d{4}-\d\d-\d\d$/.test(date) && date >= melbourneToday() ? date : "",
+  });
+  const ownPlan = () => readPlan(read(PLAN_KEY) ?? {});
+  const sharedPlan = readPlan({ stops: linked.get("plan") ?? "", leave: linked.get("leave") });
+  let isShared = sharedPlan.stops.length > 0; // someone else's plan is only a preview until it's kept
+  let plan = isShared ? sharedPlan : ownPlan();
+  let route; // the line on the map
+
+  function savePlan(change = {}) {
+    plan = { ...plan, ...change };
+    if (!isShared) store(PLAN_KEY, { ...plan, stops: PLANNER.encode(plan.stops) });
+    drawPlan();
+  }
+
+  function newStop(id) {
+    const trip = tripById.get(id);
+    const there = isWeekend(trip) ? 180 : trip.plan.reduce((sum, [, , stay]) => sum + stay, 0);
+    return { id, stay: STAY_CHOICES.findLast((m) => m <= Math.max(30, Math.min(there, 240))), nights: isWeekend(trip) ? 1 : 0 };
+  }
+
+  function planButton(trip) {
+    const button = el("button", { type: "button" });
+    button.dataset.plan = trip.id;
+    button.addEventListener("click", () => {
+      const without = plan.stops.filter((s) => s.id !== trip.id);
+      if (without.length < plan.stops.length) return savePlan({ stops: without });
+      if (without.length >= PLANNER.MAX_STOPS) return say("That's eight stops already. Remove one to add another.");
+      savePlan({ stops: [...without, newStop(trip.id)] });
+    });
+    return button;
+  }
+
+  const say = (text) => { document.getElementById("plan-status").textContent = text; };
+
+  // Google Maps starts from wherever you are. Its phone browser version takes three stops on the way, so days are split up.
+  function routeLinks(day) {
+    const names = day.legs.map((leg) => tripById.get(leg.id).directionsTo);
+    const links = [];
+    for (let i = 0; i < names.length; i += 4) {
+      const part = names.slice(i, i + 4), to = part.pop();
+      links.push(`https://www.google.com/maps/dir/?api=1&travelmode=driving&destination=${encodeURIComponent(to)}`
+        + (part.length ? `&waypoints=${encodeURIComponent(part.join("|"))}` : ""));
+    }
+    return links;
+  }
+
+  function dateOf(dayNumber) {
+    const at = new Date(`${plan.date}T12:00Z`);
+    at.setUTCDate(at.getUTCDate() + dayNumber - 1);
+    return at;
+  }
+  const longDate = (at) => new Intl.DateTimeFormat("en-AU", { weekday: "long", day: "numeric", month: "long", timeZone: "UTC" }).format(at);
+  const dayTitle = (day) => plan.date ? longDate(dateOf(day.day)) : `Day ${day.day}`;
+  const plural = (n, word) => `${n} ${word}${n === 1 ? "" : "s"}`;
+
+  function stopRow(leg, day) {
+    const trip = tripById.get(leg.id);
+    const i = plan.stops.findIndex((s) => s.id === leg.id);
+    const change = (what) => savePlan({ stops: plan.stops.map((s, n) => n === i ? { ...s, ...what } : s) });
+    const move = (by) => {
+      const stops = [...plan.stops];
+      [stops[i], stops[i + by]] = [stops[i + by], stops[i]];
+      savePlan({ stops });
+      document.querySelector(`[data-stop="${leg.id}"] .stop-buttons button:not(:disabled)`)?.focus();
+    };
+    const choose = (label, value, options, onChange) => {
+      const select = el("select", { ariaLabel: `${label} at ${trip.name}` }, ...options.map(([v, text]) => el("option", { value: v, textContent: text })));
+      select.value = value;
+      select.addEventListener("change", () => { onChange(Number(select.value)); document.querySelector(`[data-stop="${leg.id}"] [aria-label="${select.ariaLabel}"]`)?.focus(); });
+      return el("label", {}, `${label} `, select);
+    };
+    const button = (className, label, disabled, onClick) => {
+      const b = el("button", { type: "button", className, ariaLabel: `${label} ${trip.name}`, title: label, disabled });
+      b.addEventListener("click", onClick);
+      return b;
+    };
+    const name = el("button", { type: "button", className: "stop-name", textContent: numbered(trip) });
+    name.addEventListener("click", () => openPlace(trip.id));
+    const f = plan.date && forecast?.find((d) => d.date === dateOf(day.day).toISOString().slice(0, 10))?.byTrip[trip.id];
+    const stays = STAY_CHOICES.includes(leg.stay) ? STAY_CHOICES : [...STAY_CHOICES, leg.stay].sort((a, b) => a - b);
+    const row = el("li", { className: "stop" }, el("time", { textContent: formatClock(leg.arrive) }),
+      el("div", {},
+        el("p", { className: "stop-drive", textContent: `${formatDrive(leg.drive)} ${leg.ferry ? "with the Sorrento to Queenscliff car ferry. Check its times and fares" : "drive"}` }),
+        name,
+        ...(f ? [el("p", { className: `weather${window.WEATHER.isRough(f) ? " is-rough" : ""}`, textContent: window.WEATHER.describe(f) })] : []),
+        ...(trip.headsUp ? [el("p", { className: "stop-note", textContent: trip.headsUp })] : []),
+        el("div", { className: "stop-choices" },
+          choose("Time", leg.stay, stays.map((m) => [m, formatDrive(m)]), (stay) => change({ stay })),
+          choose("Nights", plan.stops[i].nights, [0, 1, 2, 3].map((n) => [n, n || "None"]), (nights) => change({ nights })))),
+      el("div", { className: "stop-buttons" },
+        button("up", "Move up", i === 0, () => move(-1)),
+        button("down", "Move down", i === plan.stops.length - 1, () => move(1)),
+        button("remove", "Remove", false, () => savePlan({ stops: plan.stops.filter((_, n) => n !== i) }))));
+    row.dataset.stop = trip.id;
+    return row;
+  }
+
+  function planDay(day, only) {
+    const start = day.from ? `Leave ${tripById.get(day.from).name}` : `Leave ${driveFrom}`;
+    const line = (clock, text, note) => el("li", {}, el("time", { textContent: formatClock(clock) }),
+      el("div", {}, el("strong", { textContent: text }), ...(note ? [el("p", { textContent: note })] : [])));
+    const last = tripById.get(day.legs.at(-1)?.id ?? day.from);
+    const free = day.nights - 1;
+    const late = day.end >= LATE ? [el("p", { className: "late", textContent: `This day runs until ${formatClock(day.end)}${day.end >= 1440 ? " the next morning" : ""}. Stay a night along the way, or drop a stop.` })] : [];
+    return el("section", { className: "plan-day" },
+      ...(only && !plan.date ? [] : [el("h4", { textContent: dayTitle(day) })]),
+      ...late,
+      el("ol", { className: "stops" }, line(day.leave, start), ...day.legs.map((leg) => stopRow(leg, day)),
+        day.home ? line(day.end, "Home", `${formatDrive(fromHome(last.id))} drive. ${formatDrive(day.driving)} of driving in the day.`)
+          : line(day.end, `Stay the night near ${last.name}`, free ? `Then ${free === 1 ? "a full day" : `${free} full days`} to explore.` : "")),
+      ...(day.legs.length ? [el("p", { className: "actions" }, ...routeLinks(day).map((href, i, all) =>
+        el("a", { href, textContent: `Directions${only ? "" : ` for ${plan.date ? longDate(dateOf(day.day)).split(" ")[0].replace(",", "") : `day ${day.day}`}`}${all.length > 1 ? `, part ${i + 1}` : ""}` })))] : []));
+  }
+
+  const planDays = () => PLANNER.schedule(plan.stops, plan.leave, fromHome);
+
+  function drawPlan() {
+    const byId = (id) => document.getElementById(id);
+    const days = planDays(), any = plan.stops.length > 0;
+    byId("plan").hidden = !any;
+    byId("ideas").hidden = byId("plan-intro").hidden = any;
+    byId("plan-shared").hidden = !isShared;
+    byId("plan-date").value = plan.date;
+    byId("plan-leave").value = plan.leave;
+    byId("plan-order").disabled = plan.stops.length < 2;
+    byId("plan-days").replaceChildren(...days.map((d) => planDay(d, days.length === 1)));
+    if (any) {
+      const nights = plan.stops.reduce((sum, s) => sum + s.nights, 0);
+      byId("plan-total").textContent = `${plural(plan.stops.length, "stop")}, ${nights ? `${plural(nights, "night")} away, ` : ""}about ${formatDrive(days.reduce((sum, d) => sum + d.driving, 0))} of driving in light traffic.`;
+    }
+    byId("bar-plan").textContent = any ? `Trip (${plan.stops.length})` : "Trip";
+    const chosen = new Set(plan.stops.map((s) => s.id));
+    for (const button of document.querySelectorAll("[data-plan]")) {
+      const inPlan = chosen.has(button.dataset.plan);
+      button.ariaPressed = String(inPlan);
+      button.textContent = inPlan ? "In my trip" : "Add to my trip";
+    }
+    say("");
+    if (!route) return;
+    route.setLatLngs(plan.stops.map((s) => latLng(tripById.get(s.id))));
+  }
+
+  function planText() {
+    return planDays().map((day) => [dayTitle(day), ...day.legs.map((leg) => `${formatClock(leg.arrive)} ${tripById.get(leg.id).name}, ${formatDrive(leg.stay)}`),
+      day.home ? `${formatClock(day.end)} Home` : `Stay the night near ${tripById.get(day.legs.at(-1)?.id ?? day.from).name}`].join("\n")).join("\n\n");
+  }
+
+  async function sharePlan() {
+    const url = `${location.origin}${location.pathname}?plan=${PLANNER.encode(plan.stops)}&leave=${plan.leave}`;
+    await sendOut("Trip plan", planText(), url, say, "Plan copied. Paste it into a message.");
+  }
+
+  const fileDate = () => { const [y, m, d] = melbourneToday().split("-"); return y.slice(2) + m + d; };
+  function download(name, type, text) {
+    const link = el("a", { href: URL.createObjectURL(new Blob([text], { type })), download: name });
+    document.body.append(link);
+    link.click();
+    link.remove();
+    setTimeout(() => URL.revokeObjectURL(link.href), 10000);
+  }
+
+  function saveCalendar() {
+    if (!plan.date) {
+      say("Choose a date first, then add it to your calendar.");
+      document.getElementById("plan-date").focus();
+      return;
+    }
+    download(`Trip-Plan-${fileDate()}a.ics`, "text/calendar", PLANNER.calendar(planDays(), plan.date, (leg) => {
+      const trip = tripById.get(leg.id);
+      return { name: trip.name, place: trip.directionsTo, notes: [`${formatDrive(leg.drive)} drive to get here.`, `Eat: ${trip.eat}`, trip.headsUp && `Heads up: ${trip.headsUp}`, `${location.origin}${location.pathname}#${trip.id}`].filter(Boolean).join("\n") };
+    }));
+    say("Calendar file saved. Open it to add the stops.");
+  }
+
+  function setUpPlanner() {
+    const byId = (id) => document.getElementById(id);
+    byId("plan-leave").append(...LEAVE_TIMES.map((t) => el("option", { value: t, textContent: formatClock(t) })));
+    byId("plan-leave").addEventListener("change", (e) => savePlan({ leave: Number(e.target.value) }));
+    byId("plan-date").min = melbourneToday();
+    byId("plan-date").addEventListener("change", (e) => savePlan({ date: e.target.value }));
+    byId("ideas").append(...ideas.map(({ name, stops }) => {
+      const nights = stops.reduce((sum, [, , n = 0]) => sum + n, 0);
+      const button = el("button", { type: "button" }, el("strong", { textContent: name }),
+        `${stops.map(([id]) => tripById.get(id).name).join(", ")}. ${nights ? plural(nights, "night") : "One day"}.`);
+      button.addEventListener("click", () => {
+        savePlan({ stops: stops.map(([id, stay, n = 0]) => ({ id, stay, nights: n })) });
+        byId("planner").scrollIntoView();
+      });
+      return button;
+    }));
+    byId("plan-order").addEventListener("click", () => {
+      const best = PLANNER.bestOrder(plan.stops, fromHome);
+      const same = best.every((s, i) => s.id === plan.stops[i].id);
+      savePlan({ stops: best });
+      say(same ? "This is already the quickest order." : "Reordered for the least driving.");
+    });
+    byId("plan-saved").addEventListener("click", () => {
+      const picks = trips.filter((t) => saved.has(t.id)).slice(0, PLANNER.MAX_STOPS).map((t) => plan.stops.find((s) => s.id === t.id) ?? newStop(t.id));
+      savePlan({ stops: PLANNER.bestOrder(picks, fromHome) });
+      if (saved.size > picks.length) say("A trip holds eight stops, so this uses your eight closest hearts.");
+      byId("planner").scrollIntoView();
+    });
+    byId("plan-share").addEventListener("click", sharePlan);
+    byId("plan-calendar").addEventListener("click", saveCalendar);
+    byId("plan-map").addEventListener("click", () => {
+      byId("local-map").scrollIntoView({ block: "center" });
+      tripMap.closePopup();
+      tripMap.fitBounds(tripBounds(plan.stops.map((s) => tripById.get(s.id))), { ...FIT, maxZoom: 11, animate: !REDUCED_MOTION });
+    });
+    byId("plan-clear").addEventListener("click", () => {
+      const before = plan;
+      savePlan(emptyPlan());
+      const undo = el("button", { type: "button", textContent: "Undo" });
+      undo.addEventListener("click", () => savePlan(before));
+      byId("plan-status").replaceChildren("Plan cleared. ", undo);
+    });
+    const leaveShared = (next) => {
+      isShared = false;
+      history.replaceState(null, "", location.pathname + location.hash);
+      savePlan(next);
+    };
+    byId("plan-keep").addEventListener("click", () => leaveShared({}));
+    byId("plan-back").addEventListener("click", () => leaveShared(ownPlan()));
+    route = L.polyline([], { color: "#a3361f", weight: 3, dashArray: "6 7", interactive: false }).addTo(tripMap);
+    drawPlan();
+    if (isShared) byId("planner").scrollIntoView();
+  }
+
+  function nearby(place) {
+    const near = trips.filter((t) => t !== place).map((trip) => ({ trip, drive: PLANNER.driveBetween(place.id, trip.id) }))
+      .filter(({ drive }) => drive !== null && drive <= 75).sort((a, b) => a.drive - b.drive).slice(0, 4);
+    if (!near.length) return el("div", { hidden: true });
+    return el("div", { className: "nearby" }, el("h4", { textContent: "Also close by" }), ...near.map(({ trip, drive }) => {
+      const open = el("button", { type: "button", textContent: `${trip.name}, ${formatDrive(drive)}` });
+      open.addEventListener("click", () => openPlace(trip.id));
+      return open;
+    }));
+  }
+
+  /* ---------- Backup ---------- */
+
+  function setUpBackup() {
+    const byId = (id) => document.getElementById(id);
+    const tell = (text) => { byId("backup-status").textContent = text; };
+    byId("backup").addEventListener("click", () => {
+      const mine = isShared ? ownPlan() : plan;
+      download(`Travel-Guide-Backup-${fileDate()}a.json`, "application/json", JSON.stringify({ site: "places-ill-go", version: 1, saved: [...saved], visits, plan: { ...mine, stops: PLANNER.encode(mine.stops) } }, null, 2));
+      tell("Backup saved. Send the file to your other device, open this page there and choose Restore a backup.");
+    });
+    byId("restore").addEventListener("click", () => byId("restore-file").click());
+    byId("restore-file").addEventListener("change", async (e) => {
+      const [file] = e.target.files;
+      e.target.value = "";
+      if (!file) return;
+      let data;
+      try { data = JSON.parse(await file.text()); } catch { /* handled below */ }
+      if (data?.site !== "places-ill-go") return tell("That file isn't a backup from this site, so nothing changed.");
+      // Adds to what's here. Where both have notes for a place, both are kept.
+      const hearts = Array.isArray(data.saved) ? data.saved.filter((id) => tripIds.has(id)) : [];
+      const merged = { ...visits };
+      for (const [id, theirs] of Object.entries(data.visits ?? {})) {
+        if (!tripIds.has(id) || typeof theirs !== "object" || !theirs) continue;
+        const ours = visits[id] ?? {};
+        const note = [...new Set([ours.note, typeof theirs.note === "string" ? theirs.note : ""].filter(Boolean))];
+        const rating = [1, 2, 3, 4, 5].includes(theirs.rating) ? theirs.rating : ours.rating;
+        merged[id] = { been: Boolean(ours.been || theirs.been), rating, note: note.length === 2 && note[0].includes(note[1]) ? note[0] : note.join("\n") || undefined };
+      }
+      store(SAVED_KEY, [...new Set([...saved, ...hearts])]);
+      store(VISITS_KEY, merged);
+      const theirPlan = readPlan(data.plan ?? {});
+      if (!ownPlan().stops.length && theirPlan.stops.length) store(PLAN_KEY, { ...theirPlan, stops: PLANNER.encode(theirPlan.stops) });
+      try { sessionStorage.setItem("places-ill-go:restored", "1"); } catch { /* only loses the message */ }
+      location.reload();
+    });
+    try {
+      if (sessionStorage.getItem("places-ill-go:restored")) {
+        sessionStorage.removeItem("places-ill-go:restored");
+        tell("Backup restored.");
+        byId("backup-status").scrollIntoView({ block: "center" });
+      }
+    } catch { /* no session storage */ }
+  }
+
   /* ---------- Good right now ---------- */
 
-  const melbourneToday = () => new Intl.DateTimeFormat("en-CA", { timeZone: "Australia/Melbourne" }).format(new Date()); // 2026-12-27
 
   function drawSeason() {
     const current = (season?.picks ?? []).filter((p) => p.until >= melbourneToday());
@@ -344,6 +645,7 @@
     select.addEventListener("change", () => { weatherDay = Number(select.value); drawForecast(); });
     byId("day-choice").hidden = false;
     drawForecast();
+    if (plan.date) drawPlan();
   }
 
   function rankedFor(day) {
@@ -432,7 +734,7 @@
     }
     byId("saved-only").textContent = `Saved (${saved.size})`;
     byId("saved-only").ariaPressed = String(filter.savedOnly);
-    byId("share").hidden = !saved.size;
+    byId("share").hidden = byId("plan-saved").hidden = !saved.size;
     byId("compare").hidden = saved.size < 2;
     byId("compare-shared").hidden = filter.shared?.size < 2;
     byId("pick").disabled = !shown.size;
@@ -544,16 +846,20 @@
     const picks = trips.filter((t) => saved.has(t.id));
     const list = picks.map((t) => `${numbered(t)} (${formatDrive(t.driveMinutes)}): ${t.summary}`).join("\n");
     const url = `${location.origin}${location.pathname}?trips=${picks.map((t) => t.id).join(",")}`;
-    const status = document.getElementById("status");
+    await sendOut("Day trip shortlist", list, url, (text) => { document.getElementById("status").textContent = text; }, "Shortlist copied. Paste it into a message.");
+  }
+
+  // The phone's share sheet where there is one, otherwise the clipboard.
+  async function sendOut(title, body, url, tell, copied) {
     if (navigator.share) {
-      try { return await navigator.share({ title: "Day trip shortlist", text: `Day trip shortlist\n\n${list}`, url }); }
+      try { return await navigator.share({ title, text: `${title}\n\n${body}`, url }); }
       catch (error) { if (error.name === "AbortError") return; } // closed the share sheet
     }
     try {
-      await navigator.clipboard.writeText(`Day trip shortlist\n\n${list}\n\n${url}`);
-      status.textContent = "Shortlist copied. Paste it into a message.";
+      await navigator.clipboard.writeText(`${title}\n\n${body}\n\n${url}`);
+      tell(copied);
     } catch {
-      status.textContent = "This browser blocked copying. Open the site in your usual browser to share.";
+      tell("This browser blocked copying. Open the site in your usual browser to share.");
     }
   }
 
@@ -801,6 +1107,8 @@
   setUpFilters();
   setUpTripMap();
   applyFilters();
+  setUpPlanner();
+  setUpBackup();
   setUpForecast();
 
   const redraw = new ResizeObserver(drawWorld);

@@ -7,7 +7,7 @@ importScripts("data/places.js"); // lists the photos, and a change to it makes b
 const PAGES = "places-ill-go:pages";
 const PHOTOS = "places-ill-go:photos-1"; // raise the number after replacing a photo that keeps its file name
 const SLOW = 4000;
-const SHELL = ["./", "manifest.webmanifest", "data/places.js", "assets/app.js", "assets/weather.js", "assets/scenes.js", "assets/geo.js",
+const SHELL = ["./", "manifest.webmanifest", "data/places.js", "data/drives.js", "assets/app.js", "assets/planner.js", "assets/weather.js", "assets/scenes.js", "assets/geo.js",
   "assets/d3-geo.js", "assets/style.css", "assets/icon.svg", "assets/icon-192.png", "assets/leaflet/leaflet.js", "assets/leaflet/leaflet.css",
   "assets/fonts/inter-latin-400-normal.woff2", "assets/fonts/inter-latin-600-normal.woff2", "assets/fonts/playfair-display-latin-400-normal.woff2"];
 const SMALL_PHOTOS = self.SITE.dayTrips.filter((t) => t.photo).map((t) => `photos/small/${t.id}.jpg`);
