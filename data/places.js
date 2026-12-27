@@ -444,7 +444,7 @@ window.SITE = {
         ["Masons Falls", "An easy walk from the picnic area to the lookout."],
       ],
       walks: [
-        ["Masons Falls lookout", "a short, easy walk"],
+        ["Masons Falls lookout", "700 m, easy"],
         ["Masons Falls Circuit", "about 16 km, 4.5 hours, moderate, for a full day out"],
         ["Lyrebird Circuit", "500 m, easy, suits limited mobility"],
       ],
