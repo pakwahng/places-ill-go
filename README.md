@@ -17,6 +17,10 @@ Everything comes from [`data/places.js`](data/places.js):
 
 This repository is public, so keep travel dates, bookings, addresses and names out of it.
 
+## Forecast
+
+[`assets/weather.js`](assets/weather.js) asks [Open-Meteo](https://open-meteo.com/) for a week's forecast for every day trip in one request, keeps it for an hour, and scores each trip against the day's rain, heat and wind. Change `score` to change what gets suggested. The free service is for non-commercial sites only.
+
 ## Share a shortlist
 
 Hearts are saved in the visitor's own browser. "Share saved" makes a link such as `?trips=marysville,noojee` that shows only those trips.
