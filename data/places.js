@@ -251,6 +251,9 @@ window.SITE = {
         ["Puffing Billy", "Steam train from Belgrave. Lakeside is an hour each way, so allow 4 hours."],
         ["1000 Steps", "The Kokoda Track Memorial Walk, a steep climb from Ferntree Gully."],
       ],
+      walks: [
+        ["Sherbrooke Falls", "2.4 km return from Sherbrooke Picnic Ground, about 45 minutes, easy"],
+      ],
       cost: "The forest is free. Puffing Billy needs a ticket.",
       dogs: "Not in the national park, which includes the 1000 Steps.",
       wetDay: "Good for Puffing Billy, and the forest is lovely in light rain.",
@@ -459,6 +462,9 @@ window.SITE = {
         ["Clifftop walk", "Bay views between small sheltered beaches."],
         ["Main Street", "Shops and cafes running down to the water, with a weekly market."],
       ],
+      walks: [
+        ["Mornington Foreshore Walk", "5 to 6 km return from the pier to Mills Beach and the Beleura cliffs, about 2 hours, easy to moderate"],
+      ],
       cost: "Free.",
       dogs: "On a lead. Beach rules change in summer, so check the signs.",
       wetDay: "Good. Main Street is all shops and cafes.",
@@ -485,6 +491,10 @@ window.SITE = {
       things: [
         ["Redwood Forest", "More than 1,470 Californian redwoods in neat rows, some over 55 m tall."],
         ["Yarra River", "A gentle riverside walk through town."],
+      ],
+      walks: [
+        ["Riverside loop", "5 km, about 1.5 hours, easy, over the swing bridge and back along the other bank"],
+        ["O'Shannassy Aqueduct to the redwoods", "16 km return from Yuonga Road, about 4 hours, long but not technical, with no toilets on the way"],
       ],
       cost: "Free.",
       dogs: "Not in the Redwood Forest.",
@@ -525,6 +535,7 @@ window.SITE = {
       id: "mount-macedon",
       number: 13,
       photo: { alt: "The Memorial Cross against a blue sky", credit: "Saxon Brooker", licence: "CC BY-SA 4.0", licenceUrl: "https://creativecommons.org/licenses/by-sa/4.0/", source: "https://commons.wikimedia.org/wiki/File:Christian_Cross_Mount_Macedon.jpg", focus: "50% 35%" },
+      secondPhoto: { alt: "The Memorial Cross on a foggy day", credit: "Mattinbgn", licence: "CC BY-SA 3.0", licenceUrl: "https://creativecommons.org/licenses/by-sa/3.0/", source: "https://commons.wikimedia.org/wiki/File:MountMacedonMemorialCross.JPG" },
       name: "Mount Macedon",
       area: "Macedon Ranges",
       lat: -37.386, lon: 144.578, driveMinutes: 75,
@@ -556,6 +567,7 @@ window.SITE = {
       id: "arthurs-seat",
       number: 14,
       photo: { alt: "Port Phillip and the peninsula from the top of Arthurs Seat", credit: "Slyronit", licence: "CC BY-SA 4.0", licenceUrl: "https://creativecommons.org/licenses/by-sa/4.0/", source: "https://commons.wikimedia.org/wiki/File:Mornington_Peninsula_from_Arthur%27s_Seat.jpg", focus: "50% 60%" },
+      secondPhoto: { alt: "Port Phillip Bay from a lookout on Arthurs Seat", credit: "Slyronit", licence: "CC BY-SA 4.0", licenceUrl: "https://creativecommons.org/licenses/by-sa/4.0/", source: "https://commons.wikimedia.org/wiki/File:Panorama_of_Mornington_Peninsula_from_Arthur%27s_Seat.jpg" },
       name: "Arthurs Seat",
       area: "Mornington Peninsula",
       lat: -38.354, lon: 144.951, driveMinutes: 75,
@@ -598,6 +610,11 @@ window.SITE = {
       things: [
         ["Circuit walk", "For experienced walkers, with rock scrambling and a cable handrail above the river."],
       ],
+      walks: [
+        ["Short Circuit", "5 km, about 2 hours, moderate"],
+        ["Werribee Gorge Circuit", "10 km, about 4.5 hours, moderate to hard, with rock scrambling by the river"],
+        ["Falcons Lookout", "3 km return, about 2 hours, moderate, through Ironbark Gorge"],
+      ],
       cost: "Free.",
       dogs: "Not allowed.",
       wetDay: "Don't. The river section can flood and the rocks are slippery.",
@@ -639,6 +656,7 @@ window.SITE = {
       id: "marysville",
       number: 17,
       photo: { alt: "Steavenson Falls tumbling down through forest", credit: "Stephen Bain", licence: "CC BY-SA 4.0", licenceUrl: "https://creativecommons.org/licenses/by-sa/4.0/", source: "https://commons.wikimedia.org/wiki/File:Steavenson_Falls.jpg" },
+      secondPhoto: { alt: "Marysville and its forested valley from the air", credit: "Graeme Bartlett", licence: "CC BY-SA 3.0", licenceUrl: "https://creativecommons.org/licenses/by-sa/3.0/", source: "https://commons.wikimedia.org/wiki/File:Marysville_aerial.jpg" },
       name: "Marysville",
       area: "Steavenson Falls",
       lat: -37.532, lon: 145.772, driveMinutes: 90,
@@ -796,6 +814,7 @@ window.SITE = {
       id: "point-nepean",
       number: 22,
       photo: { alt: "A concrete lookout above the surf at Point Nepean", credit: "Ottre", licence: "Public domain", licenceUrl: "https://commons.wikimedia.org/wiki/File:Port_Phillip_Bay_from_Point_Nepean_1.jpg", source: "https://commons.wikimedia.org/wiki/File:Port_Phillip_Bay_from_Point_Nepean_1.jpg" },
+      secondPhoto: { alt: "A circular gun emplacement at Fort Nepean", credit: "Faj2323", licence: "CC BY-SA 4.0", licenceUrl: "https://creativecommons.org/licenses/by-sa/4.0/", source: "https://commons.wikimedia.org/wiki/File:Gun_emplacement%2C_Fort_Nepean.jpg" },
       name: "Point Nepean",
       area: "Mornington Peninsula",
       lat: -38.312, lon: 144.68, driveMinutes: 105,
@@ -812,6 +831,11 @@ window.SITE = {
         ["Fort Nepean", "Gun emplacements and tunnels at the very tip. Walk, cycle or take the shuttle."],
         ["Quarantine Station", "Historic buildings above the bay, open 9 am to 4:30 pm."],
       ],
+      walks: [
+        ["Gunners Cottage to Fort Nepean", "about 3 km each way, 45 minutes each way"],
+        ["Quarantine Station to Fort Nepean", "about 4.5 km each way, 1 hour 15 minutes each way"],
+        ["Observatory Point", "2 km each way from the Quarantine Station, about 30 minutes each way"],
+      ],
       cost: "Free to enter. Shuttle bus: adult $12, child or concession $8, good all day.",
       dogs: "Not in the national park.",
       wetDay: "Fair. The tunnels and old buildings give some shelter.",
@@ -824,6 +848,7 @@ window.SITE = {
       id: "daylesford",
       number: 23,
       photo: { alt: "Clouds reflected in Lake Daylesford", credit: "Canberranone", licence: "CC BY-SA 4.0", licenceUrl: "https://creativecommons.org/licenses/by-sa/4.0/", source: "https://commons.wikimedia.org/wiki/File:Lake_Daylesford_2.jpg" },
+      secondPhoto: { alt: "Reeds along the edge of Lake Daylesford", credit: "Canberranone", licence: "CC BY-SA 4.0", licenceUrl: "https://creativecommons.org/licenses/by-sa/4.0/", source: "https://commons.wikimedia.org/wiki/File:Lake_Daylesford%2C_Victoria.jpg" },
       name: "Daylesford",
       area: "And Hepburn Springs",
       lat: -37.342, lon: 144.142, driveMinutes: 105,
@@ -856,6 +881,7 @@ window.SITE = {
       id: "torquay",
       number: 24,
       photo: { alt: "Waves running up the sand below the cliffs at Bells Beach", credit: "Alex Proimos", licence: "CC BY 2.0", licenceUrl: "https://creativecommons.org/licenses/by/2.0/", source: "https://commons.wikimedia.org/wiki/File:Bells_Beach%2C_Victoria_Australia_%286758794277%29.jpg" },
+      secondPhoto: { alt: "Two surfers walking along the beach at Torquay", credit: "Arnaud Mesureur", licence: "CC0", licenceUrl: "https://creativecommons.org/publicdomain/zero/1.0/", source: "https://commons.wikimedia.org/wiki/File:Torquay_beach_surfers_%28Unsplash%29.jpg" },
       name: "Torquay",
       area: "And the Great Ocean Road",
       lat: -38.331, lon: 144.326, driveMinutes: 105,
@@ -1045,6 +1071,7 @@ window.SITE = {
     {
       id: "werribee-park",
       photo: { alt: "Patterned garden beds on the lawns at Werribee Park", credit: "Rexness", licence: "CC BY-SA 2.0", licenceUrl: "https://creativecommons.org/licenses/by-sa/2.0/", source: "https://commons.wikimedia.org/wiki/File:Werribee_Mansion_Floral_Garden_%284759837991%29.jpg" },
+      secondPhoto: { alt: "Werribee Park's gardens and lawns from the air", credit: "Bob T", licence: "CC BY-SA 4.0", licenceUrl: "https://creativecommons.org/licenses/by-sa/4.0/", source: "https://commons.wikimedia.org/wiki/File:Aerial_Panorama_of_Werribee_Park.jpg" },
       number: 30,
       name: "Werribee Park",
       area: "West of Melbourne",
@@ -1075,6 +1102,7 @@ window.SITE = {
     {
       id: "toolangi",
       photo: { alt: "A timber boardwalk through tree ferns on the Wirrawilla walk", credit: "Julia Minicz", licence: "CC BY-SA 4.0", licenceUrl: "https://creativecommons.org/licenses/by-sa/4.0/", source: "https://commons.wikimedia.org/wiki/File:Wirrawilla_Rainforest_Walk.jpg" },
+      secondPhoto: { alt: "A tall mountain ash near the Mount Tanglefoot track", credit: "Dr Chris Taylor", licence: "CC BY-SA 4.0", licenceUrl: "https://creativecommons.org/licenses/by-sa/4.0/", source: "https://commons.wikimedia.org/wiki/File:2022-04-10_Mountain_Ash_tree_in_Mount_Tanglefoot_track_forest.jpg", focus: "50% 35%" },
       number: 31,
       name: "Toolangi",
       area: "Yarra Ranges",
@@ -1336,6 +1364,7 @@ window.SITE = {
     {
       id: "lake-mountain",
       photo: { alt: "A Lake Mountain trail after fresh snow", credit: "Shogun", licence: "CC BY-SA 3.0", licenceUrl: "https://creativecommons.org/licenses/by-sa/3.0/", source: "https://commons.wikimedia.org/wiki/File:Lake-Mountain-trail.jpg" },
+      secondPhoto: { alt: "A forested ridge near Lake Mountain in soft light", credit: "Shubham", licence: "CC BY-SA 4.0", licenceUrl: "https://creativecommons.org/licenses/by-sa/4.0/", source: "https://commons.wikimedia.org/wiki/File:Lake_Mountain.jpg" },
       number: 39,
       name: "Lake Mountain",
       area: "Above Marysville",
@@ -1386,6 +1415,9 @@ window.SITE = {
         ["Golden Dragon Museum", "Processional dragons, Chinese gardens and a temple."],
         ["Talking Tram", "A vintage tram tour through the city."],
         ["Pall Mall", "Fountains, parks and the grandest gold-rush buildings outside Melbourne."],
+      ],
+      walks: [
+        ["Rosalind Park", "about 2.5 km, 30 to 45 minutes, easy, on sealed paths with a few small hills"],
       ],
       cost: "Mine tour: adult $40, child $30, family $110. Dragon museum: adult $16, child $10, family $40.",
       wetDay: "Very good. The mine, museum and tram are all under cover.",
@@ -1479,6 +1511,10 @@ window.SITE = {
         ["Port of Echuca Discovery Centre", "The restored wharf, a working sawmill and hands-on displays. Open 9 am to 5 pm daily."],
         ["The river", "Beaches, big red gums and houseboats."],
       ],
+      walks: [
+        ["Banyule State Forest", "6 km return from the Old Pumphouse car park, about 1.5 to 2 hours"],
+        ["Campaspe River Walk", "5 km return, about 1.5 hours, sealed path shared with bikes"],
+      ],
       cost: "PS Canberra one hour cruise: adult $39, child $19, family $100.",
       dogs: "On a lead along the river. Ask the operator before bringing one on a cruise.",
       wetDay: "Good. The boats and the Discovery Centre have cover.",
@@ -1526,6 +1562,7 @@ window.SITE = {
     {
       id: "mount-buller",
       photo: { alt: "The west ridge of Mount Buller in late spring", credit: "Bill Bowden", licence: "CC BY-SA 4.0", licenceUrl: "https://creativecommons.org/licenses/by-sa/4.0/", source: "https://commons.wikimedia.org/wiki/File:The_West_Ridge_of_Mt_Buller%2C_Nov_2017.jpeg" },
+      secondPhoto: { alt: "The clock tower in Mount Buller village in snow season", credit: "Steve Bennett", licence: "CC BY-SA 3.0", licenceUrl: "https://creativecommons.org/licenses/by-sa/3.0/", source: "https://commons.wikimedia.org/wiki/File:Mt_Buller_village_Stevage.jpg" },
       number: 45,
       name: "Mansfield and Mount Buller",
       area: "High Country",
@@ -1708,6 +1745,12 @@ window.SITE = {
         ["Loch Ard Gorge", "Clifftop walks where the clipper Loch Ard was wrecked in 1878."],
         ["London Bridge and the Grotto", "Quieter stops west of Port Campbell."],
       ],
+      walks: [
+        ["Twelve Apostles to Gibson Steps", "2.2 km return, about 1 hour, easy, on gravel"],
+        ["Loch Ard Gorge Geology Walk", "1 km return, about 40 minutes, easy"],
+        ["Loch Ard Gorge Shipwreck Walk", "1.4 km return, about 50 minutes, easy"],
+        ["Port Campbell Discovery Walk", "4.4 km return, about 1.5 hours, easy to moderate"],
+      ],
       cost: "Free for now, but you need a timed booking for the Twelve Apostles. From 12 April 2027 it will cost adults $23, children 5 to 15 $12, and a family of four $49. Gibson Steps and Loch Ard Gorge don't need a booking.",
       dogs: "Not in the national park.",
       wetDay: "Fair. The visitor centre is indoors, and big seas suit this coast.",
@@ -1719,6 +1762,7 @@ window.SITE = {
     {
       id: "bright",
       photo: { alt: "Autumn leaves along the Ovens River at the start of the Canyon Walk", credit: "Khlim28", licence: "CC BY-SA 4.0", licenceUrl: "https://creativecommons.org/licenses/by-sa/4.0/", source: "https://commons.wikimedia.org/wiki/File:Autumn_at_Canyon_walk.jpg" },
+      secondPhoto: { alt: "Bright in its valley, seen from the lookout", credit: "Davidgrazi7", licence: "Public domain", licenceUrl: "https://commons.wikimedia.org/wiki/File:A_view_of_Bright_from_the_lookout.jpg", source: "https://commons.wikimedia.org/wiki/File:A_view_of_Bright_from_the_lookout.jpg", focus: "50% 60%" },
       number: 51,
       name: "Bright",
       area: "High Country",
@@ -1820,6 +1864,7 @@ window.SITE = {
     {
       id: "gippsland-lakes",
       photo: { alt: "The Raymond Island ferry at its landing", credit: "Jpatokal", licence: "CC BY-SA 4.0", licenceUrl: "https://creativecommons.org/licenses/by-sa/4.0/", source: "https://commons.wikimedia.org/wiki/File:Raymond_Island_Ferry_2024.jpg" },
+      secondPhoto: { alt: "The Raymond Island ferry partway across from Paynesville", credit: "Brycewhite", licence: "CC BY-SA 4.0", licenceUrl: "https://creativecommons.org/licenses/by-sa/4.0/", source: "https://commons.wikimedia.org/wiki/File:Raymond_Island_%28Gippsland%2C_Viictoria%2C_Australia%29_Chain_Ferry.jpg" },
       number: 54,
       name: "Raymond Island and Lakes Entrance",
       area: "Gippsland Lakes",
@@ -1882,6 +1927,7 @@ window.SITE = {
     {
       id: "buchan-caves",
       photo: { alt: "Lit limestone formations inside the Buchan Caves", credit: "Amanda m wilson", licence: "CC BY-SA 4.0", licenceUrl: "https://creativecommons.org/licenses/by-sa/4.0/", source: "https://commons.wikimedia.org/wiki/File:Buchan_Caves_Victoria.jpg" },
+      secondPhoto: { alt: "The tree-lined path towards Fairy Cave", credit: "Mattplaysthedrums", licence: "CC BY-SA 4.0", licenceUrl: "https://creativecommons.org/licenses/by-sa/4.0/", source: "https://commons.wikimedia.org/wiki/File:Trail_leading_in_the_direction_of_Fairy_Cave_-_Buchan_Caves.jpg" },
       number: 56,
       name: "Buchan Caves",
       area: "East Gippsland",

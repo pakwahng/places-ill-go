@@ -20,9 +20,11 @@
   <div class="wrap hero-top">
     <h1>Places I'll Go</h1>
     <nav aria-label="Sections">
-      <a href="#victoria">Victoria</a>
+      <a href="#chooser">All places</a>
+      <a href="#planner">Plan a trip</a>
       <a href="#overseas">Overseas</a>
     </nav>
+    <p>Day trips and weekends around Victoria, from 15 minutes to a few nights away from <span data-drive-from></span>.</p>
   </div>
 </header>
 
@@ -30,10 +32,27 @@
 
 <main>
   <section id="victoria">
+    <div class="wrap forecast" id="forecast">
+      <h2>Help me choose</h2>
+      <div class="ask">
+        <label id="day-choice" hidden>Going on <select id="weather-day"></select></label>
+        <fieldset class="chips" id="pick-time"><legend>How long?</legend></fieldset>
+        <fieldset class="chips" id="pick-mood"><legend>In the mood for</legend></fieldset>
+      </div>
+      <p id="weather-note" role="status">Checking the forecast...</p>
+      <p id="forecast-age" hidden></p>
+      <ol class="picks" id="picks"></ol>
+      <button type="button" id="more-picks" hidden>Show me others</button>
+      <p class="checks">Before you go: <a href="https://www.cfa.vic.gov.au/warnings-restrictions/total-fire-bans-and-ratings">fire bans and danger ratings</a>, <a href="https://www.parks.vic.gov.au/coc-listing">park closures</a>, <a href="https://www.emergency.vic.gov.au/">VicEmergency</a></p>
+    </div>
+    <div class="wrap season" id="season" hidden>
+      <h2 id="season-title"></h2>
+      <ul id="season-picks"></ul>
+    </div>
     <div class="chooser" id="chooser">
       <div class="wrap">
-        <h2>Day trips and weekends around Victoria</h2>
-        <p class="intro"><span data-trip-count></span> places, from 15 minutes to a weekend away from <span data-drive-from></span>. Narrow them down, save the ones you like, then share the shortlist.</p>
+        <h2>Browse all <span data-trip-count></span> places</h2>
+        <p class="shared-note" id="shared-note" hidden>Someone shared this shortlist with you. <button type="button" id="compare-shared">Compare these</button> <button type="button" id="show-all">Show every trip</button></p>
         <div class="find">
           <label for="search">Search</label>
           <input type="search" id="search" placeholder="A place, a beach, a bakery" autocomplete="off" enterkeyhint="search">
@@ -46,7 +65,6 @@
         <fieldset class="chips" id="been-filter"><legend>Been there?</legend></fieldset>
         </div>
         <div class="chooser-actions">
-          <button type="button" class="primary" id="pick">Pick one for me</button>
           <button type="button" id="saved-only" aria-pressed="false">Saved</button>
           <button type="button" id="compare">Compare saved</button>
           <button type="button" id="share">Share saved</button>
@@ -56,23 +74,19 @@
         </div>
       </div>
     </div>
-    <div class="wrap forecast" id="forecast">
-      <div class="forecast-top">
-        <h3 id="forecast-title">Best trips for the weather</h3>
-        <label id="day-choice" hidden>Going on <select id="weather-day"></select></label>
+    <div class="wrap split">
+      <div class="split-map">
+        <div class="map map-local" id="local-map"></div>
+        <p class="map-note">Drag and zoom the map, or tap a pin. Numbers match the list. "Show all pins" zooms out to the weekends away, with day trips as dots. Drive times are estimates in light traffic, and beach traffic can add plenty. Green pins are places you've marked as been there.</p>
       </div>
-      <p id="weather-note" role="status">Checking the forecast...</p>
-      <p id="forecast-age" hidden></p>
-      <ol class="picks" id="picks"></ol>
-      <p class="checks">Before you go: <a href="https://www.cfa.vic.gov.au/warnings-restrictions/total-fire-bans-and-ratings">fire bans and danger ratings</a>, <a href="https://www.parks.vic.gov.au/coc-listing">park closures</a>, <a href="https://www.emergency.vic.gov.au/">VicEmergency</a></p>
-    </div>
-    <div class="wrap season" id="season" hidden>
-      <h3 id="season-title"></h3>
-      <ul id="season-picks"></ul>
+      <div>
+        <div class="places" id="day-list"></div>
+        <p class="empty" id="empty" hidden>No trips match. Try another word, or clear the filters to see them all.</p>
+      </div>
     </div>
     <div class="planner" id="planner">
       <div class="wrap">
-        <h3>Plan a trip</h3>
+        <h2>Plan a trip</h2>
         <p id="plan-intro">Join up to eight places into one trip. Open a place and choose "Add to my trip", or start with one of these.</p>
         <div class="ideas" id="ideas"></div>
         <p class="shared-note" id="plan-shared" hidden>Someone shared this plan with you. <button type="button" id="plan-keep">Keep it</button> <button type="button" id="plan-back">Back to my own</button></p>
@@ -92,17 +106,6 @@
           </div>
         </div>
         <p id="plan-status" role="status"></p>
-      </div>
-    </div>
-    <div class="wrap split">
-      <div class="split-map">
-        <div class="map map-local" id="local-map"></div>
-        <p class="map-note">Drag and zoom the map, or tap a pin. Numbers match the list. "Show all pins" zooms out to the weekends away, with day trips as dots. Drive times are estimates in light traffic, and beach traffic can add plenty. Green pins are places you've marked as been there.</p>
-      </div>
-      <div>
-        <p class="shared-note" id="shared-note" hidden>Someone shared this shortlist with you. <button type="button" id="compare-shared">Compare these</button> <button type="button" id="show-all">Show every trip</button></p>
-        <div class="places" id="day-list"></div>
-        <p class="empty" id="empty" hidden>No trips match. Try another word, or clear the filters to see them all.</p>
       </div>
     </div>
   </section>
@@ -139,13 +142,13 @@
     <p>Open this page once with reception and the guides will work without it, which helps in the bush. Your hearts, ratings, notes and trip plan stay in this browser, so clearing its data removes them. A backup file holds your private notes, so keep it to yourself.</p>
     <p>Photos come from Wikimedia Commons and are resized. Each one is credited on its trip.</p>
     <p>On hot or windy days, check <a href="https://www.emergency.vic.gov.au/">VicEmergency</a> before heading into the bush.</p>
-    <p>Forecast by <a href="https://open-meteo.com/">Open-Meteo</a> (<a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>). It is a computer forecast, not an official warning. Street map by OpenStreetMap contributors. Driving times between places are estimates from <a href="https://overturemaps.org/">Overture Maps</a> and <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> roads, in light traffic. Outlines from Natural Earth.</p>
+    <p>Forecast by <a href="https://open-meteo.com/">Open-Meteo</a> (<a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>). It is a computer forecast, not an official warning. Street map by OpenStreetMap contributors. Toilets are from OpenStreetMap and can be locked or out of date. Driving times between places are estimates from <a href="https://overturemaps.org/">Overture Maps</a> and <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> roads, in light traffic. Outlines from Natural Earth.</p>
   </div>
 </footer>
 
 <nav class="phone-bar" aria-label="Jump to">
-  <button type="button" id="bar-find">Find</button>
-  <a href="#forecast">Weather</a>
+  <a href="#forecast">Ideas</a>
+  <button type="button" id="bar-find">Search</button>
   <a href="#local-map">Map</a>
   <a href="#day-list">List</a>
   <a href="#planner" id="bar-plan">Trip</a>
@@ -154,8 +157,8 @@
 <noscript><p class="wrap">The maps and places on this page need JavaScript turned on.</p></noscript>
 <script src="data/places.js"></script>
 <script src="data/drives.js"></script>
+<script src="data/toilets.js"></script>
 <script src="assets/planner.js"></script>
-<script src="assets/d3-geo.js"></script>
 <script src="assets/leaflet/leaflet.js"></script>
 <script src="assets/geo.js"></script>
 <script src="assets/scenes.js"></script>
