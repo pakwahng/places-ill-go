@@ -21,6 +21,20 @@ This repository is public, so keep travel dates, bookings, addresses and names o
 
 [`assets/weather.js`](assets/weather.js) asks [Open-Meteo](https://open-meteo.com/) for a week's forecast for every day trip in one request, keeps it for an hour, and scores each trip against the day's rain, heat and wind. Change `score` to change what gets suggested. The free service is for non-commercial sites only.
 
+If the service can't be reached, the last saved forecast shows with its age.
+
+## Seasonal ideas
+
+`season` in `data/places.js` holds the "Good this summer" row. Each idea disappears after its `until` date, so check the source again before reusing one.
+
+## Been there, ratings and notes
+
+These are saved in the visitor's own browser, like hearts. They never leave the device and aren't part of shared links.
+
+## Without reception
+
+[`sw.js`](sw.js) saves the page, the data and the small photos on the first visit. New versions still show straight away when there is a connection. If you add a file the page needs, add it to `SHELL` in `sw.js`. If you replace a photo but keep its name, raise the number in `PHOTOS`. Map tiles are not saved, because OpenStreetMap doesn't allow bulk downloads.
+
 ## Share a shortlist
 
 Hearts are saved in the visitor's own browser. "Share saved" makes a link such as `?trips=marysville,noojee` that shows only those trips.
