@@ -9,9 +9,20 @@
 // parking  day trips only, where it is worth knowing
 // shut     day trips only: food named in `eat` and the days it is usually closed (0 is Sunday, 6 is Saturday)
 // headsUp  closures and warnings, last confirmed on the date in `checked`
+// notices  dated warnings at the top of the page, which disappear after `until`. `places` also shows it in those guides
 
 window.SITE = {
-  checked: "27 December 2026",
+  checked: "28 December 2026",
+
+  notices: [
+    {
+      until: "2026-12-29",
+      title: "Dangerous fire weather on Tuesday 29 December",
+      text: "The Wimmera and Mallee are forecast Catastrophic, and Parks Victoria is closing all parks there, including the Grampians. The Central, North Central, Northern Country and South West districts are forecast Extreme. More parks may close at short notice, so stay out of the bush and check before any trip.",
+      link: ["See current warnings on VicEmergency", "https://www.emergency.vic.gov.au/"],
+      places: ["grampians"],
+    },
+  ],
 
   // Overseas distances and flight lines are measured from here.
   home: { name: "Melbourne", lat: -37.8136, lon: 144.9631 },

@@ -271,6 +271,9 @@ th .primary { background: var(--navy); border-color: var(--navy); color: #fff; }
 .find label { min-width: 205px; font-weight: 600; }
 .find input { flex: 1; min-width: 0; max-width: 440px; min-height: 44px; padding: 8px 16px; border: 1px solid #fff; border-radius: 22px; background: #fff; color: var(--text); font: inherit; }
 #filter-toggle, .phone-bar { display: none; }
+.notice { padding: 14px 20px; background: #fbe4df; border-left: 5px solid #a93226; color: var(--text); }
+.notice p { margin: 4px 0 0; max-width: 75ch; }
+.reader-page .notice, .wrap > .notice { margin-top: 24px; }
 .offline { margin: 0; padding: 12px 20px; background: #fbeedd; text-align: center; }
 #forecast-age { margin: 0 0 14px; font-weight: 600; }
 

@@ -1,5 +1,5 @@
 {
-  const { home, overseas, dayTrips, tripTypes, driveFrom, checked, season, ideas } = window.SITE;
+  const { home, overseas, dayTrips, tripTypes, driveFrom, checked, season, ideas, notices = [] } = window.SITE;
   let geo; // map projections for the world map, loaded when it comes near
   const SVG = "http://www.w3.org/2000/svg";
   const EARTH_KM = 6371;
@@ -154,7 +154,7 @@
         el("div", { className: "wrap" },
           el("h2", { id: "reader-title", tabIndex: -1, textContent: place.name }),
           paragraph("", `${number ? `Trip ${number}. ` : ""}${place.area}`))),
-      el("div", { className: "wrap" }, ...glance, actions,
+      el("div", { className: "wrap" }, ...currentNotices().filter((n) => n.places?.includes(place.id)).map(noticeBox), ...glance, actions,
         el("div", { className: "reader-columns" }, main, el("aside", {}, heading("The practical part"), facts,
           ...(place.photo ? [creditLine(place.photo)] : []))),
         ...(number ? [visitNotes(place), nearby(place)] : [])),
@@ -739,6 +739,13 @@
   /* ---------- Good right now ---------- */
 
 
+  const currentNotices = () => notices.filter((n) => n.until >= melbourneToday());
+
+  function noticeBox({ title, text, link: [name, url] }) {
+    return el("div", { className: "notice", role: "note" }, el("strong", { textContent: title }),
+      el("p", {}, `${text} `, el("a", { href: url, textContent: name })));
+  }
+
   function drawSeason() {
     const current = (season?.picks ?? []).filter((p) => p.until >= melbourneToday());
     if (!current.length) return;
@@ -797,9 +804,11 @@
   const PICKS = 3;
   const wish = { time: TIMES[1][1], mood: MOODS[0][1], page: 0 };
 
-  // What fits the time and mood. Places already visited drop out while there is somewhere new to go.
+  // What fits the time and mood. Places already visited drop out while there is somewhere new to go,
+  // and places with a current warning drop out until it ends.
   function candidates() {
-    const fits = trips.filter((t) => wish.time(t) && (!wish.mood.length || wish.mood.some((tag) => t.tags.includes(tag))));
+    const warned = currentNotices().flatMap((n) => n.places ?? []);
+    const fits = trips.filter((t) => !warned.includes(t.id) && wish.time(t) && (!wish.mood.length || wish.mood.some((tag) => t.tags.includes(tag))));
     const fresh = fits.filter((t) => !visits[t.id]?.been);
     return { list: fresh.length ? fresh : fits, skipped: fresh.length ? fits.length - fresh.length : 0, allBeen: fits.length > 0 && !fresh.length };
   }
@@ -1315,6 +1324,7 @@
   trips.forEach(drawVisit);
   setUpReader();
   drawFeatures();
+  document.getElementById("notices").append(...currentNotices().map(noticeBox));
   drawSeason();
   setUpFilters();
   setUpPicker();
