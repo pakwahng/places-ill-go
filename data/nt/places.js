@@ -3,6 +3,11 @@
 window.SITE = {
   checked: "28 December 2026",
   notices: [],
+  // Ready-made trips. Each stop is an id, minutes there and nights before moving on.
+  ideas: [
+    { name: "Top End loop", stops: [["litchfield", 240, 1], ["nitmiluk", 300, 1], ["kakadu", 300, 2]] },
+    { name: "Red Centre", stops: [["uluru", 300, 2], ["kings-canyon", 240, 1], ["alice-springs", 240, 1], ["west-macdonnell", 360]] },
+  ],
   tripTypes: {
     coast: "Coast",
     falls: "Waterfalls",

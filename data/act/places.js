@@ -3,6 +3,10 @@
 window.SITE = {
   checked: "28 December 2026",
   notices: [],
+  // Ready-made trips. Each stop is an id, minutes there and nights before moving on.
+  ideas: [
+    { name: "A Canberra weekend", stops: [["war-memorial", 180], ["lake-burley-griffin", 180, 1], ["arboretum", 90], ["tidbinbilla", 240]] },
+  ],
   tripTypes: {
     coast: "Coast",
     falls: "Waterfalls",

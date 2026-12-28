@@ -11,6 +11,12 @@ window.SITE = {
       places: ["daintree", "cairns", "kuranda"],
     },
   ],
+  // Ready-made trips. Each stop is an id, minutes there and nights before moving on.
+  ideas: [
+    { name: "Hinterland and Noosa", stops: [["springbrook", 240, 1], ["glass-house-mountains", 120], ["noosa", 300, 2]] },
+    { name: "Reef and rainforest", stops: [["cairns", 360, 2], ["kuranda", 240, 1], ["daintree", 300, 2]] },
+    { name: "Noosa and K'gari", stops: [["noosa", 240, 2], ["kgari", 300, 2]] },
+  ],
   tripTypes: {
     coast: "Coast",
     falls: "Waterfalls",

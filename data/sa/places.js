@@ -13,6 +13,12 @@ window.SITE = {
       places: ["mount-gambier", "adelaide-hills", "barossa", "mclaren-vale", "victor-harbor", "flinders-ranges"],
     },
   ],
+  // Ready-made trips. Each stop is an id, minutes there and nights before moving on.
+  ideas: [
+    { name: "Hills and Barossa weekend", stops: [["adelaide-hills", 180, 1], ["barossa", 300, 1]] },
+    { name: "South coast and Kangaroo Island", stops: [["mclaren-vale", 180], ["victor-harbor", 180, 1], ["kangaroo-island", 300, 3]] },
+    { name: "Barossa to the Flinders", stops: [["barossa", 180, 1], ["flinders-ranges", 300, 3]] },
+  ],
   tripTypes: {
     coast: "Coast",
     falls: "Waterfalls",
@@ -187,7 +193,7 @@ window.SITE = {
         [20, "Lunch in Hahndorf", 105],
         [10, "A cellar door on the way back", 60],
       ],
-      link: ["National Parks SA", "https://www.parks.sa.gov.au/"],
+      link: ["National Parks SA: Cleland and Mount Lofty", "https://www.parks.sa.gov.au/parks/cleland-national-park"],
       good: [
         [[4, 5], "Maples and beeches colour at Mount Lofty Botanic Garden."],
         [[10], "Rhododendrons and magnolias in the cool gullies."],

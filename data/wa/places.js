@@ -3,6 +3,11 @@
 window.SITE = {
   checked: "28 December 2026",
   notices: [],
+  // Ready-made trips. Each stop is an id, minutes there and nights before moving on.
+  ideas: [
+    { name: "The south-west corner", stops: [["margaret-river", 300, 3], ["albany", 300, 2]] },
+    { name: "Perth without the long drives", stops: [["fremantle", 240, 1], ["rottnest", 420, 1], ["swan-valley", 240]] },
+  ],
   tripTypes: {
     coast: "Coast",
     falls: "Waterfalls",
