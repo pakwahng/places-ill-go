@@ -7,6 +7,9 @@ window.SITE = {
   ideas: [
     { name: "The south-west corner", stops: [["margaret-river", 300, 3], ["albany", 300, 2]] },
     { name: "Perth without the long drives", stops: [["fremantle", 240, 1], ["rottnest", 420, 1], ["swan-valley", 240]] },
+    { name: "Pinnacles to Kalbarri", stops: [["pinnacles", 120, 1], ["kalbarri", 180, 3]] },
+    { name: "Beaches, wine and tall trees", stops: [["busselton", 180, 1], ["margaret-river", 300, 2], ["pemberton", 240, 1]] },
+    { name: "Wheatbelt weekend", stops: [["york", 120], ["wave-rock", 180, 1]] },
   ],
   tripTypes: {
     coast: "Coast",

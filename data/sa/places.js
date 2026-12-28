@@ -18,6 +18,7 @@ window.SITE = {
     { name: "Hills and Barossa weekend", stops: [["adelaide-hills", 180, 1], ["barossa", 300, 1]] },
     { name: "South coast and Kangaroo Island", stops: [["mclaren-vale", 180], ["victor-harbor", 180, 1], ["kangaroo-island", 300, 3]] },
     { name: "Barossa to the Flinders", stops: [["barossa", 180, 1], ["flinders-ranges", 300, 3]] },
+    { name: "River, Barossa and Clare", stops: [["mannum", 180, 1], ["barossa", 240, 1], ["clare-valley", 240, 1]] },
   ],
   tripTypes: {
     coast: "Coast",

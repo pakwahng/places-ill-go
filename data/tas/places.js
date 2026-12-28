@@ -8,6 +8,8 @@ window.SITE = {
     { name: "A week around Tasmania", stops: [["hobart", 360, 1], ["port-arthur", 240, 1], ["freycinet", 300, 1], ["bay-of-fires", 240, 1], ["launceston", 180, 1], ["cradle-mountain", 360, 2]] },
     { name: "The wild west", stops: [["mount-field", 120], ["strahan", 240, 2], ["cradle-mountain", 300, 2]] },
     { name: "A long weekend in the south", stops: [["hobart", 240, 1], ["bruny-island", 300, 1], ["port-arthur", 240]] },
+    { name: "Caves, Cradle Mountain and Stanley", stops: [["mole-creek", 150, 1], ["cradle-mountain", 360, 2], ["stanley", 240, 1]] },
+    { name: "Wombats and Wineglass Bay", stops: [["maria-island", 360, 1], ["freycinet", 300, 2]] },
   ],
   tripTypes: {
     coast: "Coast",
