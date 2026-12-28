@@ -42,7 +42,7 @@ a { color: inherit; text-underline-offset: 3px; }
 h1 { grid-column: 1 / -1; font-size: clamp(56px, 12.5vw, 184px); line-height: .92; letter-spacing: -.02em; }
 .cover p { margin: 10px 0 0; max-width: 46ch; font-size: 19px; }
 .cover-actions { display: flex; flex-wrap: wrap; gap: 10px; }
-.cover .cover-start { background: var(--gold-light); border-color: var(--gold-light); color: var(--navy); font-weight: 600; text-decoration: none; }
+.button.cover-start { background: var(--gold-light); border-color: var(--gold-light); color: var(--navy); font-weight: 600; text-decoration: none; }
 .cover button { border-color: #fff; background: rgb(13 27 42 / .5); }
 
 /* Maps */
@@ -365,8 +365,9 @@ th .primary { background: var(--navy); border-color: var(--navy); color: #fff; }
 #filter-toggle { flex: none; }
 #filter-toggle::after { content: ""; width: 7px; height: 7px; margin: -4px 2px 0 10px; border: solid currentColor; border-width: 0 2px 2px 0; transform: rotate(45deg); }
 #filter-toggle[aria-expanded="true"]::after { margin-top: 4px; transform: rotate(-135deg); }
-.filters:not(.is-open), .phone-bar { display: none; }
+.filters:not(.is-open), .phone-bar, .phone-only { display: none; }
 .notice { padding: 14px 20px; background: #fbe4df; border-left: 5px solid #a93226; color: var(--text); }
+.notice summary { padding: 4px 0; font-weight: 600; cursor: pointer; }
 .notice p { margin: 4px 0 0; max-width: 75ch; }
 .reader-page .notice, .wrap > .notice { margin-top: 24px; }
 .offline { margin: 0; padding: 12px 20px; background: #fbeedd; text-align: center; }
@@ -474,11 +475,12 @@ footer p { margin: 0 0 6px; max-width: 75ch; }
   .over-border ul { display: flex; gap: 14px; margin-inline: -20px; padding-inline: 20px; overflow-x: auto; scroll-snap-type: x proximity; scroll-padding-inline: 20px; }
   .over-border li { flex: 0 0 42%; scroll-snap-align: start; }
 }
-@media (max-width: 560px) {
-  .cover { min-height: 80svh; }
-  .cover nav a:nth-child(2), .cover nav a:nth-child(3) { display: none; } /* the bar at the bottom has these */
+@media screen and (max-width: 560px) {
+  .cover { min-height: 46svh; justify-content: flex-end; }
+  .cover::after { background: linear-gradient(transparent 10%, rgb(13 27 42 / .88) 70%); }
+  .cover nav { display: none; } /* the bar at the bottom does this */
   .cover-title { grid-template-columns: 1fr; padding-bottom: 24px; }
-  h1 { font-size: 21vw; }
+  h1 { font-size: 13vw; }
   .cover p { font-size: 17px; }
   .cover-actions { margin-top: 8px; }
   .forecast { padding-top: 36px; }
@@ -525,25 +527,54 @@ footer p { margin: 0 0 6px; max-width: 75ch; }
   .reader-actions > * { flex: 1; justify-content: center; padding: 6px 8px; text-align: center; font-size: 15px; }
   .find label { position: absolute; left: -999px; }
   .find { flex-wrap: nowrap; }
-  /* The page is long, so the main parts stay a thumb's reach away. */
-  .phone-bar { position: fixed; inset: auto 0 0; z-index: 3; display: grid; grid-template-columns: repeat(5, 1fr); padding-bottom: env(safe-area-inset-bottom); background: var(--navy); color: #fff; border-top: 1px solid var(--navy-light); }
-  .phone-bar > * { display: grid; place-items: center; min-height: 52px; padding: 0; border: 0; border-radius: 0; font-weight: 600; text-decoration: none; }
-  footer { padding-bottom: 92px; }
+  .phone-only { display: revert; }
+  .button.phone-only { display: inline-flex; }
+  .phone-only[hidden] { display: none; }
+  /* One screen at a time. The bar at the bottom switches between them. */
+  body { padding-bottom: calc(60px + env(safe-area-inset-bottom)); }
+  body:not([data-view="ideas"]) :is(.cover, #notices, #forecast, #season, #features, #overseas, #page-footer),
+  body:not([data-view="places"]) :is(#chooser, #day-list, #empty),
+  body:not([data-view="map"]) .split-map,
+  body:not([data-view="places"], [data-view="map"]) .split,
+  body:not([data-view="trip"]) #planner,
+  body:not([data-view="start"]) #where-to { display: none; }
+  .phone-bar { position: fixed; inset: auto 0 0; z-index: 3; display: grid; grid-template-columns: repeat(4, 1fr); padding-bottom: env(safe-area-inset-bottom); background: var(--navy); color: #d5dde6; }
+  .phone-bar a { display: grid; place-content: center; justify-items: center; gap: 2px; min-height: 60px; border-top: 3px solid transparent; color: inherit; font-size: 14px; font-weight: 600; line-height: 1.2; text-decoration: none; -webkit-tap-highlight-color: transparent; }
+  .phone-bar a[aria-current] { border-color: var(--gold-light); color: #fff; }
+  .phone-bar a:focus-visible { outline-offset: -4px; }
+  .phone-bar svg { width: 24px; height: 24px; fill: none; stroke: currentColor; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; }
+  .phone-bar a[aria-current] svg { stroke: var(--gold-light); }
+  /* Places: search and filters stay at the top. */
+  .chooser { padding-top: 84px; }
+  .find { position: fixed; inset: 0 0 auto; z-index: 3; margin: 0; padding: 10px 14px; background: var(--navy); box-shadow: 0 2px 10px rgb(13 27 42 / .25); }
+  .find input { max-width: none; }
+  .chooser:is(.is-narrowed, :has(.is-open)) :is(h2, .from-start, .regions) { display: none; }
+  .chooser.is-narrowed .chooser-actions { margin-top: 0; }
+  .chooser:not(.is-saved) :is(#compare, #share, #plan-saved), .chooser:not(.is-narrowed) #send-list { display: none; }
+  .filters .primary { width: 100%; margin-top: 8px; }
+  .place { scroll-margin-top: 84px; }
+  /* Map: fills the screen between the region names and the bar. */
+  [data-view="map"] .split { display: block; width: 100%; max-width: none; margin: 0; padding: 0; }
+  [data-view="map"] #map-home .map-tools { display: flex; flex-direction: column; height: calc(100dvh - 60px - env(safe-area-inset-bottom)); }
+  [data-view="map"] #map-home .map-local { flex: 1; min-height: 0; height: auto; margin: 0; }
+  [data-view="map"] #map-home .map-regions { flex: none; margin: 0; padding: 8px 12px; }
+  [data-view="map"] #map-home .map-key { flex: none; margin: 0; padding: 8px 12px; }
+  [data-view="map"] .map-note, [data-view="map"] .map-expand { display: none; }
+  #map-show-all { flex: none; width: 100%; border: 0; border-radius: 0; background: #fbeedd; }
+  .planner { min-height: calc(100dvh - 60px); }
+  .where-to { min-height: calc(100dvh - 60px); }
   .stops li { grid-template-columns: 68px minmax(0, 1fr); gap: 0 30px; }
   .stops li::before { left: 78px; }
   .stops li:not(:last-child)::after { left: 82px; }
   .stop-buttons { grid-column: 2; margin-top: 10px; }
   .stop-choices { gap: 8px 6px; font-size: 14px; }
   .stop-choices select { font-size: 15px; max-width: 112px; padding-inline: 0; }
-  .ideas { display: flex; margin-inline: -20px; padding: 0 20px 6px; overflow-x: auto; scroll-snap-type: x proximity; scroll-padding: 20px; }
-  .ideas button { flex: 0 0 68%; padding: 12px 14px; scroll-snap-align: start; }
   #overseas-list { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 24px 14px; }
-  #local-map { scroll-margin-top: 12px; }
   .chips legend { position: static; margin-bottom: 6px; }
   /* One swipeable row each, so the map sits higher on a phone. */
   .chips { flex-wrap: nowrap; overflow-x: auto; margin-inline: -20px; padding-inline: 20px; scrollbar-width: none; }
   .chips button, .chips label { flex: none; }
-  .split { padding-top: 24px; }
+  [data-view="places"] .split { padding-top: 0; }
   .pin { --size: 28px; font-size: 13px; }
   .map-world { height: 53vw; }
   .map-local { height: 400px; margin-inline: -20px; border-radius: 0; }

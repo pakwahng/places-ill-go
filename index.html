@@ -13,7 +13,7 @@
 <link rel="stylesheet" href="assets/leaflet/leaflet.css">
 <link rel="stylesheet" href="assets/style.css">
 </head>
-<body>
+<body data-view="ideas">
 <a class="skip" href="#day-list">Skip to the trips</a>
 
 <header class="cover" id="cover">
@@ -67,6 +67,7 @@
         <button type="button" id="locate">Use my location</button>
         <p id="locate-status" role="status"></p>
         <p id="start-note"></p>
+        <a class="button cover-start phone-only" href="#chooser">See the places</a>
       </div>
       <div class="australia" id="australia"></div>
     </div>
@@ -121,6 +122,7 @@
         <fieldset class="chips" id="day-filter"><legend>How long have you got?</legend></fieldset>
         <fieldset class="chips" id="type-filter"><legend>What kind of day?</legend></fieldset>
         <fieldset class="chips" id="been-filter"><legend>Been there?</legend></fieldset>
+        <button type="button" class="primary phone-only" id="filters-done"></button>
         </div>
         <div class="chooser-actions">
           <button type="button" id="saved-only" aria-pressed="false">Saved</button>
@@ -140,6 +142,7 @@
             <h3 class="visually-hidden">Map of <span data-state></span></h3>
             <div class="map-regions" id="map-regions" role="group" aria-label="Zoom the map to a region"></div>
             <div class="map map-local" id="local-map"></div>
+            <button type="button" class="phone-only" id="map-show-all"></button>
             <ul class="map-key" id="map-key" aria-label="Places on the map now"></ul>
           </div>
         </div>
@@ -147,7 +150,7 @@
       </div>
       <div>
         <div class="places" id="day-list"><div class="band" id="found" hidden></div></div>
-        <p class="empty" id="empty" hidden>No trips match. Try a different word, or clear the filters to see them all.</p>
+        <p class="empty" id="empty" hidden></p>
       </div>
     </div>
     <div class="planner" id="planner">
@@ -191,7 +194,7 @@
 
 <dialog id="reader" aria-labelledby="reader-title">
   <div class="reader-bar">
-    <button type="button" id="reader-close">Back to the list</button>
+    <button type="button" id="reader-close">Back</button>
     <span id="reader-place" aria-hidden="true"></span>
     <span id="reader-save"></span>
   </div>
@@ -206,7 +209,7 @@
   <div class="comparison-scroll" tabindex="0" role="region" aria-labelledby="comparison-title"></div>
 </dialog>
 
-<footer>
+<footer id="page-footer">
   <div class="wrap">
     <p>Closures and warnings last checked <span data-checked></span>. Things change, and many cafes shut by mid-afternoon, so check opening hours and the link on each place before you leave.</p>
     <div class="backup">
@@ -224,12 +227,11 @@
 </footer>
   <dialog class="big-map" id="big-map" aria-label="Map"></dialog>
 
-<nav class="phone-bar" aria-label="Jump to">
-  <a href="#forecast">Ideas</a>
-  <button type="button" id="bar-find">Search</button>
-  <a href="#local-map">Map</a>
-  <a href="#day-list">List</a>
-  <a href="#planner" id="bar-plan">Trip</a>
+<nav class="phone-bar" aria-label="Screens">
+  <a href="#cover" data-view="ideas"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="m15.5 8.5-2 5-5 2 2-5z"/></svg>Ideas</a>
+  <a href="#chooser" data-view="places"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 6h11M9 12h11M9 18h11M4 6h.01M4 12h.01M4 18h.01"/></svg>Places</a>
+  <a href="#local-map" data-view="map"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21s7-6.2 7-11.5a7 7 0 0 0-14 0C5 14.8 12 21 12 21z"/><circle cx="12" cy="9.5" r="2.5"/></svg>Map</a>
+  <a href="#planner" data-view="trip"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="6" cy="18" r="2.5"/><circle cx="18" cy="6" r="2.5"/><path d="M8.5 18H15a3 3 0 0 0 0-6H9a3 3 0 0 1 0-6h6.5"/></svg><span id="bar-plan">Trip</span></a>
 </nav>
 
 <div id="sheet" class="sheet"></div>
