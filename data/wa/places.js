@@ -1042,6 +1042,13 @@ window.SITE = {
       name: "Carnarvon and the Blowholes",
       area: "Gascoyne coast",
       region: "coral",
+      photo: {
+        alt: "Old timber posts at the mouth of the Gascoyne River in Carnarvon",
+        credit: "Calistemon",
+        licence: "CC BY-SA 4.0",
+        licenceUrl: "https://creativecommons.org/licenses/by-sa/4.0/",
+        source: "https://commons.wikimedia.org/wiki/File:Mouth_of_the_Gascoyne_River%2C_Carnarvon%2C_July_2020_01.jpg",
+      },
       from: { name: "Carnarvon", lat: -24.884, lon: 113.657 },
       lat: -24.487,
       lon: 113.41,
@@ -1612,6 +1619,13 @@ window.SITE = {
       name: "Lake Ballard",
       area: "Menzies",
       region: "goldfields",
+      secondPhoto: {
+        alt: "A metal figure in front of the low hill at Lake Ballard in evening light",
+        credit: "Amanda Slater",
+        licence: "CC BY-SA 2.0",
+        licenceUrl: "https://creativecommons.org/licenses/by-sa/2.0/",
+        source: "https://commons.wikimedia.org/wiki/File:Evening%2C_Lake_Ballard._WA_%283425179402%29.jpg",
+      },
       photo: {
         alt: "A dark metal figure standing on the salt of Lake Ballard",
         credit: "Tamsin Slater",
