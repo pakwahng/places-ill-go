@@ -13,7 +13,7 @@ Everything comes from [`data/places.js`](data/places.js):
 - **Fuller guides:** [`data/stories.js`](data/stories.js) holds the longer guides, matched by `id`: an introduction, stops in order, the best time, tips and what to skip. Every place has one, overseas included. A new place without one shows its `things` instead. The front page features five a day.
 - **Covers:** the front page photo changes daily. The list is at the top of `index.html`, with 1920 px copies in `photos/cover`.
 - **Closing days:** `shut` lists food stops named in `eat` and the weekdays they are usually closed. Suggestions and trip plans warn about them.
-- **Drawings:** [`assets/scenes.js`](assets/scenes.js) holds one per day trip, matched by `id`. It shows when a trip has no photo, or the photo can't load. A trip without a drawing borrows one of the same kind.
+- **Drawings:** [`assets/scenes.js`](assets/scenes.js) holds one per day trip, matched by `id`. It shows when a trip has no photo, or the photo can't load. A trip without one borrows the drawing named in its `drawing`, or one of the same kind.
 - **Move home:** change `home`. Overseas distances are measured from it. The day trips and their drive times are written for `driveFrom`, so swap those too.
 - **Move home to another country:** rebuild the detailed outline with `tools/build-geo.mjs` (instructions are at the top of the file).
 - **Closures:** they live in `headsUp`. Update `checked` when you review them.

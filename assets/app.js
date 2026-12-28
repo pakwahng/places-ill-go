@@ -310,7 +310,7 @@
   const SPARE_SCENES = [["coast", "torquay"], ["falls", "marysville"], ["history", "williamstown"], ["views", "mount-macedon"], ["food", "yarra-glen"]];
 
   function drawingOf(place, className) {
-    const drawing = window.SCENES[place.id] ?? window.SCENES[SPARE_SCENES.find(([tag]) => place.tags?.includes(tag))?.[1] ?? "warburton"];
+    const drawing = window.SCENES[place.id] ?? window.SCENES[place.drawing] ?? window.SCENES[SPARE_SCENES.find(([tag]) => place.tags?.includes(tag))?.[1] ?? "warburton"];
     return drawing ? [el("div", { className, innerHTML: drawing })] : [];
   }
 
@@ -1159,6 +1159,8 @@
     byId("clear").hidden = !(filter.types.size || filter.savedOnly || filter.words.length || filter.region || filter.been !== BEEN_CHOICES[0][1] || filter.drive !== DRIVE_CHOICES[0][1] || filter.maxDay !== Infinity);
     const narrowed = filter.types.size + Boolean(filter.region) + (filter.been !== BEEN_CHOICES[0][1]) + (filter.drive !== DRIVE_CHOICES[0][1]) + (filter.maxDay !== Infinity);
     byId("filter-toggle").textContent = narrowed ? `Filters (${narrowed})` : "Filters";
+    byId("send-list").hidden = !shown.size;
+    byId("send-list").textContent = shown.size === 1 ? "Send this place" : `Send ${shown.size === trips.length ? "all" : "these"} ${shown.size} as a list`;
     byId("status").textContent = shown.size === trips.length ? "" : `Showing ${shown.size} of ${trips.length}`;
   }
 
@@ -1262,6 +1264,7 @@
     byId("show-all").addEventListener("click", () => { filter.shared = null; applyFilters(); });
     byId("clear").addEventListener("click", () => { clearFilters(); applyFilters(); });
     byId("share").addEventListener("click", shareSaved);
+    byId("send-list").addEventListener("click", sendList);
     byId("compare").addEventListener("click", () => compare(saved));
     byId("compare-shared").addEventListener("click", () => compare(filter.shared));
     byId("comparison-close").addEventListener("click", () => byId("comparison").close());
@@ -1304,6 +1307,14 @@
     const list = picks.map((t) => `${numbered(t)} (${formatDrive(t.driveMinutes)}): ${t.summary}`).join("\n");
     const url = `${location.origin}${location.pathname}?trips=${picks.map((t) => t.id).join(",")}`;
     await sendOut("Day trip shortlist", list, url, (text) => { document.getElementById("status").textContent = text; }, "Shortlist copied. Paste it into a message.");
+  }
+
+  // The places showing now as plain numbered text, for someone to answer with a number.
+  async function sendList() {
+    const shown = trips.filter((t) => matches(t)).sort((a, b) => a.driveMinutes - b.driveMinutes);
+    const list = shown.map((t) => `${numbered(t)} (${formatDrive(t.driveMinutes)}): ${t.summary}`).join("\n");
+    const url = `${location.origin}${location.pathname}${shown.length > 30 ? "" : `?trips=${shown.map((t) => t.id).join(",")}`}`;
+    await sendOut("Pick a number", list, url, (text) => { document.getElementById("status").textContent = text; }, "List copied. Paste it into a message.");
   }
 
   // The phone's share sheet where there is one, otherwise the clipboard.

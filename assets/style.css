@@ -461,7 +461,9 @@ footer p { margin: 0 0 6px; max-width: 75ch; }
   .stop-buttons { grid-column: 2; margin-top: 10px; }
   .stop-choices { gap: 8px 6px; font-size: 14px; }
   .stop-choices select { font-size: 15px; max-width: 112px; padding-inline: 0; }
-  .ideas button { padding: 12px 14px; }
+  .ideas { display: flex; margin-inline: -20px; padding: 0 20px 6px; overflow-x: auto; scroll-snap-type: x proximity; scroll-padding: 20px; }
+  .ideas button { flex: 0 0 68%; padding: 12px 14px; scroll-snap-align: start; }
+  #overseas-list { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 24px 14px; }
   #local-map { scroll-margin-top: 12px; }
   .chips legend { position: static; margin-bottom: 6px; }
   /* One swipeable row each, so the map sits higher on a phone. */
