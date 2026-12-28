@@ -592,7 +592,7 @@ footer p { margin: 0 0 6px; max-width: 75ch; }
   .place .blurb, .place .where { display: none; }
   .thumb { aspect-ratio: 1; }
   .reader-cover { min-height: 68svh; }
-  .reader-cover h2 { font-size: clamp(40px, 13vw, 60px); }
+  .reader-cover h2 { font-size: clamp(36px, 12vw, 60px); }
   .glance { display: grid; grid-template-columns: 1fr 1fr; gap: 10px 0; }
   .glance dd { font-size: 20px; }
   .reader-columns { padding-block: 32px 40px; }
