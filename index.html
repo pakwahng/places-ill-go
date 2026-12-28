@@ -109,8 +109,15 @@
     </div>
     <div class="wrap split">
       <div class="split-map">
-        <div class="map map-local" id="local-map"></div>
-        <p class="map-note">Drag and zoom the map, or tap a pin. Numbers match the list. "Show all pins" zooms out to the weekends away, with day trips as dots. Drive times are estimates in light traffic, and beach traffic can add plenty. Green pins are places you've marked as been there.</p>
+        <div id="map-home">
+          <div class="map-tools" id="map-tools">
+            <h3 class="visually-hidden">Map of Victoria</h3>
+            <div class="map-regions" id="map-regions" role="group" aria-label="Zoom the map to a region"></div>
+            <div class="map map-local" id="local-map"></div>
+            <ul class="map-key" id="map-key" aria-label="Places on the map now"></ul>
+          </div>
+        </div>
+        <p class="map-note">Every dot is a place, coloured by region. Tap a region to zoom in and see names and numbers, which match the list. A gold ring marks places you've been. Drive times are estimates in light traffic, and beach traffic can add plenty.</p>
       </div>
       <div>
         <div class="places" id="day-list"><div class="band" id="found" hidden></div></div>
@@ -189,6 +196,7 @@
     <p>Forecast by <a href="https://open-meteo.com/">Open-Meteo</a> (<a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>). It is a computer forecast, not an official warning. Street map by OpenStreetMap contributors. Toilets are from OpenStreetMap and can be locked or out of date. Driving times between places are estimates from <a href="https://overturemaps.org/">Overture Maps</a> and <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> roads, in light traffic. Outlines from Natural Earth.</p>
   </div>
 </footer>
+  <dialog class="big-map" id="big-map" aria-label="Map of Victoria"></dialog>
 
 <nav class="phone-bar" aria-label="Jump to">
   <a href="#forecast">Ideas</a>
