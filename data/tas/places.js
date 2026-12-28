@@ -3,6 +3,12 @@
 window.SITE = {
   checked: "28 December 2026",
   notices: [],
+  // Ready-made trips. Each stop is an id, minutes there and nights before moving on.
+  ideas: [
+    { name: "A week around Tasmania", stops: [["hobart", 360, 1], ["port-arthur", 240, 1], ["freycinet", 300, 1], ["bay-of-fires", 240, 1], ["launceston", 180, 1], ["cradle-mountain", 360, 2]] },
+    { name: "The wild west", stops: [["mount-field", 120], ["strahan", 240, 2], ["cradle-mountain", 300, 2]] },
+    { name: "A long weekend in the south", stops: [["hobart", 240, 1], ["bruny-island", 300, 1], ["port-arthur", 240]] },
+  ],
   tripTypes: {
     coast: "Coast",
     falls: "Waterfalls",
@@ -353,7 +359,7 @@ window.SITE = {
         ["Day two", "Be at the Wineglass Bay track by 8 am. Swim at Honeymoon Bay, then oysters at the marine farm."],
         ["Day three", "Friendly Beaches for a last walk, then home."],
       ],
-      link: ["Discover Tasmania", "https://www.discovertasmania.com.au/"],
+      link: ["Parks Tasmania: Wineglass Bay", "https://parks.tas.gov.au/explore-our-parks/freycinet-national-park/wineglass-bay"],
       good: [
         [[12, 1, 2, 3], "The warmest water in Tasmania, which is still brisk."],
         [[4, 5], "Still, clear days and an empty lookout."],
@@ -401,7 +407,7 @@ window.SITE = {
         ["Day two", "Take the road to The Gardens and stop at Swimcart, Cosy Corner and Taylors Beach."],
         ["Day three", "St Columba Falls and Pyengana, then on to Launceston."],
       ],
-      link: ["Discover Tasmania", "https://www.discovertasmania.com.au/"],
+      link: ["Parks Tasmania: Bay of Fires", "https://parks.tas.gov.au/explore-our-parks/bay-of-fires-conservation-area"],
       good: [[[12, 1, 2, 3], "Clear water over white sand, warm enough for a quick swim."]],
     },
     {

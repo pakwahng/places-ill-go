@@ -4539,10 +4539,10 @@ window.SITE = {
       when: "Before 8 am, or on a weekday.",
       eat: "The cafe at the bottom, when open, or Upwey and Belgrave nearby.",
       cost: "Free.",
-      parking: "The car park fills early every weekend. Trains stop at Upper Ferntree Gully, a short walk away.",
+      parking: "The Ferntree Gully car park is full by 10 am most weekend mornings. Trains stop at Upper Ferntree Gully, a short walk away.",
       wetDay: "Slippery. Leave it.",
       dogs: "Not allowed.",
-      headsUp: "Parks Victoria's page was marked closed at the last check on 28 December 2026, without a reason. Look before you go.",
+      headsUp: "The park closes on days of Extreme fire danger and in severe weather.",
       walks: [
         ["Kokoda Track Memorial Walk", "about 5 km return to One Tree Hill, steep, 1.5 to 2 hours"],
         ["Living Bush track", "a gentler way back down"],
@@ -4638,6 +4638,7 @@ window.SITE = {
       wetDay: "Not much here for rain.",
       dogs: "On a lead at Silvan Reservoir Park. Farms differ.",
       walks: [["Silvan Reservoir Park", "easy loops under the trees, 30 to 60 minutes"]],
+      headsUp: "The reservoir park is open from 9 am to 4 pm, and closes on days of Extreme fire danger.",
       link: ["Parks Victoria: Silvan Reservoir Park", "https://www.parks.vic.gov.au/places-to-see/parks/silvan-reservoir-park"],
     },
     {
@@ -4679,7 +4680,8 @@ window.SITE = {
       ],
       when: "Sundays and holidays, when the town is liveliest.",
       eat: "The pub, bakery and cafes on Gembrook's main street.",
-      cost: "Free, unless you ride the train.",
+      cost: "Free, unless you ride the train. Lakeside to Gembrook and back is $66 for adults and $33 for children 4 to 15.",
+      headsUp: "Puffing Billy runs to Gembrook every day until 3 January 2027, then Friday to Sunday until late February. It arrives at 1:15 pm and leaves at 3:05 pm. Book ahead.",
       parking: "Free.",
       wetDay: "The motorist museum in town, if it's open. Check first.",
       dogs: "On a lead in town. Check the signs in the parks.",
@@ -4687,7 +4689,7 @@ window.SITE = {
         ["Gembrook Park", "about 2 km of quiet bush tracks, easy, 45 minutes"],
         ["Eastern Dandenong Ranges Trail", "as much as you like of the path between Emerald, Cockatoo and Gembrook"],
       ],
-      link: ["Puffing Billy", "https://puffingbilly.com.au/"],
+      link: ["Puffing Billy", "https://puffingbillyrailway.org.au/visit-us/fares-timetables/"],
     },
     {
       id: "upper-yarra",
@@ -4714,7 +4716,7 @@ window.SITE = {
       parking: "Free.",
       wetDay: "Turn back at Warburton.",
       dogs: "On a lead in the park, but not on the forest walks.",
-      headsUp: "Parks Victoria's page was marked closed at the last check, with no reason given. Look before you drive out. Expect timber and motorbike traffic on the road.",
+      headsUp: "The gates open at 8 am and close at 6 pm during daylight saving, or 5 pm otherwise. Expect timber and motorbike traffic on the road.",
       walks: [
         ["Fern Gully Track", "500 m loop, 20 minutes, easy"],
         ["Brimbonga Track", "300 m to a platform over the outflow, 15 minutes return"],
@@ -4901,7 +4903,7 @@ window.SITE = {
         ["Mount Buninyong crater walk", "about 1 hour, moderate"],
         ["Buninyong Botanic Gardens", "a flat half hour by the old bath house"],
       ],
-      link: ["Visit Ballarat", "https://www.visitballarat.com.au/"],
+      link: ["Visit Ballarat: Buninyong", "https://www.visitballarat.com.au/things-to-do/beyond-ballarat/buninyong/"],
     },
     {
       id: "ararat",
@@ -4982,7 +4984,7 @@ window.SITE = {
         ["Dog Rocks", "a short scramble among boulders to a wide view"],
         ["Oak Forest", "an easy wander under old oaks, best in late April"],
       ],
-      link: ["Bendigo and goldfields region", "https://www.bendigotourism.com/"],
+      link: ["Parks Victoria: Mount Alexander Regional Park", "https://www.parks.vic.gov.au/places-to-see/parks/mount-alexander-regional-park"],
     },
     {
       id: "kooyoora",
@@ -5608,7 +5610,7 @@ window.SITE = {
       dogs: "On a lead in town.",
       headsUp: "Dargo High Plains Road is only open from about the end of October until winter, and it's rough in places. Check with VicTraffic.",
       walks: [["Town and river walk", "an easy hour past the walnut trees to the Dargo River"]],
-      link: ["Visit Gippsland: Dargo", "https://www.visitgippsland.com.au/"],
+      link: ["Visit Gippsland: Dargo", "https://www.visitgippsland.com.au/destinations/central-gippsland/dargo"],
     },
     {
       id: "warragul",
@@ -5660,7 +5662,7 @@ window.SITE = {
         ["Maslin's Mill", "800 m each way, 40 minutes, gentle"],
         ["Moonlight Creek and Moonlight Divide circuit", "8.5 km, 3 hours, strenuous"],
       ],
-      link: ["Visit Gippsland", "https://www.visitgippsland.com.au/"],
+      link: ["Parks Victoria: Mount Worth State Park", "https://www.parks.vic.gov.au/places-to-see/parks/mount-worth-state-park"],
     },
     {
       id: "mirboo-north",
@@ -5699,7 +5701,7 @@ window.SITE = {
         ["Grand Ridge Rail Trail", "13 km one way to Boolarra through a forested valley. Walk as much as you like."],
         ["Baromi Park and Lyrebird Forest Walk", "an easy circuit, 1 to 2 hours"],
       ],
-      link: ["Visit South Gippsland", "https://www.visitgippsland.com.au/"],
+      link: ["Visit Gippsland: Mirboo North", "https://www.visitgippsland.com.au/destinations/south-gippsland/mirboo-north"],
     },
     {
       id: "waratah-bay",

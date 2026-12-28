@@ -3,6 +3,11 @@
 window.SITE = {
   checked: "28 December 2026",
   notices: [],
+  // Ready-made trips. Each stop is an id, minutes there and nights before moving on.
+  ideas: [
+    { name: "The coast south of Sydney", stops: [["royal-national-park", 150], ["kiama", 120, 1], ["jervis-bay", 360, 1]] },
+    { name: "Harbour, mountains and wine", stops: [["sydney-harbour", 300, 1], ["blue-mountains", 360, 1], ["hunter-valley", 240, 1], ["port-stephens", 240, 1]] },
+  ],
   tripTypes: {
     coast: "Coast",
     falls: "Waterfalls",
@@ -226,7 +231,7 @@ window.SITE = {
         [0, "Lunch and a swim in the lagoon", 105],
         [25, "Audley boatshed", 45],
       ],
-      link: ["NSW National Parks", "https://www.nationalparks.nsw.gov.au/"],
+      link: ["Royal National Park alerts", "https://www.nationalparks.nsw.gov.au/visit-a-park/parks/royal-national-park/local-alerts"],
       good: [[[8, 9], "The heath flowers all along the cliffs."], [[6, 7], "Whales heading north, close in."]],
     },
     {
@@ -274,7 +279,7 @@ window.SITE = {
         [10, "Echo Point and the cliff walk", 80],
         [20, "Govetts Leap or Evans Lookout", 40],
       ],
-      link: ["NSW National Parks", "https://www.nationalparks.nsw.gov.au/"],
+      link: ["Alerts for the Wentworth Falls tracks", "https://www.nationalparks.nsw.gov.au/things-to-do/walking-tracks/wentworth-pass-loop-walking-track/local-alerts"],
       good: [[[4, 5], "Red and gold in the gardens at Leura."], [[7], "Fires, mist and Christmas in the wrong month."]],
     },
     {
