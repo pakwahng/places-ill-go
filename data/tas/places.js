@@ -2,7 +2,15 @@
 // This repository is public: keep travel dates, bookings, addresses and names out.
 window.SITE = {
   checked: "28 December 2026",
-  notices: [],
+  notices: [
+    {
+      until: "2026-12-30",
+      title: "Total Fire Ban in the north and south until Thursday",
+      text: "A Total Fire Ban covers northern and southern Tasmania until 2 am on Thursday 31 December, and fire permits are suspended in the north-west. Strong wind and dry lightning are forecast for Tuesday 29 December. The Three Capes Track is closed by a fire at Cape Pillar, and crews are still working on a large fire on Flinders Island.",
+      link: ["See current warnings on TasALERT", "https://alert.tas.gov.au/"],
+      places: ["port-arthur", "flinders-island"],
+    },
+  ],
   // Ready-made trips. Each stop is an id, minutes there and nights before moving on.
   ideas: [
     { name: "A week around Tasmania", stops: [["hobart", 360, 1], ["port-arthur", 240, 1], ["freycinet", 300, 1], ["bay-of-fires", 240, 1], ["launceston", 180, 1], ["cradle-mountain", 360, 2]] },

@@ -8,9 +8,9 @@ window.SITE = {
       day: "2026-12-29",
       calmRegions: [],
       title: "Dangerous fire weather on Tuesday 29 December",
-      text: "Catastrophic fire danger is forecast for the south-east, the Murraylands and the Riverland, and Extreme danger for the Mount Lofty Ranges, the Mid North and the Flinders Ranges. National parks are closing. Put off trips to the hills, the south-east and the bush, and check before you go anywhere.",
+      text: "The south-east, the Murraylands and the Riverland have Catastrophic fire danger. The Mount Lofty Ranges, Mid North, Flinders and North East Pastoral districts are Extreme. Total Fire Bans cover all eight of those districts, national parks are closed in the Catastrophic areas, and power may be cut off. Put off trips to the hills, the south-east and the bush, and check before you go anywhere.",
       link: ["See fire bans and ratings", "https://cfs.sa.gov.au/warnings-restrictions/restrictions/total-fire-bans-ratings/"],
-      places: ["mount-gambier", "adelaide-hills", "barossa", "mclaren-vale", "victor-harbor", "flinders-ranges"],
+      places: ["adelaide-hills", "barossa", "burra", "clare-valley", "coorong", "deep-creek", "flinders-ranges", "mannum", "mclaren-vale", "monarto", "mount-gambier", "naracoorte", "renmark", "robe", "victor-harbor"],
     },
   ],
   // Ready-made trips. Each stop is an id, minutes there and nights before moving on.

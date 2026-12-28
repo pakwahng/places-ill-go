@@ -22,9 +22,9 @@ window.SITE = {
       day: "2026-12-29", // "Help me choose" and trip plans warn about this day
       calmRegions: ["melbourne", "geelong", "peninsula"], // on that day, only suggest places here, and no bush walks
       title: "Dangerous fire weather on Tuesday 29 December",
-      text: "The Wimmera and Mallee are forecast Catastrophic, and Parks Victoria is closing all parks there, including the Grampians. The Central, North Central, Northern Country and South West districts are forecast Extreme. A Total Fire Ban covers the whole state except Gippsland. V/Line trains and coaches won't run in the Wimmera and Mallee. More parks may close at short notice, so stay out of the bush and check before any trip.",
+      text: "The Wimmera and Mallee have Catastrophic fire danger. The Central, North Central, Northern Country and South West districts are Extreme. Parks Victoria has closed every park in the Wimmera, Mallee and South West, including the Grampians, and all of the Dandenong Ranges and Great Otway national parks. A Total Fire Ban covers the whole state except Gippsland, and V/Line trains and coaches won't run in the Wimmera and Mallee. Stay out of the bush today. Parks reopen only once they're safe, so check yours before a trip on Wednesday too.",
       link: ["See current warnings on VicEmergency", "https://www.emergency.vic.gov.au/"],
-      places: ["grampians", "dunkeld", "arapiles", "dimboola", "mildura", "swan-hill", "lake-tyrrell", "hattah", "gunbower"],
+      places: ["grampians", "dunkeld", "arapiles", "dimboola", "mildura", "swan-hill", "lake-tyrrell", "hattah", "gunbower", "pink-lakes", "silo-art", "stawell", "nelson", "budj-bim", "portland", "hamilton", "olinda", "sherbrooke-forest", "thousand-steps", "mount-dandenong", "cape-otway", "lorne", "forrest", "kennett-river", "otway-fly", "aireys-inlet", "anglesea"],
     },
   ],
 
