@@ -70,6 +70,12 @@ window.SCENES = (() => {
       + each([[24, 14], [44, 6], [138, 12], [154, 28], [60, 14]], (x, y) => oval(C.near, x, y, 17, 9)) + ridge(C.near, [90, 86, 92, 86, 90])
       + oval(C.rock, 92, 48, 13, 16) + oval("#c4bdb4", 88, 52, 7, 10) + disc(C.rock, 82, 27, 7) + disc(C.rock, 102, 27, 7) + disc("#d8d1c8", 82, 28, 3.6) + disc("#d8d1c8", 102, 28, 3.6)
       + disc(C.rockLight, 92, 33, 11) + oval(C.navy, 92, 36, 3, 4.4) + disc(C.navy, 87, 31, 1.4) + disc(C.navy, 97, 31, 1.4) + line(C.rock, 5, "M100 46 q8 0 12 -3 M100 58 q7 2 12 0"),
+    "upper-yarra": () => sky(C.dawn) + ridge(C.far, [26, 34, 18, 30, 22]) + ridge(C.mid, [40, 32, 48, 34, 44]) + ridge(C.near, [52, 58, 50, 60, 50])
+      + path(C.sea, "M0 70 C40 60 120 60 160 68 V88 H0Z") + ripples(C.shallow, [[18, 74, 26], [70, 70, 22], [108, 78, 32]]) + path(C.grass, "M0 86 C50 78 110 80 160 86 V100 H0Z")
+      + gum(20, 94, 1.4) + gum(140, 92, 1.2, C.dark),
+    harcourt: () => sky(C.day) + disc(C.sun, 122, 22, 9) + ridge(C.mid, [46, 30, 26, 34, 48]) + oval(C.rockLight, 52, 36, 12, 7) + oval(C.rock, 66, 40, 9, 6) + oval(C.rockLight, 92, 38, 10, 6)
+      + ridge(C.grass, [60, 58, 62, 58, 60]) + each([[18, 70], [50, 70], [82, 70], [114, 70], [146, 70], [34, 90], [70, 90], [106, 90], [142, 90]], (x, y) =>
+        line(C.timber, 2, `M${x} ${y + 6} v-8`) + oval(C.near, x, y - 6, 11, 8) + each([[-5, -7], [4, -4], [-1, -10], [6, -9]], (dx, dy) => disc(C.brick, x + dx, y + dy, 1.7))),
     "maroondah-reservoir": () => sky(C.day) + ridge(C.far, [28, 34, 24, 32, 28]) + ridge(C.near, [42, 38, 46, 38, 42]) + rect(C.sea, 0, 48, 160, 14) + ripples(C.shallow, [[16, 54, 24], [96, 56, 30]])
       + path(C.rockLight, "M0 60 Q80 70 160 60 V66 Q80 76 0 66Z") + path("#b5aea4", "M0 66 Q80 76 160 66 V84 Q80 92 0 84Z") + each([14, 34, 54, 74, 94, 114, 134, 152], (x) => rect(C.rock, x, 70, 1.4, 16))
       + rect(C.cream, 73, 46, 14, 24) + path(C.brick, "M70 47 L80 37 L90 47Z") + rect(C.navy, 78, 54, 4, 8) + ridge(C.grass, [88, 90, 92, 90, 88]) + each([18, 40, 122, 146], (x) => cypress(x, 97, 22, C.dark)),
