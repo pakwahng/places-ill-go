@@ -297,7 +297,10 @@ th .primary { background: var(--navy); border-color: var(--navy); color: #fff; }
 .find { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; margin-bottom: 14px; }
 .find label { min-width: 205px; font-weight: 600; }
 .find input { flex: 1; min-width: 0; max-width: 440px; min-height: 44px; padding: 8px 16px; border: 1px solid #fff; border-radius: 22px; background: #fff; color: var(--text); font: inherit; }
-#filter-toggle, .phone-bar { display: none; }
+#filter-toggle { flex: none; }
+#filter-toggle::after { content: ""; width: 7px; height: 7px; margin: -4px 2px 0 10px; border: solid currentColor; border-width: 0 2px 2px 0; transform: rotate(45deg); }
+#filter-toggle[aria-expanded="true"]::after { margin-top: 4px; transform: rotate(-135deg); }
+.filters:not(.is-open), .phone-bar { display: none; }
 .notice { padding: 14px 20px; background: #fbe4df; border-left: 5px solid #a93226; color: var(--text); }
 .notice p { margin: 4px 0 0; max-width: 75ch; }
 .reader-page .notice, .wrap > .notice { margin-top: 24px; }
@@ -449,8 +452,6 @@ footer p { margin: 0 0 6px; max-width: 75ch; }
   .reader-actions > * { flex: 1; justify-content: center; padding: 6px 8px; text-align: center; font-size: 15px; }
   .find label { position: absolute; left: -999px; }
   .find { flex-wrap: nowrap; }
-  #filter-toggle { display: inline-flex; flex: none; }
-  .filters:not(.is-open) { display: none; }
   /* The page is long, so the main parts stay a thumb's reach away. */
   .phone-bar { position: fixed; inset: auto 0 0; z-index: 3; display: grid; grid-template-columns: repeat(5, 1fr); padding-bottom: env(safe-area-inset-bottom); background: var(--navy); color: #fff; border-top: 1px solid var(--navy-light); }
   .phone-bar > * { display: grid; place-items: center; min-height: 52px; padding: 0; border: 0; border-radius: 0; font-weight: 600; text-decoration: none; }
