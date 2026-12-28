@@ -48,7 +48,7 @@ async function photo(request) {
     return response;
   } catch (error) {
     // No reception for the large photo, so the small one fills in.
-    const small = await cache.match(request.url.replace(/\/photos\/(cover\/)?/, "/photos/small/"));
+    const small = await cache.match(request.url.replace(/\/photos\/(cover\/|medium\/)?/, "/photos/small/").replace("-phone.jpg", ".jpg"));
     if (small) return small;
     throw error;
   }

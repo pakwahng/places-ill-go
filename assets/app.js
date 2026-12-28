@@ -317,11 +317,11 @@
   }
 
   // A small copy of the trip's photo. Its drawing steps in if there is no photo or it can't load.
-  // `sizes` says how wide it will be, for the places where a sharp screen needs the full photo.
+  // `sizes` says how wide it will be, for the places where a sharp screen needs a larger photo.
   function picture(place, className, sizes) {
     if (!place.photo) return drawingOf(place, className);
     const img = el("img", { className, alt: "", loading: "lazy" });
-    if (sizes) Object.assign(img, { sizes, srcset: `photos/small/${place.id}.jpg 480w, photos/${place.id}.jpg 1200w` });
+    if (sizes) Object.assign(img, { sizes, srcset: `photos/small/${place.id}.jpg 480w, photos/medium/${place.id}.jpg 800w, photos/${place.id}.jpg 1200w` });
     img.src = `photos/small/${place.id}.jpg`;
     img.style.objectPosition = place.photo.focus ?? "";
     img.addEventListener("error", () => img.replaceWith(...drawingOf(place, className)));
