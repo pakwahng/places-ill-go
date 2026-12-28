@@ -17,7 +17,7 @@ from scipy.sparse.csgraph import connected_components, dijkstra
 from scipy.spatial import cKDTree
 
 BUCKET = "overturemaps-us-west-2/release/"
-WEST, EAST, SOUTH, NORTH = 142.0, 148.6, -39.2, -35.9
+WEST, EAST, SOUTH, NORTH = 140.9, 150.0, -39.2, -34.0
 # Posted or typical limit in km/h, then the share of it a car averages.
 SPEEDS = {"motorway": (100, .95), "trunk": (90, .88), "primary": (80, .84), "secondary": (80, .80),
           "tertiary": (70, .76), "unclassified": (60, .62), "residential": (50, .55), "service": (20, .6)}

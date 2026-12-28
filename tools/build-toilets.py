@@ -10,7 +10,7 @@ import pyarrow.fs as fs
 import pyarrow.parquet as pq
 
 ROOT = Path(__file__).resolve().parent.parent
-WEST, EAST, SOUTH, NORTH = 142.0, 148.6, -39.2, -35.9
+WEST, EAST, SOUTH, NORTH = 140.9, 150.0, -39.2, -34.0
 NEAR_KM = 5
 NOT_PUBLIC = {"private", "no", "customers", "permit", "students", "centralkey"}
 # Shut when last checked: the Organ Pipes car park and The Nobbies. (lat, lon, km around it)

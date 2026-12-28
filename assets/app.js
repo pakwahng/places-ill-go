@@ -1,5 +1,5 @@
 {
-  const { home, overseas, dayTrips, tripTypes, driveFrom, checked, season, ideas, months, collections, notices = [] } = window.SITE;
+  const { home, overseas, dayTrips, tripTypes, driveFrom, checked, season, ideas, months, collections, regions, notices = [] } = window.SITE;
   let geo; // map projections for the world map, loaded when it comes near
   const SVG = "http://www.w3.org/2000/svg";
   const EARTH_KM = 6371;
@@ -25,7 +25,11 @@
   const STAY_CHOICES = [30, 45, 60, 90, 120, 150, 180, 210, 240, 300, 360, 420, 480];
   const LATE = 1200; // 8 pm
   const VISITS_KEY = "places-ill-go:visits";
-  const STORIES = window.STORIES;
+  const script = (src) => new Promise((resolve, reject) => document.body.append(el("script", { src, onload: resolve, onerror: reject })));
+  // The longer guides and the toilets are big and the front page works without them, so they load just after it.
+  let details, detailsLoaded = false;
+  const loadDetails = () => details ??= Promise.allSettled([script("data/stories.js"), script("data/toilets.js")]).then(() => { detailsLoaded = true; });
+  const storyOf = (id) => window.STORIES?.[id];
   const FEATURED = 5; // how many places the front page shows, a different set each day
   const trips = [...dayTrips].sort((a, b) => a.driveMinutes - b.driveMinutes);
 
@@ -88,6 +92,7 @@
       ...(number ? [saveButton(place)] : []),
       el("p", { className: "place-line" }, el("span", { className: "where", textContent: place.area }), el("span", { className: "metric", textContent: metric })),
       el("p", { className: "blurb", textContent: place.summary }),
+      ...(number ? [el("p", { className: "why" })] : []),
       ...(number ? [weatherLine(place), visitLine(place)] : []));
     linkHighlight(card, place.id);
     return card;
@@ -101,7 +106,7 @@
   const paragraph = (className, text) => el("p", { className, textContent: text });
 
   function guide(place) {
-    const { number } = place, story = STORIES[place.id];
+    const { number } = place, story = storyOf(place.id);
     const facts = el("dl", { className: "facts" });
     const fact = (term, text) => text && facts.append(el("div", {}, el("dt", { textContent: term }), el("dd", { textContent: text })));
     if (place.headsUp) facts.append(el("div", { className: "heads-up" }, el("dt", { textContent: "Heads up" }), el("dd", { textContent: place.headsUp })));
@@ -114,7 +119,7 @@
     fact("Dogs", place.dogs);
     fact("If it rains", place.wetDay);
     fact("If it's hot", place.hotDay);
-    if (number) facts.append(toiletFact(place));
+    if (number && window.TOILETS) facts.append(toiletFact(place));
     if (number) fact("Fire district", place.fireDistrict ?? "Central");
     const [linkText, url] = place.link;
     facts.append(el("div", {}, el("dt", { textContent: "Check before you go" }), el("dd", {}, el("a", { href: url, textContent: linkText }))));
@@ -170,31 +175,87 @@
     return img;
   }
 
+  /* ---------- A page for each region ---------- */
+
+  const regionTrips = (id) => trips.filter((t) => t.region === id);
+
+  function regionPage({ id, name, cover, summary, intro, best, stay, start }) {
+    const list = regionTrips(id), { photo } = places.get(cover);
+    const near = list[0].driveMinutes, far = list.at(-1).driveMinutes;
+    const toMap = el("button", { type: "button", className: "primary", textContent: "See these on the map" });
+    toMap.addEventListener("click", async () => {
+      await closeGuide();
+      clearFilters();
+      filter.region = document.getElementById("region-filter").value = id;
+      applyFilters();
+      document.getElementById("local-map").scrollIntoView({ block: "center" });
+    });
+    const told = el("p", { role: "status" });
+    const share = el("button", { type: "button", textContent: "Share this region" });
+    share.addEventListener("click", () => sendOut(name, summary, `${location.origin}${location.pathname}#region-${id}`, (text) => { told.textContent = text; }, "Link copied. Paste it into a message."));
+    const row = (className, cards) => el("div", { className }, ...cards);
+    const fact = (term, text) => el("div", {}, el("dt", { textContent: term }), el("dd", { textContent: text }));
+    return [
+      el("header", { className: "reader-cover" }, coverPhoto(places.get(cover)),
+        el("div", { className: "wrap" }, el("h2", { id: "reader-title", tabIndex: -1, textContent: name }), paragraph("", summary))),
+      el("div", { className: "wrap region-page" },
+        el("dl", { className: "glance" }, fact("Places", list.length), fact("Drive each way", `${formatDrive(near)} to ${formatDrive(far)}`), fact("Where to stay", stay)),
+        el("p", { className: "reader-actions" }, toMap, share), told,
+        el("div", { className: "region-words" }, paragraph("standfirst", intro),
+          el("div", { className: "verdicts" }, el("div", {}, heading("Best time"), paragraph("", best)))),
+        heading("Start here"),
+        row("row region-start", start.map(([trip, why]) => photoButton(tripById.get(trip), why))),
+        heading(`All ${list.length}, closest first`),
+        row("row region-all", list.map((t) => photoButton(t, `${formatDrive(t.driveMinutes)} drive. ${t.summary}`))),
+        creditLine(photo)),
+    ];
+  }
+
+  function drawRegions() {
+    const tile = (href, place, name, count) => el("li", {}, el("a", { className: "region-tile", href }, ...picture(place, "photo", "(max-width: 560px) 45vw, 200px"),
+      el("strong", { textContent: name }), el("span", { textContent: plural(count, "place") })));
+    document.getElementById("regions").append(...Object.entries(regions).map(([id, { name, cover }]) => {
+      const item = tile(`#region-${id}`, places.get(cover), name, regionTrips(id).length);
+      item.firstChild.addEventListener("click", (e) => {
+        if (e.ctrlKey || e.metaKey || e.shiftKey) return;
+        e.preventDefault();
+        openPlace(`region-${id}`);
+      });
+      return item;
+    }), tile("#overseas", overseas[0], "Overseas", overseas.length));
+    document.getElementById("region-filter").append(...Object.entries(regions).map(([value, { name }]) => el("option", { value, textContent: name })));
+  }
+
   const reader = document.getElementById("reader");
   const readerPage = document.getElementById("reader-page");
   const places = new Map([...dayTrips, ...overseas].map((p) => [p.id, p]));
-  let reading = null;
+  const regionPages = new Map(Object.entries(regions).map(([id, region]) => [`region-${id}`, { id, ...region }]));
+  const hasPage = (id) => places.has(id) || regionPages.has(id);
+  let reading = null; // the address of the open page
 
   // Every open guide is a step in the browser's history, so the phone's back button closes it
   // and a copied address leads back to it. The state counts the steps since the list.
   function openPlace(id) {
-    if (!places.has(id)) return;
+    if (!hasPage(id)) return;
     if (location.hash !== `#${id}`) history.pushState({ guides: (history.state?.guides ?? 0) + 1 }, "", `#${id}`);
     showGuide();
   }
 
   function showGuide() {
-    const place = places.get(location.hash.slice(1));
-    if (place?.id === reading) return;
-    reading = place?.id ?? null;
+    const address = location.hash.slice(1);
+    const next = hasPage(address) ? address : null;
+    if (next === reading) return;
+    if (places.has(next) && !detailsLoaded) return loadDetails().then(showGuide);
+    reading = next;
     highlight(reading);
+    const place = places.get(reading) ?? regionPages.get(reading);
     if (!place) {
       reader.close();
       readerPage.replaceChildren();
       document.title = SITE_TITLE;
       return;
     }
-    readerPage.replaceChildren(...guide(place));
+    readerPage.replaceChildren(...(regionPages.has(reading) ? regionPage(place) : guide(place)));
     document.getElementById("reader-save").replaceChildren(...(place.number ? [saveButton(place)] : []));
     document.getElementById("reader-place").textContent = place.name;
     document.title = `${place.name} | ${SITE_TITLE}`;
@@ -210,7 +271,7 @@
     if (!reading) return Promise.resolve();
     const steps = history.state?.guides ?? 0;
     const tidy = () => {
-      if (places.has(location.hash.slice(1))) history.replaceState(null, "", location.pathname + location.search);
+      if (hasPage(location.hash.slice(1))) history.replaceState(null, "", location.pathname + location.search);
       showGuide();
     };
     if (!steps) return Promise.resolve(tidy());
@@ -245,8 +306,11 @@
     return el("div", {}, el("dt", { textContent: "Toilets" }), answer);
   }
 
+  // A place without its own drawing borrows one of the same kind.
+  const SPARE_SCENES = [["coast", "torquay"], ["falls", "marysville"], ["history", "williamstown"], ["views", "mount-macedon"], ["food", "yarra-glen"]];
+
   function drawingOf(place, className) {
-    const drawing = window.SCENES[place.id];
+    const drawing = window.SCENES[place.id] ?? window.SCENES[SPARE_SCENES.find(([tag]) => place.tags?.includes(tag))?.[1] ?? "warburton"];
     return drawing ? [el("div", { className, innerHTML: drawing })] : [];
   }
 
@@ -319,7 +383,7 @@
   const saved = new Set(loadSaved().filter((id) => tripIds.has(id)));
   const visits = Object.fromEntries(Object.entries(read(VISITS_KEY) ?? {}).filter(([id]) => tripIds.has(id))); // { olinda: { been, rating, note } }
   const sharedIds = (new URLSearchParams(location.search).get("trips") ?? "").split(",").filter((id) => tripIds.has(id));
-  const filter = { words: [], been: BEEN_CHOICES[0][1], drive: DRIVE_CHOICES[0][1], maxDay: Infinity, types: new Set(), savedOnly: false, shared: sharedIds.length ? new Set(sharedIds) : null };
+  const filter = { words: [], been: BEEN_CHOICES[0][1], drive: DRIVE_CHOICES[0][1], maxDay: Infinity, types: new Set(), region: "", savedOnly: false, shared: sharedIds.length ? new Set(sharedIds) : null };
 
   function read(key) {
     try { return JSON.parse(localStorage.getItem(key)); } catch { return null; }
@@ -345,15 +409,71 @@
     return button;
   }
 
-  // Everything worth searching in a trip, in lower case.
-  const searchText = new Map(trips.map((t) => [t.id, [t.name, t.area, t.summary, t.eat, ...t.things.flat(), ...(t.walks ?? []).flat(),
-    ...t.tags.map((tag) => tripTypes[tag]), ...Object.values(STORIES[t.id] ?? {}).flat(2)].join(" ").toLowerCase()]));
+  /* ---------- Search ---------- */
+
+  const plain = (text) => text.toLowerCase().normalize("NFD").replace(/[\u0300-\u036f'\u2019]/g, "");
+  // What each trip can be found by, best kind of match first: [points, text]. A match in a name beats one in the story.
+  let searchFields, knownWords;
+  function buildSearch() {
+    searchFields = new Map(trips.map((t) => {
+      const { intro, stops, tips } = storyOf(t.id) ?? { intro: [], stops: [], tips: [] };
+      return [t.id, [[60, t.name], [40, t.area], [25, regions[t.region].name], [25, t.tags.map((tag) => tripTypes[tag]).join(". ")],
+        ...t.things.map(([name, text]) => [20, `${name}: ${text}`]), ...stops.map(([name, text]) => [15, `${name}: ${text}`]), [15, t.eat],
+        ...(t.walks ?? []).map(([name, text]) => [15, `${name}: ${text}`]), [10, t.summary], ...[...intro, ...tips].map((text) => [5, text])]
+        .map(([points, text]) => ({ points, text, words: ` ${plain(text).replace(/[^a-z0-9]+/g, " ")}` }))];
+    }));
+    // Names people might misspell.
+    knownWords = [...new Set(trips.flatMap((t) => [t.name, t.area, ...t.things.map(([name]) => name)]).flatMap((text) => plain(text).split(/[^a-z]+/)).filter((w) => w.length > 3))];
+  }
+  const found = (word) => [...searchFields.values()].some((fields) => fields.some((f) => f.words.includes(` ${word}`)));
+
+  // How many letters to add, drop or change to turn one word into the other.
+  function editsBetween(a, b) {
+    let row = Array.from({ length: b.length + 1 }, (_, i) => i);
+    for (let i = 1; i <= a.length; i++) {
+      row = row.reduce((next, above, j) => [...next, j === 0 ? i : Math.min(above + 1, next[j - 1] + 1, row[j - 1] + (a[i - 1] !== b[j - 1]))], []);
+    }
+    return row[b.length];
+  }
+
+  // Words start-match, so "water" finds waterfalls. A word that finds nothing is swapped for the closest known name.
+  function readSearch(text) {
+    return plain(text).split(/[^a-z0-9]+/).filter(Boolean).map((typed) => {
+      const word = typed.length > 4 ? typed.replace(/ies$|(?<=[cs]h)es$|(?<!s)s$/, "") : typed; // beaches, bakeries, gardens
+      if (word.length < 4 || found(word)) return word;
+      const [best] = knownWords.map((known) => ({ known, edits: editsBetween(word, known) })).sort((a, b) => a.edits - b.edits);
+      return best.edits <= (word.length > 6 ? 2 : 1) ? best.known : word;
+    });
+  }
+
+  // Zero when any word is missing.
+  function searchPoints(trip) {
+    const fields = searchFields.get(trip.id);
+    let total = 0;
+    for (const word of filter.words) {
+      const points = Math.max(0, ...fields.filter((f) => f.words.includes(` ${word}`)).map((f) => f.points));
+      if (!points) return 0;
+      total += points;
+    }
+    return total;
+  }
+
+  // The part of the guide that matched, when the name doesn't already explain it.
+  function whyFound(trip) {
+    const fields = searchFields.get(trip.id);
+    const has = (f) => filter.words.some((word) => f.words.includes(` ${word}`));
+    const [top] = fields.filter(has);
+    if (!top || top.points >= 25) return "";
+    const sentence = top.text.split(/(?<=[.!?]) /).find((part) => filter.words.some((word) => ` ${plain(part).replace(/[^a-z0-9]+/g, " ")}`.includes(` ${word}`))) ?? top.text;
+    return sentence.length > 120 ? `${sentence.slice(0, 117).replace(/\s+\S*$/, "")}...` : sentence;
+  }
 
   function matches(trip, types = filter.types) {
     return trip.driveMinutes > filter.drive.over && trip.driveMinutes <= filter.drive.upTo
       && dayMinutes(trip) <= filter.maxDay
       && [...types].every((type) => trip.tags.includes(type))
-      && filter.words.every((word) => searchText.get(trip.id).includes(word))
+      && (!filter.region || trip.region === filter.region)
+      && (!filter.words.length || searchPoints(trip) > 0)
       && filter.been(trip)
       && (!filter.savedOnly || saved.has(trip.id))
       && (!filter.shared || filter.shared.has(trip.id));
@@ -659,9 +779,10 @@
   function nearby(place) {
     const near = trips.filter((t) => t !== place).map((trip) => ({ trip, drive: PLANNER.driveBetween(place.id, trip.id) }))
       .filter(({ drive }) => drive !== null && drive <= 75).sort((a, b) => a.drive - b.drive).slice(0, 4);
-    if (!near.length) return el("div", { hidden: true });
-    return el("section", { className: "nearby" }, heading("Also close by"), el("div", { className: "row" },
-      ...near.map(({ trip, drive }) => photoButton(trip, `${formatDrive(drive)} from here`))));
+    const region = el("button", { type: "button", textContent: `More in ${regions[place.region].name}` });
+    region.addEventListener("click", () => openPlace(`region-${place.region}`));
+    return el("section", { className: "nearby" }, ...(near.length ? [heading("Also close by"), el("div", { className: "row" },
+      ...near.map(({ trip, drive }) => photoButton(trip, `${formatDrive(drive)} from here`)))] : []), region);
   }
 
   // A photo with a name under it that opens the guide.
@@ -796,7 +917,7 @@
   const sheetWarnings = (place) => [...currentNotices().filter((n) => n.places?.includes(place.id)).map((n) => n.text), place.headsUp].filter(Boolean);
 
   function placeSheet(place) {
-    const story = STORIES[place.id];
+    const story = storyOf(place.id);
     const times = [];
     if (place.plan) {
       let clock = leaveAt;
@@ -1008,7 +1129,8 @@
     const shown = new Set(trips.filter((t) => matches(t)).map((t) => t.id));
     const byId = (id) => document.getElementById(id);
     for (const trip of trips) byId(trip.id).hidden = !shown.has(trip.id);
-    for (const band of document.querySelectorAll("#day-list .band")) {
+    drawFound(shown);
+    for (const band of document.querySelectorAll("#day-list .band:not(#found)")) {
       band.hidden = !band.querySelector(".place:not([hidden])");
     }
     drawForecast();
@@ -1034,10 +1156,31 @@
     byId("empty").hidden = shown.size > 0;
     byId("day-list").classList.toggle("is-narrowed", shown.size < trips.length);
     byId("shared-note").hidden = !filter.shared;
-    byId("clear").hidden = !(filter.types.size || filter.savedOnly || filter.words.length || filter.been !== BEEN_CHOICES[0][1] || filter.drive !== DRIVE_CHOICES[0][1] || filter.maxDay !== Infinity);
-    const narrowed = filter.types.size + (filter.been !== BEEN_CHOICES[0][1]) + (filter.drive !== DRIVE_CHOICES[0][1]) + (filter.maxDay !== Infinity);
+    byId("clear").hidden = !(filter.types.size || filter.savedOnly || filter.words.length || filter.region || filter.been !== BEEN_CHOICES[0][1] || filter.drive !== DRIVE_CHOICES[0][1] || filter.maxDay !== Infinity);
+    const narrowed = filter.types.size + Boolean(filter.region) + (filter.been !== BEEN_CHOICES[0][1]) + (filter.drive !== DRIVE_CHOICES[0][1]) + (filter.maxDay !== Infinity);
     byId("filter-toggle").textContent = narrowed ? `Filters (${narrowed})` : "Filters";
     byId("status").textContent = shown.size === trips.length ? "" : `Showing ${shown.size} of ${trips.length}`;
+  }
+
+  // A search lists its best matches first, so cards move out of their distance groups and back again afterwards.
+  const homeBands = new Map(); // trip id to its card's band
+  function drawFound(shown) {
+    const box = document.getElementById("found"), searching = filter.words.length > 0;
+    const card = (trip) => document.getElementById(trip.id);
+    if (!searching && box.hidden) return;
+    for (const trip of trips) card(trip).querySelector(".why").textContent = searching && shown.has(trip.id) ? whyFound(trip) : "";
+    if (searching) {
+      const best = trips.filter((t) => shown.has(t.id)).map((t) => [t, searchPoints(t)]).sort((a, b) => b[1] - a[1]);
+      for (const trip of trips) if (!shown.has(trip.id)) putBack(trip);
+      box.append(...best.map(([t]) => card(t)));
+    } else trips.forEach(putBack);
+    box.hidden = !searching;
+  }
+  function putBack(trip) {
+    const card = document.getElementById(trip.id), band = homeBands.get(trip.id);
+    if (card.parentNode === band) return;
+    const after = [...band.querySelectorAll(".place")].find((other) => trips.indexOf(tripById.get(other.id)) > trips.indexOf(trip));
+    band.insertBefore(card, after ?? band.querySelector(".band-more"));
   }
 
   // Each distance group starts with its first few places, so the page isn't endless. Any filter shows every match.
@@ -1062,6 +1205,7 @@
     filter.types.clear();
     filter.savedOnly = false;
     filter.words = [];
+    filter.region = document.getElementById("region-filter").value = "";
     filter.been = BEEN_CHOICES[0][1];
     filter.drive = DRIVE_CHOICES[0][1];
     filter.maxDay = Infinity;
@@ -1092,8 +1236,11 @@
     byId("search").addEventListener("input", (e) => {
       clearTimeout(typing);
       typing = setTimeout(() => {
-        filter.words = e.target.value.toLowerCase().split(/\s+/).filter(Boolean);
-        applyFilters();
+        loadDetails().then(() => {
+          if (!searchFields) buildSearch();
+          filter.words = readSearch(byId("search").value);
+          applyFilters();
+        });
       }, 250);
     });
     byId("search").addEventListener("keydown", (e) => {
@@ -1110,6 +1257,7 @@
       byId("chooser").scrollIntoView();
       byId("search").focus({ preventScroll: true });
     });
+    byId("region-filter").addEventListener("change", (e) => { filter.region = e.target.value; applyFilters(); });
     byId("saved-only").addEventListener("click", () => { filter.savedOnly = !filter.savedOnly; applyFilters(); });
     byId("show-all").addEventListener("click", () => { filter.shared = null; applyFilters(); });
     byId("clear").addEventListener("click", () => { clearFilters(); applyFilters(); });
@@ -1309,11 +1457,7 @@
   let toiletLayer, toiletButton;
 
   function setUpToilets() {
-    const renderer = L.canvas({ tolerance: 12 });
-    toiletLayer = L.layerGroup(window.TOILETS.map(([lat, lon, wheelchair]) =>
-      L.circleMarker([lat, lon], { renderer, radius: 7, color: "#fff", weight: 2, fillColor: "#1f6f8b", fillOpacity: 1 })
-        .bindPopup(() => el("div", {}, el("strong", { textContent: "Public toilet" }), el("br"), wheelchair ? "Wheelchair access. " : "",
-          el("a", { href: `https://www.google.com/maps/dir/?api=1&destination=${lat},${lon}`, textContent: "Directions" })))));
+    toiletLayer = L.layerGroup();
     L.Control.Toilets = L.Control.extend({
       onAdd() {
         toiletButton = el("button", { type: "button", className: "map-reset", ariaPressed: "false" });
@@ -1327,8 +1471,20 @@
     drawToilets();
   }
 
-  function showToilets(on) {
+  function addToilets() {
+    const renderer = L.canvas({ tolerance: 12 });
+    for (const [lat, lon, wheelchair] of window.TOILETS) {
+      L.circleMarker([lat, lon], { renderer, radius: 7, color: "#fff", weight: 2, fillColor: "#1f6f8b", fillOpacity: 1 })
+        .bindPopup(() => el("div", {}, el("strong", { textContent: "Public toilet" }), el("br"), wheelchair ? "Wheelchair access. " : "",
+          el("a", { href: `https://www.google.com/maps/dir/?api=1&destination=${lat},${lon}`, textContent: "Directions" })))
+        .addTo(toiletLayer);
+    }
+  }
+
+  async function showToilets(on) {
     toiletButton.ariaPressed = String(on);
+    await loadDetails();
+    if (window.TOILETS && !toiletLayer.getLayers().length) addToilets();
     drawToilets();
   }
 
@@ -1434,13 +1590,17 @@
   document.getElementById("day-list").append(...DRIVE_BANDS.flatMap(({ title, over, upTo }) => {
     const cards = trips.flatMap((p) =>
       p.driveMinutes > over && p.driveMinutes <= upTo ? [placeCard(p, formatDrive(p.driveMinutes), p.number)] : []);
-    return cards.length ? [drawBand(title, cards)] : [];
+    if (!cards.length) return [];
+    const band = drawBand(title, cards);
+    for (const card of cards) homeBands.set(card.id, band);
+    return [band];
   }));
   trips.forEach(drawVisit);
   setUpReader();
   drawFeatures();
   document.getElementById("notices").append(...currentNotices().map(noticeBox));
   drawSeason();
+  drawRegions();
   setUpFilters();
   setUpPicker();
   setUpTripMap();
@@ -1451,7 +1611,6 @@
 
   // The world map is far down the page and heavy, so it waits until someone scrolls towards it.
   const worldMap = document.getElementById("world-map");
-  const script = (src) => new Promise((resolve, reject) => document.body.append(el("script", { src, onload: resolve, onerror: reject })));
   const nearWorld = new IntersectionObserver(async ([entry]) => {
     if (!entry.isIntersecting) return;
     nearWorld.disconnect();
@@ -1472,6 +1631,7 @@
   showGuide();
   arrive();
   forecastReady.then(() => { if (!moved) arrive(); });
+  if (document.readyState === "complete") loadDetails(); else addEventListener("load", loadDetails);
 
   /* ---------- Without reception ---------- */
 
