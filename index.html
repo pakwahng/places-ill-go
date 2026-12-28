@@ -89,6 +89,12 @@
     <div class="wrap season" id="season" hidden>
       <h2><label for="season-month">Good in</label> <select id="season-month"></select></h2>
       <ul id="season-picks"></ul>
+      <section class="events" id="events" aria-labelledby="events-title" hidden>
+        <h3 id="events-title"></h3>
+        <div id="events-list"></div>
+        <button type="button" id="events-all" aria-expanded="false"></button>
+        <p class="events-note">Fireworks and outdoor events can change with the weather or fire danger, so check the link on the day. Distances are in a straight line.</p>
+      </section>
     </div>
     <div class="wrap features" id="features">
       <div class="section-top">
@@ -245,6 +251,7 @@
 </script>
 <script src="data/start-towns.js"></script>
 <script src="assets/start.js"></script>
+<script src="data/events.js"></script>
 <script src="assets/planner.js"></script>
 <script src="assets/leaflet/leaflet.js"></script>
 <script>if (window.STATE.isHome) document.write('<script src="assets/geo.js"><\/script>');</script>
