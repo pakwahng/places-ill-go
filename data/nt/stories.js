@@ -314,4 +314,61 @@ window.STORIES = {
     tips: ["Book a bed or a site in winter.", "It's 3 km off the highway, on a sealed road.", "Fill up with fuel whenever you can out here."],
     skip: "Driving on after dinner. Stay.",
   },
+  "tennant-creek": {
+    intro: [
+      "Tennant Creek had one of the country's last gold rushes, in the 1930s. The rock was hard, the water was short, and a story about a broken-down beer truck is still told as the town's beginning.",
+      "The older story belongs to the Warumungu people, and Nyinkka Nyunyu is where they tell it themselves.",
+    ],
+    stops: [
+      ["Battery Hill", "A gold battery, a mineral collection and a tunnel you can tour."],
+      ["Nyinkka Nyunyu", "Art, history and a garden, beside a sacred site. Open Tuesday to Saturday."],
+      ["Lake Mary Ann", "A dam with lawns, a few minutes north. Good for a rest."],
+      ["The Telegraph Station", "Stone buildings from the 1870s, just out of town."],
+    ],
+    best: "Midweek, when both centres are open.",
+    tips: [
+      "The art centre closes at 2 pm, so go there first.",
+      "Lock the car and keep bags out of sight.",
+      "Karlu Karlu is about an hour south, and best at sunset.",
+    ],
+    skip: "Driving straight through. The two centres are worth half a day.",
+  },
+  "curtin-springs": {
+    intro: [
+      "On the road to Uluru, a big red shape appears on the left and people pull over, thrilled. It's Mount Conner. Look for the flat top.",
+      "Curtin Springs is the working cattle station it stands near. The family runs an inn, feeds travellers, and makes paper by hand from native grasses.",
+    ],
+    stops: [
+      ["Mount Conner lookout", "The table mountain on one side of the road."],
+      ["The dune opposite", "Climb it for a white salt lake that most people miss."],
+      ["The Bough Shed", "Lunch under a bush roof."],
+      ["The paper room", "An old abattoir where spinifex becomes paper."],
+    ],
+    best: "Late afternoon, when the mountain turns red.",
+    tips: [
+      "It's a good stop between Yulara and Kings Canyon.",
+      "Unpowered camping was free at last listing, and first in gets the shade.",
+      "Fill up with fuel. Distances here are long.",
+    ],
+    skip: "Driving towards the mountain on station tracks. They're private.",
+  },
+  "kata-tjuta": {
+    intro: [
+      "Uluru is one great rock. Kata Tjuta is a crowd of them, and the pleasure is in walking between. The walls close in, then the valley opens and there's nothing but domes and sky.",
+      "The name means many heads in Pitjantjatjara. Anangu share only a little about this place with visitors, and that's part of visiting it well.",
+    ],
+    stops: [
+      ["The dune viewing area", "The whole range at sunrise, with Uluru behind you."],
+      ["Karu Lookout", "The first view into the valley, and far enough on a hot day."],
+      ["Karingana Lookout", "The one people remember, between two walls of rock."],
+      ["Walpa Gorge", "A quieter walk to a stand of spearwood."],
+    ],
+    best: "Start walking as soon as the park opens.",
+    tips: [
+      "Carry at least a litre of water for every hour you walk.",
+      "A fly net costs little and saves the day.",
+      "The drive takes almost an hour, so allow for the park's closing time.",
+    ],
+    skip: "Fitting it in after Uluru at noon. Give it its own morning.",
+  },
 };

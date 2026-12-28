@@ -1,16 +1,16 @@
 // Estimated driving minutes from each starting town, in light traffic. Built by tools/build-starts.py, so don't edit by hand.
 // Roads: Overture Maps and OpenStreetMap contributors (ODbL).
 window.STARTS = {
-  places: ["hobart", "kunanyi", "mount-field", "port-arthur", "bruny-island", "freycinet", "bay-of-fires", "launceston", "cradle-mountain", "strahan", "richmond", "huon-valley", "maria-island", "stanley", "mole-creek", "bridestowe", "penguin", "wynyard", "hastings", "lake-st-clair", "ross", "tamar", "derby", "flinders-island"],
+  places: ["hobart", "kunanyi", "mount-field", "port-arthur", "bruny-island", "freycinet", "bay-of-fires", "launceston", "cradle-mountain", "strahan", "richmond", "huon-valley", "maria-island", "stanley", "mole-creek", "bridestowe", "penguin", "wynyard", "hastings", "lake-st-clair", "ross", "tamar", "derby", "flinders-island", "queenstown-tas", "zeehan", "corinna"],
   minutes: {
-    "hobart-city": [5,35,70,90,95,155,210,140,265,270,30,95,125,290,200,190,220,245,100,150,80,180,215,280],
-    "burnie": [220,250,230,275,310,215,225,100,115,160,205,310,275,70,95,145,20,30,315,195,135,115,175,250],
-    "devonport": [190,220,200,250,280,185,200,70,100,195,175,280,245,100,70,120,25,60,285,165,105,90,145,220],
-    "huonville": [35,50,100,120,100,185,240,170,295,300,60,60,155,320,230,220,250,275,65,180,110,210,245,315],
-    "launceston-city": [140,170,170,195,230,135,145,5,140,240,125,230,195,160,75,55,90,120,235,160,55,45,85,165],
-    "queenstown": [200,225,165,280,285,305,320,195,130,45,205,280,300,185,165,245,145,145,290,75,210,230,270,345],
-    "st-helens": [190,220,220,235,280,100,15,130,250,355,175,280,190,275,185,105,205,230,285,255,100,145,60,270],
-    "swansea": [105,135,155,145,195,55,110,105,225,325,90,195,100,250,160,150,180,205,200,220,55,140,150,245],
+    "hobart-city": [5,35,70,90,95,155,210,140,265,270,30,95,125,290,200,190,220,245,100,150,80,180,215,280,225,260,340],
+    "burnie": [220,250,230,275,310,215,225,100,115,160,205,310,275,70,95,145,20,30,315,195,135,115,175,250,140,125,120],
+    "devonport": [190,220,200,250,280,185,200,70,100,195,175,280,245,100,70,120,25,60,285,165,105,90,145,220,175,160,155],
+    "huonville": [35,50,100,120,100,185,240,170,295,300,60,60,155,320,230,220,250,275,65,180,110,210,245,315,255,290,370],
+    "launceston-city": [140,170,170,195,230,135,145,5,140,240,125,230,195,160,75,55,90,120,235,160,55,45,85,165,220,205,215],
+    "queenstown": [200,225,165,280,285,305,320,195,130,45,205,280,300,185,165,245,145,145,290,75,210,230,270,345,5,40,160],
+    "st-helens": [190,220,220,235,280,100,15,130,250,355,175,280,190,275,185,105,205,230,285,255,100,145,60,270,330,320,325],
+    "swansea": [105,135,155,145,195,55,110,105,225,325,90,195,100,250,160,150,180,205,200,220,55,140,150,245,295,295,300],
   },
   // Day plans whose first or last stop is well away from the place: minutes to the first, and home from the last.
   ends: {

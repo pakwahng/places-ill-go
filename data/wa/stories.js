@@ -701,4 +701,97 @@ window.STORIES = {
     ],
     skip: "Swimming, unless locals say it's fine.",
   },
+  "coral-bay": {
+    intro: [
+      "Most reefs need a boat. Here you walk in from the beach, put your face in the water, and the coral starts. Manta rays can be found nearby through the year.",
+      "The town is tiny: a few places to eat, two caravan parks and a beach that everyone ends up on.",
+    ],
+    stops: [
+      ["Bills Bay", "Shallow, sheltered and good for a first snorkel."],
+      ["Lavender Patch", "A drift over the coral south of the bay. Ask about the current first."],
+      ["The shark nursery", "Small, shy reef sharks in ankle-deep water. Watch from the sand."],
+      ["The lookout", "Above the bay, for sunset."],
+    ],
+    best: "Before 10 am, when the water is like glass.",
+    tips: [
+      "Don't stand on coral. It breaks, and it cuts.",
+      "Pack a long-sleeved top instead of relying on sunscreen.",
+      "Book a room months ahead for the April and July holidays.",
+    ],
+    skip: "Five Fingers Reef or Oyster Bridge without a 4WD.",
+  },
+  "charles-knife": {
+    intro: [
+      "Everyone comes to Exmouth for the reef and looks west. This is the other side. The road climbs the spine of Cape Range, and the ground drops into canyons banded red, orange and cream.",
+      "The rock is an old reef itself, lifted out of the sea.",
+    ],
+    stops: [
+      ["The ridge road", "Sealed at first, with bends and long drops."],
+      ["Charles Knife Lookout", "Canyons in front, and the blue of Exmouth Gulf behind them."],
+      ["Thomas Carter Lookout", "The start of the walk, and good even if you go no further."],
+      ["Shothole Canyon", "The view from the bottom, on a separate rough track."],
+    ],
+    best: "Sunrise, when the light comes in from the gulf.",
+    tips: ["The turn-off is about 20 minutes south of Exmouth.", "There are no toilets and no water.", "Tell someone if you're walking the loop."],
+    skip: "The middle of the day. The colour washes out.",
+  },
+  millstream: {
+    intro: [
+      "After an hour of spinifex and iron-red hills, palms and paperbarks look like a trick. An underground river comes up here and fills a chain of deep pools.",
+      "This is Yindjibarndi country, and Deep Reach, or Nhanggangunha, is a sacred place. The traditional owners ask people to swim quietly and with respect.",
+    ],
+    stops: [
+      ["Millstream Homestead", "A 1920s station house that's now the visitor centre."],
+      ["Jirndawurrunha Pool", "Lilies and dragonflies. Look, but don't swim."],
+      ["Deep Reach Pool", "Long, deep and shaded, with steps into the water."],
+      ["Python Pool", "A round pool under a tall red cliff."],
+      ["Mount Herbert", "A short, steep climb to a view across the range."],
+    ],
+    best: "A July weekday, with an early start.",
+    tips: [
+      "Check the road report before you go.",
+      "Take more water than you think you need.",
+      "Some rail access roads need a permit. Ask at the Karratha visitor centre.",
+    ],
+    skip: "Trying to add Karijini in the same day.",
+  },
+  "point-samson": {
+    intro: [
+      "Cossack was the first port in the north-west, and pearling made it busy. Then the harbour silted up, the boats left, and the stone buildings stayed.",
+      "Point Samson is ten minutes away and still very much alive, with fishing boats, fried fish and a small, bright beach.",
+    ],
+    stops: [
+      ["Cossack courthouse", "Now a museum, in thick stone walls built for the heat."],
+      ["Tien Tsin Lookout", "The river mouth, the town and the sea."],
+      ["The old cemetery", "European and Asian graves from the port's early days."],
+      ["Honeymoon Cove", "Soft sand, with coral close to shore at high tide."],
+      ["John's Creek", "The boat harbour, and a good place to watch the fleet come in."],
+    ],
+    best: "Late afternoon in Cossack, when the stone glows.",
+    tips: [
+      "Plan the swim first, around the tide, and fit the rest in.",
+      "Carry water in Cossack. There's none on the trail.",
+      "Look for Staircase to the Moon dates in winter.",
+    ],
+    skip: "Low tide at the cove.",
+  },
+  "cape-arid": {
+    intro: [
+      "East of Esperance the road runs out of towns, and then almost out of cars. What's left is a long curve of white beach, granite headlands and bush full of birds.",
+      "More than 160 kinds of bird live in the park, and over 1,100 kinds of plant.",
+    ],
+    stops: [
+      ["Yokinup Bay", "A wide, pale beach at the mouth of the Thomas River."],
+      ["Dolphin Cove", "A rocky cove on the Tagon trail, and a lookout for whales in winter."],
+      ["Tagon Bay", "Quiet sand at the far end of the walk."],
+      ["Len Otte trail", "Up through banksias to a view of the bay."],
+    ],
+    best: "A still October morning.",
+    tips: [
+      "Book the campground before you leave town.",
+      "Fires aren't allowed in the campgrounds, so bring a stove.",
+      "Only drive on the beach with a 4WD, at low tide, and never alone.",
+    ],
+    skip: "Mount Ragged, unless you have a 4WD, a plan and several days.",
+  },
 };

@@ -20,7 +20,7 @@ window.STATES = {
     hotline: "NSW RFS bush fire line 1800 679 737.",
   },
   qld: {
-    name: "Queensland", short: "Qld", count: 39, at: [-23.2, 144.6], timeZone: "Australia/Brisbane", capital: { name: "Brisbane", lat: -27.47, lon: 153.025 },
+    name: "Queensland", short: "Qld", count: 42, at: [-23.2, 144.6], timeZone: "Australia/Brisbane", capital: { name: "Brisbane", lat: -27.47, lon: 153.025 },
     line: "Islands, reef and rainforest, from Brisbane and the Gold Coast hinterland to Cairns and the Daintree.",
     covers: ["whitsundays", "noosa", "daintree"],
     checks: [["fire warnings", "https://www.fire.qld.gov.au/Current-Incidents"], ["park closures", "https://parks.qld.gov.au/park-alerts"], ["weather warnings", "https://www.bom.gov.au/qld/warnings/"]],
@@ -34,21 +34,21 @@ window.STATES = {
     hotline: "CFS bushfire information 1800 362 361.",
   },
   wa: {
-    name: "Western Australia", short: "WA", count: 38, at: [-25.6, 121.6], timeZone: "Australia/Perth", capital: { name: "Perth", lat: -31.953, lon: 115.857 },
+    name: "Western Australia", short: "WA", count: 43, at: [-25.6, 121.6], timeZone: "Australia/Perth", capital: { name: "Perth", lat: -31.953, lon: 115.857 },
     line: "Island beaches and wine near Perth, then reef, red gorges and some of the longest, emptiest coast in the country.",
     covers: ["esperance", "karijini", "broome"],
     checks: [["Emergency WA fire bans and warnings", "https://www.emergency.wa.gov.au/"], ["park closures", "https://alerts.dbca.wa.gov.au/"], ["main roads", "https://travelmap.mainroads.wa.gov.au/"]],
     hotline: "Emergency WA information 13 3337.",
   },
   tas: {
-    name: "Tasmania", short: "Tas", count: 24, at: [-41.9, 146.6], timeZone: "Australia/Hobart", capital: { name: "Hobart", lat: -42.882, lon: 147.329 },
+    name: "Tasmania", short: "Tas", count: 27, at: [-41.9, 146.6], timeZone: "Australia/Hobart", capital: { name: "Hobart", lat: -42.882, lon: 147.329 },
     line: "Mountains, convict history, orange rocks and very good food, all within a few hours of Hobart or Launceston.",
     covers: ["cradle-mountain", "freycinet", "bay-of-fires"],
     checks: [["total fire bans", "https://fire.tas.gov.au/total-fire-bans-fire-permits-burn-registrations"], ["park closures", "https://parks.tas.gov.au/explore-our-parks/know-before-you-go/alerts"], ["TasALERT", "https://alert.tas.gov.au/"]],
     hotline: "Tasmania bushfire information 1800 000 699.",
   },
   nt: {
-    name: "Northern Territory", short: "NT", count: 17, at: [-19.6, 133.4], timeZone: "Australia/Darwin", capital: { name: "Darwin", lat: -12.463, lon: 130.842 },
+    name: "Northern Territory", short: "NT", count: 20, at: [-19.6, 133.4], timeZone: "Australia/Darwin", capital: { name: "Darwin", lat: -12.463, lon: 130.842 },
     line: "Waterfalls and rock art near Darwin in the Top End, then desert gorges, Uluru and huge skies in the Red Centre.",
     covers: ["uluru", "kakadu", "west-macdonnell"],
     checks: [["SecureNT warnings", "https://securent.nt.gov.au/"], ["which parks are open", "https://nt.gov.au/leisure/parks-reserves/check-park-open-darwin"], ["road conditions", "https://nt.gov.au/driving/safety/check-road-conditions"]],
