@@ -173,4 +173,129 @@ window.STORIES = {
     ],
     skip: "Driving from Adelaide for a weekend.",
   },
+  morialta: {
+    intro: [
+      "The suburbs end at a gate and the gorge begins. Ten minutes in, the walls are high and orange and you've probably already seen a koala.",
+      "In summer it's bone dry, and still a good walk at seven in the morning.",
+    ],
+    stops: [
+      ["Mukanthi", "A nature playground with a giant nest and a creek."],
+      ["First Falls", "The easy one, at the end of the gorge."],
+      ["Giants Cave", "A big hollow in the cliff."],
+      ["Second and Third Falls", "Quieter each time you climb."],
+    ],
+    best: "The day after good winter rain.",
+    tips: [
+      "Look up in the river red gums near the car park.",
+      "Start at Norton Summit Road if you want the top falls without the climb.",
+      "Carry water. There's none on the upper tracks.",
+    ],
+    skip: "The falls in February.",
+  },
+  "port-adelaide": {
+    intro: [
+      "Dolphins live in this working river, an unusual thing for a city to have. You can often see one from the wharf without paying anybody.",
+      "The rest is a tight little grid of customs houses, pubs and chandleries that money forgot to knock down.",
+    ],
+    stops: [
+      ["The red lighthouse", "It has stood in three places. It opens on some tour days."],
+      ["Maritime Museum", "Climb aboard a full-size ketch, indoors."],
+      ["The dolphin sanctuary", "Watch from the wharf or a boat."],
+      ["Semaphore", "A carousel, a jetty and the sun going into the sea."],
+    ],
+    best: "Late morning, then stay for sunset.",
+    tips: [
+      "The Maritime Museum doesn't take cash.",
+      "Lighthouse climbs are on certain days only, so book.",
+      "Trains run from the city to the port and Outer Harbor.",
+    ],
+    skip: "Monday, when parts of it are asleep.",
+  },
+  "deep-creek": {
+    intro: [
+      "Kangaroo Island sits across the water, close enough to count its hills. The land in between tips over a cliff and into a cove with nobody in it.",
+      "Second Valley, on the way, is a tiny bay with folded pink rock and boathouses.",
+    ],
+    stops: [
+      ["Second Valley", "Walk around the point to the boat sheds."],
+      ["Cape Jervis road", "Pull over for the view of the island."],
+      ["Goondooloo Ridge", "The best return for the least climbing."],
+      ["Blowhole Beach", "A small, wild cove. The hill back is the price."],
+    ],
+    best: "Late afternoon, when the kangaroos come out to graze.",
+    tips: ["Pay for entry before you lose reception.", "The roads inside are unsealed.", "Drive slowly at dusk."],
+    skip: "A hot, windy day, for safety's sake.",
+  },
+  "clare-valley": {
+    intro: [
+      "Jesuits planted vines here in 1851 to make altar wine, and their cellar is still selling bottles. The church next door has a crypt.",
+      "Everything else is small: small towns, small wineries, and a trail that goes past the gates of about thirty of them.",
+    ],
+    stops: [
+      ["Auburn", "Start of the trail, with a proper old street."],
+      ["Watervale", "Riesling at its source."],
+      ["Penwortham", "The top of the hill. It's downhill from here."],
+      ["Sevenhill Cellars", "The oldest winery in the valley."],
+      ["Mintaro", "A slate village off to the side."],
+    ],
+    best: "A cool, bright day in autumn.",
+    tips: [
+      "Ride south from Penwortham if you like coasting.",
+      "Bike hire places will pick up your wine.",
+      "Ask for an aged riesling. It's why you came.",
+    ],
+    skip: "Riding the whole trail in summer heat.",
+  },
+  mannum: {
+    intro: [
+      "Captain Randell launched the first paddle steamer on the Murray from here in 1853. The boiler of that boat, the Mary Ann, is in the park.",
+      "Now it's pelicans, houseboats and tall yellow cliffs that light up at the end of the day.",
+    ],
+    stops: [
+      ["The dock", "A floating dry dock from 1873."],
+      ["PS Marion", "Steam up on certain days, with cruises of an hour or two."],
+      ["Mary Ann Reserve", "Grass, shade and a playground."],
+      ["The ferry", "Free, day and night, and more fun than it should be."],
+      ["The river road", "Follow it north for the cliffs."],
+    ],
+    best: "The last two hours of light.",
+    tips: [
+      "Check PS Marion's cruise days before choosing yours.",
+      "Monarto Safari Park is half an hour away.",
+      "The old flood levels are marked on the wall. Look up.",
+    ],
+    skip: "The falls in a dry spell.",
+  },
+  "yorke-peninsula": {
+    intro: [
+      "It's shaped like a boot, and the good part is the toe. Emus walk their chicks along the road, the sand is properly white and there are more lighthouses than towns.",
+      "This is Narungga Country. The park's first name, Dhilba Guuranda, means southern Yorke Peninsula.",
+    ],
+    stops: [
+      ["Inneston", "Empty stone houses in the scrub, some of which you can sleep in."],
+      ["Ethel Beach", "Ribs of an iron ship that came ashore in 1904."],
+      ["West Cape", "The lighthouse is stainless steel."],
+      ["Dolphin Beach", "The clear, calm one."],
+      ["Edithburgh", "A tidal pool and a jetty known for leafy sea dragons."],
+    ],
+    best: "Early evening, when the emus are moving.",
+    tips: ["Buy fuel before Marion Bay.", "Mornings are best for driving. Kangaroos rule the evenings.", "The beaches with surf have strong rips."],
+    skip: "Trying to see it in a day.",
+  },
+  "coober-pedy": {
+    intro: [
+      "From the road you see heaps of pale dirt, a few chimneys poking out of a hill and not many houses. That's because the houses are in the hill.",
+      "Most of the world's precious opal has come from around here. People still arrive with a pick and a plan.",
+    ],
+    stops: [
+      ["Serbian Orthodox Church", "Carved into rock, saints and all."],
+      ["Umoona", "Mine, museum and dugout in one."],
+      ["The Breakaways", "Kanku, flat-topped hills with their colours showing."],
+      ["The Dog Fence", "It runs for more than 5,000 km. You can stand beside it."],
+      ["Crocodile Harry's", "A dugout decorated by a man with a lot of time."],
+    ],
+    best: "Sunset at the Breakaways.",
+    tips: ["Fuel up at every town. The gaps are long.", "Carry far more water than you need.", "Prices change, so ring ahead in summer."],
+    skip: "Driving the highway after dark.",
+  },
 };

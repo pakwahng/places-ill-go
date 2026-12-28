@@ -93,4 +93,55 @@ window.STORIES = {
     tips: ["Fill up in Tuggeranong.", "Gravel roads are fine for a normal car when dry.", "Sign the walk register."],
     skip: "Any long walk on a day of high fire danger.",
   },
+  "black-mountain": {
+    intro: [
+      "Every plant here is Australian. You walk from tree ferns and mist to red sand in about ten minutes, which saves a great deal of driving.",
+      "The dragons on the path are real, and quite used to you.",
+    ],
+    stops: [
+      ["Rainforest Gully", "Misters come on through the day. Stand in it."],
+      ["The Red Centre garden", "Spinifex and actual desert sand."],
+      ["Eucalypt Lawn", "Hundreds of gums, and a good place to lie down."],
+      ["Black Mountain", "Check whether the tower itself is open before you climb for it."],
+    ],
+    best: "Half past eight, when the gates open.",
+    tips: ["Free guided walks run most days.", "Water dragons sit by the cafe. Please don't feed them.", "Gates lock at five."],
+    skip: "The summit in the heat.",
+  },
+  "parliament-house": {
+    intro: [
+      "The building is a hill with a flagpole on it. They took the top off, put a parliament in, and laid the grass back over the roof so that people could stand above the politicians.",
+      "You can walk in, look at a copy of Magna Carta from 1297 and sit in on a debate. Nobody asks why you're there.",
+    ],
+    stops: [
+      ["The Great Hall", "One tapestry covers the end wall."],
+      ["The public galleries", "Loudest on sitting days at 2 pm."],
+      ["The roof", "Everything in Canberra lines up from here."],
+      ["Old Parliament House", "The Museum of Australian Democracy. Sit in the Prime Minister's office."],
+      ["Questacon", "Science you're meant to touch."],
+    ],
+    best: "Nine in the morning.",
+    tips: [
+      "Look up the sitting calendar first.",
+      "Question time tickets are free, and need booking.",
+      "Security is like an airport, so travel light.",
+    ],
+    skip: "Trying to fit in the galleries as well. Give them their own day.",
+  },
+  murrumbateman: {
+    intro: [
+      "Scientists planted these vines in the early 1970s, after others told them it was too cold. Their shiraz viognier is now one of the wines people argue over in restaurants.",
+      "It's all close together and nobody hurries you. The winemaker is quite often the person pouring.",
+    ],
+    stops: [
+      ["Clonakilla", "The famous one, and still relaxed."],
+      ["Helm", "Riesling, and strong opinions about it."],
+      ["Four Winds", "Pizza on the deck, with children on the grass."],
+      ["Shaw Estate", "A big view, and a proper dining room."],
+      ["Hall", "A tiny village on the way back, with a museum."],
+    ],
+    best: "Saturday from eleven.",
+    tips: ["Smaller cellar doors open only from Friday to Sunday.", "Pick a driver, or a tour.", "Two tastings before lunch is plenty."],
+    skip: "Monday to Wednesday, when much of it is closed.",
+  },
 };

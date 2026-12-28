@@ -2879,7 +2879,7 @@ window.SITE = {
         [10, "A cellar door", 60],
       ],
       driveHome: 110,
-      summary: "Fresh mussels, calm water and a ferry straight from the city.",
+      summary: "Fresh mussels, calm water and a ferry straight from Docklands.",
       things: [
         ["The pier", "Mussel boats tie up here and often sell straight from the deck."],
         ["Foreshore", "Shallow beach, big lawns and a playground with a flying fox."],

@@ -636,7 +636,7 @@ window.STORIES = {
   },
   "werribee-gorge": {
     intro: [
-      "An hour from the city, a small river has cut through 500 million years of rock. You walk beside it, clamber over it and, at one point, edge along a cliff holding a cable.",
+      "A small river has cut through 500 million years of rock. You walk beside it, clamber over it and, at one point, edge along a cliff holding a cable.",
       "It's a proper half-day walk, and much more rugged than you'd guess from the farmland around it.",
     ],
     stops: [
@@ -772,7 +772,7 @@ window.STORIES = {
   },
   "french-island": {
     intro: [
-      "Only a couple of hours from Melbourne, and there are no sealed roads, one small shop and about 140 residents. About two thirds of the island is national park.",
+      "It sits in the middle of Western Port, with no sealed roads, one small shop and about 140 residents. About two thirds of the island is national park.",
       "It's a place to slow down. You'll see koalas, a lot of birds and very few people.",
     ],
     stops: [
@@ -1097,7 +1097,7 @@ window.STORIES = {
   "buchan-caves": {
     intro: [
       "The caves were carved by an underground river through rock almost 400 million years old. The reserve around them is a lovely place in itself, with big European trees, a creek and kangaroos on the lawns.",
-      "It's more than four hours from Melbourne, so make it a day out from Lakes Entrance, about an hour away.",
+      "It's a long way east, so make it a day out from Lakes Entrance, about an hour away.",
     ],
     stops: [
       ["Royal Cave", "The one to choose if you're only doing one. It has the clear pools, and it's the easier walk."],
@@ -1407,7 +1407,7 @@ window.STORIES = {
   },
   lerderderg: {
     intro: [
-      "The wild one. Werribee Gorge, trip 15, gets the crowds and the handrails. This gorge is longer, rougher and much emptier, and starts only an hour or so from the city.",
+      "The wild one. Werribee Gorge, trip 15, gets the crowds and the handrails. This gorge is longer, rougher and much emptier, and starts just outside Bacchus Marsh.",
     ],
     stops: [
       ["Mackenzies Flat", "Check the river level and read the notices before you set out."],
@@ -2596,7 +2596,7 @@ window.STORIES = {
     ],
     best: "Early morning, with mist in the valleys.",
     tips: ["Bring warm layers in any month.", "Weather up here changes in half an hour."],
-    skip: "A dash up and back from Melbourne in one day.",
+    skip: "A dash there and back in one day, unless you're starting close by.",
   },
   "mitta-mitta": {
     intro: [

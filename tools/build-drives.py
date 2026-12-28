@@ -30,7 +30,9 @@ CAR_STOPS = {"french-island": (-38.374, 145.222),  # Stony Point ferry
              "whitsundays": (-20.2680, 148.7180), "bondi-coogee": (-33.8915, 151.2740)}
 # Islands with a ferry: where the boat leaves from, and minutes from there to the middle of the visit.
 ISLANDS = {"rottnest": (-32.0560, 115.7400, 45), "minjerribah": (-27.5290, 153.2850, 80), "kgari": (-25.4210, 152.9140, 75),
-           "kangaroo-island": (-35.6050, 138.0960, 135), "bruny-island": (-43.1260, 147.2460, 60)}
+           "kangaroo-island": (-35.6050, 138.0960, 135), "bruny-island": (-43.1260, 147.2460, 60),
+           "moreton-island": (-27.4270, 153.1440, 90), "magnetic-island": (-19.2520, 146.8220, 40), "penguin-island": (-32.3060, 115.6960, 15),
+           "maria-island": (-42.5080, 147.9140, 50)}
 CAR_FERRIES = {"qld": ((-16.2606, 145.3920), (-16.2583, 145.4000), 15)}  # the only way over the Daintree River
 TOWN_MINUTES = 4  # lights, turns and parking on every leg
 FERRY = ((-38.3405, 144.7437), (-38.2656, 144.6692), 65)  # Sorrento to Queenscliff: 40 minutes at sea, plus loading

@@ -186,4 +186,162 @@ window.STORIES = {
     tips: ["Wear shoes that grip when wet.", "Gorge grades matter. Class 5 is for confident people only.", "Fill up at Tom Price or Auski."],
     skip: "Hancock Gorge, if anyone in the group isn't sure of their footing.",
   },
+  "penguin-island": {
+    intro: [
+      "The boat takes ten minutes. On the other side there's a white beach, a line of limestone caves and several hundred pelicans who consider it theirs.",
+      "Little penguins do live here, but there are far fewer than there were. They're at sea or in burrows by day, so come for the island itself.",
+    ],
+    stops: [
+      ["The eastern beach", "Shallow, clear and safe for small people."],
+      ["North lookout", "Pelicans and terns by the hundred."],
+      ["The caves", "Keep out of them. The rock falls."],
+      ["Seal Island", "Sea lions, seen from a cruise."],
+    ],
+    best: "The first ferry, before the wind gets up.",
+    tips: [
+      "Never walk the sandbar. People have drowned, and it looks easy.",
+      "There's no shop on the island.",
+      "Afternoon sea breezes are strong from November.",
+    ],
+    skip: "Coming only to see penguins.",
+  },
+  mandurah: {
+    intro: [
+      "Dolphins hunt in the channel in the middle of town, right under the people eating ice cream on the bridge. Nobody looks surprised.",
+      "Thomas Dambo's giants, built from old timber, sit around the edges. There were five, and the last one's place is a secret you work out from the others.",
+    ],
+    stops: [
+      ["The foreshore", "Stand on the bridge for a few minutes and wait."],
+      ["Seba's Song", "A giant who faces the water, so you see her best from a boat."],
+      ["Creery Wetlands", "Bring binoculars."],
+      ["Dolphin Quay", "Boats, chips and a marina."],
+    ],
+    best: "Mid-morning, before the sea breeze.",
+    tips: [
+      "Trains run here from Perth in about 50 minutes.",
+      "Look up the crab season and size limits before you scoop.",
+      "Check the giants' website, as weather and repairs can close one.",
+    ],
+    skip: "The canals by road. They only make sense from a boat.",
+  },
+  yanchep: {
+    intro: [
+      "It feels like a country estate that wildlife has taken over. There's a mock-Tudor inn, a lake and a mob of grey kangaroos treating the oval as their own.",
+      "Under it all is limestone, full of caves. This is Whadjuk Noongar Country, and there are cultural sessions on some days.",
+    ],
+    stops: [
+      ["Koala boardwalk", "They're not local, but they're very close."],
+      ["Crystal Cave", "Steps down to an underground stream."],
+      ["The lawns", "Arrive hungry, and keep food out of sight."],
+      ["Yanchep Lagoon", "A reef keeps the waves out."],
+    ],
+    best: "Late afternoon for kangaroos.",
+    tips: [
+      "Buy cave tickets when you arrive.",
+      "Snorkel the lagoon on a still morning.",
+      "Trains now run to Yanchep, with a bus or bike from there.",
+    ],
+    skip: "The lagoon in a strong sea breeze.",
+  },
+  mundaring: {
+    intro: [
+      "In 1903 this dam started pushing water uphill to Kalgoorlie, eight pump stations and 560 km away. People had said it was mad. The engineer, C.Y. O'Connor, didn't live to see it work.",
+      "These days it's jarrah forest, black cockatoos and a good place to walk off lunch.",
+    ],
+    stops: [
+      ["The wall", "If you're lucky, it's spilling."],
+      ["No 1 Pump Station", "The brick chimney at the bottom. Open Sundays from noon to 4 pm."],
+      ["South Ledge", "The view people miss."],
+      ["Fred Jacoby Park", "Lawns and one enormous oak."],
+    ],
+    best: "A clear morning in September.",
+    tips: [
+      "The outdoor cinema runs in summer. Bring a rug.",
+      "Check for fires and prescribed burns first.",
+      "The hills are cooler than the coast in winter, and hotter in summer.",
+    ],
+    skip: "John Forrest's waterfalls from December to April. They're dry.",
+  },
+  york: {
+    intro: [
+      "It was settled in 1831, two years after Perth, and the main street still looks ready for a horse. The Town Hall is enormous for the size of the place.",
+      "In late winter the paddocks go bright yellow right up to the last house. This is Ballardong Noongar Country.",
+    ],
+    stops: [
+      ["Avon Terrace", "Walk one side up and the other back."],
+      ["Town Hall", "Look in at the staircase."],
+      ["York Motor Museum", "Bugs, veterans and racing cars."],
+      ["The Residency Museum", "Open from Friday to Sunday."],
+      ["Mount Brown", "Wongborel, for the last of the light."],
+    ],
+    best: "A sunny day in early September.",
+    tips: ["Come on a weekend. More is open.", "Stay off the canola. It's somebody's crop.", "Add Northam's bridge or Toodyay for a loop."],
+    skip: "January afternoons.",
+  },
+  busselton: {
+    intro: [
+      "The bay is so shallow that they had to build almost two kilometres of jetty to reach a ship. Now a small red train rattles along it over water the colour of a swimming pool.",
+      "At the far end you go down a spiral stair and look at coral growing on the piles.",
+    ],
+    stops: [
+      ["The jetty", "Walk out, ride back."],
+      ["Underwater observatory", "Eight metres down, and dry."],
+      ["Meelup Beach", "Grass, shade and no surf."],
+      ["Sugarloaf Rock", "For sunset. Stay behind the edge."],
+      ["Cape Naturaliste", "Climb the lighthouse if there's a tour."],
+    ],
+    best: "First train of the day.",
+    tips: ["Book the train and the observatory ahead.", "Easter and January are packed.", "Wear a jumper. The end of the jetty is always windy."],
+    skip: "Meelup at midday in the holidays. There's nowhere to park.",
+  },
+  pemberton: {
+    intro: [
+      "Karri trees go straight up, pale and smooth, and don't bother with a branch for the first thirty metres. Some of them were lookouts, with foresters sitting at the top all summer watching for smoke.",
+      "You can climb one, on steel pegs in the trunk. There's no harness and nobody will tell you it's a good idea.",
+    ],
+    stops: [
+      ["Gloucester Tree", "Half way up is a perfectly good achievement."],
+      ["Warren River lookout", "The forest from above, without the pegs."],
+      ["Beedelup Falls", "Best from June to November."],
+      ["Big Brook Dam", "A sandy beach in the middle of the forest."],
+    ],
+    best: "Early morning, when mist sits in the trees.",
+    tips: [
+      "Go up in shoes with grip and empty pockets.",
+      "Watch how people come down before you start.",
+      "The tramway through the forest runs on set days. Check first.",
+    ],
+    skip: "Climbing if your legs shake at the tenth peg.",
+  },
+  "wave-rock": {
+    intro: [
+      "It took about 2.7 billion years to make the granite, and then water did the curve from underneath. The stripes are where rain has run down with minerals in it.",
+      "It's a long way for one rock. But the drive goes through wheat, salt lakes and small towns, and the stars at the end are very good.",
+    ],
+    stops: [
+      ["Wave Rock", "Look along it from the end, not only from the middle."],
+      ["Hippo's Yawn", "A cave with an unfortunate face."],
+      ["Mulka's Cave", "More than 400 handprints. A place of story for the Noongar people."],
+      ["Lake Magic", "A round pink-edged salt lake at sunset."],
+    ],
+    best: "Late afternoon, when the stripes glow.",
+    tips: ["Stay the night. Eight hours of driving in a day is no fun.", "Fill up with fuel in every town.", "Watch for grain trucks and kangaroos."],
+    skip: "A midday visit from November to March.",
+  },
+  kalbarri: {
+    intro: [
+      "The Murchison River has cut a loop through red and white stone, and at the top there's a hole in the rock that frames it exactly. Everybody takes the same photograph, and it's still worth it.",
+      "The Skywalk is Kaju Yatka, on Nanda Country. Two steel platforms reach out over a hundred metres of air.",
+    ],
+    stops: [
+      ["Skywalk", "The easiest view, with shade and a kiosk."],
+      ["Nature's Window", "Be there at sunrise."],
+      ["Hutt Lagoon", "Pinkest around the middle of a sunny day."],
+      ["Red Bluff", "Step down the rocks for a sheltered beach."],
+      ["The river mouth", "Pelicans, and calm water for paddling."],
+    ],
+    best: "Sunrise in the gorge and sunset on the coast.",
+    tips: ["Carry a litre of water an hour for each person.", "Flies are fierce in spring. Buy the net.", "Fill the car in Geraldton."],
+    skip: "Any gorge walk after 9 am in the warm months.",
+  },
 };
