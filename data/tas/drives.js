@@ -2,7 +2,7 @@
 // Roads: Overture Maps 2026-12-16.0 and OpenStreetMap contributors (ODbL).
 // Row n holds the minutes from place n to each place before it.
 window.DRIVES = {
-  places: ["hobart", "kunanyi", "mount-field", "port-arthur", "bruny-island", "freycinet", "bay-of-fires", "launceston", "cradle-mountain", "strahan", "richmond", "huon-valley", "maria-island", "stanley", "mole-creek", "bridestowe", "penguin", "wynyard", "hastings", "lake-st-clair", "ross", "tamar", "derby", "flinders-island"],
+  places: ["hobart", "kunanyi", "mount-field", "port-arthur", "bruny-island", "freycinet", "bay-of-fires", "launceston", "cradle-mountain", "strahan", "richmond", "huon-valley", "maria-island", "stanley", "mole-creek", "bridestowe", "penguin", "wynyard", "hastings", "lake-st-clair", "ross", "tamar", "derby", "flinders-island", "queenstown-tas", "zeehan", "corinna"],
   minutes: [
     [],
     [35],
@@ -28,6 +28,9 @@ window.DRIVES = {
     [185,210,215,225,270,180,160,50,165,250,165,270,230,180,110,65,110,145,280,195,105],
     [210,240,245,255,300,155,70,85,195,280,195,295,235,230,140,55,160,195,305,225,130,95],
     [285,310,315,330,370,280,280,170,275,360,265,370,330,310,225,215,240,275,380,305,205,210,240],
+    [200,225,160,265,285,310,310,195,115,40,200,275,295,180,155,245,140,145,295,70,215,235,265,345],
+    [225,255,190,295,315,300,295,180,100,40,230,305,320,165,140,230,125,130,320,100,220,220,250,330,35],
+    [330,360,310,375,420,330,325,210,130,170,315,415,380,170,175,260,130,135,425,220,250,230,280,360,155,140],
   ],
   byFerry: [],
 };

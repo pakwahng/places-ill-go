@@ -439,4 +439,62 @@ window.STORIES = {
     ],
     skip: "A day trip. The plane alone isn't worth it.",
   },
+  "queenstown-tas": {
+    intro: [
+      "Smelters killed the trees and rain took the soil. What was left was bare rock in pink, grey and gold, and a town that grew fond of it. The bush is slowly coming back.",
+      "It's a real place with rough edges, a gravel football oval and a good arts scene. The railway was built to carry copper out, over a hill so steep it needed teeth.",
+    ],
+    stops: [
+      ["Iron Blow Lookout", "Stand out over a pit of green water."],
+      ["Horsetail Falls", "A thin fall down bare rock, seen from a boardwalk."],
+      ["Queenstown Station", "Steam trains with a rack line up into the rainforest."],
+      ["Paragon Theatre", "A 1930s picture palace, brought back to life."],
+      ["Galley Museum", "Room after room of photos in an old hotel."],
+    ],
+    best: "Arrive in late light, from the east, for the drive down the bends.",
+    tips: [
+      "Train days change by season and week, so check before booking a room.",
+      "Fill up with fuel. The next town east is a long way.",
+      "Stop at Nelson Falls on the drive. It takes half an hour.",
+    ],
+    skip: "Rushing through to Strahan. Stay a night here instead.",
+  },
+  zeehan: {
+    intro: [
+      "In the 1890s Zeehan was the Silver City, with a stock exchange, a grand theatre and a long main street of pubs. The silver ran out and the buildings stayed.",
+      "The old mining railway did a better job of ageing. Its flat path now runs through ferns and leatherwood to the foot of a waterfall 104 metres high.",
+    ],
+    stops: [
+      ["West Coast Heritage Centre", "Minerals, locomotives and mining history, in the old School of Mines."],
+      ["Gaiety Theatre", "A grand hall for a town in the bush. Your museum ticket covers the film."],
+      ["Spray Tunnel", "Turn off the torch in the middle and wait."],
+      ["Montezuma Falls", "A swing bridge gives you the full height."],
+    ],
+    best: "The falls early, before the bikes.",
+    tips: [
+      "The museum closes at 3 pm from May to August.",
+      "The track is shared with mountain bikes. Keep left.",
+      "Rosebery has fuel and food near the start of the walk.",
+    ],
+    skip: "The falls in the last three hours of daylight.",
+  },
+  corinna: {
+    intro: [
+      "People once came here to dig for gold. Now there are a few cottages, a barge on a cable and an awful lot of trees.",
+      "The Pieman is so dark with tannin that it holds a perfect picture of the forest. The Arcadia II, built of Huon pine, takes you down it to a beach piled with driftwood.",
+    ],
+    stops: [
+      ["The Arcadia II", "A Huon pine cruiser that served in New Guinea in the Second World War."],
+      ["Pieman Heads", "Huge logs, wild surf and an hour or more to wander."],
+      ["Whyte River walk", "Moss, myrtle and maybe a platypus."],
+      ["The Fatman barge", "A slow, short crossing with room for only a car or two."],
+    ],
+    best: "Dawn, with mist on the river.",
+    tips: [
+      "From the south the road is sealed. The Western Explorer road from the north is long, rough gravel.",
+      "The barge runs 9 am to 7 pm in summer and until 5 pm in winter.",
+      "Vehicles over 2.5 m wide won't fit on the barge.",
+    ],
+    skip: "A day visit without the cruise. It's too far for that.",
+  },
 };

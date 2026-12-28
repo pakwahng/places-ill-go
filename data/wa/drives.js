@@ -2,7 +2,7 @@
 // Roads: Overture Maps 2026-12-16.0 and OpenStreetMap contributors (ODbL).
 // Row n holds the minutes from place n to each place before it.
 window.DRIVES = {
-  places: ["fremantle", "rottnest", "swan-valley", "pinnacles", "margaret-river", "albany", "esperance", "ningaloo", "broome", "karijini", "penguin-island", "mandurah", "yanchep", "mundaring", "york", "busselton", "pemberton", "wave-rock", "kalbarri", "geraldton", "shark-bay", "carnarvon", "kalgoorlie", "denmark", "karratha", "dampier-peninsula", "kununurra", "purnululu", "kings-park", "serpentine", "new-norcia", "bunbury", "porongurup", "hopetoun", "lake-ballard", "dongara", "wyndham", "port-hedland"],
+  places: ["fremantle", "rottnest", "swan-valley", "pinnacles", "margaret-river", "albany", "esperance", "ningaloo", "broome", "karijini", "penguin-island", "mandurah", "yanchep", "mundaring", "york", "busselton", "pemberton", "wave-rock", "kalbarri", "geraldton", "shark-bay", "carnarvon", "kalgoorlie", "denmark", "karratha", "dampier-peninsula", "kununurra", "purnululu", "kings-park", "serpentine", "new-norcia", "bunbury", "porongurup", "hopetoun", "lake-ballard", "dongara", "wyndham", "port-hedland", "coral-bay", "charles-knife", "millstream", "point-samson", "cape-arid"],
   minutes: [
     [],
     [50],
@@ -42,6 +42,11 @@ window.DRIVES = {
     [250,295,225,120,405,500,745,655,1315,785,285,275,205,250,280,370,450,455,190,50,340,415,570,520,770,1430,1960,1900,235,270,185,340,485,605,685],
     [2125,2170,2100,2080,2280,2375,2505,1630,705,1300,2160,2150,2110,2120,2095,2245,2325,2255,1920,1920,1840,1645,2190,2395,1245,820,75,215,2110,2145,2020,2215,2360,2415,2155,1965],
     [1070,1115,1040,1025,1220,1315,1445,570,425,240,1105,1095,1050,1060,1040,1190,1270,1200,865,865,780,585,1130,1340,190,540,1070,1010,1055,1085,965,1155,1305,1360,1100,905,1075],
+    [755,800,730,625,910,1005,1250,170,905,535,790,780,710,755,785,875,955,960,465,465,385,190,1075,1025,360,1020,1550,1490,740,775,690,845,990,1110,1105,510,1550,495],
+    [825,870,800,700,980,1075,1320,85,905,535,860,850,780,825,860,945,1025,1030,535,535,455,260,1145,1095,360,1020,1550,1490,810,845,760,915,1065,1180,1175,580,1550,495,95],
+    [1100,1145,1075,970,1255,1350,1500,520,685,295,1135,1125,1055,1100,1090,1220,1300,1255,810,810,730,535,1185,1370,140,800,1330,1270,1085,1120,1020,1190,1340,1415,1155,855,1330,275,445,445],
+    [1030,1075,1005,905,1185,1280,1525,450,565,335,1065,1060,985,1030,1065,1150,1230,1235,745,745,660,465,1225,1305,70,680,1210,1145,1015,1050,965,1120,1270,1390,1190,785,1210,155,375,375,155],
+    [575,620,575,700,595,410,110,1435,1895,1335,595,580,605,570,520,580,550,345,965,825,1115,1195,360,455,1550,2010,2540,2480,575,555,630,555,390,245,490,780,2540,1485,1285,1360,1540,1565],
   ],
   byFerry: [],
 };

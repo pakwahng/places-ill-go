@@ -712,4 +712,61 @@ window.STORIES = {
     ],
     skip: "Montville at noon on a long weekend.",
   },
+  cloncurry: {
+    intro: [
+      "In 1928 a small hired plane left Cloncurry to reach a patient in the bush, and the Royal Flying Doctor Service began. John Flynn Place tells the story.",
+      "The highway between here and Mount Isa winds through red hills. It also passes the turn-off to Mary Kathleen, a uranium town that was sold off and carted away.",
+    ],
+    stops: [
+      ["John Flynn Place", "How a preacher, a pilot and a pedal radio shrank the outback."],
+      ["Cloncurry Unearthed", "Local minerals, the Burke and Wills story, and big old machines outside."],
+      ["Mary Kathleen Police Station", "A small building saved from the vanished town, restored at the museum."],
+      ["Chinaman Creek Dam", "Water, birds and a good sunset."],
+    ],
+    best: "A winter morning, with the drive back in late light.",
+    tips: [
+      "Fuel up in town before heading east or north.",
+      "Watch for road trains, and give them room.",
+      "Avoid driving after dark. Cattle and kangaroos are on the road.",
+    ],
+    skip: "Driving in to look for Mary Kathleen's famous pit without checking access first.",
+  },
+  boodjamulla: {
+    intro: [
+      "You drive for hours across flat, dry country. Then there are palms, and a creek the colour of a swimming pool, running between walls of red sandstone. Springs feed it all year.",
+      "The Waanyi people have cared for this place for a very long time, and call it Boodjamulla, Rainbow Serpent country.",
+    ],
+    stops: [
+      ["Middle Gorge", "Still, green water under high cliffs."],
+      ["Indarri Falls", "A low, wide curtain of water in the middle of the gorge."],
+      ["Duwadarri lookout", "The gorge from above."],
+      ["Riversleigh D Site", "Fossils of giant birds and crocodiles, still in the rock."],
+    ],
+    best: "On the water by 8 am, before the wind.",
+    tips: [
+      "Book camping early for the winter school holidays.",
+      "Carry extra fuel, water and two spare tyres.",
+      "Tell someone your route. There's no phone signal for most of it.",
+    ],
+    skip: "Going without checking the road report the same day.",
+  },
+  "julia-creek": {
+    intro: [
+      "The Julia Creek dunnart looks like a mouse and hunts like a lion. It's a rare little marsupial that shelters in the cracks of the black soil plains.",
+      "The town's other treasure is underground too. Hot water comes up from the Great Artesian Basin, and you can lie in it while the sun goes down over nothing at all.",
+    ],
+    stops: [
+      ["At the Creek", "The visitor centre, where the dunnarts are fed at 10 am, and also at 2 pm on weekdays."],
+      ["The bathhouses", "Six private tubs of artesian water, facing west."],
+      ["The water tower", "Painted and lit up at night."],
+      ["The plains", "Flat to the horizon, and full of stars."],
+    ],
+    best: "The sunset session, booked well ahead.",
+    tips: [
+      "Weekends have only the 10 am feeding.",
+      "Dunnarts are tiny. Sit at the front.",
+      "Fill up here. The next town is a long way in both directions.",
+    ],
+    skip: "Trying to do it from Mount Isa and back in one day.",
+  },
 };
