@@ -7,6 +7,8 @@ window.SITE = {
   ideas: [
     { name: "The coast south of Sydney", stops: [["royal-national-park", 150], ["kiama", 120, 1], ["jervis-bay", 360, 1]] },
     { name: "Harbour, mountains and wine", stops: [["sydney-harbour", 300, 1], ["blue-mountains", 360, 1], ["hunter-valley", 240, 1], ["port-stephens", 240, 1]] },
+    { name: "Central West food and wine", stops: [["blue-mountains", 300, 1], ["orange", 240, 1], ["dubbo", 300, 1], ["mudgee", 240, 1]] },
+    { name: "North coast to Byron", stops: [["newcastle", 180, 1], ["port-stephens", 240, 1], ["coffs-harbour", 300, 2], ["byron-bay", 240, 2]] },
   ],
   tripTypes: {
     coast: "Coast",
