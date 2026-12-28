@@ -1,7 +1,7 @@
 {
   "name": "Places I'll Go",
   "short_name": "Places",
-  "description": "Day trips and weekends around Victoria.",
+  "description": "Day trips, weekends and longer trips around Australia.",
   "lang": "en-AU",
   "start_url": "./",
   "scope": "./",

@@ -1,0 +1,96 @@
+// The longer guide for each place in Australian Capital Territory. See data/stories.js.
+window.STORIES = {
+  "war-memorial": {
+    intro: [
+      "You can read about wars anywhere. Here the names are on the wall, 103,000 of them, with poppies pushed into the gaps.",
+      "Every afternoon the building closes with one story about one person. People who came for the planes remember that instead.",
+    ],
+    stops: [
+      ["Mount Ainslie", "Drive up first. You see the whole plan of the city, with the Memorial at one end of the line."],
+      ["Roll of Honour", "Walk both sides of the courtyard."],
+      ["Hall of Memory", "Look up at the mosaic, made from more than six million pieces."],
+      ["The galleries", "Choose one war and see it properly."],
+      ["Last Post", "Be in your place by 4:15 pm."],
+    ],
+    best: "From 1 pm to closing.",
+    tips: [
+      "Galleries open at 10 am and start closing from 4 pm.",
+      "The website lists whose story will be read each day.",
+      "Bring a coat for the ceremony. It's outdoors.",
+    ],
+    skip: "Doing the whole museum. Nobody can.",
+  },
+  "lake-burley-griffin": {
+    intro: [
+      "Most capital cities make you hunt for the good museums. Canberra put them all in a row beside the water.",
+      "Pick two at most. The walk between them, with black swans and the big fountain, is part of the day.",
+    ],
+    stops: [
+      ["National Gallery", "The Aboriginal Memorial, 200 painted hollow logs, is the work to see first."],
+      ["Sculpture garden", "Free at any hour. James Turrell's Within Without is at the front of the building."],
+      ["National Portrait Gallery", "Small, warm and easy to enjoy."],
+      ["Old Parliament House", "Stand in the office of prime ministers."],
+      ["National Museum", "The strange building on the point. Good for children."],
+    ],
+    best: "A weekday from 10 am, before lunch groups arrive.",
+    tips: [
+      "Most places open around 10 am and close at 5 pm.",
+      "Hire a bike to see the whole lake.",
+      "Parliament House is open to visitors, and its grass roof has the view.",
+    ],
+    skip: "Trying to do five museums in a day.",
+  },
+  arboretum: {
+    intro: [
+      "Bushfires burnt these hills in 2001 and 2003. The city answered by planting about a hundred forests, each one a rare or endangered kind of tree.",
+      "Most are still young, which is part of the charm. You're watching something grow.",
+    ],
+    stops: [
+      ["Bonsai pavilion", "Trees older than Canberra, in pots."],
+      ["Pod Playground", "Giant acorns to climb in. Children won't want to leave."],
+      ["Cork oaks", "A century old, with bark like armour."],
+      ["Dairy Farmers Hill", "Go last, for the light over the lake."],
+    ],
+    best: "The last two hours before sunset.",
+    tips: [
+      "In daylight saving, the grounds are open from 6 am to 8:30 pm.",
+      "Park for free in the forest car parks if you only want to walk.",
+      "It's windy on the hill.",
+    ],
+    skip: "Midday in summer. There isn't much shade yet.",
+  },
+  tidbinbilla: {
+    intro: [
+      "This is the surest place near Canberra to see wild animals. Emus stroll across the road, and kangaroos cover the paddocks.",
+      "The valley sits under a wall of mountains, so evening comes early and the animals come with it.",
+    ],
+    stops: [
+      ["Deep Space Complex", "Giant dishes that talk to spacecraft, with a small free visitor centre and a piece of moon rock."],
+      ["Koala Path", "Look high, in the forks."],
+      ["The Sanctuary", "Sit still by the ponds as the light goes."],
+      ["Gibraltar Peak", "For the legs, on a cooler day."],
+    ],
+    best: "From about three hours before closing.",
+    tips: [
+      "Drive slowly. Everything crosses the road here.",
+      "Check closing time at the gate. It changes with the season.",
+      "There's very little phone signal.",
+    ],
+    skip: "The middle of a hot day, when every animal is asleep.",
+  },
+  namadgi: {
+    intro: [
+      "Namadgi covers nearly half of the ACT and hardly anyone goes. The walks are short by alpine standards and the views are not.",
+      "Ngunnawal people have been here for more than 20,000 years, and the paintings at Yankee Hat are the ones you can visit. Down the road, a concrete slab marks the station that beamed Neil Armstrong's first steps to the world, at Honeysuckle Creek.",
+    ],
+    stops: [
+      ["Visitor centre", "Ask about road and track conditions."],
+      ["Honeysuckle Creek", "The old tracking station site, now a campground."],
+      ["Booroomba Rocks", "Keep children close. The cliffs have no fence."],
+      ["Orroral Valley", "Kangaroos by the hundred at dusk."],
+    ],
+    best: "A clear morning in spring or autumn.",
+    tips: ["Fill up in Tuggeranong.", "Gravel roads are fine for a normal car when dry.", "Sign the walk register."],
+    skip: "Any long walk on a day of high fire danger.",
+  },
+};

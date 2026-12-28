@@ -3,8 +3,8 @@
 <head>
 <meta charset="utf-8">
 <title>Places I'll Go</title>
-<meta name="claude:search" content="A travel guide to day trips and weekends around Victoria, with a page for each region, a numbered map, search and filters, weather picks, month by month ideas, collections, one page sheets to print, a saved shortlist to share, private notes and a plan for each trip. Works offline after the first visit. A world map of overseas places follows. Large photos first, with magazine style guides that open over the page.">
-<meta name="description" content="Day trips and weekends around Victoria with a map, plans and a shortlist to share, plus a few places overseas.">
+<meta name="claude:search" content="A travel guide to day trips, weekends and longer trips around Australia, with a state picker, Victoria first, then New South Wales, Queensland, South Australia, Western Australia, Tasmania, the Northern Territory and the ACT. Each has a page for each region, a numbered map, search and filters, weather picks, month by month ideas, collections, one page sheets to print, a saved shortlist to share, private notes and a plan for each trip. Works offline after the first visit. A world map of overseas places follows. Large photos first, with magazine style guides that open over the page.">
+<meta name="description" content="Day trips, weekends and longer trips around Australia, with a map, plans and a shortlist to share. Choose a state, then a location. Victoria first.">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <link rel="icon" href="assets/icon.svg" type="image/svg+xml">
 <link rel="manifest" href="manifest.webmanifest">
@@ -18,16 +18,18 @@
 
 <header class="cover" id="cover">
   <img alt="" id="cover-photo" fetchpriority="high">
+  <script src="data/states.js"></script>
   <script>
-    { // A different cover each day. The photos are in photos/cover.
-      const covers = ["twelve-apostles", "warburton", "cape-schanck"];
+    { // A different cover each day. Victoria's have larger and phone sized copies in photos/cover.
+      const { covers, wideCovers, name, line, isHome } = window.STATE;
       const id = covers[Math.floor((Date.now() + 36e6) / 864e5) % covers.length];
       const photo = document.getElementById("cover-photo");
       document.getElementById("cover").dataset.place = id;
-      if (matchMedia("(max-width: 760px) and (max-aspect-ratio: 3/4)").matches) photo.src = `photos/cover/${id}-phone.jpg`;
+      if (!isHome) document.title = `${name} | ${document.title}`;
+      if (wideCovers && matchMedia("(max-width: 760px) and (max-aspect-ratio: 3/4)").matches) photo.src = `photos/cover/${id}-phone.jpg`;
       else {
         photo.sizes = "(max-aspect-ratio: 1/1) 130vh, 100vw";
-        photo.srcset = `photos/${id}.jpg 1200w, photos/cover/${id}.jpg 1920w`;
+        photo.srcset = `photos/${id}.jpg 1200w${wideCovers ? `, photos/cover/${id}.jpg 1920w` : ""}`;
         photo.src = `photos/${id}.jpg`;
       }
     }
@@ -36,11 +38,12 @@
     <a href="#features">Ideas for today</a>
     <a href="#chooser">All places</a>
     <a href="#planner">Plan a trip</a>
-    <a href="#overseas">Overseas</a>
+    <a href="#where-to">Other states</a>
+    <a href="#overseas" data-home-only>Overseas</a>
   </nav>
   <div class="wrap cover-title">
     <h1>Places I'll Go</h1>
-    <p>Day trips and weekends around Victoria, from 15 minutes to a few nights away from <span data-drive-from></span>.</p>
+    <p data-state-line></p>
     <div class="cover-actions">
       <a class="button cover-start" href="#forecast">Help me choose</a>
       <button type="button" id="cover-link"></button>
@@ -53,7 +56,21 @@
 <section id="notices" aria-label="Current warnings"></section>
 
 <main>
-  <section id="victoria">
+  <section class="where-to" id="where-to">
+    <div class="wrap">
+      <div class="where-words">
+        <h2>Where to?</h2>
+        <div class="where-choices">
+          <label>State or territory <select id="state-choice"></select></label>
+          <label>Location <select id="location-choice"><option value="">Choose a location</option></select></label>
+        </div>
+        <p id="state-note"></p>
+      </div>
+      <div class="australia" id="australia"></div>
+    </div>
+  </section>
+
+  <section id="state-guide">
     <div class="wrap forecast" id="forecast">
       <h2>Help me choose</h2>
       <div class="ask">
@@ -65,7 +82,7 @@
       <p id="forecast-age" hidden></p>
       <ol class="picks" id="picks"></ol>
       <button type="button" id="more-picks" hidden>Show me others</button>
-      <p class="checks">Before you go: <a href="https://www.cfa.vic.gov.au/warnings-restrictions/total-fire-bans-and-ratings">fire bans and danger ratings</a>, <a href="https://www.parks.vic.gov.au/coc-listing">park closures</a>, <a href="https://www.emergency.vic.gov.au/">VicEmergency</a></p>
+      <p class="checks" id="checks">Before you go: </p>
     </div>
     <div class="wrap season" id="season" hidden>
       <h2><label for="season-month">Good in</label> <select id="season-month"></select></h2>
@@ -90,7 +107,7 @@
           <button type="button" id="filter-toggle" aria-expanded="false" aria-controls="filters">Filters</button>
         </div>
         <div class="filters" id="filters">
-        <p class="where"><label for="region-filter">Where?</label> <select id="region-filter"><option value="">Anywhere in Victoria</option></select></p>
+        <p class="where"><label for="region-filter">Where?</label> <select id="region-filter"><option value="">Anywhere in <span data-state></span></option></select></p>
         <fieldset class="chips" id="drive-filter"><legend>How far?</legend></fieldset>
         <fieldset class="chips" id="day-filter"><legend>How long have you got?</legend></fieldset>
         <fieldset class="chips" id="type-filter"><legend>What kind of day?</legend></fieldset>
@@ -111,13 +128,13 @@
       <div class="split-map">
         <div id="map-home">
           <div class="map-tools" id="map-tools">
-            <h3 class="visually-hidden">Map of Victoria</h3>
+            <h3 class="visually-hidden">Map of <span data-state></span></h3>
             <div class="map-regions" id="map-regions" role="group" aria-label="Zoom the map to a region"></div>
             <div class="map map-local" id="local-map"></div>
             <ul class="map-key" id="map-key" aria-label="Places on the map now"></ul>
           </div>
         </div>
-        <p class="map-note">Every dot is a place, coloured by region. Tap a region to zoom in and see names and numbers, which match the list. A gold ring marks places you've been. Drive times are estimates in light traffic, and beach traffic can add plenty.</p>
+        <p class="map-note">Every place is coloured by region. Tap a region to zoom in and see names and numbers, which match the list. A gold ring marks places you've been. Drive times are estimates in light traffic, <span data-drive-note>and beach traffic can add plenty</span>.</p>
       </div>
       <div>
         <div class="places" id="day-list"><div class="band" id="found" hidden></div></div>
@@ -151,7 +168,7 @@
     </div>
   </section>
 
-  <section id="overseas">
+  <section id="overseas" data-home-only>
     <div class="world">
       <div class="wrap">
         <h2>Overseas</h2>
@@ -192,11 +209,11 @@
     <p>Open this page once with reception and the guides will work without it, which helps in the bush. Your hearts, ratings, notes and trip plan stay in this browser, so clearing its data removes them. A backup file holds your private notes, so keep it to yourself.</p>
     <p>Photos come from Wikimedia Commons and are resized. Each one is credited in its guide.</p>
     <p id="cover-credit"></p>
-    <p>On hot or windy days, check <a href="https://www.emergency.vic.gov.au/">VicEmergency</a> before heading into the bush.</p>
+    <p id="footer-check">On hot or windy days, check <a></a> before heading into the bush.</p>
     <p>Forecast by <a href="https://open-meteo.com/">Open-Meteo</a> (<a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>). It is a computer forecast, not an official warning. Street map by OpenStreetMap contributors. Toilets are from OpenStreetMap and can be locked or out of date. Driving times between places are estimates from <a href="https://overturemaps.org/">Overture Maps</a> and <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> roads, in light traffic. Outlines from Natural Earth.</p>
   </div>
 </footer>
-  <dialog class="big-map" id="big-map" aria-label="Map of Victoria"></dialog>
+  <dialog class="big-map" id="big-map" aria-label="Map"></dialog>
 
 <nav class="phone-bar" aria-label="Jump to">
   <a href="#forecast">Ideas</a>
@@ -209,11 +226,14 @@
 <div id="sheet" class="sheet"></div>
 
 <noscript><p class="wrap">The maps and places on this page need JavaScript turned on.</p></noscript>
-<script src="data/places.js"></script>
-<script src="data/drives.js"></script>
+<script>
+  // Each state has its own places. The browser runs these in order before the scripts below.
+  for (const file of ["places", "drives", ...(window.STATE.isHome ? [] : ["outline"])]) document.write(`<script src="${window.STATE.folder}${file}.js"><\/script>`);
+</script>
 <script src="assets/planner.js"></script>
 <script src="assets/leaflet/leaflet.js"></script>
-<script src="assets/geo.js"></script>
+<script>if (window.STATE.isHome) document.write('<script src="assets/geo.js"><\/script>');</script>
+<script src="assets/australia.js"></script>
 <script src="assets/scenes.js"></script>
 <script src="assets/weather.js"></script>
 <script src="assets/app.js"></script>
