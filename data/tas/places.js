@@ -661,7 +661,7 @@ window.SITE = {
       summary: "Wombats on the lawn, painted cliffs and no cars at all.",
       when: "September to April, when the ferry runs every day.",
       eat: "There's no shop. Bring everything, or buy fish and chips on the wharf at Triabunna.",
-      cost: "The ferry fare and a parks pass. Book the ferry ahead.",
+      cost: "The ferry is $59 return for adults and $36.50 for children aged 4 to 16 on a day trip, or $70 and $43 if you stay overnight. You also need a parks pass. Book the ferry ahead.",
       parking: "Free at Triabunna.",
       dogs: "Not allowed on the island.",
       wetDay: "The convict buildings give some shelter, but choose a dry day.",

@@ -337,7 +337,7 @@ window.SITE = {
       directionsTo: "Parliament House, Parliament Drive, Capital Hill ACT",
       summary: "Stand on the roof of the government, then drop down a six metre slide.",
       when: "A sitting day, for question time. Weekdays outside the school holidays are calmest.",
-      eat: "Queens Terrace Cafe, inside Parliament House.",
+      eat: "Queens Terrace Cafe, inside Parliament House, 9 am to 4 pm.",
       cost: "Parliament House is free. Old Parliament House and Questacon charge entry.",
       parking: "The first hour under Parliament House is free.",
       dogs: "On a lead on the lawns outside.",
