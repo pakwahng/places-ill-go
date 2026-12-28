@@ -20,7 +20,7 @@ Everything comes from [`data/places.js`](data/places.js):
 - **Regions:** each place has a `region`, and `regions` holds the 11 region pages: their words, cover and three places to start with. Each page has its own address, such as `#region-gippsland`.
 - **Months and collections:** `months` lists what each month is good for, and `collections` holds the themed fives in "Worth the drive".
 - **Printing:** an open guide or a trip plan prints as one A4 page, drawn by `fillSheet` in `assets/app.js`.
-- **Warnings and holiday hours:** `notices` shows a dated warning at the top of the page, and `holidays` adds hours or events to one guide. Both disappear after their `until` date.
+- **Warnings and holiday hours:** `notices` shows a dated warning at the top of the page, and `holidays` adds hours or events to one guide. Both disappear after their `until` date. Give a notice a `day` and `calmRegions`, and suggestions for that day stay in those regions.
 
 This repository is public, so keep travel dates, bookings, addresses and names out of it.
 
