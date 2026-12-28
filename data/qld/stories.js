@@ -351,4 +351,187 @@ window.STORIES = {
     ],
     skip: "Trying to add Kuranda on the same day.",
   },
+  bundaberg: {
+    intro: [
+      "You wait in the dark, and then a ranger says it's time. A turtle older than you hauls herself up the sand, digs a hole with her back feet and lays a hundred eggs as if nobody were there.",
+      "This beach has the largest gathering of nesting loggerheads in the South Pacific. She was probably born here too.",
+    ],
+    stops: [
+      ["Mon Repos", "Displays first, then the beach in small groups."],
+      ["Bargara", "Rock pools, a playground and a long esplanade."],
+      ["Bundaberg Rum", "A tour smells better than you expect."],
+      ["Hinkler Hall of Aviation", "The local boy who flew solo from England in 1928."],
+    ],
+    best: "A weeknight in December or late January.",
+    tips: [
+      "Bring a jumper, water, mosquito repellent and patience.",
+      "Bookings open in June. The first to book go to the beach first.",
+      "No torches or phones on the sand.",
+    ],
+    skip: "Turning up without a booking.",
+  },
+  "seventeen-seventy": {
+    intro: [
+      "Cook came ashore here in May of that year, his second landing on this coast, and the town simply took the date. It's a finger of land with sea on three sides.",
+      "You can watch the sun go down over the ocean, which is not a thing the east coast usually allows.",
+    ],
+    stops: [
+      ["Paperbark Forest", "Cool, quiet and over too soon."],
+      ["Agnes Water beach", "Patrolled at the southern end, with gentle waves for beginners."],
+      ["1770 headland", "Butterflies in the gully and turtles below."],
+      ["The marina", "Boats leave from here for Lady Musgrave Island."],
+    ],
+    best: "Sunset from the estuary side.",
+    tips: ["Bring repellent for the paperbarks.", "Reef trips depend on wind. Book the first day you can.", "Fill up before you leave the highway."],
+    skip: "Stinger season swims without asking a lifeguard.",
+  },
+  rockhampton: {
+    intro: [
+      "Rockhampton calls itself the beef capital and has bull statues to prove it. The Tropic of Capricorn goes through town. So does a big brown river, with crocodiles in it.",
+      "Half an hour east it turns into beaches, and offshore is Great Keppel, Woppa to the Woppaburra people.",
+    ],
+    stops: [
+      ["Quay Street", "A grand row of river buildings from the gold days."],
+      ["Rockhampton Zoo", "Free, in the botanic gardens, with chimpanzees."],
+      ["Capricorn Caves", "A ridge of old reef, above the ground, not under it."],
+      ["Yeppoon Lagoon", "A pool that looks like the sea, beside the sea."],
+      ["Great Keppel Island", "White sand and coral you can swim to."],
+    ],
+    best: "July, when it's 23 degrees and still.",
+    tips: ["Cave tours run on the hour from 9 am to 2 pm.", "Check ferry times the day before. Wind changes them.", "Don't swim in the river, ever."],
+    skip: "The island on a windy day.",
+  },
+  eungella: {
+    intro: [
+      "Stand on the platform, look for a line of bubbles and wait. A platypus the size of a loaf comes up, chews, and goes down again. Usually you don't have to wait long.",
+      "Eungella means land of the clouds. The road climbs nearly 700 metres in a few bends to get there.",
+    ],
+    stops: [
+      ["Broken River", "Go before 8 am or after 3 pm, and be quiet."],
+      ["Sky Window", "The whole Pioneer Valley, if the cloud lets you."],
+      ["Finch Hatton", "A sugar town with a good old pub."],
+      ["Araluen Cascades", "A clear pool under a small fall."],
+      ["Wheel of Fire", "A bit further, for a bigger pool. 4.2 km return."],
+    ],
+    best: "First light at the river.",
+    tips: [
+      "Polarised sunglasses help you see under the water.",
+      "The range road is too steep for caravans.",
+      "Rocks at the pools are slippery. Never dive.",
+    ],
+    skip: "The gorge after a big storm.",
+  },
+  longreach: {
+    intro: [
+      "Qantas started out here because the roads were hopeless. There's now a 747 parked beside the highway, and if you like you can walk out on its wing.",
+      "The land is so flat that the sky does all the work. Come for sunset on the river, with a camp oven dinner after.",
+    ],
+    stops: [
+      ["Qantas Founders Museum", "The original 1922 hangar, and jets outside."],
+      ["Stockman's Hall of Fame", "Drovers, shearers and Aboriginal stock workers."],
+      ["Thomson River", "It flows inland, towards Kati Thanda Lake Eyre."],
+      ["Winton", "Fossils on a mesa, and an open-air picture theatre."],
+    ],
+    best: "July.",
+    tips: [
+      "Drive between nine and five. Kangaroos own the rest.",
+      "Book tours well ahead for the school holidays.",
+      "The train from Brisbane takes about a day.",
+    ],
+    skip: "December to February.",
+  },
+  "mount-isa": {
+    intro: [
+      "The smelter stack is taller than anything for a thousand kilometres, and the town lives right under it. At night the whole hill glitters.",
+      "You can put on orange overalls and a headlamp and go down. The other tour is about giant wombats and flesh-eating kangaroos from 25 million years ago.",
+    ],
+    stops: [
+      ["Hard Times Mine", "A tunnel made for visitors, by miners. About three hours."],
+      ["Riversleigh Fossil Centre", "The fossil beds are far away. The best of them are here."],
+      ["City Lookout", "Signposts to everywhere else."],
+      ["Lake Moondarra", "Water, red rock and wild peacocks, 20 minutes away."],
+    ],
+    best: "A winter evening at the lookout.",
+    tips: [
+      "Mine tours need at least four people, so ring first.",
+      "Children must be seven or older to go underground.",
+      "Boodjamulla's gorge is four hours or more north. Give it its own trip, and check it's open.",
+    ],
+    skip: "Midday in summer.",
+  },
+  "carnarvon-gorge": {
+    intro: [
+      "After hours of brown paddocks the road ends at a wall of white sandstone. Inside there are palms, ferns and a creek so clear that you'll stop counting how often you cross it.",
+      "This is Country of the Bidjara and Karingbal peoples. The stencils at the Art Gallery run for more than 60 metres.",
+    ],
+    stops: [
+      ["Moss Garden", "Water drips through the rock onto green velvet."],
+      ["Art Gallery", "Hands, nets and boomerangs. Stay on the boardwalk."],
+      ["Boolimba Bluff", "200 metres above the gorge, with the sun coming up."],
+      ["Rock Pool", "The only place to swim."],
+      ["Platypus viewing", "Near the visitor area, at dusk."],
+    ],
+    best: "Start walking by 7 am.",
+    tips: ["The last fuel is at Rolleston or Injune.", "Do the far walks first and the near ones on the way back.", "Bring shoes that can get wet."],
+    skip: "A one-night dash. The drive deserves more.",
+  },
+  townsville: {
+    intro: [
+      "It's sunny here about 300 days a year, and the town walks up a small mountain before breakfast to prove it can.",
+      "From the top you see Magnetic Island, trip 418, and the reef waters behind it. An hour north the road climbs into rainforest and the temperature drops ten degrees.",
+    ],
+    stops: [
+      ["Castle Hill", "286 metres. Locals do it daily and pass you."],
+      ["The Strand", "A sculpture on the water changes colour with the heat of the reef."],
+      ["Billabong Sanctuary", "Cassowaries, koalas and crocodiles, 17 km south."],
+      ["Little Crystal Creek", "A stone bridge from the 1930s over a string of pools."],
+      ["Paluma", "A cool village with a tea room and birds."],
+    ],
+    best: "Dawn on Castle Hill.",
+    tips: [
+      "Only swim in the netted enclosures from November to May.",
+      "The Paluma road is narrow. Leave the caravan below.",
+      "Check for flooding and slips after the wet season.",
+    ],
+    skip: "Castle Hill on foot after 9 am.",
+  },
+  "rainbow-beach": {
+    intro: [
+      "Behind the town a huge dune has eaten a hole in the forest. Walk out of the trees and you're on a bare white slope, with the sea on one side and a lake of treetops on the other.",
+      "Kabi Kabi and Butchulla people tell of a rainbow spirit who fell into these cliffs and left the colours.",
+    ],
+    stops: [
+      ["Carlo Sand Blow", "Everyone comes for sunset. Sunrise is emptier."],
+      ["Coloured sands", "Reds, yellows and whites, more than 70 shades by some counts."],
+      ["Tin Can Bay", "Wild dolphins often visit the boat ramp at about 8 am."],
+      ["Inskip Point", "Where the barge leaves for K'gari, trip 406."],
+    ],
+    best: "An hour before sunset.",
+    tips: [
+      "Check the tide before you walk south.",
+      "Only drive on the sand in a 4WD, with a permit and experience.",
+      "Ring ahead for the dolphins. They don't always come.",
+    ],
+    skip: "The beach walk on a rising tide.",
+  },
+  stanthorpe: {
+    intro: [
+      "Balancing Rock sits on the Pyramid as if somebody will be back for it. You get there by walking straight up bare granite, and your shoes hold, just.",
+      "Italian families planted grapes among these boulders, and there are now dozens of wineries within half an hour.",
+    ],
+    stops: [
+      ["Girraween's creek", "Wide granite slabs and still pools."],
+      ["Granite Arch", "Built by nobody."],
+      ["The Pyramid", "Turn back at the bare rock if you don't like heights."],
+      ["Ballandean and Glen Aplin", "Cellar doors close together."],
+      ["Suttons", "The pie is very large. Share it."],
+    ],
+    best: "A frosty morning in July.",
+    tips: [
+      "It can drop below zero. Bring real warm clothes.",
+      "Never climb the domes in rain.",
+      "Lyrebirds and wombats live in the park. Go quietly.",
+    ],
+    skip: "The Pyramid after rain.",
+  },
 };

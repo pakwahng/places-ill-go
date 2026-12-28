@@ -419,4 +419,234 @@ window.STORIES = {
     ],
     skip: "Rushing through to somewhere else.",
   },
+  armidale: {
+    intro: [
+      "At about 1,000 metres up, Armidale has real seasons, two cathedrals and a main street shaded by old trees. It feels like a small English town that woke up beside a gorge.",
+      "The gorges start half an hour east, where the tableland simply stops and the rivers fall over the edge.",
+    ],
+    stops: [
+      ["Uralla", "Bookshops, antiques and the grave of the bushranger Thunderbolt."],
+      ["Wollomombi Falls", "A thin fall down a very deep gorge."],
+      ["Ebor Falls", "Two drops, one after the other, close to the road."],
+      ["Point Lookout", "On a clear day the forest rolls all the way to the sea."],
+      ["Saumarez Homestead", "A pastoral mansion with its rooms still furnished."],
+    ],
+    best: "Late April, with a coat.",
+    tips: [
+      "Fuel up in Armidale before the Waterfall Way.",
+      "Cloud can sit on Point Lookout all day. Ask in town first.",
+      "Drive slowly at dusk. There are kangaroos and wombats.",
+    ],
+    skip: "The falls at the end of a long dry spell.",
+  },
+  tamworth: {
+    intro: [
+      "For ten days in January the whole town sings. Buskers line Peel Street and every pub has a stage. For the rest of the year it's a friendly river city with good steak.",
+      "Nundle is the surprise: a gold rush village with one of the country's last working woollen mills.",
+    ],
+    stops: [
+      ["The Big Golden Guitar", "Twelve metres of it. Take the photo and move on."],
+      ["Peel Street", "Hands of Fame, pubs and proper old shops."],
+      ["Oxley Scenic Lookout", "Best when the lights come on."],
+      ["Nundle Woollen Mill", "Watch the old machines, then try not to buy a jumper."],
+      ["Hanging Rock", "A steep, winding climb above Nundle to a big view."],
+    ],
+    best: "A Saturday, when there's music somewhere.",
+    tips: [
+      "Book festival beds a year ahead.",
+      "Dress for frost from May to August.",
+      "This Hanging Rock isn't the one in the film. That's in Victoria.",
+    ],
+    skip: "Festival week, if you came for quiet.",
+  },
+  warrumbungle: {
+    intro: [
+      "A volcano wore away and left its plumbing standing. The Breadknife is a wall of rock 90 metres high and only a few metres thick, and the best walk in the west goes right around it.",
+      "At night the sky takes over. This was Australia's first Dark Sky Park.",
+    ],
+    stops: [
+      ["Whitegum Lookout", "Five minutes from the road, for the whole skyline."],
+      ["Fans Horizon", "Lots of steps, and worth them."],
+      ["The Breadknife", "Look but don't climb. It isn't allowed."],
+      ["Siding Spring", "Big telescopes on a mountain above the park."],
+    ],
+    best: "New moon, in autumn or spring.",
+    tips: [
+      "Fill in a trip form at the visitor centre. You can borrow a beacon there.",
+      "Carry all your water.",
+      "Emus and kangaroos wander through the campgrounds.",
+    ],
+    skip: "The high tops in summer heat.",
+  },
+  "broken-hill": {
+    intro: [
+      "The hill it was named for has been dug away. What's left is a city with streets called Chloride, Sulphide and Oxide, more galleries than you'd guess and a heap of mine waste as its skyline.",
+      "Clocks here run on South Australian time, half an hour behind Sydney.",
+    ],
+    stops: [
+      ["Living Desert Sculptures", "Sandstone against the sky. Come an hour before sunset."],
+      ["Line of Lode", "A memorial to more than 800 miners, above the town."],
+      ["Palace Hotel", "Every wall is painted. It had a part in Priscilla."],
+      ["Silverton", "A near ghost town with a pub, donkeys and artists."],
+      ["Mundi Mundi Lookout", "So flat that you see the earth curve."],
+    ],
+    best: "The hour before sunset, up with the sculptures.",
+    tips: ["Take water and shoes, even for the short walk.", "Set your watch when you arrive.", "The Indian Pacific train stops here."],
+    skip: "The middle of a summer day.",
+  },
+  mungo: {
+    intro: [
+      "Lake Mungo dried out about 15,000 years ago. The wind has been unpicking its shore ever since, and what comes out changed how the world understands human history.",
+      "This is the Country of the Barkandji, Mutthi Mutthi and Ngiyampaa peoples. Mungo Lady and Mungo Man were found here, and are among the oldest known ritual burials anywhere.",
+    ],
+    stops: [
+      ["Visitor centre", "Start with the story, then the landscape makes sense."],
+      ["Mungo Woolshed", "Cypress pine, built in 1869."],
+      ["Walls of China", "White and orange sand, cut into towers."],
+      ["The drive tour", "A one way loop behind the dune, for dry weather only."],
+    ],
+    best: "Sunset, on a guided tour, then a night in the park.",
+    tips: [
+      "Fill the tank in Mildura or Buronga, 110 km away.",
+      "Carry lots of water and a paper map.",
+      "Never pick anything up. Even small bones matter here.",
+    ],
+    skip: "Any day with rain in the forecast.",
+  },
+  griffith: {
+    intro: [
+      "Water turned this plain green a century ago, and families from northern Italy planted it. Now it grows a great deal of the country's wine, and the main street knows exactly how to make coffee.",
+      "On the hill above lived Valerio Ricetti, who came from Broken Hill, found a cave and spent years building himself a private kingdom of stone.",
+    ],
+    stops: [
+      ["Banna Avenue", "Eat first. The rest can wait."],
+      ["Scenic Hill", "The grid of orchards runs out to the horizon."],
+      ["Hermit's Cave", "A chapel, gardens and tiny painted daisies."],
+      ["Pioneer Park", "A whole village of rescued buildings."],
+      ["Cocoparra", "Red gorges, quiet except for birds."],
+    ],
+    best: "October, when the whole town smells of orange blossom.",
+    tips: [
+      "Many wineries close on Sunday.",
+      "The streets are laid out in circles, by the designer of Canberra. You will get lost.",
+      "Wear solid shoes at the cave.",
+    ],
+    skip: "High summer, unless you like 40 degrees.",
+  },
+  wagga: {
+    intro: [
+      "Locals say Wagga, once. The Murrumbidgee makes a slow bend by the main street and leaves a proper sandy beach, with shade, a playground and people floating past on tubes.",
+      "Half an hour north, Junee has a railway town's grand pubs and a flour mill that now makes licorice.",
+    ],
+    stops: [
+      ["Wagga Beach", "Get in upstream and float down."],
+      ["National Art Glass Gallery", "Small, free and glowing."],
+      ["Botanic Gardens", "With a little zoo and a miniature railway on some Sundays."],
+      ["Junee Licorice and Chocolate Factory", "In a 1930s flour mill. You can watch them make it."],
+      ["Junee Roundhouse", "A turntable for steam engines, run by volunteers on certain days."],
+    ],
+    best: "Late September, when the canola is out.",
+    tips: [
+      "The museum in the council chambers closes on Mondays.",
+      "Check the river level at the beach after rain.",
+      "Ask for the canola trail map at the visitor centre.",
+    ],
+    skip: "The highway bypass.",
+  },
+  bathurst: {
+    intro: [
+      "Most of the year, the country's most famous race track is just a road with houses on it. You can drive it for nothing, in either direction, and the police will be watching.",
+      "The town below is the oldest inland settlement in Australia, on Wiradjuri Country, with wide streets and a courthouse far too grand for it.",
+    ],
+    stops: [
+      ["Mount Panorama", "It's much steeper than television shows."],
+      ["National Motor Racing Museum", "At the end of Murray's Corner."],
+      ["Fossil and Mineral Museum", "A complete T. rex cast, and very good crystals."],
+      ["Machattie Park", "Ferns, ponds and a bandstand."],
+      ["Sofala", "A tiny gold town, 40 minutes north."],
+    ],
+    best: "Early on a weekday, with the track to yourself.",
+    tips: [
+      "Go anti-clockwise, the way the race does.",
+      "The racing museum closes on Tuesdays outside the school holidays.",
+      "The road to Hill End is sealed from Sofala, and winding.",
+    ],
+    skip: "Race week, unless you've come for the race.",
+  },
+  "port-macquarie": {
+    intro: [
+      "Koalas live in the street trees here, and when one comes to grief there's a hospital with nurses, charts and a leaf menu.",
+      "The rest is a string of beaches, one small headland after another, with a path that joins them up.",
+    ],
+    stops: [
+      ["The breakwall", "People paint a rock and come back to find it."],
+      ["Koala Hospital", "The first of its kind in the world."],
+      ["Shelly Beach", "Look for goannas in the picnic area."],
+      ["Sea Acres", "Rainforest right behind the sand."],
+      ["Tacking Point Lighthouse", "Small, white and in just the right place."],
+    ],
+    best: "Early morning, walking south.",
+    tips: [
+      "Get a taxi back from the lighthouse if you walk one way.",
+      "Drive slowly at night. Koalas cross the roads.",
+      "Dolphins feed in the river most days.",
+    ],
+    skip: "The highway service centre. Town is ten minutes further.",
+  },
+  "south-west-rocks": {
+    intro: [
+      "They built the gaol from pink granite in 1886, so that prisoners could make a harbour. The sea took the breakwater away. In the First World War it held Germans, who put on plays and ran cafes.",
+      "Now it's an empty shell with a perfect beach at the front door.",
+    ],
+    stops: [
+      ["Trial Bay Gaol", "Climb the tower."],
+      ["Front Beach", "It faces north, so the water is gentle."],
+      ["Little Bay", "Kangaroos use the picnic area as their lawn."],
+      ["Smoky Cape Lighthouse", "One of the highest on the coast."],
+      ["Horseshoe Bay", "A small swimming beach in the middle of town."],
+    ],
+    best: "Late afternoon at the gaol, when the stone turns pink.",
+    tips: [
+      "Don't swim at Mermaid Pools. Waves sweep people off the rocks.",
+      "Keep food away from the kangaroos.",
+      "It's about 25 minutes off the highway.",
+    ],
+    skip: "A quick stop on the way north. Stay the night.",
+  },
+  murramarang: {
+    intro: [
+      "At Pebbly Beach the kangaroos graze down to the high tide mark. Nobody arranged it. They like the grass and don't mind you, as long as you leave them alone.",
+      "The beaches on each side are nearly the same and nearly empty: spotted gums, a curve of sand, a rock platform at each end.",
+    ],
+    stops: [
+      ["Pebbly Beach", "Early or late, for kangaroos."],
+      ["Depot Beach", "Rainforest, rock pools and a small shop in season."],
+      ["Pretty Beach", "The start of the long coast walk."],
+      ["Durras Lake", "Flat water for a kayak."],
+      ["The oyster sheds", "On the Clyde, just out of Batemans Bay."],
+    ],
+    best: "A weekday in March.",
+    tips: [
+      "Pay machines at Pretty Beach take cards only.",
+      "Never feed the kangaroos. It makes them sick, and bold.",
+      "The side roads are partly unsealed.",
+    ],
+    skip: "Batemans Bay's main street in the first week of January.",
+  },
+  narooma: {
+    intro: [
+      "The inlet is a colour you'd assume was a trick. Stand on the boardwalk and stingrays go under your feet.",
+      "Nine kilometres out is Barunguba, Montague Island, with a granite lighthouse, fur seals and penguins. Behind the town Gulaga rises, the mother mountain of the Yuin people, with the Tilba villages at its foot.",
+    ],
+    stops: [
+      ["Mill Bay Boardwalk", "Slow down and look over the rail."],
+      ["Bar Beach", "Seals sleep on the breakwall rocks."],
+      ["Barunguba Montague Island", "Seas decide whether the boat goes."],
+      ["Central Tilba", "One bright street, kept as it was in the 1890s."],
+      ["Mystery Bay", "Odd rocks, coloured stones and good swimming."],
+    ],
+    best: "November, when everything is out at once.",
+    tips: ["Book the island early in your stay, in case of wind.", "Stay well back from the seals.", "The bar is dangerous. Admire it from land."],
+    skip: "Driving through without stopping for the water.",
+  },
 };

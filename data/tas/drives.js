@@ -2,7 +2,7 @@
 // Roads: Overture Maps 2026-12-16.0 and OpenStreetMap contributors (ODbL).
 // Row n holds the minutes from place n to each place before it.
 window.DRIVES = {
-  places: ["hobart", "kunanyi", "mount-field", "port-arthur", "bruny-island", "freycinet", "bay-of-fires", "launceston", "cradle-mountain", "strahan", "richmond", "huon-valley", "maria-island", "stanley", "mole-creek", "bridestowe"],
+  places: ["hobart", "kunanyi", "mount-field", "port-arthur", "bruny-island", "freycinet", "bay-of-fires", "launceston", "cradle-mountain", "strahan", "richmond", "huon-valley", "maria-island", "stanley", "mole-creek", "bridestowe", "penguin", "wynyard", "hastings"],
   minutes: [
     [],
     [35],
@@ -20,6 +20,9 @@ window.DRIVES = {
     [280,305,290,325,370,280,275,160,155,195,260,365,325],
     [190,220,200,235,280,190,190,70,85,170,175,275,240,150],
     [190,220,220,235,280,190,120,60,170,260,175,275,240,205,120],
+    [210,235,215,250,295,205,205,85,90,155,190,295,255,80,80,135],
+    [245,270,250,285,330,240,240,120,120,160,225,330,290,50,115,170,45],
+    [100,110,165,175,165,255,295,240,340,330,125,90,215,375,285,285,305,340],
   ],
   byFerry: [],
 };

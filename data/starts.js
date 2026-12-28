@@ -58,7 +58,11 @@ window.STARTS = {
   },
   // The closest places in other states, within 180 minutes.
   over: {
-    "hamilton-town": [{"state":"sa","id":"mount-gambier","name":"Mount Gambier and the Blue Lake","number":508,"area":"Limestone Coast","photo":true,"minutes":100}],
+    "hamilton-town": [{"state":"sa","id":"mount-gambier","name":"Mount Gambier and the Blue Lake","number":508,"area":"Limestone Coast","photo":true,"minutes":100},{"state":"sa","id":"naracoorte","name":"Naracoorte Caves and Coonawarra","number":519,"area":"Limestone Coast","photo":false,"minutes":130},{"state":"sa","id":"robe","name":"Robe","number":520,"area":"Limestone Coast","photo":false,"minutes":175}],
+    "horsham": [{"state":"sa","id":"naracoorte","name":"Naracoorte Caves and Coonawarra","number":519,"area":"Limestone Coast","photo":false,"minutes":125}],
+    "mildura-city": [{"state":"sa","id":"renmark","name":"Renmark and the Riverland","number":518,"area":"The Riverland","photo":false,"minutes":105},{"state":"nsw","id":"mungo","name":"Mungo National Park","number":227,"area":"The outback","photo":false,"minutes":105}],
+    "wangaratta": [{"state":"nsw","id":"wagga","name":"Wagga Wagga and Junee","number":229,"area":"The Riverina","photo":false,"minutes":150}],
     "warrnambool-city": [{"state":"sa","id":"mount-gambier","name":"Mount Gambier and the Blue Lake","number":508,"area":"Limestone Coast","photo":true,"minutes":145}],
+    "wodonga-city": [{"state":"nsw","id":"wagga","name":"Wagga Wagga and Junee","number":229,"area":"The Riverina","photo":false,"minutes":110}],
   },
 };

@@ -344,4 +344,174 @@ window.STORIES = {
     tips: ["Carry a litre of water an hour for each person.", "Flies are fierce in spring. Buy the net.", "Fill the car in Geraldton."],
     skip: "Any gorge walk after 9 am in the warm months.",
   },
+  geraldton: {
+    intro: [
+      "In 1629 the Batavia hit a reef off here, and what the survivors did to each other is still the worst story in Australian history. The museum tells it, with the stone doorway the ship was carrying.",
+      "On the hill is a gentler room: 645 steel gulls in a dome, one for each sailor lost on HMAS Sydney.",
+    ],
+    stops: [
+      ["Museum of Geraldton", "Dutch wrecks, and Yamaji history first."],
+      ["HMAS Sydney II Memorial", "A bronze woman still looks out to sea."],
+      ["Point Moore Lighthouse", "Red and white stripes, from 1878."],
+      ["Greenough", "Trees that grew lying down, 20 minutes south."],
+      ["The Abrolhos", "122 islands. You see them by air or by boat."],
+    ],
+    best: "Dusk at the memorial.",
+    tips: [
+      "Book island flights early in your stay, in case of wind.",
+      "Hutt Lagoon, the pink lake, is an hour north, on the way to Kalbarri.",
+      "The wind is strongest on summer afternoons.",
+    ],
+    skip: "The highway straight through.",
+  },
+  "shark-bay": {
+    intro: [
+      "Wild dolphins have swum into the shallows at Monkey Mia since the 1960s. A ranger stands knee deep and tells you about their families, and one dolphin rolls over to have a look at you.",
+      "Gutharraguda, as the Malgana people call it, means two waters. The colours are red, white and turquoise, in stripes.",
+    ],
+    stops: [
+      ["Hamelin Pool", "Stromatolites, the kind of life that first made oxygen."],
+      ["Shell Beach", "Tiny white cockles, up to 10 metres deep."],
+      ["Eagle Bluff", "Bring binoculars."],
+      ["Denham", "Buildings made from blocks of shell."],
+      ["Monkey Mia", "Come early, then stay after the buses go."],
+    ],
+    best: "First thing in the morning.",
+    tips: ["Dolphins visit up to three times before noon.", "It's 130 km from the highway to Denham. Fuel up.", "Never touch the dolphins."],
+    skip: "A day trip from anywhere.",
+  },
+  carnarvon: {
+    intro: [
+      "A sign at the end of the road says KING WAVES KILL. Then the rock breathes in, and a column of sea goes up with a noise like a truck.",
+      "The Gascoyne River flows upside down. The water runs under the sand, and it grows most of the west's bananas and winter tomatoes.",
+    ],
+    stops: [
+      ["The blowholes", "Watch from well back, for ten minutes, before you go anywhere."],
+      ["The Aquarium", "Clear, shallow and full of fish."],
+      ["The Fruit Loop", "Honesty boxes and chocolate-coated bananas."],
+      ["Space and Technology Museum", "Under a giant dish from the 1960s."],
+      ["Gwoonwardu Mia", "A cultural centre for five language groups. Check it's open."],
+    ],
+    best: "A swelly winter morning.",
+    tips: [
+      "Never walk on wet rocks here.",
+      "One Mile Jetty has been badly damaged. See it from land.",
+      "It's the last big supermarket before Exmouth.",
+    ],
+    skip: "The blowholes on a flat calm day.",
+  },
+  kalgoorlie: {
+    intro: [
+      "Paddy Hannan picked up gold here in 1893. Within ten years there was a street of grand hotels in the desert, and water coming 560 km uphill through a pipe from Mundaring, trip 614.",
+      "The mines joined up into one enormous pit. Trucks the size of houses look like toys at the bottom.",
+    ],
+    stops: [
+      ["The Super Pit", "About 600 metres deep and still going."],
+      ["Hannan Street", "The Palace, the Exchange and the town hall."],
+      ["WA Museum of the Goldfields", "Ride the red headframe for the view."],
+      ["Hannans North", "Climb into a haul truck's cab."],
+      ["Lake Ballard", "Fifty-one thin steel figures on a salt lake, two hours north."],
+    ],
+    best: "Late afternoon on Hannan Street.",
+    tips: [
+      "The Prospector train from Perth takes under seven hours.",
+      "Book the pit tour. It gets you closer than the lookout.",
+      "Take water and tell someone if you go out to Lake Ballard.",
+    ],
+    skip: "Summer afternoons outdoors.",
+  },
+  denmark: {
+    intro: [
+      "Huge round rocks stop the Southern Ocean a hundred metres out. Behind them the water lies flat and clear as a swimming pool, and small children wade in where there should be surf.",
+      "Inland are red tingles, trees so wide that people used to park cars inside them.",
+    ],
+    stops: [
+      ["Greens Pool", "Snorkel around the rocks."],
+      ["Elephant Rocks", "They look exactly like it."],
+      ["Valley of the Giants", "Last tickets for the Tree Top Walk are at 4 pm."],
+      ["Scotsdale Road", "Cheese, wine, toffee and alpacas."],
+      ["Denmark", "A river town of artists and good bread."],
+    ],
+    best: "Before nine or after four at Greens Pool.",
+    tips: [
+      "The sea is cold, even in January.",
+      "Rocks outside the pool get king waves.",
+      "The Tree Top Walk opens longer from 26 December to 26 January.",
+    ],
+    skip: "Greens Pool at noon in the holidays.",
+  },
+  karratha: {
+    intro: [
+      "The hills look like someone tipped out a load of rust-red rubble. Then you see a kangaroo on one rock, and a turtle, and then you can't stop seeing them. There may be a million, some of them close to 50,000 years old.",
+      "Murujuga joined the World Heritage list in 2025. Five groups care for it, as the Ngarda-ngarli.",
+    ],
+    stops: [
+      ["Ngajarli", "Come in the last two hours of light, when the shadows fill the lines."],
+      ["Hearson's Cove", "A shell beach by the gas plant, oddly lovely."],
+      ["Python Pool", "Black, red and still."],
+      ["Deep Reach Pool", "Swim quietly. The Yinjibarndi know it as the home of the Warlu, the serpent."],
+      ["Cossack", "A stone ghost town by the mangroves."],
+    ],
+    best: "Late afternoon at Ngajarli.",
+    tips: ["Never touch or climb on the rocks.", "Carry lots of water, and a beacon inland.", "Take a tour with a Traditional Custodian if you can."],
+    skip: "The middle of the day, all year.",
+  },
+  "dampier-peninsula": {
+    intro: [
+      "Until a few years ago this road was 100 km of deep red sand. Now it's sealed, and what matters is not the car but the manners. People live here, and they've been hosting visitors for a very long time.",
+      "In 1918 German missionaries and Nyul Nyul people finished a white church at Beagle Bay and set its altar with mother of pearl.",
+    ],
+    stops: [
+      ["Beagle Bay church", "The light on the shell is the thing."],
+      ["Lombadina", "A quiet community with a paperbark church. Day passes at the office."],
+      ["Cygnet Bay", "The country's oldest pearl farm still in one family."],
+      ["King Sound", "Tides of up to 11 metres, some of the biggest in the world."],
+    ],
+    best: "July or August, with two nights.",
+    tips: [
+      "Fuel is at Beagle Bay, Djarindjin and Ardyaloon. Check hours.",
+      "Crocodiles live here. Swim only where you're told.",
+      "Alcohol rules differ between communities.",
+    ],
+    skip: "Turning up unannounced.",
+  },
+  kununurra: {
+    intro: [
+      "The town was built in the 1960s to farm a flooded river, and there's more water here than in Sydney Harbour, many times over. Round it the rock is orange and striped and older than anything with a backbone.",
+      "This is Miriwoong Country. Mirima's paths have signs in Miriwoong first.",
+    ],
+    stops: [
+      ["Mirima", "People call it the mini Bungle Bungles. It has its own name."],
+      ["Kelly's Knob", "The sunset spot, right in town."],
+      ["Lake Argyle", "The pool at the village hangs over the edge of it."],
+      ["Ivanhoe Crossing", "Look at it, don't swim in it. Crocodiles."],
+      ["Molly Springs", "A small, year-round swimming hole down a gravel road."],
+    ],
+    best: "The first hour and the last hour.",
+    tips: [
+      "Ask the visitor centre which roads are open today.",
+      "Fruit and honey can't cross the border from the Territory.",
+      "Fly over the Bungle Bungles from here if you can't drive in.",
+    ],
+    skip: "Any river with a crocodile sign.",
+  },
+  purnululu: {
+    intro: [
+      "Almost nobody but Gija and Jaru people, and a few stockmen, knew about these until a film crew flew over in 1983. Four years later it was a national park, and then World Heritage.",
+      "The dark stripes are living things: a thin skin of microbes that stops the sandstone falling apart.",
+    ],
+    stops: [
+      ["Cathedral Gorge", "Sit down. Say something quietly."],
+      ["Piccaninny", "Domes on every side, best early."],
+      ["Echidna Chasm", "Two hundred metres of wall, and a metre of floor."],
+      ["Kungkalanayi Lookout", "Sunset, 500 metres return."],
+    ],
+    best: "Two full days inside the park.",
+    tips: [
+      "Carry fuel for 300 km. There's none in the park.",
+      "It takes about 80 minutes to drive from the north end to the south end.",
+      "There's no phone service at all.",
+    ],
+    skip: "The drive in after four in the afternoon.",
+  },
 };
