@@ -10,6 +10,7 @@ window.START = (() => {
   const { START_TOWNS, STARTS, STATE, SITE } = window;
   const DAY_TRIP_LIMIT = 120; // a longer drive than this is a night or more away
   const TOO_FAR = 420; // most people fly instead
+  const LAST_LEG = 300; // the longest drive worth doing after a flight
   const ONE_DAY = 240; // minutes to spend at a place that has no hour by hour plan
   const keyFor = (state) => `places-ill-go:start${state === "vic" ? "" : `:${state}`}`;
 
@@ -32,7 +33,7 @@ window.START = (() => {
     const gateway = trip.from ?? SITE.regions[trip.region].from; // places.js gives the drive from here, or else from the usual start
     const written = trip.driveMinutes;
     trip.fromStart = times[i] ?? written;
-    const flies = trip.fromStart > TOO_FAR && written <= DAY_TRIP_LIMIT * 2 && (gateway || start.city !== STATE.capital.name);
+    const flies = trip.fromStart > TOO_FAR && written <= (gateway ? LAST_LEG : DAY_TRIP_LIMIT * 2) && (gateway || start.city !== STATE.capital.name);
     trip.flyTo = flies ? gateway ?? STATE.capital : null;
     if (!flies) trip.driveMinutes = trip.fromStart;
     if (trip.plan && !flies && !(isStandard && !gateway)) {
