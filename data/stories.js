@@ -2124,7 +2124,7 @@ window.STORIES = {
   },
   "lake-tyrrell": {
     intro: [
-      "The Boorong people read the night sky here in the reflection, and their names for the stars are some of the best recorded in the country. Then for a long time only salt miners came. Photographs changed that, and now visitors fly across the world to stand in two inches of water.",
+      "The Boorong people read the night sky here in the reflection, and their names for the stars are some of the best recorded in the country. Then for a long time only salt miners came. Photographs changed that, and now visitors fly across the world to stand in a few centimetres of water.",
     ],
     stops: [
       ["Nullawil", "A kelpie and his farmer, thirty metres high."],
