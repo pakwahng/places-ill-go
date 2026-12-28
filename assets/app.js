@@ -234,6 +234,66 @@
 
   /* ---------- A page for each region ---------- */
 
+  /* ---------- Screens on a phone ---------- */
+
+  // A phone shows one part of the page at a time, and the bar at the bottom switches between them.
+  // Wider screens show it all, so there this only keeps track. Each screen has an address, so the back button works.
+  const phone = matchMedia("(max-width: 560px)"); // the same width as in style.css
+  const SCREEN_TOPS = ["cover", "chooser", "local-map", "planner", "where-to"];
+  let view = "ideas", firstView = "ideas";
+  const leftAt = {}; // how far down each screen was
+
+  function viewOf(id) {
+    const node = document.getElementById(id);
+    if (id.startsWith("region-") && !node) return "places";
+    for (const [name, parts] of [["trip", "#planner"], ["start", "#where-to"], ["map", "#map-tools"], ["places", "#chooser, .split"]]) if (node?.closest(parts)) return name;
+    return "ideas";
+  }
+
+  function setView(next) {
+    if (next === view) return false;
+    leftAt[view] = scrollY;
+    view = document.body.dataset.view = next;
+    for (const link of document.querySelectorAll(".phone-bar a")) link.ariaCurrent = link.dataset.view === view ? "page" : null;
+    if (!phone.matches) return true;
+    scrollTo({ top: leftAt[view] ?? 0, behavior: "instant" });
+    if (view === "map") tripMap.invalidateSize({ animate: false });
+    return true;
+  }
+
+  function scrollToPart(id, options) {
+    if (phone.matches && SCREEN_TOPS.includes(id)) scrollTo({ top: 0, behavior: "instant" });
+    else document.getElementById(id).scrollIntoView(options);
+  }
+
+  // Goes to a part of the page, on whichever screen it's on.
+  function goTo(id, options) {
+    if (phone.matches && viewOf(id) !== view) {
+      history.pushState(null, "", `#${id}`);
+      setView(viewOf(id));
+    }
+    scrollToPart(id, options);
+  }
+
+  function setUpScreens() {
+    if (phone.matches) history.scrollRestoration = "manual"; // each screen remembers its own place
+    // Runs after a link or the back button changes the address.
+    const follow = () => {
+      const id = location.hash.slice(1);
+      if (hasPage(id)) return; // a guide opens over the screen
+      if (setView(id ? viewOf(id) : firstView) && phone.matches && id && !SCREEN_TOPS.includes(id)) document.getElementById(id)?.scrollIntoView({ behavior: "instant" });
+    };
+    addEventListener("popstate", follow);
+    addEventListener("hashchange", follow);
+    // Tapping the screen you're on goes back to its top.
+    for (const link of document.querySelectorAll(".phone-bar a")) link.addEventListener("click", (e) => {
+      if (link.dataset.view !== view) return;
+      e.preventDefault();
+      scrollTo({ top: 0 });
+    });
+    document.querySelector(".phone-bar a").ariaCurrent = "page";
+  }
+
   const regionTrips = (id) => trips.filter((t) => t.region === id);
 
   function regionPage({ id, name, cover, summary, intro, best, stay, start }) {
@@ -247,7 +307,7 @@
       clearFilters();
       filter.region = document.getElementById("region-filter").value = id;
       applyFilters();
-      document.getElementById("local-map").scrollIntoView({ block: "center" });
+      goTo("local-map", { block: "center" });
     });
     const told = el("p", { role: "status" });
     const share = el("button", { type: "button", textContent: "Share this region" });
@@ -877,7 +937,7 @@
       const before = plan;
       savePlan({ stops: stops.map(([id, stay, n = 0]) => ({ id, stay, nights: n })) });
       if (before.stops.length) sayWithUndo("This replaced the trip you had. ", before);
-      document.getElementById("planner").scrollIntoView();
+      goTo("planner");
     });
     return button;
   }
@@ -905,12 +965,12 @@
       const picks = trips.filter((t) => saved.has(t.id)).slice(0, PLANNER.MAX_STOPS).map((t) => plan.stops.find((s) => s.id === t.id) ?? newStop(t.id));
       savePlan({ stops: PLANNER.bestOrder(picks, fromHome) });
       if (saved.size > picks.length) say("A trip holds eight stops, so this uses your eight closest hearts.");
-      byId("planner").scrollIntoView();
+      goTo("planner");
     });
     byId("plan-share").addEventListener("click", sharePlan);
     byId("plan-calendar").addEventListener("click", saveCalendar);
     byId("plan-map").addEventListener("click", () => {
-      byId("local-map").scrollIntoView({ block: "center" });
+      goTo("local-map", { block: "center" });
       tripMap.closePopup();
       tripMap.fitBounds(tripBounds(plan.stops.map((s) => tripById.get(s.id))), { ...FIT, maxZoom: 11, animate: !REDUCED_MOTION });
     });
@@ -967,7 +1027,7 @@
     more.addEventListener("click", () => {
       clearFilters();
       applyFilters();
-      document.getElementById("chooser").scrollIntoView();
+      goTo("chooser");
     });
     const cover = places.get(document.getElementById("cover").dataset.place);
     const link = document.getElementById("cover-link");
@@ -1040,6 +1100,12 @@
 
   function noticeBox({ title, text, link: [name, url] }) {
     return el("div", { className: "notice", role: "note" }, el("strong", { textContent: title }),
+      el("p", {}, `${text} `, el("a", { href: url, textContent: name })));
+  }
+
+  // On a phone the front page shows each warning's title, and a tap opens the rest.
+  function foldedNotice({ title, text, link: [name, url] }) {
+    return el("details", { className: "notice", open: !phone.matches }, el("summary", { textContent: title }),
       el("p", {}, `${text} `, el("a", { href: url, textContent: name })));
   }
 
@@ -1327,6 +1393,12 @@
     byId("compare").hidden = saved.size < 2;
     byId("compare-shared").hidden = filter.shared?.size < 2;
     byId("empty").hidden = shown.size > 0;
+    byId("empty").textContent = filter.savedOnly && !saved.size ? "Nothing saved yet. Tap the heart on a place to keep it here." : "No trips match. Try a different word, or clear the filters to see them all.";
+    byId("chooser").classList.toggle("is-narrowed", shown.size < trips.length);
+    byId("chooser").classList.toggle("is-saved", filter.savedOnly);
+    byId("filters-done").textContent = shown.size ? `Show ${plural(shown.size, "place")}` : "No places match";
+    byId("map-show-all").hidden = shown.size === trips.length;
+    byId("map-show-all").textContent = `Showing ${shown.size} of ${trips.length}. Show them all`;
     byId("day-list").classList.toggle("is-narrowed", shown.size < trips.length);
     byId("shared-note").hidden = !filter.shared;
     byId("clear").hidden = !(filter.types.size || filter.savedOnly || filter.words.length || filter.region || filter.been !== BEEN_CHOICES[0][1] || filter.drive !== DRIVE_CHOICES[0][1] || filter.maxDay !== Infinity);
@@ -1415,23 +1487,31 @@
           if (!searchFields) buildSearch();
           filter.words = readSearch(byId("search").value);
           applyFilters();
+          if (phone.matches) scrollTo({ top: 0, behavior: "instant" });
         });
       }, 250);
     });
     byId("search").addEventListener("keydown", (e) => {
       if (e.key !== "Enter") return;
       e.target.blur(); // puts the phone keyboard away
-      byId("day-list").scrollIntoView();
+      if (!phone.matches) byId("day-list").scrollIntoView(); // on a phone the matches are already at the top
     });
     const showFilters = (open) => {
       byId("filters").classList.toggle("is-open", open);
       byId("filter-toggle").ariaExpanded = String(open);
     };
-    byId("filter-toggle").addEventListener("click", () => showFilters(!byId("filters").classList.contains("is-open")));
-    byId("bar-find").addEventListener("click", () => {
-      byId("chooser").scrollIntoView();
-      byId("search").focus({ preventScroll: true });
+    byId("filter-toggle").addEventListener("click", () => {
+      // Search and Filters stay on a phone's screen, so the filters can open from far down the list.
+      const open = !byId("filters").classList.contains("is-open") || (phone.matches && scrollY > byId("filters").offsetHeight);
+      showFilters(open);
+      if (open && phone.matches) scrollTo({ top: 0, behavior: "instant" });
     });
+    byId("filters-done").addEventListener("click", () => {
+      showFilters(false);
+      scrollTo({ top: 0, behavior: "instant" });
+      byId("filter-toggle").focus({ preventScroll: true });
+    });
+    byId("map-show-all").addEventListener("click", () => { clearFilters(); applyFilters(); });
     byId("region-filter").addEventListener("change", (e) => { filter.region = e.target.value; applyFilters(); });
     byId("saved-only").addEventListener("click", () => { filter.savedOnly = !filter.savedOnly; applyFilters(); });
     byId("show-all").addEventListener("click", () => { filter.shared = null; applyFilters(); });
@@ -1556,6 +1636,7 @@
   function drawWorld() {
     const box = document.getElementById("world-map");
     const { width, height } = box.getBoundingClientRect();
+    if (!width) return; // on a phone screen that isn't showing
     // Centred on the Pacific side so Australia is in the middle and flight lines stay whole.
     const projection = geo.geoNaturalEarth1().rotate([-(START.lon + 5), 0]);
     // Frame the inhabited latitudes, leaving out most of Antarctica.
@@ -1634,7 +1715,9 @@
     setUpToilets();
     // Controls stay at the bottom because pin cards open upwards.
     L.control.zoom({ position: "bottomright" }).addTo(tripMap);
-    tripMap.fitBounds(tripBounds(trips), FIT_STATE); // the whole state first
+    tripMap.setView(tripBounds(trips).getCenter(), 6);
+    fitShown(false); // the whole state first
+    tripMap.on("resize", () => { if (needsFit) fitShown(false); });
     tripMap.on("moveend resize", placePins);
   }
 
@@ -1684,7 +1767,7 @@
     let button;
     L.Control.Big = L.Control.extend({
       onAdd() {
-        button = el("button", { type: "button", className: "map-reset", textContent: "Full screen" });
+        button = el("button", { type: "button", className: "map-reset map-expand", textContent: "Full screen" });
         L.DomEvent.disableClickPropagation(button);
         button.addEventListener("click", () => {
           if (dialog.open) return dialog.close();
@@ -1767,7 +1850,11 @@
 
   const shownTrips = () => trips.filter((t) => matches(t));
 
+  const isMapShowing = () => tripMap.getContainer().clientWidth > 0;
+  let needsFit = false; // the map was on a hidden screen when its places changed
   function fitShown(animate = !REDUCED_MOTION) {
+    needsFit = !isMapShowing();
+    if (needsFit) return pressRegion(filter.region);
     const shown = shownTrips();
     tripMap.closePopup();
     pressRegion(filter.region);
@@ -1777,6 +1864,7 @@
   // Far out, every place is a dot on its exact spot. Closer in, places get numbers and names,
   // and pins that would sit on top of each other step aside, with a line back to the real spot.
   function placePins() {
+    if (!isMapShowing()) return;
     const shown = shownTrips();
     const { x: width, y: height } = tripMap.getSize();
     const inView = shown.filter((t) => tripMap.getBounds().contains(latLng(t)));
@@ -1871,7 +1959,7 @@
       button.dataset.place = trip.id;
       button.addEventListener("click", () => {
         markers.get(trip.id).openPopup();
-        document.getElementById("local-map").scrollIntoView({ block: "nearest" });
+        scrollToPart("local-map", { block: "nearest" });
       });
       linkHighlight(button, trip.id);
       return el("li", {}, button);
@@ -1885,7 +1973,7 @@
       clearFilters();
       applyFilters();
     }
-    document.getElementById("local-map").scrollIntoView({ block: "center" });
+    goTo("local-map", { block: "center" });
     if (mapRegion !== trip.region) pressRegion("");
     // A card would cover what's around the place when it's shown close up. A long jump lands at once, so listen first.
     if (zoom <= 11) tripMap.once("moveend", () => markers.get(id).openPopup());
@@ -1938,8 +2026,9 @@
   }));
   trips.forEach(drawVisit);
   setUpReader();
+  setUpScreens();
   drawFeatures();
-  document.getElementById("notices").append(...currentNotices().map(noticeBox));
+  document.getElementById("notices").append(...currentNotices().map(foldedNotice));
   drawSeason();
   drawRegions();
   setUpWhereTo();
@@ -1966,12 +2055,15 @@
   // arrives, so it lands again then, unless the reader has already moved.
   function arrive() {
     const target = document.getElementById(location.hash.slice(1)) ?? (filter.shared ? document.getElementById("chooser") : isShared ? document.getElementById("planner") : null);
-    target?.scrollIntoView({ behavior: "instant" });
+    if (!target) return;
+    setView(viewOf(target.id));
+    scrollToPart(target.id, { behavior: "instant" });
   }
   let moved = false;
   for (const type of ["wheel", "touchstart", "keydown", "pointerdown"]) addEventListener(type, () => { moved = true; }, { once: true, passive: true });
   showGuide();
   arrive();
+  firstView = view;
   forecastReady.then(() => { if (!moved) arrive(); });
   if (document.readyState === "complete") loadDetails(); else addEventListener("load", loadDetails);
 
