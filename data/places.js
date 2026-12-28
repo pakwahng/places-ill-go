@@ -29,8 +29,6 @@ window.SITE = {
   ],
 
   // Overseas distances and flight lines are measured from here.
-  home: { name: "Melbourne", lat: -37.8136, lon: 144.9631 },
-  driveFrom: "Melbourne's east",
 
   tripTypes: {
     coast: "Coast",
@@ -152,7 +150,7 @@ window.SITE = {
       name: "Yarra Valley and the ranges", cover: "warburton",
       short: "Yarra Valley", colour: "#2f6b2a", label: [-37.28, 145.95],
       summary: "Tall forest, waterfalls, wineries and small mountain towns.",
-      intro: "This is the closest real forest to home. Mountain ash and tree ferns close over the road within the hour, and the valley below them grows some of Victoria's best wine.",
+      intro: "This is the closest real forest to Melbourne. Mountain ash and tree ferns close over the road within the hour, and the valley below them grows some of Victoria's best wine.",
       best: "Autumn for colour, winter for full waterfalls and lyrebirds. Stay out of the forest on days of high fire danger.",
       stay: "Healesville, Warburton or Marysville.",
       start: [["olinda", "Gardens, tall trees and a village lunch."], ["warburton", "Redwoods, a river to swim in and a rail trail."], ["marysville", "The Black Spur drive and an 84 m waterfall."]],
@@ -399,7 +397,7 @@ window.SITE = {
   ],
 
   // Listed on the page by driveMinutes, shortest first. Pins are numbered to match.
-  // Drive times are estimates from `driveFrom`, in light traffic.
+  // Drive times are estimates in light traffic from the state's usual start, the first in start-towns.js.
   // region one of `regions`
   // number stays the same for good, because people pick trips by number. Give a new trip the next one.
   // tags   filters the trip shows under, from `tripTypes`
@@ -423,7 +421,7 @@ window.SITE = {
         [5, "Lunch in the village", 60],
       ],
       driveHome: 15,
-      summary: "An easy river walk with gold rush history, close to home.",
+      summary: "An easy river walk with gold rush history, on the edge of the city.",
       things: [
         ["Pound Bend", "Bushland loop along the Yarra to the old diversion tunnel."],
         ["River walk", "Follow the water from the village, past traces of early gold mining."],
@@ -1112,7 +1110,7 @@ window.SITE = {
       dogs: "On a lead on the Toorongo Falls loop.",
       wetDay: "Good with a raincoat. Both waterfalls improve.",
       eat: "The Toolshed for pub meals, open daily but only until 3 pm on Mondays and Tuesdays. The Noojee Hotel is by the river, and the Little Red Duck Cafe does pies.",
-      headsUp: "Allow 7 to 8 hours all up, and leave by about 11 am. Phone reception is patchy, so download a map first.",
+      headsUp: "Allow 4 to 5 hours here, plus the drive. Phone reception is patchy, so download a map first.",
       parking: "A car park beside the bridge, down a gravel road off Mount Baw Baw Tourist Road.",
       link: ["Visit Gippsland: Noojee", "https://www.visitgippsland.com.au/destinations/west-gippsland/noojee"],
     },

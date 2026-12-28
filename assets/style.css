@@ -299,7 +299,19 @@ select { min-height: 44px; padding: 6px 10px; border: 1px solid #8a97a6; border-
 .where-choices { display: grid; gap: 16px; margin: 22px 0 14px; max-width: 420px; }
 .where-choices label { display: grid; gap: 6px; font-weight: 600; }
 .where-choices select { width: 100%; min-height: 48px; font-size: 17px; }
-#state-note { margin: 0; color: #dfe5ec; }
+#start-note, #locate-status { margin: 14px 0 0; color: #dfe5ec; }
+#locate-status:empty { display: none; }
+.where-to .text-button { color: #fff; }
+.over-border.over-border { display: block; padding-top: 0; }
+.over-border[hidden][hidden] { display: none; }
+.over-border.over-border :is(h3, a) { color: #fff; }
+.over-border .actions .button { padding: 8px 16px; text-decoration: none; }
+.over-border h3 { margin: 0 0 14px; font: 400 26px/1.2 var(--display); }
+.over-border ul { display: grid; grid-template-columns: repeat(auto-fill, minmax(150px, 1fr)); gap: 20px 16px; margin: 0 0 18px; padding: 0; list-style: none; }
+.from-start { margin: 6px 0 14px; }
+.start-note { margin: 0 0 18px; }
+.start-pin { border: 3px solid #fff; border-radius: 50%; background: #a3361f; box-shadow: 0 0 0 2px #a3361f; }
+.start-pin span { position: absolute; top: 50%; right: calc(100% + 8px); transform: translateY(-50%); padding: 2px 7px; border-radius: 4px; background: #a3361f; color: #fff; font: 600 13px/18px var(--body); white-space: nowrap; }
 .australia svg { display: block; width: 100%; height: auto; }
 .australia path { fill: #2f4c6b; stroke: var(--navy); stroke-width: 2; stroke-linejoin: round; }
 .australia circle { fill: #2f4c6b; stroke: var(--navy); stroke-width: 2; }
@@ -456,6 +468,8 @@ footer p { margin: 0 0 6px; max-width: 75ch; }
 }
 @media (max-width: 760px) {
   .where-to .wrap { grid-template-columns: minmax(0, 1fr); padding-top: 32px; padding-bottom: 28px; }
+  .over-border ul { display: flex; gap: 14px; margin-inline: -20px; padding-inline: 20px; overflow-x: auto; scroll-snap-type: x proximity; scroll-padding-inline: 20px; }
+  .over-border li { flex: 0 0 42%; scroll-snap-align: start; }
 }
 @media (max-width: 560px) {
   .cover { min-height: 80svh; }

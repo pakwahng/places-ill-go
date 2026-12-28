@@ -11,7 +11,6 @@ window.SITE = {
       places: ["daintree", "cairns", "kuranda"],
     },
   ],
-  driveFrom: "Brisbane",
   tripTypes: {
     coast: "Coast",
     falls: "Waterfalls",

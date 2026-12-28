@@ -1,6 +1,6 @@
 {
-  const { STATE } = window;
-  const { home, overseas = [], dayTrips, tripTypes, driveFrom, checked, season = { picks: [] }, ideas = [], months, collections = [], regions, notices = [] } = window.SITE;
+  const { STATE, START } = window;
+  const { overseas = [], dayTrips, tripTypes, checked, season = { picks: [] }, ideas = [], months, collections = [], regions, notices = [] } = window.SITE;
   let geo; // map projections for the world map, loaded when it comes near
   const SVG = "http://www.w3.org/2000/svg";
   const EARTH_KM = 6371;
@@ -14,10 +14,10 @@
     { title: "Up to an hour away", over: 0, upTo: 60 },
     { title: "Up to an hour and a half", over: 60, upTo: 90 },
     { title: "Up to two hours", over: 90, upTo: DAY_TRIP_LIMIT },
-    { title: STATE.isHome ? "Weekends away" : "More than two hours", over: DAY_TRIP_LIMIT, upTo: Infinity },
+    { title: "Weekends and longer", over: DAY_TRIP_LIMIT, upTo: Infinity },
   ];
   const DRIVE_CHOICES = [["Any drive", { over: 0, upTo: Infinity }], ["Up to 1 hour", { over: 0, upTo: 60 }], ["Up to 1.5 hours", { over: 0, upTo: 90 }],
-    ["Up to 2 hours", { over: 0, upTo: DAY_TRIP_LIMIT }], [STATE.isHome ? "Weekends away" : "Over 2 hours", { over: DAY_TRIP_LIMIT, upTo: Infinity }]];
+    ["Up to 2 hours", { over: 0, upTo: DAY_TRIP_LIMIT }], ["Over 2 hours", { over: DAY_TRIP_LIMIT, upTo: Infinity }]];
   const DAY_CHOICES = [["Any length", Infinity], ["Up to 5 hours", 300], ["Up to 7 hours", 420]]; // door to door
   const LEAVE_TIMES = [420, 450, 480, 510, 540, 570, 600, 630, 660, 690, 720]; // minutes after midnight
   const BEEN_CHOICES = [["All places", () => true], ["Not yet", (trip) => !visits[trip.id]?.been], ["Been there", (trip) => visits[trip.id]?.been]];
@@ -37,7 +37,7 @@
   const loadDetails = () => details ??= Promise.allSettled([script(`${STATE.folder}stories.js`), script(`${STATE.folder}toilets.js`)]).then(() => { detailsLoaded = true; });
   const storyOf = (id) => window.STORIES?.[id];
   const FEATURED = 5; // how many places the front page shows, a different set each day
-  const trips = [...dayTrips].sort((a, b) => a.driveMinutes - b.driveMinutes);
+  const trips = [...dayTrips].sort((a, b) => a.fromStart - b.fromStart);
 
   // "Paysanne is usually closed on Mondays.", for a date like 2026-12-28.
   function shutNote(trip, date) {
@@ -56,7 +56,7 @@
     const h = Math.sin((b.lat - a.lat) * rad / 2) ** 2 + Math.cos(a.lat * rad) * Math.cos(b.lat * rad) * Math.sin((b.lon - a.lon) * rad / 2) ** 2;
     return 2 * EARTH_KM * Math.asin(Math.sqrt(h));
   }
-  const kmFromHome = (p) => kmBetween(home, p);
+  const kmFromStart = (p) => kmBetween(START, p);
   const formatKm = (km) => `${(Math.round(km / 10) * 10).toLocaleString("en-AU")} km`;
 
   function formatDrive(minutes) {
@@ -71,7 +71,7 @@
 
   // Some places close or are unsafe for part of the year, such as the Top End in the wet.
   const offSeasonNow = (place) => place.offSeason?.months.includes(Number(localToday().slice(5, 7)));
-  const isWeekend = (trip) => Boolean(trip.weekend);
+  const isWeekend = (trip) => trip.isAway;
   // Door to door: every drive and stop in the plan, plus the drive home. Weekends away have no such day.
   const dayMinutes = (trip) => isWeekend(trip) ? Infinity : trip.plan.reduce((sum, [drive, , stay]) => sum + drive + stay, trip.driveHome);
 
@@ -136,7 +136,7 @@
     const actions = el("p", { className: "reader-actions" });
     if (place.directionsTo) actions.append(el("a", {
       className: "button primary",
-      href: `https://www.google.com/maps/dir/?api=1&travelmode=driving&destination=${encodeURIComponent(place.directionsTo)}`,
+      href: `https://www.google.com/maps/dir/?api=1&travelmode=driving${place.number ? originFor(place) : ""}&destination=${encodeURIComponent(place.directionsTo)}`,
       textContent: "Directions",
     }));
     if (number) {
@@ -146,10 +146,11 @@
     }
 
     const glance = number ? [el("dl", { className: "glance" },
-      ...[[STATE.isHome ? "Drive each way" : `From ${startOf(place).name}`, driveLabel(place)], ["How long", isWeekend(place) ? lengthOf(place) : formatDrive(dayMinutes(place))], ["Good for", place.tags.slice(0, 3).map((t) => tripTypes[t]).join(", ")]]
+      ...[[place.flyTo ? "Getting there" : `From ${START.name}`, driveLabel(place)], ["How long", isWeekend(place) ? lengthOf(place) : formatDrive(dayMinutes(place))], ["Good for", place.tags.slice(0, 3).map((t) => tripTypes[t]).join(", ")]]
         .map(([term, text]) => el("div", {}, el("dt", { textContent: term }), el("dd", { textContent: text }))),
       ...(forecast ? [el("div", {}, el("dt", { textContent: `Forecast, ${shortDay(weatherDay)}` }), el("dd", {}, weatherLine(place, false)))] : [])),
-      locator([place], `${regions[place.region].name}. ${whereIs(place)}.`)] : [];
+      locator([place], `${regions[place.region].name}. ${whereIs(place)}.`),
+      ...(START.isStandard && !place.flyTo ? [] : [paragraph("start-note", `${place.flyTo ? `By road it's about ${formatDrive(roundHour(place.fromStart))} from ${START.name}.` : `Times are estimates from ${START.name}.`} The words below were written for people coming from ${cityNear(place).name}, so a stop on the way may not suit you.`)])] : [];
 
     const second = place.secondPhoto ? [photoFigure(place.secondPhoto, `photos/${place.id}-2.jpg`, () => [])] : [];
     const main = el("div", { className: "story" },
@@ -178,28 +179,36 @@
     ];
   }
 
-  // Drives start from the state's capital, unless the place or its region has a closer city or airport, such as Cairns.
+  // The city or airport that visitors to a place usually come from: the state's capital, unless there's a closer one, such as Cairns.
   const cityNear = (place) => place.from ?? regions[place.region].from ?? STATE.capital;
-  const startOf = (place) => cityNear(place) === STATE.capital ? { ...STATE.capital, name: driveFrom } : cityNear(place);
-  const driveLabel = (place) => `${formatDrive(place.driveMinutes)}${place.byBoat ? " with the ferry" : ""}`;
-  const backTo = (place) => STATE.isHome ? "Home" : `Back in ${startOf(place).name}`;
+  const startOf = (place) => place.flyTo ?? START;
+  const roundHour = (minutes) => Math.round(minutes / 60) * 60;
+  const driveLabel = (place) => `${place.flyTo ? `Fly to ${place.flyTo.name}, then ` : ""}${formatDrive(place.driveMinutes)}${place.byBoat ? " with the ferry" : ""}`;
+  const driveWords = (place) => place.flyTo ? driveLabel(place) : `${driveLabel(place)}${place.byBoat ? "" : " drive"}`;
+  // Maps start from the town that was chosen. After "Use my location" they start from the phone, which is closer to the truth.
+  const originFor = (place) => {
+    const from = startOf(place);
+    return from.noOrigin || (from === START && START.located) ? "" : `&origin=${encodeURIComponent(`${from.name} ${window.STATES[from.state ?? STATE.id].short}, Australia`)}`;
+  };
+  const backTo = (place) => `Back in ${startOf(place).name}`;
 
   // "110 km north-east of Melbourne"
   function whereIs(place) {
-    const CITY = cityNear(place);
+    const CITY = startOf(place), name = CITY.noOrigin ? "your start" : CITY.name;
     const km = Math.round(kmBetween(CITY, place) / 5) * 5;
-    if (km < 10) return `In the middle of ${CITY.name}`;
+    if (km < 10) return `Close to ${name}`;
     const east = (place.lon - CITY.lon) * Math.cos(CITY.lat * Math.PI / 180), north = place.lat - CITY.lat;
     const turn = Math.round(Math.atan2(east, north) / (Math.PI / 4));
-    return `${km} km ${["north", "north-east", "east", "south-east", "south", "south-west", "west", "north-west"][(turn + 8) % 8]} of ${CITY.name}`;
+    return `${km} km ${["north", "north-east", "east", "south-east", "south", "south-west", "west", "north-west"][(turn + 8) % 8]} of ${name}`;
   }
 
-  // A small map of the whole state, with these places marked.
+  // A small map of the whole state, with the start and these places marked.
   function locator(list, caption) {
-    const CITY = STATE.capital, edge = window.OUTLINE.flat(), bounds = (n) => [Math.min(...edge.map((p) => p[n])), Math.max(...edge.map((p) => p[n]))];
+    const CITY = START, edge = window.OUTLINE.flat(), bounds = (n) => [Math.min(...edge.map((p) => p[n])), Math.max(...edge.map((p) => p[n]))];
     const [west, east] = bounds(0), [south, north] = bounds(1), squash = Math.cos((south + north) / 2 * Math.PI / 180);
     const scale = Math.min(284 / ((east - west) * squash), 230 / (north - south)); // pixels to a degree
-    const x = (lon) => (4 + (lon - west) * squash * scale).toFixed(1), y = (lat) => (4 + (north - lat) * scale).toFixed(1);
+    // A start just over the border is drawn at the edge.
+    const x = (lon) => (4 + (Math.min(east, Math.max(west, lon)) - west) * squash * scale).toFixed(1), y = (lat) => (4 + (north - Math.min(north, Math.max(south, lat))) * scale).toFixed(1);
     const svg = document.createElementNS(SVG, "svg");
     svg.setAttribute("viewBox", `0 0 ${Math.ceil(8 + (east - west) * squash * scale)} ${Math.ceil(8 + (north - south) * scale)}`);
     svg.setAttribute("aria-hidden", "true");
@@ -229,7 +238,8 @@
 
   function regionPage({ id, name, cover, summary, intro, best, stay, start }) {
     const list = regionTrips(id), { photo } = places.get(cover);
-    const near = list[0].driveMinutes, far = list.at(-1).driveMinutes;
+    const near = list[0], far = list.filter((t) => !t.flyTo).at(-1) ?? near;
+    const howFar = near.flyTo ? driveLabel(near) : near === far ? formatDrive(near.fromStart) : `${formatDrive(near.fromStart)} to ${formatDrive(far.fromStart)}`;
     const rides = ideas.filter((idea) => idea.stops.some(([stop]) => tripById.get(stop).region === id));
     const toMap = el("button", { type: "button", className: "primary", textContent: "See these on the map" });
     toMap.addEventListener("click", async () => {
@@ -248,7 +258,7 @@
       el("header", { className: "reader-cover" }, coverPhoto(places.get(cover)),
         el("div", { className: "wrap" }, el("h2", { id: "reader-title", tabIndex: -1, textContent: name }), paragraph("", summary))),
       el("div", { className: "wrap region-page" },
-        el("dl", { className: "glance" }, fact("Places", list.length), fact("Drive each way", near === far ? formatDrive(near) : `${formatDrive(near)} to ${formatDrive(far)}`), fact("Where to stay", stay)),
+        el("dl", { className: "glance" }, fact("Places", list.length), fact(near.flyTo ? "Getting there" : `Drive from ${START.name}`, howFar), fact("Where to stay", stay)),
         locator(list, `Where the ${list.length} places are.`),
         el("p", { className: "reader-actions" }, toMap, share), told,
         el("div", { className: "region-words" }, paragraph("standfirst", intro),
@@ -257,7 +267,7 @@
         row("row region-start", start.map(([trip, why]) => photoButton(tripById.get(trip), why))),
         ...(rides.length ? [heading(rides.length > 1 ? "Ready-made trips" : "A ready-made trip"), row("ideas", rides.map(ideaButton))] : []),
         heading(`All ${list.length}, closest first`),
-        row("row region-all", list.map((t) => photoButton(t, `${formatDrive(t.driveMinutes)} drive. ${t.summary}`))),
+        row("row region-all", list.map((t) => photoButton(t, `${driveWords(t)}. ${t.summary}`))),
         creditLine(photo)),
     ];
   }
@@ -282,21 +292,37 @@
   const theState = ({ name }) => /Territory$/.test(name) ? `the ${name}` : name;
 
   function setUpWhereTo() {
-    const states = document.getElementById("state-choice"), locations = document.getElementById("location-choice");
+    const byId = (id) => document.getElementById(id);
+    const states = byId("state-choice"), starts = byId("start-choice");
     const pageOf = (id) => `${id === "vic" ? "./" : `./?state=${id}`}#where-to`;
     states.append(...Object.entries(window.STATES).map(([value, { name }]) => el("option", { value, textContent: name, selected: value === STATE.id })));
     states.addEventListener("change", () => { location.href = pageOf(states.value); });
-    // Regions first, then the places inside each.
-    locations.append(...Object.entries(regions).map(([id, { name }]) => {
-      const group = el("optgroup", { label: name }, el("option", { value: `region-${id}`, textContent: `All of ${name}` }),
-        ...regionTrips(id).map((t) => el("option", { value: t.id, textContent: numbered(t) })));
-      return group;
-    }));
-    locations.addEventListener("change", () => {
-      openPlace(locations.value);
-      locations.value = "";
+
+    const inCity = START.usable.filter((t) => t.state === STATE.id && t.city), others = START.usable.filter((t) => t.state === STATE.id && !t.city), border = START.usable.filter((t) => t.state !== STATE.id);
+    const group = (label, list) => list.length ? [el("optgroup", { label }, ...list.map((t) => el("option", { value: t.id, textContent: t.state === STATE.id ? t.name : `${t.name}, ${window.STATES[t.state].short}` })))] : [];
+    starts.append(...group(inCity[0]?.city, inCity), ...group(inCity.length ? "The rest of the state" : STATE.name, others), ...group("Over the border", border.sort((a, b) => a.name.localeCompare(b.name))));
+    starts.value = START.id;
+    starts.addEventListener("change", () => START.change(starts.value));
+
+    const close = trips.filter((t) => !isWeekend(t)).length;
+    byId("start-note").textContent = `${START.located ? `${START.name} is the closest starting point to you. ` : ""}Drive times, day plans and suggestions are worked out from ${START.name}. ${close ? `${plural(close, "place")} ${close === 1 ? "is" : "are"} within two hours` : START.over.some((p) => p.minutes <= DAY_TRIP_LIMIT) ? `Nothing in ${theState(STATE)} is within two hours, but there are day trips over the border below` : "Nothing is within two hours, so these are all trips with a night away"}. Times are estimates in light traffic.`;
+    if (START.isLinked) {
+      const mine = el("button", { type: "button", className: "text-button", textContent: `Start from ${START.own.name} instead` });
+      mine.addEventListener("click", () => START.change(START.own.id));
+      byId("start-note").append(" This start came with the link you opened. ", mine);
+    }
+    const tell = (text) => { byId("locate-status").textContent = text; };
+    byId("locate").hidden = !navigator.geolocation;
+    byId("locate").addEventListener("click", () => {
+      tell("Finding the closest starting point...");
+      navigator.geolocation.getCurrentPosition(({ coords }) => {
+        const here = { lat: coords.latitude, lon: coords.longitude };
+        const [nearest] = START.towns.map((town) => ({ town, km: kmBetween(here, town) })).sort((a, b) => a.km - b.km);
+        if (nearest.km > 500) return tell("You're a long way from every starting point here, so choose one from the list.");
+        START.change(nearest.town.id, { located: true });
+      }, () => tell("Your location isn't available. Check the browser's permission, or choose a town from the list."), { maximumAge: 600000, timeout: 15000 });
     });
-    document.getElementById("state-note").textContent = `${plural(trips.length, "place")} in ${theState(STATE)}. Choose one to open its guide, or tap another state on the map.`;
+    drawOverBorder();
 
     const svg = document.createElementNS(SVG, "svg");
     svg.setAttribute("viewBox", "0 0 430 372");
@@ -320,6 +346,19 @@
       add(link, "text", { class: id === "tas" ? "count beside" : "count", x: x(lon), y: Number(y(lat)) + 13 }, state.count);
     }
     document.getElementById("australia").append(svg);
+  }
+
+  // The closest places in the next state. They open on that state's page, with the same start.
+  function drawOverBorder() {
+    if (!START.over.length) return;
+    const page = (state) => `./?${state === "vic" ? "" : `state=${state}&`}start=${START.id}`;
+    document.getElementById("over-border-title").textContent = `Over the border from ${START.name}`;
+    document.getElementById("over-border-list").append(...START.over.map((p) => el("li", {}, el("a", { className: "region-tile", href: `${page(p.state)}#${p.id}` },
+      ...(p.photo ? [el("img", { className: "photo", alt: "", loading: "lazy", src: `photos/small/${p.id}.jpg` })] : drawingOf(p, "photo")),
+      el("strong", { textContent: p.name }), el("span", { textContent: `${formatDrive(p.minutes)}, ${window.STATES[p.state].short}` })))));
+    document.getElementById("over-border-all").append(...[...new Set(START.over.map((p) => p.state))].map((state) =>
+      el("a", { className: "button", href: `${page(state)}#chooser`, textContent: `All of ${theState(window.STATES[state])} from ${START.name}` })));
+    document.getElementById("over-border").hidden = false;
   }
 
   const reader = document.getElementById("reader");
@@ -438,37 +477,43 @@
 
   let leaveAt = 540;
 
+  // The day as rows of [time, what, how long]. A place too far for a day has no drives in it, unless there's a flight to a city nearby.
+  function dayRows(trip) {
+    const stays = isWeekend(trip) && !trip.flyTo;
+    let clock = leaveAt;
+    const rows = stays ? [] : [[clock, `Leave ${startOf(trip).name}`, `${formatDrive(trip.plan[0][0])} drive`]];
+    trip.plan.forEach(([drive, name, stay], i) => {
+      if (i || !stays) clock += drive;
+      const next = trip.plan[i + 1]?.[0] ?? (stays ? 0 : trip.driveHome);
+      rows.push([clock, name, `${formatDrive(stay)} here${next ? `, then ${formatDrive(next)} drive` : ""}`]);
+      clock += stay;
+    });
+    if (!stays) clock += trip.driveHome;
+    return [...rows, [clock, stays ? "Done for the day" : backTo(trip), `${formatDrive(clock - leaveAt)} all up`]];
+  }
+
   function dayPlan(trip) {
+    const stays = isWeekend(trip) && !trip.flyTo;
     const steps = el("ol", { className: "timeline" });
     const select = el("select", {}, ...LEAVE_TIMES.map((t) => el("option", { value: t, textContent: formatClock(t) })));
     const draw = () => {
       select.value = leaveAt;
-      let clock = leaveAt;
-      const step = (text, note) => el("li", {}, el("time", { textContent: formatClock(clock) }),
-        el("span", {}, el("strong", { textContent: text }), note));
-      const rows = [step(`Leave ${startOf(trip).name}`, `${formatDrive(trip.plan[0][0])} drive`)];
-      trip.plan.forEach(([drive, name, stay], i) => {
-        clock += drive;
-        const next = trip.plan[i + 1]?.[0] ?? trip.driveHome;
-        rows.push(step(name, `${formatDrive(stay)} here${next ? `, then ${formatDrive(next)} drive` : ""}`));
-        clock += stay;
-      });
-      clock += trip.driveHome;
-      rows.push(step(backTo(trip), `${formatDrive(clock - leaveAt)} all up`));
-      steps.replaceChildren(...rows);
+      steps.replaceChildren(...dayRows(trip).map(([clock, text, note]) => el("li", {}, el("time", { textContent: formatClock(clock) }),
+        el("span", {}, el("strong", { textContent: text }), note))));
     };
     // The time carries over to the next guide.
     select.addEventListener("change", () => { leaveAt = Number(select.value); draw(); });
     draw();
     return el("div", { className: "plan" },
-      el("div", { className: "plan-top" }, heading("A day out, hour by hour"),
-        el("label", {}, "Leave at ", select)),
-      steps);
+      el("div", { className: "plan-top" }, heading(stays ? "A day once you're there" : trip.flyTo ? `A day out from ${trip.flyTo.name}` : "A day out, hour by hour"),
+        el("label", {}, stays ? "Start at " : "Leave at ", select)),
+      steps,
+      ...(trip.isLoosePlan ? [paragraph("", "Fill the time with the stops above, starting from the first.")] : []));
   }
 
   function weekendPlan(trip) {
     return el("div", { className: "plan" },
-      heading(`${STATE.isHome ? "A weekend plan" : "Day by day"}, ${lengthOf(trip)}`),
+      heading(trip.plan ? "If you stay longer" : `Day by day, ${lengthOf(trip)}`),
       el("ol", { className: "timeline weekend" }, ...trip.weekend.map(([day, text]) =>
         el("li", {}, el("time", { textContent: day }), el("span", {}, text)))));
   }
@@ -565,7 +610,7 @@
   }
 
   function matches(trip, types = filter.types) {
-    return trip.driveMinutes > filter.drive.over && trip.driveMinutes <= filter.drive.upTo
+    return trip.fromStart > filter.drive.over && trip.fromStart <= filter.drive.upTo
       && dayMinutes(trip) <= filter.maxDay
       && [...types].every((type) => trip.tags.includes(type))
       && (!filter.region || trip.region === filter.region)
@@ -672,13 +717,14 @@
 
   const say = (text) => { document.getElementById("plan-status").textContent = text; };
 
-  // Google Maps starts from wherever you are. Its phone browser version takes three stops on the way, so days are split up.
+  // Later days start from wherever you are. The phone browser version of Google Maps takes three stops on the way, so days are split up.
   function routeLinks(day) {
     const names = day.legs.map((leg) => tripById.get(leg.id).directionsTo);
     const links = [];
     for (let i = 0; i < names.length; i += 4) {
       const part = names.slice(i, i + 4), to = part.pop();
-      links.push(`https://www.google.com/maps/dir/?api=1&travelmode=driving&destination=${encodeURIComponent(to)}`
+      const origin = i ? `&origin=${encodeURIComponent(names[i - 1])}` : day.from ? "" : originFor(tripById.get(day.legs[0].id));
+      links.push(`https://www.google.com/maps/dir/?api=1&travelmode=driving${origin}&destination=${encodeURIComponent(to)}`
         + (part.length ? `&waypoints=${encodeURIComponent(part.join("|"))}` : ""));
     }
     return links;
@@ -790,12 +836,12 @@
   }
 
   function planText() {
-    return planDays().map((day) => [dayTitle(day), ...day.legs.map((leg) => `${formatClock(leg.arrive)} ${tripById.get(leg.id).name}, ${formatDrive(leg.stay)}`),
+    return planDays().map((day) => [dayTitle(day), ...(day.from ? [] : [`${formatClock(day.leave)} Leave ${startOf(tripById.get(day.legs[0].id)).name}`]), ...day.legs.map((leg) => `${formatClock(leg.arrive)} ${tripById.get(leg.id).name}, ${formatDrive(leg.stay)}`),
       day.home ? `${formatClock(day.end)} ${backTo(tripById.get(day.legs.at(-1)?.id ?? day.from))}` : `Stay the night near ${tripById.get(day.legs.at(-1)?.id ?? day.from).name}`].join("\n")).join("\n\n");
   }
 
   async function sharePlan() {
-    const url = `${PAGE_URL}${PAGE_JOIN}plan=${PLANNER.encode(plan.stops)}&leave=${plan.leave}`;
+    const url = `${PAGE_URL}${PAGE_JOIN}plan=${PLANNER.encode(plan.stops)}&leave=${plan.leave}&start=${START.id}`;
     await sendOut("Trip plan", planText(), url, say, "Plan copied. Paste it into a message.");
   }
 
@@ -848,7 +894,7 @@
     byId("plan-leave").addEventListener("change", (e) => savePlan({ leave: Number(e.target.value) }));
     byId("plan-date").min = localToday();
     byId("plan-date").addEventListener("change", (e) => savePlan({ date: e.target.value }));
-    byId("ideas").append(...ideas.map(ideaButton));
+    byId("ideas").append(...[...ideas].sort((a, b) => START.isStandard ? 0 : tripById.get(a.stops[0][0]).fromStart - tripById.get(b.stops[0][0]).fromStart).map(ideaButton)); // the closest first
     byId("plan-order").addEventListener("click", () => {
       const best = PLANNER.bestOrder(plan.stops, fromHome);
       const same = best.every((s, i) => s.id === plan.stops[i].id);
@@ -1043,26 +1089,16 @@
 
   function placeSheet(place) {
     const story = storyOf(place.id);
-    const times = [];
-    if (place.plan) {
-      let clock = leaveAt;
-      times.push([formatClock(clock), `Leave ${startOf(place).name}`]);
-      for (const [drive, name, stay] of place.plan) {
-        clock += drive;
-        times.push([formatClock(clock), `${name}, ${formatDrive(stay)}`]);
-        clock += stay;
-      }
-      times.push([formatClock(clock + place.driveHome), backTo(place)]);
-    }
+    const times = place.plan ? dayRows(place).map(([clock, text]) => [formatClock(clock), text]) : [];
     const facts = [["When", place.when], ["Eat", place.eat], ["Cost", place.cost], ["Parking", place.parking], ["Getting around", place.gettingAround], ["Dogs", place.dogs]].filter(([, text]) => text);
     return [
       el("h1", { textContent: place.name }),
-      el("p", { className: "sheet-line", textContent: [place.number && `Trip ${place.number}`, place.area, place.driveMinutes && `${formatDrive(place.driveMinutes)} drive each way`].filter(Boolean).join(", ") }),
+      el("p", { className: "sheet-line", textContent: [place.number && `Trip ${place.number}`, place.area, place.number && (place.flyTo ? driveLabel(place) : `${driveWords(place)} from ${START.name}`)].filter(Boolean).join(", ") }),
       ...sheetWarnings(place).map((text) => el("p", { className: "sheet-warning", textContent: text })),
       el("div", { className: "sheet-columns" },
         story ? sheetPart("What to see, in order", el("ol", {}, ...story.stops.map(([name, text]) => el("li", {}, el("strong", { textContent: `${name}:` }), ` ${text}`)))) : sheetPart("What to see", sheetList(place.things)),
         ...(times.length ? [sheetPart("The day", sheetList(times))] : []),
-        ...(place.weekend ? [sheetPart(STATE.isHome ? "The weekend" : "Day by day", sheetList(place.weekend))] : []),
+        ...(place.weekend ? [sheetPart(place.plan ? "If you stay longer" : "Day by day", sheetList(place.weekend))] : []),
         ...(place.walks ? [sheetPart("Walks", sheetList(place.walks))] : []),
         sheetPart("Good to know", sheetList(facts), ...(story ? [el("ul", {}, ...story.tips.map((textContent) => el("li", { textContent })))] : []))),
       sheetFooter([place], Boolean(place.number)),
@@ -1140,7 +1176,7 @@
     if (plan.date) drawPlan();
   }
 
-  const TIMES = [["Half a day", (t) => dayMinutes(t) <= 300], ["A full day", (t) => !isWeekend(t)], [STATE.isHome ? "A weekend" : "A night or more", isWeekend]];
+  const TIMES = [["Half a day", (t) => dayMinutes(t) <= 300], ["A full day", (t) => !isWeekend(t)], ["A night or more", isWeekend]];
   const MOODS = [["Anything", []], ["An easy wander", ["easy"]], ["A big walk", ["walk"]], ["Somewhere cool", ["hot"]], ["The coast", ["coast"]], ["Waterfalls", ["falls"]],
     ["Animals", ["animals"]], ["Food and wine", ["food"]], ["History and art", ["history", "art"]], ["A day with the dog", ["dogs"]]];
   const PICKS = 3;
@@ -1180,7 +1216,7 @@
     document.getElementById("picks").replaceChildren(...picks.map((trip) => {
       const shut = forecast && !isWeekend(trip) ? shutNote(trip, forecast[weatherDay].date) : "";
       return el("li", {}, photoButton(trip, trip.summary,
-        el("span", { className: "pick-facts", textContent: `${forecast ? `${window.WEATHER.describe(forecastFor(trip))}. ` : ""}${formatDrive(trip.driveMinutes)} drive, ${lengthOf(trip)}.` }),
+        el("span", { className: "pick-facts", textContent: `${forecast ? `${window.WEATHER.describe(forecastFor(trip))}. ` : ""}${driveWords(trip)}, ${lengthOf(trip)}.` }),
         ...(shut ? [el("span", { className: "pick-shut", textContent: shut })] : [])));
     }));
     document.getElementById("more-picks").hidden = pages < 2;
@@ -1237,7 +1273,7 @@
     if (danger) note.classList.add("is-rough");
     if (danger && picks.length) note.textContent = `${danger.title}. ${picks.length > 1 ? "These are" : "This one is"} in town or by the bay, but check the links below before you leave.`;
     else if (danger) note.textContent = `${danger.title}. It's a day to stay close to home or pick another date.`;
-    else if (!ranked.length) note.textContent = "Nothing fits both of those. Try another mood, or more time.";
+    else if (!ranked.length) note.textContent = `Nothing within reach of ${START.name} fits both of those. Try another mood, or more time.`;
     else if (picks.length && mostlyRough) note.textContent = `${day} looks hot and windy, or stormy, in most places, and parks can close. ${picks.length > 1 ? "These look" : "This one looks"} calmer, but check the links below first.`;
     else if (picks.length) note.textContent = `${picks.length > 1 ? "These suit" : "This one suits"} the forecast for ${day}.`;
     else {
@@ -1419,9 +1455,9 @@
         el("span", { className: "compare-name", textContent: numbered(trip) }), open);
     };
     const rows = [
-      ["Drive each way", (t) => STATE.isHome ? driveLabel(t) : `${driveLabel(t)} from ${startOf(t).name}`],
+      [`From ${START.name}`, driveLabel],
       ["How long", lengthOf],
-      [`${STATE.isHome ? "Home" : "Back"} if you leave at ${formatClock(leaveAt)}`, (t) => isWeekend(t) ? "Stay the night" : formatClock(leaveAt + dayMinutes(t))],
+      [`Back if you leave at ${formatClock(leaveAt)}`, (t) => isWeekend(t) ? "Stay the night" : formatClock(leaveAt + dayMinutes(t))],
       ...(forecast ? [[`Forecast for ${dayName(weatherDay)}`, (t) => window.WEATHER.describe(forecastFor(t))]] : []),
       ["Kind of day", (t) => t.tags.map((tag) => tripTypes[tag]).join(", ")],
       ["Things to do", (t) => t.things.map(([name]) => name).join(", ")],
@@ -1439,19 +1475,19 @@
     dialog.showModal();
   }
 
+  const listText = (list) => [`Times are from ${START.name}.`, ...list.map((t) => `${numbered(t)} (${driveLabel(t)}): ${t.summary}`)].join("\n");
+
   async function shareSaved() {
     const picks = trips.filter((t) => saved.has(t.id));
-    const list = picks.map((t) => `${numbered(t)} (${formatDrive(t.driveMinutes)}): ${t.summary}`).join("\n");
-    const url = `${PAGE_URL}${PAGE_JOIN}trips=${picks.map((t) => t.id).join(",")}`;
-    await sendOut("Day trip shortlist", list, url, (text) => { document.getElementById("status").textContent = text; }, "Shortlist copied. Paste it into a message.");
+    const url = `${PAGE_URL}${PAGE_JOIN}trips=${picks.map((t) => t.id).join(",")}&start=${START.id}`;
+    await sendOut("Trip shortlist", listText(picks), url, (text) => { document.getElementById("status").textContent = text; }, "Shortlist copied. Paste it into a message.");
   }
 
   // The places showing now as plain numbered text, for someone to answer with a number.
   async function sendList() {
-    const shown = trips.filter((t) => matches(t)).sort((a, b) => a.driveMinutes - b.driveMinutes);
-    const list = shown.map((t) => `${numbered(t)} (${formatDrive(t.driveMinutes)}): ${t.summary}`).join("\n");
-    const url = `${PAGE_URL}${shown.length > 30 ? "" : `${PAGE_JOIN}trips=${shown.map((t) => t.id).join(",")}`}`;
-    await sendOut("Pick a number", list, url, (text) => { document.getElementById("status").textContent = text; }, "List copied. Paste it into a message.");
+    const shown = shownTrips();
+    const url = `${PAGE_URL}${PAGE_JOIN}${shown.length > 30 ? "" : `trips=${shown.map((t) => t.id).join(",")}&`}start=${START.id}`;
+    await sendOut("Pick a number", listText(shown), url, (text) => { document.getElementById("status").textContent = text; }, "List copied. Paste it into a message.");
   }
 
   // The phone's share sheet where there is one, otherwise the clipboard.
@@ -1512,7 +1548,7 @@
       return at(link, projection(lonLat(p)));
     });
     const homePin = at(el("span", { className: `pin home label-${homeLabel}` },
-      el("span", { textContent: home.name })), projection(lonLat(home)));
+      el("span", { textContent: START.city ?? START.name })), projection(lonLat(START)));
 
     box.replaceChildren(svg, homePin, ...links);
   }
@@ -1521,7 +1557,7 @@
     const box = document.getElementById("world-map");
     const { width, height } = box.getBoundingClientRect();
     // Centred on the Pacific side so Australia is in the middle and flight lines stay whole.
-    const projection = geo.geoNaturalEarth1().rotate([-(home.lon + 5), 0]);
+    const projection = geo.geoNaturalEarth1().rotate([-(START.lon + 5), 0]);
     // Frame the inhabited latitudes, leaving out most of Antarctica.
     const frame = { type: "MultiPoint", coordinates: [] };
     for (let lon = -180; lon < 180; lon += 10) frame.coordinates.push([lon, 74], [lon, 0], [lon, -52]);
@@ -1535,7 +1571,7 @@
       lines: [
         { shape: geo.geoGraticule10(), className: "graticule" },
         ...overseas.map((p) => ({
-          shape: { type: "LineString", coordinates: [lonLat(home), lonLat(p)] },
+          shape: { type: "LineString", coordinates: [lonLat(START), lonLat(p)] },
           className: "flight",
           id: p.id,
         })),
@@ -1588,6 +1624,7 @@
       leaders.set(trip.id, L.polyline([], { color: "#0d1b2a", weight: 1.5, interactive: false }));
     });
 
+    L.marker(latLng(START), { icon: L.divIcon({ className: "start-pin", html: `<span>${START.name}</span>`, iconSize: [18, 18] }), interactive: false, keyboard: false, zIndexOffset: 500 }).addTo(tripMap);
     for (const [id, { short, label }] of Object.entries(regions)) {
       const icon = L.divIcon({ className: "region-label", html: `<span>${short}</span>`, iconSize: [0, 0] });
       regionLabels.set(id, L.marker(label, { icon, keyboard: false, zIndexOffset: -500 }).on("click", () => zoomToRegion(id)));
@@ -1720,7 +1757,7 @@
     const card = el("div", { className: "pin-card" },
       ...picture(trip, "pin-picture"),
       el("strong", { textContent: trip.name }),
-      el("span", { className: "pin-drive", textContent: `${formatDrive(trip.driveMinutes)} drive, ${lengthOf(trip)}` }),
+      el("span", { className: "pin-drive", textContent: `${driveWords(trip)}, ${lengthOf(trip)}` }),
       el("p", { textContent: trip.summary }),
       ...(forecast ? [el("p", { textContent: `${shortDay(weatherDay)}: ${window.WEATHER.describe(forecastFor(trip))}` })] : []),
       el("div", { className: "pin-actions" }, open, saveButton(trip)));
@@ -1878,25 +1915,22 @@
 
   /* ---------- Start ---------- */
 
-  if (home) for (const node of document.querySelectorAll("[data-home]")) node.textContent = home.name;
+  for (const node of document.querySelectorAll("[data-start]")) node.textContent = START.name;
   document.querySelector("[data-trip-count]").textContent = trips.length;
   document.querySelector("[data-state-line]").textContent = STATE.line;
   for (const node of document.querySelectorAll("[data-state]")) node.textContent = STATE.isHome ? STATE.name : theState(STATE);
-  if (!STATE.isHome) {
-    for (const node of document.querySelectorAll("[data-home-only]")) node.remove();
-    document.querySelector("[data-drive-note]").textContent = "from the closest city or main airport";
-  }
+  if (!STATE.isHome) for (const node of document.querySelectorAll("[data-home-only]")) node.remove();
   const checkLink = ([textContent, href]) => el("a", { href, textContent });
   document.getElementById("checks").append(...STATE.checks.flatMap((link, i) => [i ? ", " : "", checkLink(link)]));
   document.querySelector("#footer-check a").replaceWith(checkLink(STATE.checks.at(STATE.isHome ? -1 : 0)));
   document.querySelector("[data-checked]").textContent = checked;
 
   document.getElementById("overseas-list")?.append(
-    ...[...overseas].sort((a, b) => kmFromHome(a) - kmFromHome(b))
-      .map((p) => placeCard(p, formatKm(kmFromHome(p)))));
+    ...[...overseas].sort((a, b) => kmFromStart(a) - kmFromStart(b))
+      .map((p) => placeCard(p, formatKm(kmFromStart(p)))));
   document.getElementById("day-list").append(...DRIVE_BANDS.flatMap(({ title, over, upTo }) => {
     const cards = trips.flatMap((p) =>
-      p.driveMinutes > over && p.driveMinutes <= upTo ? [placeCard(p, STATE.isHome ? formatDrive(p.driveMinutes) : `${formatDrive(p.driveMinutes)} from ${startOf(p).name}`, p.number)] : []);
+      p.fromStart > over && p.fromStart <= upTo ? [placeCard(p, driveLabel(p), p.number)] : []);
     if (!cards.length) return [];
     const band = drawBand(title, cards);
     for (const card of cards) homeBands.set(card.id, band);

@@ -3,7 +3,6 @@
 window.SITE = {
   checked: "28 December 2026",
   notices: [],
-  driveFrom: "Perth",
   tripTypes: {
     coast: "Coast",
     falls: "Waterfalls",
