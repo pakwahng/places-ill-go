@@ -6,7 +6,9 @@
   const L = window.L;
   const REDUCED_MOTION = matchMedia("(prefers-reduced-motion: reduce)").matches;
   const PIN_GAP = 28;
-  const DOTS_BELOW_ZOOM = 7; // with the whole state in view, numbered day trips would push each other off their spots
+  const MOST_PINS = 40, ROOM_PER_PIN = 7000; // numbered pins need this many square pixels each. With less, places show as dots on their exact spots
+  const NAME_DOTS_FROM = 700; // a map this wide has room to name some of the dots
+  const CITY = { lat: -37.814, lon: 144.963 }; // central Melbourne, for "north-east of Melbourne"
   const DAY_TRIP_LIMIT = 120; // longer drives than this are weekends away
   const DRIVE_BANDS = [
     { title: "Up to an hour away", over: 0, upTo: 60 },
@@ -139,7 +141,8 @@
     const glance = number ? [el("dl", { className: "glance" },
       ...[["Drive each way", formatDrive(place.driveMinutes)], ["How long", isWeekend(place) ? lengthOf(place) : formatDrive(dayMinutes(place))], ["Good for", place.tags.slice(0, 3).map((t) => tripTypes[t]).join(", ")]]
         .map(([term, text]) => el("div", {}, el("dt", { textContent: term }), el("dd", { textContent: text }))),
-      ...(forecast ? [el("div", {}, el("dt", { textContent: `Forecast, ${shortDay(weatherDay)}` }), el("dd", {}, weatherLine(place, false)))] : []))] : [];
+      ...(forecast ? [el("div", {}, el("dt", { textContent: `Forecast, ${shortDay(weatherDay)}` }), el("dd", {}, weatherLine(place, false)))] : [])),
+      locator([place], `${regions[place.region].name}. ${whereIs(place)}.`)] : [];
 
     const second = place.secondPhoto ? [photoFigure(place.secondPhoto, `photos/${place.id}-2.jpg`, () => [])] : [];
     const main = el("div", { className: "story" },
@@ -166,6 +169,34 @@
           ...(place.photo ? [creditLine(place.photo)] : []))),
         ...(number ? [visitNotes(place), nearby(place)] : [])),
     ];
+  }
+
+  // "110 km north-east of Melbourne"
+  function whereIs(place) {
+    const km = Math.round(kmBetween(CITY, place) / 5) * 5;
+    if (km < 10) return "In the middle of Melbourne";
+    const east = (place.lon - CITY.lon) * Math.cos(CITY.lat * Math.PI / 180), north = place.lat - CITY.lat;
+    const turn = Math.round(Math.atan2(east, north) / (Math.PI / 4));
+    return `${km} km ${["north", "north-east", "east", "south-east", "south", "south-west", "west", "north-west"][(turn + 8) % 8]} of Melbourne`;
+  }
+
+  // A small map of the whole state, with these places marked.
+  function locator(list, caption) {
+    const x = (lon) => ((lon - 140.8) * 31.7).toFixed(1), y = (lat) => ((-33.8 - lat) * 40).toFixed(1);
+    const svg = document.createElementNS(SVG, "svg");
+    svg.setAttribute("viewBox", "0 0 292 218");
+    svg.setAttribute("aria-hidden", "true");
+    const add = (tag, attributes, text = "") => {
+      const node = document.createElementNS(SVG, tag);
+      for (const [name, value] of Object.entries(attributes)) node.setAttribute(name, value);
+      node.textContent = text;
+      svg.append(node);
+    };
+    add("path", { class: "state", d: window.VICTORIA.map((ring) => `M${ring.map(([lon, lat]) => `${x(lon)} ${y(lat)}`).join("L")}Z`).join("") });
+    add("circle", { class: "city", cx: x(CITY.lon), cy: y(CITY.lat), r: 4 });
+    if (list.length > 1 || kmBetween(CITY, list[0]) > 45) add("text", { x: x(CITY.lon), y: y(CITY.lat) - 9, "text-anchor": "middle" }, "Melbourne");
+    for (const place of list) add("circle", { class: "here", cx: x(place.lon), cy: y(place.lat), r: list.length > 1 ? 5 : 8 });
+    return el("figure", { className: "locator" }, svg, el("figcaption", { textContent: caption }));
   }
 
   function coverPhoto(place) {
@@ -201,6 +232,7 @@
         el("div", { className: "wrap" }, el("h2", { id: "reader-title", tabIndex: -1, textContent: name }), paragraph("", summary))),
       el("div", { className: "wrap region-page" },
         el("dl", { className: "glance" }, fact("Places", list.length), fact("Drive each way", `${formatDrive(near)} to ${formatDrive(far)}`), fact("Where to stay", stay)),
+        locator(list, `Where the ${list.length} places are.`),
         el("p", { className: "reader-actions" }, toMap, share), told,
         el("div", { className: "region-words" }, paragraph("standfirst", intro),
           el("div", { className: "verdicts" }, el("div", {}, heading("Best time"), paragraph("", best)))),
@@ -1436,14 +1468,14 @@
 
   const latLng = (p) => [p.lat, p.lon];
   const tripBounds = (list) => L.latLngBounds(list.map(latLng));
-  const FIT = { padding: [34, 34], maxZoom: 12 };
+  const FIT = { padding: [34, 34], maxZoom: 12 }, FIT_STATE = { padding: [16, 16] };
   let tripMap;
   const markers = new Map(); // trip id to its pin
   const leaders = new Map(); // trip id to the line back to its real spot
 
   function setUpTripMap() {
     const box = document.getElementById("local-map");
-    tripMap = L.map(box, { zoomControl: false, scrollWheelZoom: false, minZoom: 6, maxZoom: 18, zoomSnap: 0.5 });
+    tripMap = L.map(box, { zoomControl: false, scrollWheelZoom: false, minZoom: 5, maxZoom: 18, zoomSnap: 0.25 });
     // The wheel scrolls the page until someone starts using the map.
     tripMap.on("click focus popupopen dragstart", () => tripMap.scrollWheelZoom.enable());
     box.addEventListener("pointerleave", () => tripMap.scrollWheelZoom.disable());
@@ -1461,33 +1493,105 @@
       }).addTo(tripMap);
     }
 
+    tripMap.createPane("state").style.zIndex = 250; // over the streets, under the pins
+    L.polygon(window.VICTORIA.map((ring) => [ring.map(([lon, lat]) => [lat, lon])]), { pane: "state", interactive: false, color: "#0d1b2a", weight: 2, opacity: .55, fill: false }).addTo(tripMap);
+
     trips.forEach((trip) => {
-      const icon = L.divIcon({ className: "trip-pin", html: String(trip.number), iconSize: [28, 28] });
-      const marker = L.marker(latLng(trip), { icon, title: trip.name, alt: numbered(trip), riseOnHover: true });
+      const icon = L.divIcon({ className: "trip-pin", html: `${trip.number}<span class="pin-name">${trip.name}</span>`, iconSize: [28, 28] });
+      const marker = L.marker(latLng(trip), { icon, title: numbered(trip), alt: numbered(trip), riseOnHover: true });
       marker.bindPopup(() => pinCard(trip), { minWidth: 230, maxWidth: 260, autoPanPadding: [12, 12] });
       marker.on("add", () => {
         marker.getElement().dataset.place = trip.id;
+        marker.getElement().style.setProperty("--region", regions[trip.region].colour);
         linkHighlight(marker.getElement(), trip.id);
       });
       markers.set(trip.id, marker);
       leaders.set(trip.id, L.polyline([], { color: "#0d1b2a", weight: 1.5, interactive: false }));
     });
 
-    L.Control.ShowAll = L.Control.extend({
-      onAdd() {
-        const button = el("button", { type: "button", className: "map-reset", textContent: "Show all pins" });
-        L.DomEvent.disableClickPropagation(button);
-        button.addEventListener("click", () => fitShown());
-        return button;
-      },
-    });
-    new L.Control.ShowAll({ position: "bottomleft" }).addTo(tripMap);
+    for (const [id, { short, label }] of Object.entries(regions)) {
+      const icon = L.divIcon({ className: "region-label", html: `<span>${short}</span>`, iconSize: [0, 0] });
+      regionLabels.set(id, L.marker(label, { icon, keyboard: false, zIndexOffset: -500 }).on("click", () => zoomToRegion(id)));
+    }
+    setUpRegionButtons();
+    setUpBigMap();
     setUpToilets();
     // Controls stay at the bottom because pin cards open upwards.
     L.control.zoom({ position: "bottomright" }).addTo(tripMap);
-    // Start on the day trips. "Show all pins" zooms out to the weekends away.
-    tripMap.fitBounds(tripBounds(trips.filter((t) => !isWeekend(t))), FIT);
-    tripMap.on("zoomend resize", placePins);
+    tripMap.fitBounds(tripBounds(trips), FIT_STATE); // the whole state first
+    tripMap.on("moveend resize", placePins);
+  }
+
+  const regionLabels = new Map(); // region id to its name on the map
+
+  // Zooms to one region, or to the whole state.
+  function zoomToRegion(id) {
+    const inRegion = () => shownTrips().filter((t) => !id || t.region === id);
+    if (!inRegion().length) { // the filters are hiding all of it
+      clearFilters();
+      applyFilters();
+    }
+    tripMap.closePopup();
+    pressRegion(id);
+    tripMap.fitBounds(tripBounds(inRegion()), { ...(id ? FIT : FIT_STATE), animate: !REDUCED_MOTION });
+    placePins(); // even when the map didn't need to move
+  }
+
+  let mapRegion = ""; // the region whose places are named, however far out the map is
+  function pressRegion(id) {
+    mapRegion = id;
+    for (const button of document.querySelectorAll("#map-regions button")) button.ariaPressed = String(button.dataset.region === id);
+  }
+
+  function setUpRegionButtons() {
+    const add = (id, name, colour) => {
+      const button = el("button", { type: "button", ariaPressed: String(!id) }, ...(colour ? [el("i")] : []), name);
+      button.dataset.region = id;
+      if (colour) button.style.setProperty("--region", colour);
+      button.addEventListener("click", () => zoomToRegion(id));
+      document.getElementById("map-regions").append(button);
+    };
+    add("", "All Victoria");
+    for (const [id, { short, colour }] of Object.entries(regions)) add(id, short, colour);
+  }
+
+  // The same map over the whole screen. It moves into the dialog and back, so it keeps its place.
+  function setUpBigMap() {
+    const dialog = document.getElementById("big-map"), tools = document.getElementById("map-tools");
+    const inFocus = () => shownTrips().filter((t) => !mapRegion || t.region === mapRegion);
+    // Only refit a map that is showing the whole state or region. One that has been moved keeps its spot.
+    const isFitted = () => inFocus().every((t) => tripMap.getBounds().contains(latLng(t)));
+    const settle = (fitted) => {
+      tripMap.invalidateSize({ animate: false });
+      if (fitted && inFocus().length) tripMap.fitBounds(tripBounds(inFocus()), { ...(mapRegion ? FIT : FIT_STATE), animate: false });
+    };
+    let button;
+    L.Control.Big = L.Control.extend({
+      onAdd() {
+        button = el("button", { type: "button", className: "map-reset", textContent: "Full screen" });
+        L.DomEvent.disableClickPropagation(button);
+        button.addEventListener("click", () => {
+          if (dialog.open) return dialog.close();
+          const fitted = isFitted();
+          document.getElementById("map-home").style.minHeight = `${tools.offsetHeight}px`; // the page behind stays put
+          dialog.append(tools);
+          dialog.showModal();
+          button.textContent = "Close map";
+          button.focus();
+          settle(fitted);
+        });
+        return button;
+      },
+    });
+    new L.Control.Big({ position: "topleft" }).addTo(tripMap);
+    dialog.addEventListener("close", () => {
+      const fitted = isFitted(), homeBox = document.getElementById("map-home");
+      homeBox.append(tools);
+      homeBox.style.minHeight = "";
+      button.textContent = "Full screen";
+      button.focus({ preventScroll: true });
+      settle(fitted);
+    });
   }
 
   const TOILETS_FROM_ZOOM = 10; // further out they'd cover the map
@@ -1547,18 +1651,22 @@
 
   const shownTrips = () => trips.filter((t) => matches(t));
 
-  function fitShown() {
+  function fitShown(animate = !REDUCED_MOTION) {
     const shown = shownTrips();
     tripMap.closePopup();
-    if (shown.length) tripMap.fitBounds(tripBounds(shown), { ...FIT, animate: !REDUCED_MOTION });
+    pressRegion(filter.region);
+    if (shown.length) tripMap.fitBounds(tripBounds(shown), { ...(shown.length === trips.length ? FIT_STATE : FIT), animate });
   }
 
-  // Pins that would sit on top of each other step aside, less and less as you zoom in.
+  // Far out, every place is a dot on its exact spot. Closer in, places get numbers and names,
+  // and pins that would sit on top of each other step aside, with a line back to the real spot.
   function placePins() {
     const shown = shownTrips();
+    const { x: width, y: height } = tripMap.getSize();
+    const inView = shown.filter((t) => tripMap.getBounds().contains(latLng(t)));
+    const crowded = inView.length > Math.min(MOST_PINS, width * height / ROOM_PER_PIN);
+    const isDot = (trip) => crowded && trip.region !== mapRegion;
     const real = shown.map((t) => tripMap.latLngToLayerPoint(latLng(t)));
-    const asDots = tripMap.getZoom() < DOTS_BELOW_ZOOM && shown.some(isWeekend);
-    const isDot = (trip) => asDots && !isWeekend(trip);
     const spots = real.map((p) => [p.x, p.y]);
     const numberedPins = shown.flatMap((t, i) => isDot(t) ? [] : [i]);
     spreadApart(numberedPins.map((i) => spots[i])).forEach((spot, n) => { spots[numberedPins[n]] = spot; });
@@ -1569,14 +1677,89 @@
       leaders.get(id).remove();
     }
     shown.forEach((trip, i) => {
-      const spot = tripMap.layerPointToLatLng(spots[i]);
+      const spot = isDot(trip) ? latLng(trip) : tripMap.layerPointToLatLng(spots[i]);
       const marker = markers.get(trip.id).setLatLng(spot);
       if (!tripMap.hasLayer(marker)) marker.addTo(tripMap);
       marker.getElement().classList.toggle("is-dot", isDot(trip));
+      marker.setZIndexOffset(isDot(trip) ? -300 : 0);
       marker.getElement().classList.toggle("is-been", Boolean(visits[trip.id]?.been));
       const leader = leaders.get(trip.id).setLatLngs([latLng(trip), spot]);
       if (real[i].distanceTo(L.point(spots[i])) > 6) leader.addTo(tripMap); else leader.remove();
     });
+    const pins = shown.map((trip, i) => ({ trip, dot: isDot(trip), ...tripMap.layerPointToContainerPoint(spots[i]) }));
+    const taken = [...controlBoxes(), ...pins.map(({ x, y, dot }) => dot ? [x - 7, y - 7, x + 7, y + 7] : [x - 14, y - 14, x + 14, y + 14])];
+    nameRegions(crowded && !mapRegion && shown.length === trips.length, taken);
+    namePins(pins, taken);
+    drawKey(inView.filter((t) => !isDot(t) && (!mapRegion || t.region === mapRegion)));
+  }
+
+  const overlap = (a, b) => a[0] < b[2] && b[0] < a[2] && a[1] < b[3] && b[1] < a[3];
+  const within = (box, { x, y }) => box[0] >= 0 && box[1] >= 0 && box[2] <= x && box[3] <= y;
+  // Where the buttons on the map are, so names keep out from under them.
+  function controlBoxes() {
+    const frame = tripMap.getContainer().getBoundingClientRect();
+    return [...tripMap.getContainer().querySelectorAll(".leaflet-control")].map((node) => {
+      const box = node.getBoundingClientRect();
+      return [box.left - frame.left, box.top - frame.top, box.right - frame.left, box.bottom - frame.top];
+    });
+  }
+
+  // Region names go on the closest clear spot to where they belong, or are left off if there is none.
+  const NUDGES = [[0, 0]];
+  for (const far of [16, 32, 48, 64]) for (let turn = 0; turn < 12; turn++) NUDGES.push([far * 1.5 * Math.cos(turn * Math.PI / 6), far * Math.sin(turn * Math.PI / 6)]);
+
+  function nameRegions(on, taken) {
+    for (const [id, marker] of regionLabels) {
+      marker.remove();
+      if (!on) continue;
+      const { x, y } = tripMap.latLngToContainerPoint(regions[id].label), half = textWidth(regions[id].short) / 2 + 8;
+      const boxAt = ([dx, dy]) => [x + dx - half, y + dy - 13, x + dx + half, y + dy + 13];
+      const nudge = NUDGES.find((by) => within(boxAt(by), tripMap.getSize()) && !taken.some((other) => overlap(boxAt(by), other)));
+      if (!nudge) continue;
+      taken.push(boxAt(nudge));
+      marker.setLatLng(tripMap.containerPointToLatLng([x + nudge[0], y + nudge[1]])).addTo(tripMap).getElement().style.setProperty("--region", regions[id].colour);
+    }
+  }
+
+  // Each name goes on whichever side of its pin is clear, or stays in the list below when none is.
+  function namePins(pins, taken) {
+    const size = tripMap.getSize();
+    for (const { trip } of pins) delete markers.get(trip.id).getElement().dataset.side;
+    for (const { trip, dot, x, y } of [...pins].sort((a, b) => a.dot - b.dot)) {
+      if (dot && (mapRegion || size.x < NAME_DOTS_FROM)) continue;
+      const wide = textWidth(trip.name) + 10, gap = dot ? 9 : 16;
+      const sides = {
+        right: [x + gap, y - 11, x + gap + wide, y + 11],
+        left: [x - gap - wide, y - 11, x - gap, y + 11],
+        below: [x - wide / 2, y + gap, x + wide / 2, y + gap + 22],
+        above: [x - wide / 2, y - gap - 22, x + wide / 2, y - gap],
+      };
+      const side = Object.keys(sides).find((name) => within(sides[name], size) && !taken.some((other) => overlap(sides[name], other)));
+      if (!side) continue;
+      taken.push(sides[side]);
+      markers.get(trip.id).getElement().dataset.side = side;
+    }
+  }
+
+  let ruler;
+  function textWidth(text) {
+    ruler ??= document.createElement("canvas").getContext("2d");
+    ruler.font = "600 13px Inter, sans-serif";
+    return ruler.measureText(text).width;
+  }
+
+  function drawKey(list) {
+    document.getElementById("map-key").replaceChildren(...[...list].sort((a, b) => a.number - b.number).map((trip) => {
+      const button = el("button", { type: "button" }, el("b", { textContent: trip.number }), trip.name);
+      button.style.setProperty("--region", regions[trip.region].colour);
+      button.dataset.place = trip.id;
+      button.addEventListener("click", () => {
+        markers.get(trip.id).openPopup();
+        document.getElementById("local-map").scrollIntoView({ block: "nearest" });
+      });
+      linkHighlight(button, trip.id);
+      return el("li", {}, button);
+    }));
   }
 
   async function showOnMap(id, zoom = 11) {
@@ -1587,10 +1770,10 @@
       applyFilters();
     }
     document.getElementById("local-map").scrollIntoView({ block: "center" });
+    if (mapRegion !== trip.region) pressRegion("");
+    // A card would cover what's around the place when it's shown close up. A long jump lands at once, so listen first.
+    if (zoom <= 11) tripMap.once("moveend", () => markers.get(id).openPopup());
     tripMap.setView(latLng(trip), zoom, { animate: !REDUCED_MOTION });
-    if (zoom > 11) return; // a card would cover what's around the place
-    const openCard = () => markers.get(id).openPopup();
-    if (REDUCED_MOTION) openCard(); else tripMap.once("moveend", openCard);
   }
 
   function spreadApart(points) {

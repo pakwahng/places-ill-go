@@ -141,6 +141,7 @@ window.SITE = {
   regions: {
     melbourne: {
       name: "In and around Melbourne", cover: "williamstown",
+      short: "Melbourne", colour: "#0d1b2a", label: [-37.62, 144.98],
       summary: "Rivers, gardens and bay beaches for when you only have half a day.",
       intro: "None of these need an early start. Most are 15 minutes to an hour away, several are free, and a few work well in the rain.",
       best: "Any time. Save the galleries and gardens for wet or very hot days.",
@@ -149,6 +150,7 @@ window.SITE = {
     },
     ranges: {
       name: "Yarra Valley and the ranges", cover: "warburton",
+      short: "Yarra Valley", colour: "#2f6b2a", label: [-37.28, 145.95],
       summary: "Tall forest, waterfalls, wineries and small mountain towns.",
       intro: "This is the closest real forest to home. Mountain ash and tree ferns close over the road within the hour, and the valley below them grows some of Victoria's best wine.",
       best: "Autumn for colour, winter for full waterfalls and lyrebirds. Stay out of the forest on days of high fire danger.",
@@ -157,6 +159,7 @@ window.SITE = {
     },
     peninsula: {
       name: "Mornington Peninsula and Western Port", cover: "cape-schanck",
+      short: "Peninsula", colour: "#1f5fa8", label: [-38.75, 144.95],
       summary: "Calm bay on one side, wild ocean on the other, vineyards along the top.",
       intro: "You can swim in flat, warm bay water in the morning and stand above ocean cliffs in the afternoon. The wineries of Red Hill are on the way between them.",
       best: "Weekdays, or March and April. Summer weekend traffic can double the drive.",
@@ -165,6 +168,7 @@ window.SITE = {
     },
     geelong: {
       name: "Geelong and the Bellarine", cover: "queenscliff",
+      short: "Geelong", colour: "#7b3f8c", label: [-38.0, 143.75],
       summary: "Lighthouses, mussels, swimming piers and granite peaks.",
       intro: "It's flatter, quieter and easier to park than the peninsula across the water. The towns sit close together, so two or three fit into one day.",
       best: "November to April for the water. The You Yangs and Brisbane Ranges are better in spring.",
@@ -173,6 +177,7 @@ window.SITE = {
     },
     "great-ocean-road": {
       name: "Great Ocean Road and the Otways", cover: "twelve-apostles",
+      short: "Great Ocean Road", colour: "#0f6e73", label: [-39.05, 143.4],
       summary: "Surf towns first, then rainforest, then the big limestone stacks.",
       intro: "The road is slow, winding and worth it. The surf towns at the start make good day trips. Past Lorne, stay at least one night, because the drive home is long.",
       best: "February to April for warm water and fewer people. June to September for whales and full waterfalls.",
@@ -181,6 +186,7 @@ window.SITE = {
     },
     daylesford: {
       name: "Daylesford and the Macedon Ranges", cover: "daylesford",
+      short: "Daylesford", colour: "#b0316f", label: [-37.1, 144.55],
       summary: "Mineral springs, autumn gardens, strange rocks and long lunches.",
       intro: "The country north-west of Melbourne sits high enough to be cool in summer and properly cold in winter. It has a waterfall, two steep gorges and plenty of good kitchens.",
       best: "Mid-April to early May for autumn leaves. Winter for fires, baths and full falls.",
@@ -189,6 +195,7 @@ window.SITE = {
     },
     goldfields: {
       name: "Goldfields and central Victoria", cover: "castlemaine-maldon",
+      short: "Goldfields", colour: "#8a5a00", label: [-36.55, 143.5],
       summary: "Gold rush towns with grand streets, steam trains and red wine.",
       intro: "Gold paid for boulevards, town halls and railway stations far too big for the places they stand in. Most are still there, along with mines to go down and creeks where people still find a speck.",
       best: "Autumn and spring. Summer days here run several degrees hotter than Melbourne.",
@@ -197,6 +204,7 @@ window.SITE = {
     },
     "high-country": {
       name: "High Country", cover: "mount-buffalo",
+      short: "High Country", colour: "#7b3f8c", label: [-36.5, 147.7],
       summary: "Alpine plateaus, rail trails, autumn towns and snow.",
       intro: "The mountains are two to four hours away, so give them a weekend. Stay in a valley town and drive up for the day. It's often ten degrees cooler on top.",
       best: "Late April for colour in Bright. December to March for the high walks. June to September for snow, with chains.",
@@ -205,6 +213,7 @@ window.SITE = {
     },
     gippsland: {
       name: "Gippsland", cover: "wilsons-promontory",
+      short: "Gippsland", colour: "#a93b2a", label: [-38.6, 147.4],
       summary: "Granite headlands, lakes, rainforest and the emptiest beaches in the state.",
       intro: "Gippsland runs from the edge of the suburbs to the New South Wales border, and gets quieter the further you go. The Prom is the famous part. The far east is for people who like having a beach to themselves.",
       best: "February to April for the coast. Check fire danger all summer, as most of the roads run through forest.",
@@ -213,6 +222,7 @@ window.SITE = {
     },
     western: {
       name: "Grampians and the south-west", cover: "grampians",
+      short: "Grampians and south-west", colour: "#1f5fa8", label: [-37.35, 141.9],
       summary: "Sandstone ranges, old volcanoes, whales and a very early fishery.",
       intro: "West of the Apostles the coach tours thin out. Inland are the Grampians and a plain dotted with volcanoes. On the coast are whales, seals and fishing towns, and at Budj Bim is one of the oldest fish farming systems on earth.",
       best: "August to October for wildflowers and waterfalls. June to September for whales.",
@@ -221,6 +231,7 @@ window.SITE = {
     },
     murray: {
       name: "Murray River and the Mallee", cover: "echuca",
+      short: "Murray River", colour: "#0f6e73", label: [-35.55, 142.5],
       summary: "Paddle steamers, red gums, big wineries and salt lakes under huge skies.",
       intro: "The river marks the top of the state, and it's a slower, drier and warmer Victoria up here. Upstream has wine and cycling. Downstream has houseboats, citrus and desert light.",
       best: "April to October. January is often over 35 degrees, and nights in winter are cold and clear.",
