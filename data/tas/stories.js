@@ -341,4 +341,102 @@ window.STORIES = {
     ],
     skip: "Cockle Creek in the dark.",
   },
+  "lake-st-clair": {
+    intro: [
+      "Everyone photographs Cradle Mountain. The other end of the same national park has a lake 160 metres deep, dark forest to the edge and, on a still morning, no sound at all.",
+      "The Aboriginal name for it is leeawuleena, sleeping water. That's about right.",
+    ],
+    stops: [
+      ["Cynthia Bay", "The visitor centre, the ferry and the beach."],
+      ["Watersmeet", "Where the Hugel and Cuvier rivers meet."],
+      ["Platypus Bay", "Sit still at dusk. It's called that for a reason."],
+      ["The Wall", "Greg Duncan's carving, three metres high and more than 100 long. No photos allowed inside."],
+      ["Pumphouse Point", "A hotel at the end of a jetty, for looking at or for splashing out."],
+    ],
+    best: "Two days in late April.",
+    tips: [
+      "Get your parks pass online before you leave.",
+      "Carry a waterproof coat, even under blue sky.",
+      "The road from Hobart climbs. Watch for ice before 10 am.",
+    ],
+    skip: "Turning around after the visitor centre.",
+  },
+  ross: {
+    intro: [
+      "Daniel Herbert was a highway robber and a stonemason. In 1836 he covered the Ross bridge with 186 carvings of animals, neighbours and Celtic faces, and won his freedom for it.",
+      "The village around it has hardly changed. Its four corners are known as Temptation, Recreation, Salvation and Damnation: the pub, the hall, the church and the old gaol.",
+    ],
+    stops: [
+      ["Ross Bridge", "Walk down to the bank. The carvings are on the arches."],
+      ["Female Factory", "A quiet field where hundreds of convict women and their babies were held."],
+      ["Church Street", "Sandstone, elms and pie."],
+      ["Wool Centre", "Touch the difference between fleeces."],
+      ["Red Bridge, Campbell Town", "1.5 million convict bricks, still carrying the highway."],
+    ],
+    best: "A frosty morning, with the sun on the bridge.",
+    tips: [
+      "The Overseer's Cottage at the Female Factory is open from 9 am to 5 pm.",
+      "It's halfway between Hobart and Launceston, so it makes the drive a day out.",
+    ],
+    skip: "Doing it from the car window.",
+  },
+  tamar: {
+    intro: [
+      "The Tamar runs from Launceston to the sea in long, slow bends, with vines on both sides. Near the mouth you can see two of the hardest animals to see, on the same day, without getting wet.",
+      "At Beauty Point platypus and echidnas live indoors on a wharf. At Low Head the penguins come up the beach by themselves, as soon as it's dark enough.",
+    ],
+    stops: [
+      ["Platypus House", "Tours run through the day. The last one is at 3 pm, or 4 pm from 19 December to 31 January."],
+      ["Beaconsfield", "A museum about gold, and about the two miners rescued in 2006."],
+      ["Low Head Lighthouse", "On some Sundays at noon the old foghorn sounds."],
+      ["Pilot station", "The oldest in the country still in its first buildings."],
+      ["Penguins", "Guides use soft light. Yours stays off."],
+    ],
+    best: "A December evening, when the light lasts until nine.",
+    tips: [
+      "Phone the penguin tour on the day, because start times move with sunset.",
+      "Wear warm, dark clothes for it.",
+      "No flash photos of any animal here.",
+    ],
+    skip: "Doing it all in the wrong order and crossing the bridge four times.",
+  },
+  derby: {
+    intro: [
+      "Tin built Derby, a burst dam in 1929 drowned part of it, and for eighty years not much happened. Then somebody cut mountain bike trails through the rainforest, and now riders come from all over the world.",
+      "You don't have to ride. There's a wood-fired sauna floating on the lake, and you can jump straight off it.",
+    ],
+    stops: [
+      ["Blue Derby trails", "There are easy ones. Ask at a hire shop."],
+      ["Derby Tunnel", "A miner's drain through solid rock, and part of a trail."],
+      ["Floating Sauna", "Hot, then very cold. Repeat."],
+      ["Little Blue Lake", "Unreal turquoise in white gravel, on the road to Gladstone."],
+    ],
+    best: "A weekday in March.",
+    tips: [
+      "Book the sauna well ahead.",
+      "Bring cash or a snack for the back roads. Shops are few.",
+      "The road from Launceston winds. Allow the full time.",
+    ],
+    skip: "Swimming in Little Blue Lake, however good it looks.",
+  },
+  "flinders-island": {
+    intro: [
+      "Fewer than a thousand people live here, among more than a hundred beaches. The mountains go straight up from the sea and the water is a colour you'd think was a filter.",
+      "It has a hard past too. In the 1830s Aboriginal Tasmanians were exiled to Wybalenna, and most died there. The chapel still stands. The island's Aboriginal community is strong today.",
+    ],
+    stops: [
+      ["Trousers Point", "Orange rock, white sand and the peaks behind."],
+      ["Strzelecki Peaks", "All of Bass Strait, if the cloud lifts."],
+      ["Killiecrankie", "Hire a sieve and look for topaz, called diamonds here."],
+      ["Wybalenna", "Go quietly."],
+      ["Castle Rock", "Best at sunset."],
+    ],
+    best: "February, for four nights.",
+    tips: [
+      "Sharp Airlines flies from Launceston and Melbourne.",
+      "Shops keep short hours. Buy food on the day you arrive.",
+      "Drive slowly after dark. There are wallabies everywhere.",
+    ],
+    skip: "A day trip. The plane alone isn't worth it.",
+  },
 };

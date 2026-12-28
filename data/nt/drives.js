@@ -2,7 +2,7 @@
 // Roads: Overture Maps 2026-12-16.0 and OpenStreetMap contributors (ODbL).
 // Row n holds the minutes from place n to each place before it.
 window.DRIVES = {
-  places: ["darwin", "litchfield", "kakadu", "nitmiluk", "alice-springs", "west-macdonnell", "uluru", "kings-canyon", "berry-springs", "fogg-dam", "karlu-karlu", "mataranka", "finke-gorge"],
+  places: ["darwin", "litchfield", "kakadu", "nitmiluk", "alice-springs", "west-macdonnell", "uluru", "kings-canyon", "berry-springs", "fogg-dam", "karlu-karlu", "mataranka", "finke-gorge", "east-macdonnell", "rainbow-valley", "tiwi-islands", "daly-waters"],
   minutes: [
     [],
     [120],
@@ -17,6 +17,10 @@ window.DRIVES = {
     [640,640,690,475,230,325,550,475,615,650],
     [270,265,315,105,615,710,935,865,240,275,395],
     [990,985,1035,820,130,120,450,230,960,995,355,740],
+    [935,935,985,770,80,170,395,320,910,945,300,690,200],
+    [970,965,1015,800,110,200,335,260,940,975,335,720,230,175],
+    [10,120,200,230,865,960,1185,1115,50,70,645,270,990,940,970],
+    [360,355,405,195,515,610,840,765,330,365,295,110,640,590,620,360],
   ],
   byFerry: [],
 };

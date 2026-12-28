@@ -2908,4 +2908,93 @@ window.STORIES = {
     tips: ["Carry more water than you think you need.", "Tell someone where you're going. Reception comes and goes."],
     skip: "The sand tracks without a 4WD.",
   },
+  "pink-lakes": {
+    intro: [
+      "An alga in the salt makes a red pigment, and after a bit of rain the lakes go the colour of a musk stick. On a cloudy day at the end of winter it hardly looks real.",
+      "Men used to dig salt here and load it onto camels. The camels are gone, but heaps of old salt still sit on the shore.",
+    ],
+    stops: [
+      ["Lake Crosbie", "The easiest to reach, and the best at sunset."],
+      ["Lake Kenyon", "Often the pinkest. It's on the loop walk."],
+      ["Lake Hardy", "Look for the old salt stacks."],
+      ["The night sky", "There isn't a town for a long way in any direction."],
+    ],
+    best: "The day after rain in August, if the road's open.",
+    tips: [
+      "Bring all your water and tell someone your plan.",
+      "Cloud makes the pink stronger than bright sun does.",
+      "Don't walk on the salt. It marks for years.",
+    ],
+    skip: "Going deeper into the park without a 4WD.",
+  },
+  "silo-art": {
+    intro: [
+      "In 2015 an artist from Brisbane spent weeks in a cherry picker at Brim, a town of about a hundred people, painting four farmers who look as if they've been waiting for rain. People began to drive hours to see them.",
+      "Other towns asked for one too. Now there's a trail across the Wimmera and Mallee, and each silo shows somebody or something from the place it stands in.",
+    ],
+    stops: [
+      ["Brim", "Guido van Helten's four farmers. The first, and still the favourite."],
+      ["Sheep Hills", "Adnate's portraits of two Aboriginal elders and two children, under a night sky."],
+      ["Rosebery", "Kaff-eine's young farmer and horseman."],
+      ["Lascelles", "Rone's local couple, so faint they seem to be fading into the concrete."],
+      ["Rupanyup", "Julia Volchkova's two young netball and football players."],
+    ],
+    best: "Early or late, when the sun is behind you.",
+    tips: [
+      "Work out which way each one faces. East is for mornings.",
+      "Don't let the fuel gauge drop below half.",
+      "Buy something in every town. That's the point.",
+    ],
+    skip: "Trying to do all of them in a day from Melbourne.",
+  },
+  "st-arnaud": {
+    intro: [
+      "Gold paid for Napier Street, and then the railway kept it going. It still has its verandahs and iron lace, which most towns lost to the 1960s.",
+      "Kyle Torney grew up here, and he has painted his neighbours on the walls: a miner, a footballer, a nurse, a woman called Margie. His silo is called Hope.",
+    ],
+    stops: [
+      ["Hope", "The silo on McMahon Street, about the town's gold days."],
+      ["Napier Street", "Look up. The best of it is above the shop windows."],
+      ["Queen Mary Gardens", "Laid out in the 1880s, with a lake for the ducks."],
+      ["The talking murals", "A few move and speak through your phone."],
+    ],
+    best: "A Friday night and a Saturday morning.",
+    tips: ["Some shops close from midday on Saturday.", "It's a good first night on the way to the silo trail."],
+    skip: "Rushing through to somewhere bigger.",
+  },
+  kilcunda: {
+    intro: [
+      "Thousands of cars go past on the way to Phillip Island. They get a two second glimpse of a green cliff and a wooden bridge, and drive on.",
+      "Stop. The path along the top is one of the best short coastal walks near Melbourne, with farmland on one side and Bass Strait on the other, and a pub at the end of it.",
+    ],
+    stops: [
+      ["The clifftops", "George Bass rowed past here in 1798, in an open boat."],
+      ["Trestle bridge", "Trains carried coal over it to Melbourne."],
+      ["The General Store", "Good coffee, and a place in the sun."],
+      ["State Coal Mine", "Go underground with a guide, on some days one who knew the miners."],
+    ],
+    best: "A still morning in October.",
+    tips: [
+      "Leave a car at each end, or walk one way and get a lift.",
+      "Book the mine tour ahead. They go at 11:30 am and 2 pm, with more in the holidays.",
+      "It adds nicely to a day at Inverloch or Phillip Island.",
+    ],
+    skip: "Swimming at Kilcunda.",
+  },
+  stawell: {
+    intro: [
+      "In a hollow under a boulder, someone long ago painted Bunjil, the creator, with two dingoes beside him. It's the only known painting of him anywhere, and it's small and quiet and easy to drive past.",
+      "Stawell itself is a gold town that hosts the country's richest footrace every Easter. The track is in the middle of town, and you can go and stand on it.",
+    ],
+    stops: [
+      ["Bunjil's Shelter", "Go when it's quiet, and give it time."],
+      ["Central Park", "The grass track of the Stawell Gift, 120 metres and slightly uphill."],
+      ["Big Hill", "Gold was found under it. The view came free."],
+      ["Cato Park", "A lake, shade and a statue of Stella Young, who grew up here."],
+      ["Sisters Rocks", "Boulders covered in a century of graffiti. Some love it, some don't."],
+    ],
+    best: "Easter if you like crowds. Any other weekend if you don't.",
+    tips: ["Book a year ahead for Easter.", "It's a cheaper base for the Grampians than Halls Gap."],
+    skip: "Main Street on a Sunday, if you want the shops.",
+  },
 };

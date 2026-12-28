@@ -649,4 +649,182 @@ window.STORIES = {
     tips: ["Book the island early in your stay, in case of wind.", "Stay well back from the seals.", "The bar is dangerous. Admire it from land."],
     skip: "Driving through without stopping for the water.",
   },
+  "glen-innes": {
+    intro: [
+      "Scottish settlers named half the district, and in 1992 the town put up 40 granite stones, some 5.5 metres tall, in memory of its Celtic pioneers. On a cold morning with fog about, it works.",
+      "East of here the tableland breaks up into granite tors and very old rainforest, with hardly anyone in it.",
+    ],
+    stops: [
+      ["Australian Standing Stones", "Go at sunrise or sunset. At noon they're just stones."],
+      ["Grey Street", "More than 30 heritage buildings."],
+      ["Gibraltar Range", "Balancing boulders and swampy meadows of flowers."],
+      ["Washpool", "Coachwood, cedar and quiet."],
+      ["Emmaville Mining Museum", "For anyone who likes rocks."],
+    ],
+    best: "The first weekend of May, if you've booked.",
+    tips: ["It's over 1,000 metres up. Pack for cold nights in any season.", "You can fossick for sapphires nearby. Ask at the visitor centre."],
+    skip: "Bringing the dog to Washpool.",
+  },
+  menindee: {
+    intro: [
+      "Water in the desert always looks like a mistake. Here there are several lakes of it, filled by the Darling, with dead gums standing in the shallows and pelicans sitting on top.",
+      "Burke and Wills camped here in 1860. A century of shearers followed, and about six million sheep went through one shed.",
+    ],
+    stops: [
+      ["Kinchega Woolshed", "Corrugated iron and river red gum, from 1875."],
+      ["Lake Pamamaroo", "Come late, when the light goes orange."],
+      ["Darling River bends", "Quiet water and very big trees."],
+      ["Maidens Hotel", "Burke stayed here. It has been rebuilt since."],
+    ],
+    best: "Sunset at the lake, then the drive back slowly.",
+    tips: [
+      "Lake levels change a lot from year to year. Ask in Broken Hill.",
+      "Carry water, and tell someone where you're going.",
+      "Emus don't look before crossing.",
+    ],
+    skip: "The dirt roads after any rain.",
+  },
+  parkes: {
+    intro: [
+      "You see it from a long way off: a white dish 64 metres across, standing in a sheep paddock. In July 1969 it brought in most of the television pictures of the first people on the Moon.",
+      "It still works every day. While you eat your scone it may be listening to a pulsar.",
+    ],
+    stops: [
+      ["The Dish", "Its Wiradjuri name is Murriyang. When it tips to move, it's surprisingly quiet."],
+      ["Visitors centre", "Good displays, and a pair of dishes you can whisper across."],
+      ["Henry Parkes Centre", "An Elvis collection with real jumpsuits."],
+      ["Forbes", "A bushranger's grave and a pretty lake, 30 minutes south."],
+    ],
+    best: "Late morning, with lunch under the telescope.",
+    tips: [
+      "Turn your phone off near the telescope. It really does interfere.",
+      "The visitors centre opens at 8:30 am and closes at 4:15 pm.",
+      "Book far ahead for the Elvis festival in January.",
+    ],
+    skip: "Hoping to go up inside. Open days are rare.",
+  },
+  cowra: {
+    intro: [
+      "On 5 August 1944 more than a thousand Japanese prisoners rushed the wire of the camp at Cowra. 231 of them and four Australian soldiers died.",
+      "After the war local veterans began to look after the graves. From that came a cemetery, a friendship, and in the 1970s this garden. It would be lovely without knowing any of that. It's better when you do.",
+    ],
+    stops: [
+      ["The garden", "Rocks, water and pruned pines, laid out like the landscape of Japan."],
+      ["Koi ponds", "Fish food is $2 at the shop. The koi rest from June to August."],
+      ["Japanese War Cemetery", "Rows of small plaques, and very quiet."],
+      ["Camp site", "Foundations, a guard tower and voices on a recording."],
+    ],
+    best: "First thing, when the garden opens at 8:30 am.",
+    tips: [
+      "The ticket lasts all day, so you can come back for the late light.",
+      "It closes only on Christmas Day.",
+      "Bathurst and Orange are each a bit over an hour away.",
+    ],
+    skip: "Rushing it. Sit down somewhere.",
+  },
+  yamba: {
+    intro: [
+      "The Clarence is a big, slow river, and Yamba sits at its mouth with a beach on every side. It's grown up a bit lately. You can still get a prawn roll in bare feet.",
+      "Five minutes south is Angourie, one of the country's first surfing reserves. Behind the point an old quarry broke into a spring and filled up, so you can swim in fresh water with the surf crashing next door.",
+    ],
+    stops: [
+      ["Clarence River Lighthouse", "Short, white and well placed."],
+      ["Main Beach baths", "An ocean pool for calm laps."],
+      ["Blue and Green Pools", "Odd, deep and beautiful."],
+      ["Spooky Beach", "Nicer than its name."],
+      ["Iluka", "The largest beach rainforest in the state, across the river."],
+    ],
+    best: "March, midweek.",
+    tips: ["Check the ferry times before you plan lunch in Iluka.", "Watch Angourie Point from the grass. It isn't a beginners' wave."],
+    skip: "Christmas to mid January, unless you've booked long ago.",
+  },
+  gloucester: {
+    intro: [
+      "From the valley the tops look like any blue range. Drive up and you go through four kinds of forest in an hour, and at the end there are mossy beech trees that belong to another age and another continent.",
+      "Gloucester is the easy way in, with bare rock hills called the Bucketts hanging over the main street.",
+    ],
+    stops: [
+      ["The Bucketts", "Best at dawn, from the grass by the river."],
+      ["Gloucester River", "Clear swimming holes on the way up."],
+      ["Antarctic beech forest", "Go when there's mist."],
+      ["Andrew Laurie Lookout", "Ridge after ridge."],
+    ],
+    best: "A clear day in November.",
+    tips: [
+      "Take a warm coat, even in January.",
+      "There's no fuel or phone reception on the tops.",
+      "Start back before dusk. The road is full of wallabies.",
+    ],
+    skip: "The river crossings when the water is up.",
+  },
+  gundagai: {
+    intro: [
+      "The highway goes round Gundagai now, and that did it a favour. Sheridan Street is wide and steep, with iron lace and an art deco cafe where wartime prime ministers once had a midnight steak.",
+      "Tumut is half an hour on, green and leafy, with the mountains right behind it.",
+    ],
+    stops: [
+      ["Dog on the Tuckerbox", "Small, loyal and beside the highway since 1932."],
+      ["Sheridan Street", "Pubs, a 1920s theatre and the Niagara Cafe."],
+      ["Yarri and Jacky Jacky statue", "Two Wiradjuri men who saved dozens of people in the flood of 1852."],
+      ["Tumut", "A river path, trout and craft beer."],
+    ],
+    best: "Late April, for the trees.",
+    tips: ["Batlow's roadside stalls sell apples from March.", "The road past Tumut climbs high. It can have ice or snow in winter."],
+    skip: "Only stopping for the Dog.",
+  },
+  eden: {
+    intro: [
+      "For decades a pod of orcas herded whales into Twofold Bay, then slapped their tails to wake the whalers. Afterwards they were left the lips and tongue. It sounds like a tall story, and the skeleton of Old Tom, the pack's leader, is here to argue the point.",
+      "South of town the coast turns dark red and wild, and it's hard to believe there's a highway nearby.",
+    ],
+    stops: [
+      ["Killer Whale Museum", "Look for the groove in Old Tom's teeth, worn by a tow rope."],
+      ["Boyds Tower", "A lighthouse that was never lit."],
+      ["Davidson Whaling Station", "The cottage and works of the last whaling family."],
+      ["Green Cape", "The tallest lighthouse built of concrete in its time, on a savage bit of coast."],
+      ["The Pinnacles", "White sand below, red clay on top."],
+    ],
+    best: "October, for whales by day and quiet by night.",
+    tips: ["Set up the parking app while you have reception.", "Tours climb Green Cape Lighthouse on some days. Book ahead."],
+    skip: "Long drives south after dark. There are too many wallabies.",
+  },
+  "norah-head": {
+    intro: [
+      "Ships kept hitting this headland, so in 1903 they built a lighthouse on it, out of concrete blocks made on the spot. It still works, and most days a guide will take you up.",
+      "The Entrance is ten minutes south, where a big lake empties into the sea and pelicans stand about waiting to be admired.",
+    ],
+    stops: [
+      ["The lighthouse", "Tours run daily from 10 am. The last one starts at 1:30 pm."],
+      ["Norah Head rock pool", "Calm when the surf isn't."],
+      ["Soldiers Beach", "Long, golden and patrolled in season."],
+      ["The Entrance", "Ocean baths, ferris wheel and pelicans."],
+    ],
+    best: "A clear winter morning, with binoculars.",
+    tips: [
+      "No need to book a day tour. Pay at the base of the tower.",
+      "Tours don't run on Christmas Day or Anzac Day.",
+      "Take the train to Wyong or Tuggerah and a bus, if you don't drive.",
+    ],
+    skip: "The rocks below the lighthouse in a big swell.",
+  },
+  "lightning-ridge": {
+    intro: [
+      "Nobody is sure how many people live here. The sign at the edge of town used to give the population as a question mark. They came for black opal, found nowhere else in such quality, and some built castles out of bottles while they waited.",
+      "At night everyone ends up in the bore baths, up to the neck in 40 degree water under a huge sky.",
+    ],
+    stops: [
+      ["Artesian bore baths", "Free and open day and night. Go early or late."],
+      ["Chambers of the Black Hand", "A miner carved hundreds of figures into the walls of his mine."],
+      ["Car door tours", "Homemade houses, mullock heaps and odd art."],
+      ["Bevan's Cactus Nursery", "Bigger and stranger than you'd expect."],
+      ["Grawin", "The Club in the Scrub has a golf course, of sorts."],
+    ],
+    best: "July, with a coat for the walk back from the baths.",
+    tips: [
+      "Don't stay in the hot water too long. Fifteen minutes at a time is plenty.",
+      "Buy opal from a shop that explains what you're buying.",
+      "Fuel up at Walgett.",
+    ],
+    skip: "Wandering off the track to look down a hole.",
+  },
 };
