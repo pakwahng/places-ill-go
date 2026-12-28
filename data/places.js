@@ -11,7 +11,7 @@
 // hotDay   why it suits the heat. Give the trip the "hot" tag too
 // holidays opening hours and events for a set period, each hidden after its `until` date
 // headsUp  closures and warnings, last confirmed on the date in `checked`
-// notices  dated warnings at the top of the page, which disappear after `until`. `places` also shows it in those guides
+// notices  dated warnings at the top of the page, which show from `from`, if it's given, and disappear after `until`. `places` also shows it in those guides
 
 window.SITE = {
   checked: "28 December 2026",
@@ -24,6 +24,14 @@ window.SITE = {
       title: "Dangerous fire weather on Tuesday 29 December",
       text: "The Wimmera and Mallee have Catastrophic fire danger. The Central, North Central, Northern Country and South West districts are Extreme. Parks Victoria has closed every park in the Wimmera, Mallee and South West, including the Grampians, and all of the Dandenong Ranges and Great Otway national parks. A Total Fire Ban covers the whole state except Gippsland, and V/Line trains and coaches won't run in the Wimmera and Mallee. Stay out of the bush today. Parks reopen only once they're safe, so check yours before a trip on Wednesday too.",
       link: ["See current warnings on VicEmergency", "https://www.emergency.vic.gov.au/"],
+      places: ["grampians", "dunkeld", "arapiles", "dimboola", "mildura", "swan-hill", "lake-tyrrell", "hattah", "gunbower", "pink-lakes", "silo-art", "stawell", "nelson", "budj-bim", "portland", "hamilton", "olinda", "sherbrooke-forest", "thousand-steps", "mount-dandenong", "cape-otway", "lorne", "forrest", "kennett-river", "otway-fly", "aireys-inlet", "anglesea", "plenty-gorge", "abbotsford"],
+    },
+    {
+      from: "2026-12-30",
+      until: "2026-12-31",
+      title: "Check that your park has reopened",
+      text: "Many parks closed on Tuesday 29 December for dangerous fire weather, including the Grampians, the Dandenong Ranges, the Great Otway National Park and every park in the Wimmera, Mallee and South West. Parks Victoria reopens each one only once it's safe, so check yours before you leave.",
+      link: ["See closures on Parks Victoria's site", "https://www.parks.vic.gov.au/news/2026/12/27/21/35/wimmera-and-mallee-park-closures-catastrophic-fire-danger-tuesday-29-december-2026"],
       places: ["grampians", "dunkeld", "arapiles", "dimboola", "mildura", "swan-hill", "lake-tyrrell", "hattah", "gunbower", "pink-lakes", "silo-art", "stawell", "nelson", "budj-bim", "portland", "hamilton", "olinda", "sherbrooke-forest", "thousand-steps", "mount-dandenong", "cape-otway", "lorne", "forrest", "kennett-river", "otway-fly", "aireys-inlet", "anglesea"],
     },
   ],

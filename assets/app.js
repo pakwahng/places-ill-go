@@ -1197,7 +1197,7 @@
   /* ---------- Good right now ---------- */
 
 
-  const currentNotices = () => notices.filter((n) => n.until >= localToday());
+  const currentNotices = () => notices.filter((n) => n.until >= localToday() && !(n.from > localToday()));
 
   function noticeBox({ title, text, link: [name, url] }) {
     return el("div", { className: "notice", role: "note" }, el("strong", { textContent: title }),
