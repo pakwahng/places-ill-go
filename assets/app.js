@@ -162,11 +162,11 @@
         el("div", {}, heading("Best time"), paragraph("", story.best)),
         el("div", {}, heading("What to skip"), paragraph("", story.skip))),
         heading("Good to know"), el("ul", { className: "tips" }, ...story.tips.map((textContent) => el("li", { textContent })))] : []),
-      ...(place.walks ? [heading("Walks"), pairs(place.walks)] : []),
+      ...(place.walks ? [Object.assign(heading("Walks"), { className: "walks-title" }), pairs(place.walks)] : []),
       ...(place.plan ? [dayPlan(place)] : []),
       ...(place.weekend ? [weekendPlan(place)] : []));
 
-    return [
+    const page = [
       el("header", { className: `reader-cover${place.photo ? "" : " is-plain"}` },
         ...(place.photo ? [coverPhoto(place)] : []),
         el("div", { className: "wrap" },
@@ -177,6 +177,35 @@
           ...(place.photo ? [creditLine(place.photo)] : []))),
         ...(number ? [visitNotes(place), nearby(place)] : [])),
     ];
+    page[1].querySelector(".reader-columns").before(guideParts(page[1]));
+    return page;
+  }
+
+  // Jumps to each part of a long guide. It stays at the top, and shows which part is on screen.
+  const GUIDE_PARTS = [["See", ".story > h3"], ["Walks", ".walks-title"], ["Plan", ".plan h3"], ["Practical", "aside h3"], ["Notes", ".visit h3, .visit"], ["Nearby", ".nearby h3"]];
+  let guideTargets = []; // [button, the part it goes to]
+  function guideParts(page) {
+    guideTargets = GUIDE_PARTS.flatMap(([name, where]) => {
+      const target = page.querySelector(where);
+      if (!target) return [];
+      const button = el("button", { type: "button", textContent: name });
+      button.addEventListener("click", () => {
+        target.scrollIntoView();
+        target.tabIndex = -1;
+        target.focus({ preventScroll: true });
+      });
+      return [[button, target]];
+    });
+    return el("nav", { className: "guide-parts", ariaLabel: "Parts of this guide" }, ...guideTargets.map(([button]) => button));
+  }
+  function markGuidePart() {
+    const atEnd = reader.scrollTop + reader.clientHeight >= reader.scrollHeight - 4; // the last part can be too short to reach the top
+    const current = (atEnd ? guideTargets : guideTargets.filter(([, target]) => target.getBoundingClientRect().top < 160)).at(-1)?.[0];
+    for (const [button] of guideTargets) {
+      if ((button === current) === (button.ariaCurrent === "true")) continue;
+      button.ariaCurrent = button === current ? "true" : null;
+      if (button === current) button.parentNode.scrollTo({ left: button.offsetLeft - 60 });
+    }
   }
 
   // The city or airport that visitors to a place usually come from: the state's capital, unless there's a closer one, such as Cairns.
@@ -254,8 +283,8 @@
     if (next === view) return false;
     leftAt[view] = scrollY;
     view = document.body.dataset.view = next;
-    for (const link of document.querySelectorAll(".phone-bar a")) link.ariaCurrent = link.dataset.view === view ? "page" : null;
     if (!phone.matches) return true;
+    for (const link of document.querySelectorAll(".tab-bar a")) link.ariaCurrent = link.dataset.view === view ? "page" : null;
     scrollTo({ top: leftAt[view] ?? 0, behavior: "instant" });
     if (view === "map") tripMap.invalidateSize({ animate: false });
     return true;
@@ -286,12 +315,14 @@
     addEventListener("popstate", follow);
     addEventListener("hashchange", follow);
     // Tapping the screen you're on goes back to its top.
-    for (const link of document.querySelectorAll(".phone-bar a")) link.addEventListener("click", (e) => {
-      if (link.dataset.view !== view) return;
+    for (const link of document.querySelectorAll(".tab-bar a")) link.addEventListener("click", (e) => {
+      if (!phone.matches || link.dataset.view !== view) return;
       e.preventDefault();
       scrollTo({ top: 0 });
     });
-    document.querySelector(".phone-bar a").ariaCurrent = "page";
+    if (phone.matches) document.querySelector(".tab-bar a").ariaCurrent = "page";
+    // On a wider screen the same bar appears at the top once the cover has scrolled away.
+    new IntersectionObserver(([entry]) => document.body.classList.toggle("is-past-cover", !entry.isIntersecting)).observe(document.getElementById("cover"));
   }
 
   const regionTrips = (id) => trips.filter((t) => t.region === id);
@@ -450,9 +481,11 @@
       document.title = SITE_TITLE;
       return;
     }
+    guideTargets = [];
     readerPage.replaceChildren(...(regionPages.has(reading) ? regionPage(place) : guide(place)));
     document.getElementById("reader-save").replaceChildren(...(place.number ? [saveButton(place)] : []));
     document.getElementById("reader-place").textContent = place.name;
+    document.getElementById("reader-share").hidden = regionPages.has(reading); // a region has its own button
     document.title = `${place.name} | ${SITE_TITLE}`;
     drawButtons();
     drawWeatherLines();
@@ -483,6 +516,11 @@
     // Clear over the photo, solid once the words slide under it.
     const bar = document.querySelector(".reader-bar");
     reader.addEventListener("scroll", () => bar.classList.toggle("is-solid", reader.scrollTop > readerPage.firstChild?.offsetHeight - bar.offsetHeight), { passive: true });
+    reader.addEventListener("scroll", markGuidePart, { passive: true });
+    document.getElementById("reader-share").addEventListener("click", () => {
+      const place = places.get(reading);
+      sendOut(place.name, `${place.summary}${place.number ? `\n${driveLabel(place)} from ${START.name}.` : ""}`, `${PAGE_URL}#${place.id}`, toast, "Link copied. Paste it into a message.");
+    });
     addEventListener("popstate", showGuide);
     addEventListener("hashchange", showGuide);
   }
@@ -603,9 +641,17 @@
     const button = el("button", { type: "button", className: "save", ariaLabel: `Save ${trip.name}` });
     button.dataset.save = trip.id;
     button.addEventListener("click", () => {
-      if (!saved.delete(trip.id)) saved.add(trip.id);
+      const isNew = !saved.delete(trip.id);
+      if (isNew) saved.add(trip.id);
       store(SAVED_KEY, [...saved]);
       applyFilters();
+      if (isNew) toast(`Saved ${trip.name}.`, "See saved", async () => {
+        await closeGuide();
+        clearFilters();
+        filter.savedOnly = true;
+        applyFilters();
+        goTo("chooser");
+      });
     });
     return button;
   }
@@ -769,10 +815,31 @@
     button.addEventListener("click", () => {
       const without = plan.stops.filter((s) => s.id !== trip.id);
       if (without.length < plan.stops.length) return savePlan({ stops: without });
-      if (without.length >= PLANNER.MAX_STOPS) return say("That's eight stops already. Remove one to add another.");
+      const seeTrip = button.closest("#planner") ? [] : ["See trip", async () => { await closeGuide(); goTo("planner"); }];
+      if (without.length >= PLANNER.MAX_STOPS) return toast("That's eight stops already. Remove one to add another.", ...seeTrip);
       savePlan({ stops: [...without, newStop(trip.id)] });
+      toast(`${trip.name} is stop ${plan.stops.length} of your trip.`, ...seeTrip);
     });
     return button;
+  }
+
+  // A short message over whatever is showing, with one thing to do next. It clears itself.
+  let toastTimer;
+  function toast(text, label, action) {
+    clearTimeout(toastTimer);
+    document.getElementById("toast")?.remove();
+    const box = el("div", { id: "toast", role: "status" }), hide = () => box.remove();
+    (document.querySelector("dialog[open]") ?? document.body).append(box); // an open dialog covers everything outside it
+    box.append(el("span", { textContent: text }));
+    if (label) {
+      const button = el("button", { type: "button", textContent: label });
+      button.addEventListener("click", () => { hide(); action(); });
+      box.append(button);
+    }
+    const wait = () => { clearTimeout(toastTimer); toastTimer = setTimeout(hide, 6000); };
+    for (const type of ["pointerenter", "focusin"]) box.addEventListener(type, () => clearTimeout(toastTimer));
+    for (const type of ["pointerleave", "focusout"]) box.addEventListener(type, wait);
+    wait();
   }
 
   const say = (text) => { document.getElementById("plan-status").textContent = text; };
@@ -856,7 +923,7 @@
         day.home ? line(day.end, backTo(last), `${formatDrive(fromHome(last.id))} drive. ${formatDrive(day.driving)} of driving in the day.`)
           : line(day.end, `Stay the night near ${last.name}`, free ? `Then ${free === 1 ? "a full day" : `${free} full days`} to explore.` : "")),
       ...(day.legs.length ? [el("p", { className: "actions" }, ...routeLinks(day).map((href, i, all) =>
-        el("a", { href, textContent: `Directions${only ? "" : ` for ${plan.date ? longDate(dateOf(day.day)).split(" ")[0].replace(",", "") : `day ${day.day}`}`}${all.length > 1 ? `, part ${i + 1}` : ""}` })))] : []));
+        el("a", { className: "button", href, textContent: `Directions${only ? "" : ` for ${plan.date ? longDate(dateOf(day.day)).split(" ")[0].replace(",", "") : `day ${day.day}`}`}${all.length > 1 ? `, part ${i + 1}` : ""}` })))] : []));
   }
 
   const planDays = () => PLANNER.schedule(plan.stops, plan.leave, fromHome);
@@ -877,11 +944,31 @@
       const nights = plan.stops.reduce((sum, s) => sum + s.nights, 0);
       byId("plan-total").textContent = `${plural(plan.stops.length, "stop")}, ${nights ? `${plural(nights, "night")} away, ` : ""}about ${formatDrive(days.reduce((sum, d) => sum + d.driving, 0))} of driving in light traffic.`;
     }
+    drawPlanNear();
     byId("bar-plan").textContent = any ? `Trip (${plan.stops.length})` : "Trip";
     drawButtons();
     say("");
     if (!route) return;
     route.setLatLngs(plan.stops.map((s) => latLng(tripById.get(s.id))));
+  }
+
+  // Places close to the stops so far, ready to add.
+  const CLOSE_TO_STOP = 45; // minutes
+  function drawPlanNear() {
+    const box = document.getElementById("plan-near"), stops = plan.stops.map((s) => tripById.get(s.id));
+    box.replaceChildren();
+    if (!stops.length || stops.length >= PLANNER.MAX_STOPS) return;
+    const near = trips.filter((t) => !stops.includes(t)).flatMap((trip) => {
+      const [best] = stops.map((stop) => ({ trip, stop, drive: PLANNER.driveBetween(stop.id, trip.id) })).filter(({ drive }) => drive !== null && drive <= CLOSE_TO_STOP).sort((a, b) => a.drive - b.drive);
+      return best ? [best] : [];
+    }).sort((a, b) => a.drive - b.drive).slice(0, 4);
+    const all = el("button", { type: "button", textContent: "Browse every place" });
+    all.addEventListener("click", () => goTo("chooser"));
+    box.append(heading(near.length ? "Close to your stops" : "Add another stop"), el("ul", {}, ...near.map(({ trip, stop, drive }) => {
+      const add = planButton(trip);
+      add.ariaLabel = `Add ${trip.name} to my trip`;
+      return el("li", {}, photoButton(trip, `${formatDrive(drive)} from ${stop.name}`), add);
+    })), all);
   }
 
   // Hearts and "Add to my trip", wherever they are on screen.
@@ -891,7 +978,7 @@
     for (const button of document.querySelectorAll("[data-plan]")) {
       const inPlan = chosen.has(button.dataset.plan);
       button.ariaPressed = String(inPlan);
-      button.textContent = inPlan ? "In my trip" : "Add to my trip";
+      button.textContent = inPlan ? "In my trip" : button.closest("#plan-near") ? "Add" : "Add to my trip";
     }
   }
 
@@ -2066,6 +2153,16 @@
   firstView = view;
   forecastReady.then(() => { if (!moved) arrive(); });
   if (document.readyState === "complete") loadDetails(); else addEventListener("load", loadDetails);
+
+  // Android and desktop browsers say when the guide can be added to the home screen.
+  addEventListener("beforeinstallprompt", (e) => {
+    e.preventDefault();
+    document.getElementById("install").hidden = false;
+    document.getElementById("install-button").onclick = async () => {
+      await e.prompt();
+      document.getElementById("install").hidden = true;
+    };
+  });
 
   /* ---------- Without reception ---------- */
 

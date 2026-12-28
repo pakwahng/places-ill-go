@@ -167,6 +167,7 @@
           </div>
           <div id="plan-days"></div>
           <p id="plan-total"></p>
+          <div class="plan-near" id="plan-near"></div>
           <div class="plan-actions">
             <button type="button" class="primary" id="plan-share">Share this plan</button>
             <button type="button" id="plan-calendar">Add to calendar</button>
@@ -196,6 +197,7 @@
   <div class="reader-bar">
     <button type="button" id="reader-close">Back</button>
     <span id="reader-place" aria-hidden="true"></span>
+    <button type="button" id="reader-share" aria-label="Share this place"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="18" cy="5" r="2.5"/><circle cx="6" cy="12" r="2.5"/><circle cx="18" cy="19" r="2.5"/><path d="m8.2 10.8 7.6-4.5M8.2 13.2l7.6 4.5"/></svg></button>
     <span id="reader-save"></span>
   </div>
   <article id="reader-page"></article>
@@ -218,6 +220,7 @@
       <input type="file" id="restore-file" accept=".json,application/json" hidden>
       <p id="backup-status" role="status">Moves your hearts, ratings, notes and trip plan to another phone or computer.</p>
     </div>
+    <p id="install" hidden>Keep the guide on your home screen, like an app. <button type="button" id="install-button">Add it</button></p>
     <p>Open this page once with reception and the guides will work without it, which helps in the bush. Your hearts, ratings, notes and trip plan stay in this browser, so clearing its data removes them. A backup file holds your private notes, so keep it to yourself.</p>
     <p>Photos come from Wikimedia Commons and are resized. Each one is credited in its guide.</p>
     <p id="cover-credit"></p>
@@ -227,11 +230,12 @@
 </footer>
   <dialog class="big-map" id="big-map" aria-label="Map"></dialog>
 
-<nav class="phone-bar" aria-label="Screens">
+<nav class="tab-bar" aria-label="Parts of the guide">
   <a href="#cover" data-view="ideas"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="m15.5 8.5-2 5-5 2 2-5z"/></svg>Ideas</a>
   <a href="#chooser" data-view="places"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 6h11M9 12h11M9 18h11M4 6h.01M4 12h.01M4 18h.01"/></svg>Places</a>
   <a href="#local-map" data-view="map"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21s7-6.2 7-11.5a7 7 0 0 0-14 0C5 14.8 12 21 12 21z"/><circle cx="12" cy="9.5" r="2.5"/></svg>Map</a>
   <a href="#planner" data-view="trip"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="6" cy="18" r="2.5"/><circle cx="18" cy="6" r="2.5"/><path d="M8.5 18H15a3 3 0 0 0 0-6H9a3 3 0 0 1 0-6h6.5"/></svg><span id="bar-plan">Trip</span></a>
+  <a class="bar-start" href="#where-to">From <span data-start></span></a>
 </nav>
 
 <div id="sheet" class="sheet"></div>
