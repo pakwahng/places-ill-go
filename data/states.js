@@ -7,7 +7,7 @@
 window.STATES = {
   vic: {
     name: "Victoria", short: "Vic", count: 156, at: [-36.85, 144.1], timeZone: "Australia/Melbourne", capital: { name: "Melbourne", lat: -37.814, lon: 144.963 },
-    line: "Day trips and weekends around Victoria, from 15 minutes to a few nights away from Melbourne's east.",
+    line: "Day trips, weekends and longer trips around Victoria, measured from where you start.",
     covers: ["twelve-apostles", "warburton", "cape-schanck"], wideCovers: true,
     checks: [["fire bans and danger ratings", "https://www.cfa.vic.gov.au/warnings-restrictions/total-fire-bans-and-ratings"], ["park closures", "https://www.parks.vic.gov.au/coc-listing"], ["VicEmergency", "https://www.emergency.vic.gov.au/"]],
     hotline: "VicEmergency hotline 1800 226 226.", fireDistrict: "Central",

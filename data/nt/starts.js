@@ -1,0 +1,21 @@
+// Estimated driving minutes from each starting town, in light traffic. Built by tools/build-starts.py, so don't edit by hand.
+// Roads: Overture Maps and OpenStreetMap contributors (ODbL).
+window.STARTS = {
+  places: ["darwin", "litchfield", "kakadu", "nitmiluk", "alice-springs", "west-macdonnell", "uluru", "kings-canyon"],
+  minutes: {
+    "darwin-city": [5,85,170,200,860,950,1185,1090],
+    "alice": [860,825,880,670,5,95,325,235],
+    "jabiru": [170,200,40,260,920,1010,1240,1150],
+    "katherine": [200,160,220,30,670,755,990,895],
+    "palmerston": [20,75,155,185,845,935,1170,1075],
+    "tennant-creek": [585,545,605,390,285,375,605,515],
+    "yulara": [1160,1120,1180,965,300,385,30,200],
+  },
+  // Day plans whose first or last stop is well away from the place: minutes to the first, and home from the last.
+  ends: {
+    "west-macdonnell": {"darwin-city":[885,null],"alice":[30,null],"jabiru":[945,null],"katherine":[690,null],"palmerston":[870,null],"tennant-creek":[305,null],"yulara":[320,null]},
+  },
+  // The closest places in other states, within 180 minutes.
+  over: {
+  },
+};

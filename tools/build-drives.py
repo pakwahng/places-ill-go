@@ -73,10 +73,19 @@ def directions(rules):
     return ways
 
 
-def build_graph(roads, lat):
+def lengths(lines):
+    """Kilometres along each line."""
+    points, line = shapely.get_coordinates(lines, return_index=True)
+    across, up = np.diff(points, axis=0).T
+    across = across * 111.32 * np.cos(np.radians(points[1:, 1]))
+    same = line[1:] == line[:-1]
+    return np.bincount(line[1:][same], np.hypot(across, up * 110.95)[same], len(lines))
+
+
+def build_graph(roads):
     ids, points, src, dst, minutes = {}, [], [], [], []
     lines = shapely.from_wkb(roads["geometry"].to_numpy(zero_copy_only=False))
-    km = shapely.length(shapely.transform(lines, lambda p: p * [111.32 * np.cos(np.radians(lat)), 110.95]))
+    km = lengths(lines)
     columns = [roads[c].to_pylist() for c in ("class", "connectors", "speed_limits", "access_restrictions", "road_surface")]
     for line, length, kind, joins, limits, rules, surface in zip(lines, km, *columns):
         forward, back = directions(rules)
@@ -116,7 +125,7 @@ def main():
     middle = sum(lats) / len(lats)
     release, roads = download_roads((min(lons) - 1, min(lats) - 1, max(lons) + 1, max(lats) + 1))
     print(len(roads), "road segments", release)
-    points, src, dst, minutes = build_graph(roads, middle)
+    points, src, dst, minutes = build_graph(roads)
     scale = np.array([110.95, 111.32 * np.cos(np.radians(middle))])
     if STATE in CAR_FERRIES:
         *banks, wait = CAR_FERRIES[STATE]

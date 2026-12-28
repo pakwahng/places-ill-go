@@ -79,7 +79,7 @@ window.WEATHER = (() => {
     const windCost = has("coast") || has("views") ? 0.9 : 0.6;
     return 100 - f.rain * rainCost - Math.min(f.mm, 15) * 2
       - Math.max(0, f.max - 27) * heatCost - Math.max(0, 18 - f.max) * (has("coast") ? 4 : 2)
-      - Math.max(0, f.gusts - 40) * windCost - (f.code >= THUNDER ? 25 : 0) - trip.driveMinutes / 20;
+      - Math.max(0, f.gusts - 40) * windCost - (f.code >= THUNDER ? 25 : 0) - Math.min(trip.fromStart, 480) / 20;
   }
 
   const api = { load, describe, score, isRough, savedAt: null };
