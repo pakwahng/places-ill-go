@@ -1056,7 +1056,7 @@ window.SITE = {
       directionsTo: "Captain Cook Drive, Seventeen Seventy QLD",
       summary: "The last surf beach before the reef, and a headland where the sun sets over water.",
       when: "April to November.",
-      eat: "The Tree Bar at 1770, or fish and chips by the marina.",
+      eat: "The 1770 Beach Hotel, or fish and chips by the marina.",
       cost: "Beaches and walks are free. Reef trips are a full day and paid.",
       parking: "Free.",
       dogs: "On a lead on parts of Agnes Water beach. Not in the national parks.",
