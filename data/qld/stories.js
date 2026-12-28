@@ -187,4 +187,168 @@ window.STORIES = {
     ],
     skip: "The original markets on a Monday or Tuesday, when many stalls rest.",
   },
+  "mount-coot-tha": {
+    intro: [
+      "Brisbane folds itself around the river and you can't see how until you're up here. On a clear day the view runs to Moreton Bay and its islands.",
+      "The name comes from a Yuggera word for honey.",
+    ],
+    stops: [
+      ["Botanic Gardens", "Start low, while it's cool."],
+      ["J.C. Slaughter Falls", "A trickle most of the year. The Aboriginal art trail is the reason to stop."],
+      ["Summit Lookout", "Stay for the lights to come on."],
+    ],
+    best: "Half an hour before sunset.",
+    tips: ["The lookout never closes.", "A city bus goes to the top.", "Take water on the track. There's none halfway."],
+    skip: "The falls, if it hasn't rained.",
+  },
+  lamington: {
+    intro: [
+      "The road twists up for half an hour, and then you step out among king parrots that think your shoulder is a branch. Behind them is some of the oldest kind of forest there is.",
+      "It's part of the Gondwana rainforests, and Yugambeh Country.",
+    ],
+    stops: [
+      ["Tree top walk", "Nine bridges, hung high above a creek."],
+      ["Python Rock", "Best for the least effort."],
+      ["Morans Falls", "A long drop off the edge of the plateau."],
+      ["Binna Burra", "The other side of the park, with its own road and its own walks."],
+    ],
+    best: "First light, when whipbirds start up.",
+    tips: [
+      "Drive it by day. There are blind corners and wallabies.",
+      "Bring a jumper. It's 900 metres up.",
+      "O'Reilly's and Binna Burra are not joined by road up top.",
+    ],
+    skip: "Coming for only an hour. The drive is too good for that.",
+  },
+  tamborine: {
+    intro: [
+      "It's a flat-topped mountain with a village strung along it and scraps of real rainforest between the houses. You can do three walks and still have a long lunch.",
+      "Witches Falls was Queensland's first national park, declared in 1908.",
+    ],
+    stops: [
+      ["Curtis Falls", "The favourite. Go before ten."],
+      ["The Knoll", "Lawn, picnic tables and a long view west."],
+      ["Witches Falls", "Named for the banksias that look like crones."],
+      ["Gallery Walk", "Fudge, clocks and more fudge."],
+      ["Cedar Creek", "Lookout first, pools if they're open."],
+    ],
+    best: "A weekday morning after rain.",
+    tips: [
+      "Don't swim at Curtis Falls. It's a home for platypus and closed to people.",
+      "Hang gliders launch from the western edge on windy days.",
+      "Two roads go up. Take one and come down the other.",
+    ],
+    skip: "Sunday afternoon on Gallery Walk.",
+  },
+  burleigh: {
+    intro: [
+      "The towers of Surfers Paradise look far away and slightly unreal from here. In front of you are pandanus trees, black boulders and people surfing around the point.",
+      "The headland is Jellurgal, a place of stories for the Yugambeh people. A cultural centre at its foot runs guided walks.",
+    ],
+    stops: [
+      ["Oceanview track", "Go north to south, to the creek."],
+      ["Tallebudgera Creek", "Green water between a surf beach and a park."],
+      ["Tumgun Lookout", "Whales in winter."],
+      ["Burleigh Hill", "Bring a rug. Everyone does at sunset."],
+    ],
+    best: "Late afternoon.",
+    tips: [
+      "Don't climb on the boulders. It's fined, and rocks fall.",
+      "Walk rather than move the car. You won't get the spot back.",
+      "Trams and buses run most of the way from Helensvale station.",
+    ],
+    skip: "Driving the highway at five o'clock.",
+  },
+  "moreton-island": {
+    intro: [
+      "Fifteen old ships were sunk in a line here to make a safe harbour. Now they're rust, coral and thousands of fish, in water shallow enough to stand beside in places.",
+      "Mulgumpin is Quandamooka Country, and nearly all of it is national park. There are no sealed roads.",
+    ],
+    stops: [
+      ["Tangalooma Wrecks", "Swim out at slack tide. The current is strong at other times."],
+      ["The Desert", "A patch of bare sand for tobogganing."],
+      ["The beach north", "Empty after ten minutes."],
+      ["The jetty at dusk", "Wild dolphins come in. Feeding is for booked guests only."],
+    ],
+    best: "The first boat.",
+    tips: [
+      "Book the boat well before weekends and holidays.",
+      "Bring a rash shirt. There's no shade on the wrecks.",
+      "Cars need a permit, a barge and real four-wheel drive.",
+    ],
+    skip: "A windy day. The snorkelling is no fun.",
+  },
+  redcliffe: {
+    intro: [
+      "Three brothers sang here for pocket money at the speedway, and now there's a lane with their statues, their songs and a wall of old photographs.",
+      "The rest is a quiet bayside town with a promenade, Norfolk pines and very little to hurry for.",
+    ],
+    stops: [
+      ["Redcliffe Jetty", "The third one on this spot."],
+      ["Bee Gees Way", "Stay for the light show if you're here after dark."],
+      ["Suttons Beach", "Red rock at one end, shade at the other."],
+      ["Scarborough", "The islands look close enough to swim to. Don't."],
+    ],
+    best: "Sunday morning.",
+    tips: [
+      "Trains stop at Kippa-Ring, with buses to the water.",
+      "Come over the Houghton Highway bridge for the best way in.",
+      "The tide goes out a long way, so swim near high tide.",
+    ],
+    skip: "Coming at low tide for a swim.",
+  },
+  toowoomba: {
+    intro: [
+      "You climb 700 metres up the range and the air changes. There are camphor laurels, deep verandahs and roses, and then the ground simply stops.",
+      "It's often five degrees cooler than Brisbane, which is worth the drive on its own in February.",
+    ],
+    stops: [
+      ["Picnic Point", "Tabletop Mountain is the flat one in front."],
+      ["Queens Park", "Beds planted like carpets in spring."],
+      ["The laneways", "Murals several storeys high."],
+      ["Ju Raku En", "A Japanese garden with a lake, at the university."],
+    ],
+    best: "A clear winter morning.",
+    tips: ["Bring a jacket, whatever Brisbane is doing.", "Carnival weekends book out months ahead.", "The second range crossing has a toll."],
+    skip: "The city centre on a Sunday afternoon, when most of it is shut.",
+  },
+  "magnetic-island": {
+    intro: [
+      "Captain Cook thought the island had upset his compass, and the name stuck. The people who live here just call it Maggie.",
+      "It's Yunbenun to the Wulgurukaba people. Two thirds of it is national park, and hundreds of koalas doze along the paths.",
+    ],
+    stops: [
+      ["The Forts", "Concrete lookouts from 1943 on top of a ridge of boulders."],
+      ["Florence Bay", "Fringing reef, straight off the sand."],
+      ["Horseshoe Bay", "The widest beach and the best sunset."],
+      ["Geoffrey Bay", "Rock wallabies on the old jetty at dusk."],
+    ],
+    best: "Seven in the morning on the Forts Walk.",
+    tips: [
+      "Buses meet every ferry.",
+      "Look up into the forks of trees, not the leaves, for koalas.",
+      "Don't feed the wallabies. Bread makes them sick.",
+    ],
+    skip: "Taking a car across for one day.",
+  },
+  atherton: {
+    intro: [
+      "Climb out of the humid coast and there are dairy cows, hedges and mist. The lakes are old volcanoes, filled with rain and warm enough to swim in.",
+      "Millaa Millaa is the one on the postcards: a single white curtain into a round pool.",
+    ],
+    stops: [
+      ["Millaa Millaa Falls", "The first of three on a 17 km loop."],
+      ["Ellinjaa Falls", "Often empty."],
+      ["Lake Eacham", "No crocodiles, just turtles and ladders into deep water."],
+      ["Curtain Fig Tree", "Roots that fall fifteen metres like a stage curtain."],
+      ["Yungaburra", "Watch for platypus from the creek platform at dusk."],
+    ],
+    best: "Early, before the tour buses at ten.",
+    tips: [
+      "Fog is common in the morning. Use your lights.",
+      "The Gillies Range Road has 263 corners. Someone will want the front seat.",
+      "Take a jumper in winter.",
+    ],
+    skip: "Trying to add Kuranda on the same day.",
+  },
 };

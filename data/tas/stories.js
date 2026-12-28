@@ -183,4 +183,106 @@ window.STORIES = {
     ],
     skip: "A day trip from anywhere. The road alone takes most of it.",
   },
+  richmond: {
+    intro: [
+      "Convicts finished the bridge in 1825, and cars still drive over it. Below, there's grass, a slow river and a gang of ducks with firm views about sandwiches.",
+      "The gaol is older than Port Arthur, and small enough to be unsettling.",
+    ],
+    stops: [
+      ["Richmond Bridge", "See it from the bank, not the road."],
+      ["St John's", "The oldest Catholic church in the country, up the hill."],
+      ["Richmond Gaol", "Stand in a solitary cell and shut the door."],
+      ["Pooley", "Wine, and pizzas at the weekend."],
+      ["Bonorong", "A wildlife sanctuary on the way back, at Brighton."],
+    ],
+    best: "Early, before the buses.",
+    tips: ["Bread is bad for ducks.", "It's very close to the airport, so it suits a last day.", "Book lunch at weekends."],
+    skip: "The lolly shops at noon, if you have small children and little patience.",
+  },
+  "huon-valley": {
+    intro: [
+      "You follow a wide brown river past boats, jetties and stalls with an honesty box and a bag of apples. Then the farms stop, and the forest is as thick as anywhere in the country.",
+      "The Airwalk's last section sticks out over the Huon with nothing under it. It moves a little. It's meant to.",
+    ],
+    stops: [
+      ["Grove", "Cider, pies and an apple museum."],
+      ["Franklin", "People building wooden boats by hand."],
+      ["Geeveston", "Carved timber locals on the footpath."],
+      ["The cantilever", "Look down to where two rivers meet."],
+      ["Hastings Caves", "Further south, for a full day."],
+    ],
+    best: "A calm, clear morning.",
+    tips: ["Carry coins for the fruit stalls.", "Aim to reach Tahune before two. It closes at four.", "The last 30 minutes of road is winding."],
+    skip: "Doing Tahune, Hastings and Cockle Creek in one day.",
+  },
+  "maria-island": {
+    intro: [
+      "Say it ma-RYE-ah. The boat drops you by a row of convict buildings, and between you and them there's a wombat eating. Then another one. They don't look up.",
+      "With no cars and no shops, it's the quietest day out in the state. The island was a refuge for Tasmanian devils too. This is Puthikwilayti Country.",
+    ],
+    stops: [
+      ["Darlington", "A convict town from 1825, with its silos and barracks."],
+      ["Painted Cliffs", "Sandstone swirled in orange and cream."],
+      ["Fossil Cliffs", "The wall is made of shells."],
+      ["Bishop and Clerk", "For good legs and a head for heights."],
+    ],
+    best: "The last two hours of the day, when the wombats come out.",
+    tips: ["Check the tide before you choose a ferry.", "Hire a bike to see more in a day.", "Keep two metres from wombats, and zip up your bag."],
+    skip: "The last boat over, if you're not staying.",
+  },
+  stanley: {
+    intro: [
+      "The Nut is 143 metres of solid basalt with a flat top and a village of painted cottages at its feet. From across the bay it looks like a cake somebody left out.",
+      "It's what remains of a volcano. The sea took the rest.",
+    ],
+    stops: [
+      ["The Nut", "Up by chair, down on foot, or the reverse if you're proud."],
+      ["Godfreys Beach", "A platform for watching penguins. Use a red light only."],
+      ["Highfield", "The Van Diemen's Land Company's house, from the 1830s."],
+      ["Church Street", "Cottages, a bakery and one of everything."],
+      ["Table Cape", "A lighthouse above red soil and flower fields."],
+    ],
+    best: "Sunset from the top, if the chair is running late.",
+    tips: [
+      "The chairlift stops for wind, and for part of winter.",
+      "Drive slowly after dark. The roadside is full of wildlife.",
+      "It's 90 minutes from the ferry at Devonport.",
+    ],
+    skip: "Hurrying back the same day.",
+  },
+  "mole-creek": {
+    intro: [
+      "The guide turns off the lights and asks you to wait. Slowly the roof fills with small blue stars, and every one of them is a hungry larva.",
+      "Marakoopa has the glow worms and a stream you can hear. King Solomons, nearby, is smaller and all glitter.",
+    ],
+    stops: [
+      ["Deloraine", "A river town with a craft streak."],
+      ["Marakoopa", "Take the glow worm tour first."],
+      ["King Solomons", "Hourly tours, on the half hour."],
+      ["Alum Cliffs", "Tulampanga, a place of ceremony for the Pallittorre people."],
+      ["Honey at Chudleigh", "More kinds than you knew about."],
+    ],
+    best: "The first tour of the day.",
+    tips: ["Book by phone. Tours are small.", "Wear a warm layer, even in January.", "Wash your shoes between caves if asked."],
+    skip: "Trowunna if you're short of time, though the devils are very good.",
+  },
+  bridestowe: {
+    intro: [
+      "The rows curve over the hill like something combed. In a good week you smell it before you see it, and the whole place hums, because of the bees.",
+      "The farm began in 1922 with seed from the French Alps. By February it has been cut, and it's a very neat green field.",
+    ],
+    stops: [
+      ["The top oak", "The view everyone wants. Go left for fewer people."],
+      ["The distillery", "Ask how many flowers make a bottle."],
+      ["Bridport", "Granite, clear water and fish and chips."],
+      ["Pipers Brook", "Sparkling wine country."],
+    ],
+    best: "The first hour after opening.",
+    tips: [
+      "There's no promise on dates. Check their page the day before.",
+      "Bees are busy, so take care if you're allergic.",
+      "White clothes look best against it, if that's your thing.",
+    ],
+    skip: "February, unless you like stubble.",
+  },
 };

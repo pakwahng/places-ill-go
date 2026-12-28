@@ -66,7 +66,7 @@ window.STORIES = {
       "Everyone goes to the Three Sisters. Go early, then move along the cliffs. The next lookout has the same view and nobody in it.",
     ],
     stops: [
-      ["Wentworth Falls", "The first big view on the way up."],
+      ["Wentworth Falls", "The first big view if you're coming from Sydney."],
       ["Leura", "Wide streets, cherry trees and lunch."],
       ["Echo Point", "The Three Sisters. Allow twenty minutes."],
       ["Govetts Leap", "The best lookout of all, at Blackheath."],
@@ -83,7 +83,7 @@ window.STORIES = {
   "hunter-valley": {
     intro: [
       "It's the oldest wine region in Australia, and it shouldn't work. It's too hot and it rains at the wrong time. The answer was semillon, picked early and left for a decade.",
-      "Come for one night. Two hours from the city, you'll sleep with frogs outside.",
+      "Come for one night, and you'll sleep with frogs outside.",
     ],
     stops: [
       ["Wollombi", "The old road in, with a sandstone village and a pub."],
@@ -193,5 +193,230 @@ window.STORIES = {
       "From June to October you must carry chains on some roads.",
     ],
     skip: "The summit when thunderstorms are forecast.",
+  },
+  "ku-ring-gai": {
+    intro: [
+      "The road runs out along a sandstone ridge and stops at a drop. In front of you is Barrenjoey with its lighthouse, Pittwater on one side and Broken Bay on the other, and not a building near your feet.",
+      "This is Garigal and Guringai Country. The rock platforms beside the road hold engravings of wallabies, fish and people.",
+    ],
+    stops: [
+      ["West Head Lookout", "Walk past the first rail to the lower one."],
+      ["Red Hands Cave", "Hand marks in ochre, a few minutes from Resolute."],
+      ["Resolute Beach", "A quiet beach that takes some stairs to earn."],
+      ["Basin Track engravings", "Flat and close to the road. Look when the sun is low."],
+    ],
+    best: "Early or late. The engravings almost vanish at noon.",
+    tips: ["There's no shop for a long way, so carry water.", "Pay on the app before you lose reception.", "Never walk on or trace the engravings."],
+    skip: "The Basin itself on a hot Sunday, when the campers and boats arrive.",
+  },
+  "palm-beach": {
+    intro: [
+      "You might know it from television: the long strip of sand with a lighthouse sitting on a green lump at the end. The lump is a short, steep climb and the view takes in both sides at once.",
+      "The lighthouse was built in 1881 from stone cut on the headland.",
+    ],
+    stops: [
+      ["Smugglers Track", "Up, while your legs are fresh."],
+      ["Barrenjoey Lighthouse", "Walk behind it for the ocean side."],
+      ["Station Beach", "The calm one, facing Pittwater."],
+      ["Palm Beach", "Swim between the flags. The north end has the strongest rips."],
+    ],
+    best: "Sunrise. The sun comes straight out of the sea.",
+    tips: [
+      "There's no water at the top.",
+      "The ferry from Palm Beach crosses to Ettalong and The Basin.",
+      "If the car park is full, try a bus from Mona Vale.",
+    ],
+    skip: "Driving here at 11 am on a sunny Saturday.",
+  },
+  "southern-highlands": {
+    intro: [
+      "The creek crosses a paddock, goes under a boardwalk and drops 81 metres into a gorge full of tree tops. It takes three minutes to walk from the car to the edge.",
+      "The towns behind it are all hedges, bookshops and lunch.",
+    ],
+    stops: [
+      ["Fitzroy Falls", "Look down first, then along the escarpment."],
+      ["West Rim lookouts", "The falls look better from further away."],
+      ["Robertson", "Red soil, potatoes and pies."],
+      ["Bowral", "Gardens, and the cricket museum at Bradman Oval."],
+      ["Berrima", "An 1830s gaol town that the railway missed."],
+    ],
+    best: "Mid-morning, once the fog has lifted off the valley.",
+    tips: [
+      "Bring a jumper, even in January. It's cooler up here.",
+      "The Illawarra Highway down Macquarie Pass is steep, and slow behind trucks.",
+      "Tulip weekends get very busy. Go on a weekday.",
+    ],
+    skip: "Outlet shopping in Mittagong when the sun is out.",
+  },
+  bouddi: {
+    intro: [
+      "A boardwalk runs along the cliff over orange rock that wind and salt have cut into squares and waves. Then it drops you on a long bay with the bones of a paddle steamer at one end.",
+      "The steamer is the Maitland, wrecked in 1898.",
+    ],
+    stops: [
+      ["Putty Beach", "Start here and head north."],
+      ["The tessellated pavement", "Tiles, but nobody laid them."],
+      ["Bullimah Beach", "Tiny, and often empty."],
+      ["Maitland Bay", "Look for the wreck at low tide."],
+      ["The Skillion, Terrigal", "A grassy ramp with a cliff on one side."],
+    ],
+    best: "Low tide in the morning.",
+    tips: [
+      "The full walk is one way, so leave a car at MacMasters Beach or turn back at Maitland Bay.",
+      "Take more water than you think you need.",
+      "Maitland Bay isn't patrolled.",
+    ],
+    skip: "Gosford, unless you need petrol.",
+  },
+  newcastle: {
+    intro: [
+      "Coal ships slide past the end of the street and people surf in front of them. In between is a line of ocean pools, cliffs and beaches that you can walk in a morning.",
+      "The Bogey Hole was cut into the rock by convicts around 1819, for the commandant's own baths.",
+    ],
+    stops: [
+      ["Merewether Ocean Baths", "One of the biggest ocean pools in the country."],
+      ["Anzac Memorial Walk", "The view south is the one you want."],
+      ["King Edward Park", "A steep green bowl above the sea."],
+      ["Newcastle Ocean Baths", "An art deco front, with salt water behind it."],
+      ["Nobbys", "Walk to the end of the breakwater. The lighthouse opens at weekends."],
+    ],
+    best: "Early, when half the city is swimming laps.",
+    tips: [
+      "Start at Merewether. The walk is downhill overall that way.",
+      "The light rail brings you back along the harbour.",
+      "Check signs at the Bogey Hole. Big seas and rockfall close it.",
+    ],
+    skip: "Hunter Street's empty end.",
+  },
+  "kangaroo-valley": {
+    intro: [
+      "You come down through forest and there's a sandstone bridge with four towers, built in 1898 as if it had somewhere grander to be. Behind it is a flat green valley shut in by cliffs.",
+      "At Bendeela, a few kilometres on, wombats walk out at sunset and eat the lawn.",
+    ],
+    stops: [
+      ["Cambewarra Lookout", "The whole Shoalhaven, on the way up from the coast."],
+      ["Hampden Bridge", "Sandstone towers, and cars still use it."],
+      ["The village", "Pies, a pioneer museum and a pub garden."],
+      ["Bendeela", "Walk in quietly an hour before dark."],
+      ["Berry", "A main street made for wandering."],
+    ],
+    best: "The last hour of light at Bendeela.",
+    tips: [
+      "Stay five metres from wombats, and never feed them.",
+      "Phone reception is poor in the valley.",
+      "Long vehicles and caravans should take another road.",
+    ],
+    skip: "The valley road in fog or after heavy rain.",
+  },
+  "watsons-bay": {
+    intro: [
+      "On one side the harbour is flat and full of yachts. Walk two minutes across the neck and the Pacific is hitting a cliff.",
+      "At the tip is Hornby, a small lighthouse with red and white stripes, built after a ship missed the entrance in 1857.",
+    ],
+    stops: [
+      ["Camp Cove", "The beach to swim at."],
+      ["Hornby Lighthouse", "Stay for a ferry to go through the Heads."],
+      ["Robertson Park", "Fig trees, grass and your lunch."],
+      ["The Gap", "Stay behind the fence."],
+      ["Macquarie Lighthouse", "The site of the first lighthouse in the country."],
+    ],
+    best: "Late afternoon, when the city turns gold behind the water.",
+    tips: [
+      "Sit on the right of the ferry from Circular Quay.",
+      "Lady Bay, on the track, is a nude beach.",
+      "Work on the old gun positions runs through 2027, but the trail stays open.",
+    ],
+    skip: "Driving on a summer weekend.",
+  },
+  mudgee: {
+    intro: [
+      "The name is said to mean nest in the hills, and that's how it feels when the road drops in. There are vines at the edge of town and church spires in the middle.",
+      "Gulgong, half an hour north, still has its crooked gold rush streets. It was drawn on the first ten dollar note.",
+    ],
+    stops: [
+      ["Market Street", "Stone banks, bakeries and shops with proper verandahs."],
+      ["A cellar door or two", "Lowe, Robert Stein and Rosby are easy to like."],
+      ["Gulgong", "The pioneers museum goes on and on. Allow two hours."],
+      ["The Drip", "Water falls out of dry rock all year."],
+      ["Rylstone", "A quiet lunch on the way home."],
+    ],
+    best: "Autumn afternoons.",
+    tips: ["Pick a driver, or book a tour bus.", "Many cellar doors rest early in the week.", "Watch for kangaroos after four o'clock."],
+    skip: "Trying to do it as a day trip.",
+  },
+  orange: {
+    intro: [
+      "There are no oranges. It's too cold. What grows here is apples, cherries and the sort of wine that likes a frost.",
+      "The mountain made the soil. It last erupted about 11 million years ago, and you can drive up it before breakfast.",
+    ],
+    stops: [
+      ["Mount Canobolas", "On a clear day you see plains one way and ranges the other."],
+      ["Nashdale Lane", "Cellar doors a few minutes apart."],
+      ["Borenore Caves", "A cave you can walk through with your own torch."],
+      ["Millthorpe", "Bluestone village, twenty minutes away."],
+      ["Cook Park", "Old trees, ducks and a fernery."],
+    ],
+    best: "The third week of April.",
+    tips: [
+      "Pack for four seasons. It's 860 metres up.",
+      "Book dinner. The good places are small.",
+      "Farmers market is the second Saturday of the month.",
+    ],
+    skip: "The bypass shops.",
+  },
+  dubbo: {
+    intro: [
+      "Most zoos make you walk from cage to cage. This one gives you a road, a moat and a rhino on the other side of it.",
+      "Take a bike. You stop when you like, and there's always shade at the next bend.",
+    ],
+    stops: [
+      ["The rhinos", "Black, white and greater one-horned."],
+      ["The Savannah", "Giraffes and zebras together."],
+      ["Old Dubbo Gaol", "In the middle of the main street, with a gallows."],
+      ["The Dish at Parkes", "An hour south, if you're heading home that way."],
+    ],
+    best: "The first two hours after opening.",
+    tips: ["Split the zoo over two mornings.", "Fill water bottles before you start.", "Kangaroos are worst on the roads at dawn and dusk."],
+    skip: "The middle of the day from December to February.",
+  },
+  "coffs-harbour": {
+    intro: [
+      "Everyone stops for the Big Banana. Walk ten minutes past the boats instead, and you're on an island full of seabird burrows with whales going by.",
+      "Behind the town the land climbs a thousand metres in an hour's drive, from banana farms to cold, dripping forest. This is Gumbaynggirr Country.",
+    ],
+    stops: [
+      ["Muttonbird Island", "Giidany Miirlarl, a sacred place. Stay on the path."],
+      ["Sealy Lookout", "A platform out over the trees."],
+      ["Bellingen", "Old wooden shopfronts and good coffee."],
+      ["Crystal Shower Falls", "The track goes behind the water."],
+      ["Dangar Falls", "At the edge of Dorrigo. A short walk to the pool."],
+    ],
+    best: "Late afternoon on the island.",
+    tips: [
+      "It's a very long way in one go, so plan a stop.",
+      "The road up to Dorrigo is winding. Allow an hour.",
+      "Wear covered shoes in the rainforest. There are leeches.",
+    ],
+    skip: "Queuing at the Big Banana, unless you have children.",
+  },
+  "sapphire-coast": {
+    intro: [
+      "It's about as far from Sydney as from Melbourne, which keeps it calm. The lakes are clear enough to count oysters from the path.",
+      "In Eden, killer whales once worked with Yuin and settler whalers to herd bigger whales into the bay. The skeleton of their leader, Old Tom, is in the museum.",
+    ],
+    stops: [
+      ["Bar Beach, Merimbula", "Small, sheltered and very clear."],
+      ["The Pinnacles", "Go when the sun is on the cliffs."],
+      ["Killer Whale Museum", "Old Tom's worn teeth tell the story."],
+      ["Boyds Tower", "A lighthouse that was never lit."],
+      ["Bermagui Blue Pool", "A sea pool at the foot of a cliff."],
+    ],
+    best: "Weekdays in March.",
+    tips: [
+      "The highway is slow in places and full of wildlife at night.",
+      "Tathra's wharf has a cafe over the water.",
+      "The road to Green Cape is unsealed. Check it after rain.",
+    ],
+    skip: "Rushing through to somewhere else.",
   },
 };

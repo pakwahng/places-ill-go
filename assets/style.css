@@ -467,6 +467,9 @@ footer p { margin: 0 0 6px; max-width: 75ch; }
   #features-list > :first-child .photo { flex: none; aspect-ratio: 16 / 10; }
 }
 @media (max-width: 760px) {
+  .map-key { flex-wrap: nowrap; margin-inline: -18px; padding: 0 18px 4px; overflow-x: auto; } /* one row to swipe, so the list stays close */
+  .map-key li { flex: none; }
+  .big-map .map-key { margin-inline: 0; padding: 0; }
   .where-to .wrap { grid-template-columns: minmax(0, 1fr); padding-top: 32px; padding-bottom: 28px; }
   .over-border ul { display: flex; gap: 14px; margin-inline: -20px; padding-inline: 20px; overflow-x: auto; scroll-snap-type: x proximity; scroll-padding-inline: 20px; }
   .over-border li { flex: 0 0 42%; scroll-snap-align: start; }

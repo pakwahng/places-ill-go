@@ -155,4 +155,57 @@ window.STORIES = {
     ],
     skip: "Driving there and back from Uluru in a day.",
   },
+  "berry-springs": {
+    intro: [
+      "A sea eagle comes over your head close enough to feel the air move. Around the corner there's a tunnel through an aquarium with a very large crocodile in it.",
+      "The springs next door are a chain of green pools under paperbarks. In the dry season they're the best free swim near Darwin.",
+    ],
+    stops: [
+      ["The birds of prey show", "Plan the day around it."],
+      ["The aquarium", "Whiprays and barramundi overhead."],
+      ["The nocturnal house", "Bilbies, while they're awake."],
+      ["Berry Springs", "Bring goggles. The fish are part of it."],
+    ],
+    best: "Nine o'clock, at the gate.",
+    tips: [
+      "Get the day's talk times as you go in.",
+      "Take water, even with the train.",
+      "Read the signs at the pools every time. Conditions change.",
+    ],
+    skip: "Arriving after noon in the wet. It shuts at three.",
+  },
+  "fogg-dam": {
+    intro: [
+      "In the 1950s somebody tried to grow rice here for the world. Magpie geese ate it. The farm failed, and what's left is one of the great places to watch birds in this country.",
+      "Drive slowly along the wall with the windows down. There are jacanas walking on lilies on both sides.",
+    ],
+    stops: [
+      ["Pandanus Lookout", "Be there as the sun comes up."],
+      ["Woodlands to Waterlilies", "Shade first, then open water."],
+      ["Window on the Wetlands", "A hill on the highway with a view of the plain."],
+      ["Adelaide River", "Crocodiles rise out of brown water for a piece of meat."],
+    ],
+    best: "The half hour around sunrise.",
+    tips: ["Bring repellent. The mosquitoes are serious.", "Binoculars change the whole trip.", "It makes an easy first stop on the way to Kakadu."],
+    skip: "The middle of the day.",
+  },
+  "karlu-karlu": {
+    intro: [
+      "Some are the size of a car and some the size of a house. They sit on each other as if someone meant to come back and tidy up. Desert heat and cold split the granite into blocks, and weather rounded the corners.",
+      "It's a sacred place for the Warumungu, Kaytetye, Warlpiri and Alyawarr people, who own it. Please don't climb the rocks.",
+    ],
+    stops: [
+      ["The day area", "The two everyone photographs are close to the car park."],
+      ["The split boulder", "Cut clean in half by the heat."],
+      ["Nyanjiki", "Early, for the long shadows."],
+      ["The night sky", "A recognised dark sky place. Bring a chair."],
+    ],
+    best: "Sunset, dinner, sunrise.",
+    tips: [
+      "Book the campground before you lose reception.",
+      "Bring your own water.",
+      "Don't drive the highway at night. Cattle and kangaroos sleep on it.",
+    ],
+    skip: "Stopping for ten minutes at noon.",
+  },
 };
