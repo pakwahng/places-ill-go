@@ -2,7 +2,7 @@
 // Roads: Overture Maps 2026-12-16.0 and OpenStreetMap contributors (ODbL).
 // Row n holds the minutes from place n to each place before it.
 window.DRIVES = {
-  places: ["adelaide", "adelaide-hills", "barossa", "mclaren-vale", "victor-harbor", "kangaroo-island", "flinders-ranges", "mount-gambier", "port-lincoln", "morialta", "port-adelaide", "deep-creek", "clare-valley", "mannum", "yorke-peninsula", "coober-pedy", "remarkable", "renmark", "naracoorte", "robe", "streaky-bay"],
+  places: ["adelaide", "adelaide-hills", "barossa", "mclaren-vale", "victor-harbor", "kangaroo-island", "flinders-ranges", "mount-gambier", "port-lincoln", "morialta", "port-adelaide", "deep-creek", "clare-valley", "mannum", "yorke-peninsula", "coober-pedy", "remarkable", "renmark", "naracoorte", "robe", "streaky-bay", "quorn", "ceduna", "burra", "coorong", "monarto", "port-augusta"],
   minutes: [
     [],
     [20],
@@ -25,6 +25,12 @@ window.DRIVES = {
     [235,225,270,255,260,435,545,75,660,245,250,295,335,220,455,775,450,280],
     [235,220,270,255,260,435,545,100,660,245,250,290,335,215,455,775,450,310,100],
     [465,475,470,490,520,675,380,755,205,475,455,535,405,520,545,595,310,530,695,695],
+    [230,245,230,255,290,440,90,525,265,240,225,305,155,280,315,375,50,275,465,460,295],
+    [510,525,515,535,565,720,430,800,275,520,505,585,450,565,590,600,355,575,740,740,80,345],
+    [120,130,95,145,175,330,205,410,370,125,110,190,40,145,240,480,130,135,350,350,400,145,445],
+    [105,90,135,120,125,300,415,225,525,110,120,160,200,85,320,640,320,180,175,135,560,330,605,215],
+    [60,50,95,80,85,260,370,275,485,70,80,120,160,50,280,600,275,180,215,210,520,290,565,175,80],
+    [215,225,220,240,270,425,130,505,230,225,205,285,150,270,295,340,60,280,445,445,265,45,310,150,310,270],
   ],
   byFerry: [],
 };

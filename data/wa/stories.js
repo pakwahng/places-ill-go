@@ -514,4 +514,191 @@ window.STORIES = {
     ],
     skip: "The drive in after four in the afternoon.",
   },
+  "kings-park": {
+    intro: [
+      "Most cities keep their best view for hotels. Perth gave its to a park. Two thirds of it is still bush, on a bluff above the Swan River, and it's five minutes from the office towers.",
+      "Do the top in the morning, then go down the hill for the river, the museum and dinner.",
+    ],
+    stops: [
+      ["State War Memorial", "The postcard view, over the river to the hills."],
+      ["Lotterywest Federation Walkway", "A glass and steel bridge through the tops of the gums."],
+      ["The giant boab", "An old tree that rode more than 3,000 km down from the Kimberley on a truck."],
+      ["Botanic garden", "The state's plants, set out by region."],
+      ["Elizabeth Quay", "Ferries, a footbridge and a place to sit by the water."],
+    ],
+    best: "Early, or the hour before sunset when the towers turn gold.",
+    tips: [
+      "Join the 10 am walk. The volunteers know where the orchids are.",
+      "Bring a hat. The lookout has very little shade.",
+      "Swooping magpies are common in spring.",
+    ],
+    skip: "Driving between the lookouts. It's a better walk.",
+  },
+  serpentine: {
+    intro: [
+      "The Serpentine River slides off the edge of the hills down a polished slope of granite, 15 metres into a round pool. In winter it roars. In February it's a trickle, and the pool is the reason to come.",
+      "It's an hour from Perth and everyone knows about it, so the first hour of the day is worth ten of the later ones.",
+    ],
+    stops: [
+      ["The falls", "A short, flat walk from the car."],
+      ["The picnic ground", "Barbecues, shade and grey kangaroos that have seen it all."],
+      ["Jarrahdale", "The state's first timber town, with old cottages and forest trails."],
+      ["Serpentine Dam", "A quiet lookout over the water, higher in the hills."],
+    ],
+    best: "8:30 on a weekday morning.",
+    tips: [
+      "Rock around the pool is slippery, wet or dry.",
+      "Don't feed the kangaroos.",
+      "Have a second plan for a hot Sunday. The gate may be shut.",
+    ],
+    skip: "Arriving at noon in the school holidays.",
+  },
+  "new-norcia": {
+    intro: [
+      "You drive past an hour of paddocks and then there's a town out of Spain: arches, palms, painted ceilings and a bell. Benedictine monks founded it in 1847, and monks still live and pray here.",
+      "It was also a mission, and Aboriginal children were kept in its two orphanages for more than a century. The museum tells that history too, and it's an important part of a visit.",
+    ],
+    stops: [
+      ["Museum and Art Gallery", "European paintings that have no business being in a wheat field."],
+      ["St Gertrude's and St Ildephonsus'", "Two ornate old colleges, with chapels you see on the tour."],
+      ["The Abbey Church", "Bush stone, mud and rough timber, with a very fine organ."],
+      ["The cemetery", "Simple rows, and the founder's name among them."],
+    ],
+    best: "A weekday between May and September.",
+    tips: [
+      "Start with the 11 am tour, then see the museum.",
+      "Dress for church. It is one.",
+      "Trucks use the main road through town, so take care crossing.",
+    ],
+    skip: "January, if you came for the chapels.",
+  },
+  bunbury: {
+    intro: [
+      "Dolphins live in Koombana Bay all year, and on many summer mornings a few come right into the shallows to look at the people. Nobody can promise it. That's part of the fun.",
+      "The town behind has an ocean beach, a calm bay, and big murals down the lanes.",
+    ],
+    stops: [
+      ["Koombana Beach", "Stand still in the marked zone and let them come to you."],
+      ["Mangrove boardwalk", "White mangroves, 500 km from their nearest relatives."],
+      ["Victoria Street", "Coffee, lunch and paint on every second wall."],
+      ["Wyalup Rocky Point", "Basalt columns, black against the white sand."],
+    ],
+    best: "Early on a still summer morning.",
+    tips: [
+      "Never touch a wild dolphin, even if it touches you.",
+      "The sea breeze arrives by early afternoon.",
+      "It breaks up the drive to Margaret River nicely.",
+    ],
+    skip: "Coming in winter just for dolphins. Sightings drop.",
+  },
+  porongurup: {
+    intro: [
+      "These hills are among the oldest in the world, more than a billion years old, and worn down to a row of bald granite heads. Karri trees grow on them, far from the rest of their kind.",
+      "The walk climbs through that forest, passes a boulder that balances on almost nothing, and ends with a ladder up onto a steel path hung around the summit.",
+    ],
+    stops: [
+      ["Castle Rock picnic area", "The start, and the toilets."],
+      ["Balancing Rock", "Push it if you like. Everyone does."],
+      ["The lower lookout", "A fine view, with no ladder."],
+      ["The Skywalk", "The Stirling Range to the north, and the sea behind you."],
+    ],
+    best: "A still morning, before the wind gets up.",
+    tips: [
+      "Wear shoes with grip and keep both hands free.",
+      "Carry water. There's none on the track.",
+      "The Stirling Range is 40 minutes further, and is a whole day by itself.",
+    ],
+    skip: "The ladder, in wind or rain.",
+  },
+  hopetoun: {
+    intro: [
+      "Nearly a fifth of the state's plant species grow in this one park. Some look invented. The royal hakea stands like a lit candle, in green, yellow and red.",
+      "The eastern side has a sealed road and a string of beaches that would be famous anywhere closer to a city.",
+    ],
+    stops: [
+      ["Barrens Beach", "Your first look at the colour of the water."],
+      ["East Mount Barren", "Rough underfoot, and worth every step."],
+      ["Cave Point", "Waves, rock and a platform to watch from."],
+      ["Hamersley Inlet", "Paperbarks, still water and birds."],
+      ["Point Ann", "Whales in winter. It's a long way round, from the Bremer Bay side."],
+    ],
+    best: "September, with a slow car.",
+    tips: [
+      "Fill up with fuel in Hopetoun or Ravensthorpe.",
+      "Phone reception ends soon after the park gate.",
+      "Rogue waves are real here. Stay well back on the rocks.",
+    ],
+    skip: "Trying to see both ends of the park in one day.",
+  },
+  "lake-ballard": {
+    intro: [
+      "In 2002 the sculptor Antony Gormley had the people of Menzies scanned, stretched them into thin black figures, and stood them hundreds of metres apart on a salt lake.",
+      "You walk from one to the next, and your footprints join everyone else's. It's quiet out there. You'll hear your own boots.",
+    ],
+    stops: [
+      ["Menzies", "A gold town that once had 10,000 people."],
+      ["The figures", "Each one is a real person from the town."],
+      ["The hill", "From the top the tracks between them look like string."],
+      ["The campground", "Stay for sunset and the stars, if you can."],
+    ],
+    best: "The last two hours of light.",
+    tips: [
+      "Bring twice the water you expect to need.",
+      "Old shoes. The salt and red mud don't come out.",
+      "The road is sealed, but watch for kangaroos and cattle at dusk.",
+    ],
+    skip: "The middle of the day.",
+  },
+  dongara: {
+    intro: [
+      "Moreton fig trees planted more than a century ago meet over the main street, and the whole town seems to move at the speed of their shade.",
+      "Port Denison is the other half, across the river. It's a working harbour full of crayfish boats.",
+    ],
+    stops: [
+      ["Royal Steam Roller Flour Mill", "Limestone, four storeys, from 1894."],
+      ["Russ Cottage", "A farm worker's house from the 1860s."],
+      ["The fig trees", "Stand under them on a hot day and you'll understand."],
+      ["Fishermen's Lookout", "The whole coast, from an obelisk on the hill."],
+      ["Big lobster", "It's on the highway. Take the photo."],
+    ],
+    best: "A weekend lunch, then a late swim.",
+    tips: ["The wind gets up most summer afternoons. Swim early.", "Greenough's old stone village is on the way from Geraldton."],
+    skip: "The museum in the afternoon. It shuts at noon.",
+  },
+  wyndham: {
+    intro: [
+      "The Ord, King, Pentecost, Durack and Forrest rivers all empty into one brown gulf, and from the lookout above Wyndham you can see the lot. It looks like a map of itself.",
+      "The town below is the state's most northern, small and hot, with a big concrete crocodile and good stories.",
+    ],
+    stops: [
+      ["The Grotto", "A deep, shaded pool below the road."],
+      ["Big Croc", "20 metres long, and the safest one around."],
+      ["Old port", "Tin, rust and a jetty with the tide racing past."],
+      ["Five Rivers Lookout", "The reason you came."],
+      ["Marlgu Billabong", "Thousands of birds, and a few crocodiles watching them."],
+    ],
+    best: "Up at the lookout late in the afternoon.",
+    tips: ["Carry plenty of water in the car.", "Ask in Kununurra which side roads are open."],
+    skip: "Parry Creek Road after rain.",
+  },
+  "port-hedland": {
+    intro: [
+      "Everything here is enormous. Trains more than two kilometres long tip red ore into ships that slide past the main street so close you could count the crew.",
+      "Then there's Cemetery Beach, where flatback turtles crawl ashore between the town and the trucks, as they always have.",
+    ],
+    stops: [
+      ["Marapikurrinya Park", "The front row for ship watching."],
+      ["Courthouse Gallery", "Strong Aboriginal art and local makers."],
+      ["Redbank Bridge Lookout", "White salt piles and long trains at sunset."],
+      ["Cemetery Beach", "Turtles nest from about October to January."],
+      ["Cooke Point", "For the Staircase to the Moon, when a full moon rises over the flats."],
+    ],
+    best: "A full moon between April and October.",
+    tips: [
+      "Ask the visitor centre for moonrise times and shipping movements.",
+      "Keep torches off and stay behind nesting turtles.",
+      "The salt tour is better than it sounds.",
+    ],
+    skip: "Swimming, unless locals say it's fine.",
+  },
 };

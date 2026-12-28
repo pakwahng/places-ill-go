@@ -246,4 +246,72 @@ window.STORIES = {
     ],
     skip: "Trying the river bed in a hire car that isn't allowed there.",
   },
+  "east-macdonnell": {
+    intro: [
+      "Most people turn west out of Alice Springs. Turn east and you get the same red walls and white trees, and quite often nobody else.",
+      "It's Eastern Arrernte Country. The caterpillar beings that shaped Alice Springs began their journey at Emily Gap, and the paintings there tell of it.",
+    ],
+    stops: [
+      ["Emily Gap", "Yeperenye in Arrernte. Please don't photograph the paintings."],
+      ["Jessie Gap", "More paintings, picnic tables and toilets."],
+      ["Corroboree Rock", "A dark fin of stone with an easy loop around it."],
+      ["Trephina Gorge", "Walk the rim, then come back on the sand."],
+      ["Arltunga", "Ruins of the first town in Central Australia, further out on dirt."],
+    ],
+    best: "An early start in July.",
+    tips: [
+      "Carry at least three litres of water each.",
+      "Emily Gap has no toilets. Use the ones at Jessie Gap.",
+      "No phone reception past the first gaps.",
+    ],
+    skip: "John Hayes Rockhole in a hire car.",
+  },
+  "rainbow-valley": {
+    intro: [
+      "All afternoon it's a nice enough cliff. Then the sun drops and the bands start to glow, white and yellow at the bottom, orange, then a red so strong it looks lit from inside. It lasts about twenty minutes.",
+      "If rain has filled the claypan you'll see it twice.",
+    ],
+    stops: [
+      ["The claypan", "Walk around it, not on it, when it's wet."],
+      ["Mushroom Rock", "Wind did that."],
+      ["The viewpoint", "Get your chair out an hour before sunset."],
+    ],
+    best: "Arrive two hours before sunset.",
+    tips: [
+      "Stay the night if you can. Driving back in the dark means cattle, camels and kangaroos.",
+      "There are toilets and barbecues, but no water or bins.",
+      "This is Upper Southern Arrernte Country. Stay on the tracks.",
+    ],
+    skip: "Midday.",
+  },
+  "tiwi-islands": {
+    intro: [
+      "The Tiwi people have lived on these two islands for thousands of years, with their own language, their own ceremonies and carved poles that stop you in your tracks.",
+      "You go with Tiwi guides, share tea and damper, and then make your own screen print. It costs a fair bit, and nothing else in Darwin is like it.",
+    ],
+    stops: [
+      ["The ferry", "Sit outside if you can, and watch for dolphins."],
+      ["The welcome", "A smoking ceremony, and dance."],
+      ["Mission precinct", "A church with Tiwi and Christian painting side by side."],
+      ["The art session", "Your print comes home with you."],
+    ],
+    best: "A calm day in July.",
+    tips: ["Bring money for the art centre. You're buying from the artists.", "Ask before you photograph people.", "Alcohol isn't allowed."],
+    skip: "Going without a booking.",
+  },
+  "daly-waters": {
+    intro: [
+      "Daly Waters has a handful of residents and a pub that has been pouring drinks since the 1930s. Hats, thongs, banknotes and football jumpers hang from every surface.",
+      "Before that this was an international airport. Qantas planes to London stopped here to refuel, in the middle of nowhere, while passengers had a cup of tea.",
+    ],
+    stops: [
+      ["The pub", "Read the walls. It takes a while."],
+      ["Lone traffic light", "It's always red."],
+      ["The old hangar", "From the days of flying boats and long, slow flights."],
+      ["Stuart's Tree", "He came through in 1862."],
+    ],
+    best: "One night, on the way between Darwin and Alice Springs.",
+    tips: ["Book a bed or a site in winter.", "It's 3 km off the highway, on a sealed road.", "Fill up with fuel whenever you can out here."],
+    skip: "Driving on after dinner. Stay.",
+  },
 };

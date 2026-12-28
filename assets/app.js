@@ -73,7 +73,7 @@
   const offSeasonNow = (place) => place.offSeason?.months.includes(Number(localToday().slice(5, 7)));
   const isWeekend = (trip) => trip.isAway;
   // Door to door: every drive and stop in the plan, plus the drive home. Weekends away have no such day.
-  const dayMinutes = (trip) => isWeekend(trip) ? Infinity : trip.plan.reduce((sum, [drive, , stay]) => sum + drive + stay, trip.driveHome);
+  const dayMinutes = (trip) => isWeekend(trip) ? Infinity : Math.round(trip.plan.reduce((sum, [drive, , stay]) => sum + drive + stay, trip.driveHome) / 5) * 5;
 
   const lengthOf = (trip) => isWeekend(trip) ? `${trip.nights} night${trip.nights > 1 ? "s" : ""}` : `${formatDrive(dayMinutes(trip))} day`;
   const numbered = (trip) => `${trip.number}. ${trip.name}`;
@@ -150,7 +150,7 @@
         .map(([term, text]) => el("div", {}, el("dt", { textContent: term }), el("dd", { textContent: text }))),
       ...(forecast ? [el("div", {}, el("dt", { textContent: `Forecast, ${shortDay(weatherDay)}` }), el("dd", {}, weatherLine(place, false)))] : [])),
       locator([place], `${regions[place.region].name}. ${whereIs(place)}.`),
-      ...(START.isStandard && !place.flyTo ? [] : [paragraph("start-note", `${place.flyTo ? `By road it's about ${formatDrive(roundHour(place.fromStart))} from ${START.name}.` : `Times are estimates from ${START.name}.`} The words below were written for people coming from ${cityNear(place).name}, so a stop on the way may not suit you.`)])] : [];
+      ...((START.isStandard || START.name === cityNear(place).name) && !place.flyTo ? [] : place.byAir ? [paragraph("start-note", "There's no road or car ferry, so everyone arrives by plane. Drive times are from the airport.")] : [paragraph("start-note", `${place.flyTo ? `By road it's about ${formatDrive(roundHour(place.fromStart))} from ${START.name}.` : `Times are estimates from ${START.name}.`} The words below were written for people coming from ${cityNear(place).name}, so a stop on the way may not suit you.`)])] : [];
 
     const second = place.secondPhoto ? [photoFigure(place.secondPhoto, `photos/${place.id}-2.jpg`, () => [])] : [];
     const main = el("div", { className: "story" },

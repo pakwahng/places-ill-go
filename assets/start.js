@@ -32,7 +32,7 @@ window.START = (() => {
     if (!trip) return;
     const gateway = trip.from ?? SITE.regions[trip.region].from; // places.js gives the drive from here, or else from the usual start
     const written = trip.driveMinutes;
-    trip.fromStart = times[i] ?? written;
+    trip.fromStart = trip.byAir ? TOO_FAR * 2 : times[i] ?? written; // an island with no road or car ferry
     const flies = trip.fromStart > TOO_FAR && written <= (gateway ? LAST_LEG : DAY_TRIP_LIMIT * 2) && (gateway || start.city !== STATE.capital.name);
     trip.flyTo = flies ? gateway ?? STATE.capital : null;
     if (!flies) trip.driveMinutes = trip.fromStart;

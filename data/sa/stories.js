@@ -382,4 +382,112 @@ window.STORIES = {
     tips: ["Fuel up when you can.", "Many side roads are gravel but fine for cars.", "Swim tours depend on the weather, so allow a spare day."],
     skip: "Rushing across to the Nullarbor.",
   },
+  quorn: {
+    intro: [
+      "Quorn was once the crossroads of the country. Trains going north to Alice Springs and west to Perth all came through, and four big pubs still stand facing the station.",
+      "Then the line moved. Volunteers have kept a stretch of it alive since 1973, with steam engines hauling wooden carriages over the old Ghan line.",
+    ],
+    stops: [
+      ["The station", "Go early, while they're getting up steam."],
+      ["Pichi Richi Pass", "16 km each way over stone bridges, to Woolshed Flat."],
+      ["Railway Terrace", "You've seen it in films. Gallipoli was partly made here."],
+      ["Warren Gorge", "Yellow-footed rock wallabies at dawn and dusk."],
+      ["Silo light show", "The town's silos have carried a night projection. Ask if it's running."],
+    ],
+    best: "A running day in May.",
+    tips: [
+      "The return trip takes 2.5 to 3 hours.",
+      "Sit on the side away from the smoke, or don't, and enjoy it.",
+      "Hawker and Wilpena are an hour or more further on.",
+    ],
+    skip: "Coming for the train without checking the dates.",
+  },
+  ceduna: {
+    intro: [
+      "For anyone driving east, Ceduna is the first real town after the Nullarbor. For everyone else it's the last. Either way there's a jetty, a Norfolk pine and a dozen oysters.",
+      "Keep going and the land simply stops. At the Head of Bight, southern right whales come from Antarctica to give birth, and rest right below the platforms.",
+    ],
+    stops: [
+      ["Ceduna jetty", "Good for a walk, a fishing line or a swim."],
+      ["Denial Bay", "Oyster farms, and the ruins of an old wheat landing."],
+      ["Head of Bight", "Whales to one side and the Bunda Cliffs to the other."],
+      ["Fowlers Bay", "A tiny port with enormous sand dunes."],
+    ],
+    best: "August.",
+    tips: [
+      "Fuel stops are far apart west of here. Fill up each time.",
+      "If you're coming back from the west, eat your fruit first. There's a quarantine check.",
+      "Don't drive at dusk. Wombats are solid.",
+    ],
+    skip: "The whale platforms between November and May.",
+  },
+  burra: {
+    intro: [
+      "In the 1840s the Burra mine was one of the richest copper mines in the world, and it saved the young colony from going broke. So many people came that hundreds lived in holes dug into the creek bank.",
+      "You get a big key at the visitor centre. It opens the gaol, the powder magazine, the cellars and more, and you let yourself in.",
+    ],
+    stops: [
+      ["Monster Mine", "A green pool in a very big hole."],
+      ["Redruth Gaol", "It played the part of a gaol in the film Breaker Morant."],
+      ["Miners' dugouts", "Imagine it with a family of eight."],
+      ["Unicorn Brewery Cellars", "Cool, dark and echoing."],
+      ["The Midnight Oil house", "That ruin on the Diesel and Dust cover is just up the road."],
+    ],
+    best: "A cool, bright weekday, when you may have a gaol to yourself.",
+    tips: [
+      "The passport lasts two days, so it's a good weekend with Clare, 40 minutes away.",
+      "Bring a torch for the cellars.",
+      "Admire the ruined house from the fence. It's private land.",
+    ],
+    skip: "Trying to use all eleven locks before lunch.",
+  },
+  coorong: {
+    intro: [
+      "If you've read Storm Boy, you know this place already. A long finger of dunes shuts out the Southern Ocean, and behind it lies quiet, shallow water with pelicans gliding over it.",
+      "This is Ngarrindjeri Country. People have fished and gathered here for thousands of years, and there are shell middens in the dunes to show it.",
+    ],
+    stops: [
+      ["Meningie", "Pelicans on the lawn and a lake at the end of the street."],
+      ["Jack Point", "Bring binoculars. The islands are a way out."],
+      ["Parnka Point", "The lagoon narrows and you can almost see across."],
+      ["Salt Creek", "Walks, a small roadhouse and a replica oil rig."],
+    ],
+    best: "Early or late. The middle of the day flattens it.",
+    tips: ["Fill up with fuel in Meningie.", "Take insect repellent in summer.", "Don't walk on the middens. They're important places."],
+    skip: "The 42 Mile Crossing in an ordinary car.",
+  },
+  monarto: {
+    intro: [
+      "It's the largest safari park outside Africa, an hour from Adelaide and mostly sky. Buses loop through the enclosures, and a giraffe will look in the window without meaning to be funny.",
+      "Behind the scenes it breeds animals that are in real trouble, including southern white rhinos and Tasmanian devils.",
+    ],
+    stops: [
+      ["Visitor centre", "Start here. Look at the talk times and plan backwards from them."],
+      ["The chimpanzees", "One of the largest groups in the country."],
+      ["The lion pride", "Ride past, then watch again from the platform."],
+      ["Wild Africa", "Rhinos, zebras and giraffes sharing one big plain."],
+    ],
+    best: "Opening time, 9:30 am.",
+    tips: [
+      "Take a hat, water and a jumper. The plain has weather.",
+      "A full day is about right with children.",
+      "Murray Bridge and the river are 20 minutes on.",
+    ],
+    skip: "Arriving after 2 pm.",
+  },
+  "port-augusta": {
+    intro: [
+      "Everyone passes through Port Augusta. Roads and railways from Perth, Darwin, Sydney and Adelaide all meet here. Few stop, and they miss one of the country's most unusual gardens.",
+      "It has 250 hectares of plants that thrive on almost nothing, set above mangroves and blue water, with the Flinders Ranges behind.",
+    ],
+    stops: [
+      ["The garden", "Go in the morning for birds, or late for the colour of the hills."],
+      ["Red Cliff Lookout", "Matthew Flinders sailed up here in 1802, looking for a sea across the continent."],
+      ["Foreshore", "A jetty, a swim and shade."],
+      ["Water Tower Lookout", "An 1882 tower with a view of the gulf."],
+    ],
+    best: "The last hour before sunset.",
+    tips: ["The garden is usually open from 7:30 am until sunset or so.", "Fill up here before going north or west."],
+    skip: "Summer afternoons.",
+  },
 };

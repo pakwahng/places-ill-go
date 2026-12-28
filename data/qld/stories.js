@@ -534,4 +534,182 @@ window.STORIES = {
     ],
     skip: "The Pyramid after rain.",
   },
+  roma: {
+    intro: [
+      "People drilling for water in 1899 found gas, and Roma lit its streets with it until the supply ran out ten days later. It has been that sort of town ever since.",
+      "Most travellers stop here on the way somewhere else. Give it a night.",
+    ],
+    stops: [
+      ["The Big Rig", "Oil history, a tower and a small train."],
+      ["The largest bottle tree", "More than nine metres around. Hug a part of it."],
+      ["Roma Saleyards", "Among the largest cattle sales in the southern hemisphere. Tuesdays are the usual big day."],
+      ["Avenue of Heroes", "Quiet, and very moving."],
+    ],
+    best: "A Tuesday, for the cattle sale.",
+    tips: [
+      "Wear closed shoes at the saleyards.",
+      "The Big Rig opens at 8:30 am on weekdays and 9 am on weekends.",
+      "Watch for kangaroos on any drive after dusk.",
+    ],
+    skip: "Driving on to Carnarvon Gorge in the dark.",
+  },
+  bowen: {
+    intro: [
+      "Airlie Beach has the boats. Bowen, an hour north, has the beaches, and you can drive right up to them.",
+      "They're small and close together, tucked between orange boulders, with coral just offshore. The film Australia was partly made here, because the town still looked like 1940.",
+    ],
+    stops: [
+      ["The Big Mango", "Ten metres tall. It was once stolen for a day."],
+      ["Horseshoe Bay", "The best known, and rightly."],
+      ["Murray Bay", "Smaller and quieter, with a rough last bit of road."],
+      ["Flagstaff Hill", "Islands in every direction."],
+      ["Main Street murals", "The town's history, painted on its walls."],
+    ],
+    best: "A weekday in winter, at high tide.",
+    tips: ["Bring your own mask and snorkel.", "Walk the cape trail early. There's little shade."],
+    skip: "The beaches on a windy day, when the water clouds up.",
+  },
+  winton: {
+    intro: [
+      "Farmers around here kept finding strange rocks in the paddock. One of them turned out to be a dinosaur, and now a museum on top of a mesa holds the largest collection of Australian dinosaur fossils in the world.",
+      "Banjo Paterson wrote Waltzing Matilda on a station near here in 1895, and Winton isn't shy about it.",
+    ],
+    stops: [
+      ["Australian Age of Dinosaurs", "See the lab, the bones and the canyon. It's 24 km south-east of town."],
+      ["Waltzing Matilda Centre", "A museum about one song, and better than you'd think."],
+      ["Arno's Wall", "A man concreted his household junk into a wall. There are motorbikes in it."],
+      ["Musical fence", "Play it. Nobody minds."],
+      ["Royal Theatre", "An open air picture house with canvas seats."],
+    ],
+    best: "June or July, with three nights.",
+    tips: [
+      "Tours leave hourly from 9 am, and the last full one is at 2 pm.",
+      "Lark Quarry's dinosaur stampede is 110 km away, partly on dirt. Ask about the road first.",
+      "Book beds early for winter.",
+    ],
+    skip: "Arriving on a summer weekend without calling ahead.",
+  },
+  "hervey-bay": {
+    intro: [
+      "Humpbacks swim past most of the coast. Here they stop. The bay is calm, sheltered by K'gari, and mothers bring their calves in to rest and play. Some whales come right up to look at the boats.",
+      "The rest of the year it's an easygoing seaside town where the waves barely break, which suits small children very well.",
+    ],
+    stops: [
+      ["Urangan Pier", "Watch for turtles and dolphins from the end."],
+      ["Whale cruises", "From the marina, for a half or a full day."],
+      ["Botanic gardens", "Shady lagoons and an orchid house. Free."],
+      ["Wetside", "Water slides and a splash park for hot children."],
+      ["Scarness and Torquay", "The nicest stretch of cafes."],
+    ],
+    best: "A weekday in September.",
+    tips: [
+      "Morning boats usually have smoother water.",
+      "K'gari needs a 4WD or a tour. Don't try it in a hire car.",
+      "Tides go out a long way, so swim near high tide.",
+    ],
+    skip: "Surf. There isn't any.",
+  },
+  "mission-beach": {
+    intro: [
+      "Four small villages share one long beach, and the rainforest comes down to meet them. It's what people imagine when they book a tropical holiday, with fewer people in it.",
+      "This is one of the best places anywhere to see a cassowary. They're as tall as you, they were here first, and they cross the road without looking.",
+    ],
+    stops: [
+      ["The beach", "Islands out front and hardly any footprints."],
+      ["Licuala", "Fan palm forest, and cassowary country."],
+      ["Dunk Island", "About ten minutes by water taxi."],
+      ["Clump Mountain", "A steeper climb for the view."],
+      ["Markets", "At Mission Beach on the first and third Sunday of the month."],
+    ],
+    best: "A still week in August.",
+    tips: [
+      "Drive slowly. Cars kill more cassowaries than anything else.",
+      "If you meet one, back away and keep a tree or bag between you.",
+      "Never feed them.",
+    ],
+    skip: "Swimming outside the nets in stinger season.",
+  },
+  "wallaman-falls": {
+    intro: [
+      "Stony Creek runs along quietly, reaches an edge, and falls 268 metres without touching anything. You hear it before you see it.",
+      "The gorge below is World Heritage rainforest. In the morning the spray makes a rainbow, and it stays as long as the sun does.",
+    ],
+    stops: [
+      ["The main lookout", "No walking needed."],
+      ["Djyinda walk", "For strong knees. The view from the bottom is another waterfall altogether."],
+      ["Stony Creek", "Look for platypus at dawn, near the campground."],
+      ["Ingham", "Sugar cane, salami and a statue of a cane cutter."],
+    ],
+    best: "Mid morning, when the sun gets into the gorge.",
+    tips: ["Fill up with fuel in Ingham.", "The climb back up is the hard half. Save water for it.", "Cassowaries live here too. Give them room."],
+    skip: "The walk to the base after rain.",
+  },
+  "charters-towers": {
+    intro: [
+      "In the 1890s this was Queensland's second largest city, with its own stock exchange and more than 90 pubs. Then the gold ran out, and nobody had the money to knock anything down.",
+      "So it's all still here: arcades, balconies and bank halls, ninety minutes from the coast.",
+    ],
+    stops: [
+      ["Stock Exchange Arcade", "Glass roof, tiled floor, and once the busiest place in the north."],
+      ["World Theatre", "A bank that became a theatre."],
+      ["Venus Gold Battery", "Enormous stampers that crushed the ore."],
+      ["Towers Hill", "Rock wallabies come out at dusk."],
+      ["Pioneer Cemetery", "Hard lives, told briefly."],
+    ],
+    best: "A winter afternoon that ends on the hill.",
+    tips: [
+      "A film about the town's ghosts screens on the hill on many evenings. Ask about times.",
+      "The highway has road trains. Leave plenty of room.",
+    ],
+    skip: "Turning up for the battery on a day without tours.",
+  },
+  "cape-hillsborough": {
+    intro: [
+      "Every morning, just before the sun, a few wallabies and kangaroos hop down to the tide line to look for seed pods. Then the sky goes pink behind them, and thirty people try not to breathe.",
+      "Once the crowd goes for breakfast you can have the rest of the park nearly to yourself. It has rainforest, rhyolite cliffs and turtles in the bays below.",
+    ],
+    stops: [
+      ["The beach", "Be there 30 minutes before sunrise."],
+      ["Turtle Lookout", "On the Andrews Point track. Look down for heads in the water."],
+      ["Wedge Island", "You can walk out at very low tide. Know when it turns."],
+      ["Diversity boardwalk", "How many kinds of forest fit in a kilometre."],
+    ],
+    best: "A low tide in the morning, in winter.",
+    tips: ["Stay behind the ranger's line, and don't feed the animals.", "No flash, and no chasing.", "Watch for wallabies on the road in the dark."],
+    skip: "Getting stuck on Wedge Island.",
+  },
+  "bunya-mountains": {
+    intro: [
+      "Bunya pines have been around since the dinosaurs, and look it: dark, domed and sharp all over. Every few years they drop a big crop of nuts.",
+      "For thousands of years that brought Aboriginal nations here from hundreds of kilometres away, to feast, trade, marry and settle arguments under a truce. It's a powerful place to walk.",
+    ],
+    stops: [
+      ["Dandabah", "Red-necked wallabies mow the grass."],
+      ["Scenic circuit", "The best hour and a half on the mountain."],
+      ["Pine Gorge Lookout", "Straight out over the plains."],
+      ["The balds", "Open grass in the middle of rainforest, and nobody's quite sure why."],
+    ],
+    best: "Overnight, so you have the dawn birds to yourself.",
+    tips: ["Take a warm layer, even in summer.", "Fill the car before you climb.", "Leave the nuts where they fall in the national park."],
+    skip: "Towing anything.",
+  },
+  kondalilla: {
+    intro: [
+      "Skene Creek slips over the edge of the range and drops 90 metres into rainforest. The circuit takes you to the top, down hundreds of steps to the bottom, and, unfortunately, back up.",
+      "Montville is five minutes away on top of the ridge, with clock shops, fudge and a view all the way to the sea.",
+    ],
+    stops: [
+      ["The rock pools", "At the top of the falls. Keep well back from the edge."],
+      ["The base", "Piccabeen palms, moss and noise."],
+      ["Montville", "A little twee, and proud of it."],
+      ["Lake Baroon", "Water to sit beside after all those stairs."],
+    ],
+    best: "8 am on a weekday, a day or two after rain.",
+    tips: [
+      "Go anticlockwise or clockwise, it's the same stairs.",
+      "Rocks near the water are dangerously slippery.",
+      "Leeches like it wet. So do you, or you wouldn't be here.",
+    ],
+    skip: "Montville at noon on a long weekend.",
+  },
 };
