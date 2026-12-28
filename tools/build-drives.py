@@ -1,8 +1,9 @@
-"""Rebuilds data/drives.js: estimated driving minutes between every pair of places.
+"""Rebuilds drives.js for one state: estimated driving minutes between every pair of places.
 
 Run from the repository folder after adding a place (needs about 2 GB of memory and a minute):
     pip install pyarrow numpy scipy shapely
-    python3 tools/build-drives.py
+    python3 tools/build-drives.py        for Victoria
+    python3 tools/build-drives.py tas    for another state
 
 Roads come from Overture Maps (built from OpenStreetMap, ODbL). Speeds are posted limits, slowed for bends, towns and
 gravel, then checked against published driving times. They are light traffic estimates.
@@ -17,19 +18,26 @@ from scipy.sparse.csgraph import connected_components, dijkstra
 from scipy.spatial import cKDTree
 
 BUCKET = "overturemaps-us-west-2/release/"
-WEST, EAST, SOUTH, NORTH = 140.9, 150.0, -39.2, -34.0
+STATE = sys.argv[1] if len(sys.argv) > 1 else "vic"
+FOLDER = "data" if STATE == "vic" else f"data/{STATE}"
 # Posted or typical limit in km/h, then the share of it a car averages.
 SPEEDS = {"motorway": (100, .95), "trunk": (90, .88), "primary": (80, .84), "secondary": (80, .80),
           "tertiary": (70, .76), "unclassified": (60, .62), "residential": (50, .55), "service": (20, .6)}
 GRAVEL = .7
 # Places reached on foot or by boat are measured from where the car stops.
 CAR_STOPS = {"french-island": (-38.374, 145.222),  # Stony Point ferry
-             "cathedral-range": (-37.3734, 145.7221)}  # the sealed side of the range
+             "cathedral-range": (-37.3734, 145.7221),  # the sealed side of the range
+             "whitsundays": (-20.2680, 148.7180), "bondi-coogee": (-33.8915, 151.2740)}
+# Islands with a ferry: where the boat leaves from, and minutes from there to the middle of the visit.
+ISLANDS = {"rottnest": (-32.0560, 115.7400, 45), "minjerribah": (-27.5290, 153.2850, 80), "kgari": (-25.4210, 152.9140, 75),
+           "kangaroo-island": (-35.6050, 138.0960, 135), "bruny-island": (-43.1260, 147.2460, 60)}
+CAR_FERRIES = {"qld": ((-16.2606, 145.3920), (-16.2583, 145.4000), 15)}  # the only way over the Daintree River
 TOWN_MINUTES = 4  # lights, turns and parking on every leg
 FERRY = ((-38.3405, 144.7437), (-38.2656, 144.6692), 65)  # Sorrento to Queenscliff: 40 minutes at sea, plus loading
 
 
-def download_roads():
+def download_roads(bounds):
+    WEST, SOUTH, EAST, NORTH = bounds
     s3 = fs.S3FileSystem(anonymous=True, region="us-west-2", proxy_options=os.environ.get("HTTPS_PROXY"))
     release = sorted(f.path for f in s3.get_file_info(fs.FileSelector(BUCKET)))[-1]
     files = [f.path for f in s3.get_file_info(fs.FileSelector(f"{release}/theme=transportation/type=segment/"))]
@@ -65,10 +73,10 @@ def directions(rules):
     return ways
 
 
-def build_graph(roads):
+def build_graph(roads, lat):
     ids, points, src, dst, minutes = {}, [], [], [], []
     lines = shapely.from_wkb(roads["geometry"].to_numpy(zero_copy_only=False))
-    km = shapely.length(shapely.transform(lines, lambda p: p * [111.32 * np.cos(np.radians(-37.6)), 110.95]))
+    km = shapely.length(shapely.transform(lines, lambda p: p * [111.32 * np.cos(np.radians(lat)), 110.95]))
     columns = [roads[c].to_pylist() for c in ("class", "connectors", "speed_limits", "access_restrictions", "road_surface")]
     for line, length, kind, joins, limits, rules, surface in zip(lines, km, *columns):
         forward, back = directions(rules)
@@ -101,40 +109,52 @@ def to_matrix(size, src, dst, minutes):
 
 
 def main():
-    site = json.loads(subprocess.run(["node", "-e", "global.window={};require('./data/places.js');console.log(JSON.stringify(window.SITE.dayTrips.map(({id,lat,lon,driveMinutes})=>({id,lat,lon,driveMinutes}))))"],
+    site = json.loads(subprocess.run(["node", "-e", f"global.window={{}};require('./{FOLDER}/places.js');console.log(JSON.stringify(window.SITE.dayTrips.map(({{id,lat,lon,driveMinutes}})=>({{id,lat,lon,driveMinutes}}))))"],
                                      capture_output=True, text=True, check=True).stdout)
-    release, roads = download_roads()
+    stop = lambda t: ISLANDS.get(t["id"], CAR_STOPS.get(t["id"], (t["lat"], t["lon"])))[:2]
+    lats, lons = zip(*map(stop, site))
+    middle = sum(lats) / len(lats)
+    release, roads = download_roads((min(lons) - 1, min(lats) - 1, max(lons) + 1, max(lats) + 1))
     print(len(roads), "road segments", release)
-    points, src, dst, minutes = build_graph(roads)
+    points, src, dst, minutes = build_graph(roads, middle)
+    scale = np.array([110.95, 111.32 * np.cos(np.radians(middle))])
+    if STATE in CAR_FERRIES:
+        *banks, wait = CAR_FERRIES[STATE]
+        _, (near, far) = cKDTree(points * scale).query(np.array(banks) * scale)
+        src += [near, far]; dst += [far, near]; minutes += [wait] * 2
     graph = to_matrix(len(points), src, dst, minutes)
     _, part = connected_components(graph, connection="strong")
     main_part = np.flatnonzero(part == np.bincount(part).argmax())
-    scale = np.array([110.95, 111.32 * np.cos(np.radians(-37.6))])
     tree = cKDTree(points[main_part] * scale)
     snap = lambda spots: (lambda d, i: (d, main_part[i]))(*tree.query(np.array(spots) * scale))
 
-    off, stops = snap([CAR_STOPS.get(t["id"], (t["lat"], t["lon"])) for t in site])
+    off, stops = snap([stop(t) for t in site])
     for t, d in zip(site, off):
         if d > 1: print(f"check {t['id']}: nearest road is {d:.1f} km away")
     by_road = dijkstra(graph, indices=stops)[:, stops]
-    _, (east, west) = snap(FERRY[:2])
-    sail = to_matrix(len(points), src + [east, west], dst + [west, east], minutes + [FERRY[2]] * 2)
-    with_ferry = dijkstra(sail, indices=stops)[:, stops]
+    with_ferry = by_road
+    if STATE == "vic":
+        _, (east, west) = snap(FERRY[:2])
+        sail = to_matrix(len(points), src + [east, west], dst + [west, east], minutes + [FERRY[2]] * 2)
+        with_ferry = dijkstra(sail, indices=stops)[:, stops]
 
     n = len(site)
+    boat = np.array([ISLANDS.get(t["id"], (0, 0, 0))[2] for t in site])
+    crossing = boat[:, None] + boat[None, :]
     both = lambda m: (m + m.T) / 2
-    by_road, with_ferry = both(by_road), both(with_ferry)
+    by_road, with_ferry = both(by_road) + crossing, both(with_ferry) + crossing
+    if np.isinf(with_ferry).any(): sys.exit("Some places have no road between them")
     rows, ferries = [], []
     for i in range(n):
         rows.append([int(round((with_ferry[i, j] + TOWN_MINUTES) / 5) * 5) for j in range(i)])
         ferries += [f"{site[j]['id']} {site[i]['id']}" for j in range(i) if with_ferry[i, j] < by_road[i, j] - 5]
-    with open("data/drives.js", "w") as f:
+    with open(f"{FOLDER}/drives.js", "w") as f:
         f.write("// Estimated driving minutes between places, in light traffic. Built by tools/build-drives.py, so don't edit by hand.\n"
                 f"// Roads: Overture Maps {release} and OpenStreetMap contributors (ODbL).\n"
                 "// Row n holds the minutes from place n to each place before it.\n"
                 f"window.DRIVES = {{\n  places: {json.dumps([t['id'] for t in site])},\n"
                 "  minutes: [\n" + "".join(f"    {json.dumps(r, separators=(',', ':'))},\n" for r in rows) + "  ],\n"
-                f"  // Quicker on the Sorrento to Queenscliff car ferry than by road.\n  byFerry: {json.dumps(ferries)},\n}};\n")
+                + ("  // Quicker on the Sorrento to Queenscliff car ferry than by road.\n" if STATE == "vic" else "") + f"  byFerry: {json.dumps(ferries)},\n}};\n")
     return site, points, graph, snap
 
 

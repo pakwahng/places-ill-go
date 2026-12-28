@@ -24,6 +24,20 @@ Everything comes from [`data/places.js`](data/places.js):
 
 This repository is public, so keep travel dates, bookings, addresses and names out of it.
 
+## Other states and territories
+
+`?state=tas` shows Tasmania, `?state=qld` Queensland, and so on. Without it, the page shows Victoria.
+
+- `data/states.js` lists the states with their capital, front page photos, emergency links and **the number of places, which must match**.
+- Victoria's places are in `data/`. Each other state has the same files in its own folder, such as `data/tas/`, and its photos sit in `photos/` with all the rest.
+- Place numbers start with the state's postcode digit: 2 for NSW, 4 Queensland, 5 SA, 6 WA, 7 Tasmania, 8 NT, 9 ACT. Victoria uses 1 to 199. Never reuse a number.
+- Drives start from the capital, or from the `from` city of the region or place, such as Cairns.
+- `offSeason: { months: [12, 1, 2], why: "..." }` warns about a place in those months and leaves it out of "Help me choose".
+- `good: [[[6, 7, 8], "Cool, dry days."]]` fills "Good in" for each month.
+- `byBoat: true` marks a drive time that includes a ferry.
+- After adding a place, run `tools/build-drives.py tas` and `tools/build-toilets.py 2026-12-16.0 tas`.
+- `tools/build-outlines.py` draws the state shapes in `assets/geo.js`, `assets/australia.js` and each `outline.js`.
+
 ## Help me choose
 
 The first thing on the page. It takes a day, a length and a mood, leaves out places marked as been there, and ranks the rest by the forecast. `TIMES` and `MOODS` in `assets/app.js` hold the choices, and moods match the `tags` in `data/places.js`. Search and filters only change the map and list. Search looks through the whole guide, puts the best matches first, and corrects small spelling mistakes in place names.

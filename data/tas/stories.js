@@ -1,0 +1,186 @@
+// The longer guide for each place in Tasmania. See data/stories.js.
+window.STORIES = {
+  hobart: {
+    intro: [
+      "Hobart is a harbour town with a mountain behind it. The old warehouses at Salamanca hold galleries and cafes, and the lanes of Battery Point behind them still look like the 1840s.",
+      "Then there's Mona, a private museum cut into the sandstone up the river. Some people love it and some leave cross. Nobody finds it dull.",
+    ],
+    stops: [
+      ["Salamanca Place", "Coffee in the sandstone, and the market if it's Saturday. Go before 10 am for elbow room."],
+      ["Battery Point", "Climb Kelly's Steps and wander to Arthur Circus, a ring of tiny cottages around a green."],
+      ["Mona ferry", "The boat leaves from Brooke Street Pier. Book a time with your museum ticket."],
+      ["Mona", "Start at the bottom floor and work up. Allow three hours at least."],
+      ["Constitution Dock", "Fish and chips off the boats, with the light going pink on the mountain."],
+    ],
+    best: "A Friday or Saturday, for Mona one day and the market the next.",
+    tips: [
+      "Book Mona ahead in summer and on long weekends.",
+      "Mona covers some rough subjects. Its app warns you, which helps with children.",
+      "Keep a jacket with you. The wind off the river is cold in any month.",
+    ],
+    skip: "Trying to see Mona in an hour before a flight. It needs an afternoon.",
+  },
+  kunanyi: {
+    intro: [
+      "You can have breakfast by the harbour and be in alpine country half an hour later. The road winds through tall forest, then the trees shrink, then there are only rocks and sky.",
+      "The top is often ten degrees colder than town, and windy enough to take a hat.",
+    ],
+    stops: [
+      ["The Springs", "Park here first if you want to walk. The forest is sheltered even when the top is wild."],
+      ["Organ Pipes track", "Contours under the cliffs that you can see from the city."],
+      ["The Pinnacle", "The glassed lookout is out of the wind. The boardwalk isn't, and it's better."],
+    ],
+    best: "Early, before the cloud builds, or for sunset if the wind is down.",
+    tips: [
+      "Look at the mountain from town before you leave. Cloud on top means nothing to see.",
+      "Take a proper jacket, even in January.",
+      "No car? A bus tour runs from the waterfront.",
+    ],
+    skip: "Going up because it was on the plan for that day. Swap it for the first clear morning.",
+  },
+  "mount-field": {
+    intro: [
+      "Russell Falls drops in wide steps through a wall of ferns, and the path to it is flat enough for a pram. It's the best return for effort in Tasmania.",
+      "The road then climbs from rainforest to alpine lakes in 16 km, so you get two parks in one.",
+    ],
+    stops: [
+      ["Russell Falls", "Go straight there before the coaches."],
+      ["Horseshoe Falls", "Climb the steps beside Russell. Most people turn back before it."],
+      ["Tall Trees", "Swamp gums, some close to 80 metres."],
+      ["Lake Dobson", "A narrow gravel road leads up to snow gums and pencil pines. Skip it in ice."],
+    ],
+    best: "Early morning, when platypus feed near the visitor centre creek.",
+    tips: [
+      "Buy the holiday pass if you're visiting two or more parks.",
+      "Come back after dark for glow-worms near the falls track. Keep torches low and off.",
+      "Fill up with fuel in New Norfolk.",
+    ],
+    skip: "The upper road in winter without chains.",
+  },
+  "port-arthur": {
+    intro: [
+      "Port Arthur held the convicts nobody else could handle. It's now lawns and roofless sandstone beside still water, which makes the stories harder to hear, not easier.",
+      "The drive is part of the day. The peninsula hangs on by a narrow neck, and the ocean has cut arches and caves along its eastern side.",
+    ],
+    stops: [
+      ["Tessellated Pavement", "Flat rock cracked into perfect tiles. Best near low tide."],
+      ["Tasman Arch and Devils Kitchen", "Look straight down into the surge."],
+      ["Port Arthur", "Take the free guide talk first. It makes sense of everything after."],
+      ["Harbour cruise", "Included in your ticket. It passes the Isle of the Dead."],
+    ],
+    best: "Arrive by 11 am and stay until the coaches leave mid-afternoon.",
+    tips: [
+      "Open 9 am to 5 pm every day except Christmas Day.",
+      "In 1996 a gunman killed 35 people here. There's a memorial garden. Please don't ask staff about it.",
+      "Watch for wildlife on the road home after dusk.",
+    ],
+    skip: "The Tasmanian Devil Unzoo and Port Arthur on the same day if you also want the cliffs. Pick two.",
+  },
+  "bruny-island": {
+    intro: [
+      "Bruny is two islands joined by a thin strip of sand. The north is farms and food stops. The south is forest, cliffs and a lighthouse at the end of a gravel road.",
+      "The ferry from Kettering takes about 20 minutes. You don't need a booking, but you do need patience in January.",
+    ],
+    stops: [
+      ["Get Shucked", "Oysters from the water across the road."],
+      ["The Neck", "Climb the steps for the picture everyone comes for."],
+      ["Adventure Bay", "A long, calm beach. Look for the white wallabies near the southern end."],
+      ["Cape Bruny", "The lighthouse stands over an empty southern ocean. The last stretch is gravel."],
+    ],
+    best: "On the first ferry, home on a late one.",
+    tips: [
+      "Check the last ferry before you drive south. The lighthouse is an hour from the boat.",
+      "Fill up before the ferry.",
+      "Stay a night if you want the penguins and an unhurried walk.",
+    ],
+    skip: "Seeing both ends and doing the wildlife cruise in one day. The cruise takes three hours by itself.",
+  },
+  freycinet: {
+    intro: [
+      "Wineglass Bay looks drawn with a compass. You see it from a gap between granite peaks after a climb that makes you earn it.",
+      "Most people come for the lookout and leave. Stay two nights and you get the beaches to yourself at each end of the day.",
+    ],
+    stops: [
+      ["Devil's Corner", "A cellar door with a tower that frames the whole range."],
+      ["Cape Tourville", "The easy walk, with the lighthouse and a first glimpse of the bay."],
+      ["Wineglass Bay lookout", "Leave early. The steps face the sun."],
+      ["Honeymoon Bay", "Shallow, clear and right by the road."],
+      ["Friendly Beaches", "Kilometres of white sand on the way out."],
+    ],
+    best: "Sunrise to mid-morning for the lookout, and late afternoon on the Coles Bay side, when the granite glows.",
+    tips: ["Book beds months ahead for January.", "Carry water. There's none on the tracks.", "Wallabies hang around the car park. Don't feed them."],
+    skip: "A day trip from Hobart. It's five hours of driving for two hours of park.",
+  },
+  "bay-of-fires": {
+    intro: [
+      "The name comes from the cooking fires that sailors saw along the shore in 1773, the fires of the Aboriginal people who lived here. The orange on the rocks is lichen, and it looks painted.",
+      "There's no single sight. It's a chain of small beaches, and the pleasure is in stopping at all of them.",
+    ],
+    stops: [
+      ["Binalong Bay", "The southern end, with the clearest water and a boat ramp for snorkellers."],
+      ["Swimcart Beach", "Long and empty most mornings."],
+      ["Cosy Corner", "Boulders to climb and a sheltered patch of sand."],
+      ["The Gardens", "Where the road ends. The rocks here are the brightest."],
+    ],
+    best: "Late afternoon, when low sun turns the lichen from orange to red.",
+    tips: ["Fill up and shop in St Helens.", "The road to The Gardens is easy for any car.", "Sea water is about 17 to 18 degrees at its warmest."],
+    skip: "Looking for a visitor centre. There isn't one, and that's the point.",
+  },
+  launceston: {
+    intro: [
+      "Few cities have anything like the Cataract Gorge. You leave a street of terraces, turn a corner and you're on a cliff path above rapids.",
+      "Launceston itself is a handsome Victorian town that eats very well. The vineyards of the Tamar start half an hour north.",
+    ],
+    stops: [
+      ["Kings Bridge", "Start here and walk in. It's a much better arrival than the car park."],
+      ["First Basin", "Lawns, a pool, a suspension bridge and a long chairlift."],
+      ["City Park", "A troop of Japanese macaques lives here. Yes, really."],
+      ["Tamar Valley", "Sparkling wine and river views. Pick two cellar doors, not five."],
+    ],
+    best: "A summer morning in the gorge and an afternoon among the vines.",
+    tips: [
+      "The gorge floods after heavy rain, and paths near the water close.",
+      "Harvest Market is on Saturday mornings.",
+      "It's an easy base for Cradle Mountain and the east coast.",
+    ],
+    skip: "Driving to First Basin on a hot weekend. Walk in from the bridge.",
+  },
+  "cradle-mountain": {
+    intro: [
+      "You may not see the mountain. It's in cloud more often than not, and people come back three times before it shows. The lake, the moorland and the old forest are worth it either way.",
+      "When it does clear, there's no better sight in Tasmania.",
+    ],
+    stops: [
+      ["Ronny Creek", "Get off the shuttle here at dawn or dusk. The wombats don't mind you."],
+      ["Dove Lake", "Walk clockwise. The boatshed comes near the end."],
+      ["Ballroom Forest", "A pocket of ancient mossy beech on the far side of the lake."],
+      ["Waldheim", "The chalet of Gustav Weindorfer, who talked the country into saving this place."],
+    ],
+    best: "Stay two nights, so you get two chances at a clear morning.",
+    tips: [
+      "From late December to February the shuttle runs from 8:10 am to 7 pm.",
+      "Pack a warm layer, a raincoat and a hat, whatever the forecast.",
+      "Keep well back from wombats, and never pat one.",
+    ],
+    skip: "The summit in wind, cloud or wet rock. People are rescued from it every year.",
+  },
+  strahan: {
+    intro: [
+      "Macquarie Harbour is six times the size of Sydney Harbour and nearly empty. Convicts were sent to an island in it because nobody could get out.",
+      "The boats go through the narrow entrance they called Hell's Gates, then turn up the Gordon, where the river is dark as tea and lies still enough to mirror the trees.",
+    ],
+    stops: [
+      ["Queenstown", "Bare, strange hills left by a century of copper smelting."],
+      ["Gordon River cruise", "Ask for a window or an upper deck seat. Heritage Landing has a short boardwalk."],
+      ["Sarah Island", "The guide is the best part."],
+      ["Ocean Beach", "The next land west is South America. Go for sunset."],
+    ],
+    best: "Two full days in Strahan, with the cruise on the calmer one.",
+    tips: [
+      "The road from Hobart is 300 km of bends. Leave early and don't drive it after dark.",
+      "Fuel up at Derwent Bridge or Queenstown.",
+      "An evening dinner cruise runs until 2 January 2027 and again from 14 to 24 February.",
+    ],
+    skip: "A day trip from anywhere. The road alone takes most of it.",
+  },
+};

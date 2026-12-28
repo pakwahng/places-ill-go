@@ -1,13 +1,13 @@
 // Keeps the guide working with no reception. The page and data come from the network first, so changes show
 // straight away, and from the saved copy when the network is missing or slow. Street map tiles are never saved here:
-// OpenStreetMap doesn't allow bulk downloads.
+// OpenStreetMap doesn't allow bulk downloads. Victoria is saved on the first visit, and each other state when it's opened.
 self.window = self;
 importScripts("data/places.js"); // lists the photos, and a change to it makes browsers save a fresh copy
 
 const PAGES = "places-ill-go:pages";
 const PHOTOS = "places-ill-go:photos-1"; // raise the number after replacing a photo that keeps its file name
 const SLOW = 4000;
-const SHELL = ["./", "manifest.webmanifest", "data/places.js", "data/stories.js", "data/drives.js", "assets/app.js", "assets/planner.js", "assets/weather.js", "assets/scenes.js", "assets/geo.js", "assets/world.js", "data/toilets.js",
+const SHELL = ["./", "manifest.webmanifest", "data/places.js", "data/states.js", "data/stories.js", "data/drives.js", "assets/app.js", "assets/planner.js", "assets/weather.js", "assets/scenes.js", "assets/geo.js", "assets/world.js", "assets/australia.js", "data/toilets.js",
   "assets/d3-geo.js", "assets/style.css", "assets/icon.svg", "assets/icon-192.png", "assets/leaflet/leaflet.js", "assets/leaflet/leaflet.css",
   "assets/fonts/inter-latin-400-normal.woff2", "assets/fonts/inter-latin-600-normal.woff2", "assets/fonts/playfair-display-latin-400-normal.woff2"];
 const SMALL_PHOTOS = [...self.SITE.dayTrips, ...self.SITE.overseas].filter((t) => t.photo).map((t) => `photos/small/${t.id}.jpg`);
@@ -36,6 +36,15 @@ self.addEventListener("fetch", (event) => {
   const { request } = event;
   if (request.method !== "GET" || !request.url.startsWith(self.registration.scope)) return;
   event.respondWith(request.url.includes("/photos/") ? photo(request) : page(event));
+});
+
+// app.js sends the small photos of the state that's open.
+self.addEventListener("message", (event) => {
+  if (!Array.isArray(event.data?.keep)) return;
+  event.waitUntil((async () => {
+    const photos = await caches.open(PHOTOS);
+    await Promise.allSettled(event.data.keep.filter((url) => /^photos\/small\/[\w-]+\.jpg$/.test(url)).map(async (url) => await photos.match(url) || photos.add(url)));
+  })());
 });
 
 async function photo(request) {

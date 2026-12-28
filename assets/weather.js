@@ -1,7 +1,7 @@
 // Fetches a week's forecast for every day trip and works out which trips suit a day's weather.
 // Open-Meteo is free for non-commercial sites and needs no key: https://open-meteo.com/en/docs
 window.WEATHER = (() => {
-  const CACHE_KEY = "places-ill-go:forecast";
+  const CACHE_KEY = `places-ill-go:forecast${window.STATE.isHome ? "" : `:${window.STATE.id}`}`;
   const CACHE_FOR = 60 * 60 * 1000;
   const FIELDS = "weather_code,temperature_2m_max,precipitation_probability_max,precipitation_sum,wind_gusts_10m_max";
   const THUNDER = 95;
@@ -10,7 +10,7 @@ window.WEATHER = (() => {
   function readCache(trips) {
     try {
       const { at, days } = JSON.parse(localStorage.getItem(CACHE_KEY));
-      const today = new Intl.DateTimeFormat("en-CA", { timeZone: "Australia/Melbourne" }).format(new Date());
+      const today = new Intl.DateTimeFormat("en-CA", { timeZone: window.STATE.timeZone }).format(new Date());
       const left = days.filter((d) => d.date >= today && trips.every((t) => d.byTrip[t.id]));
       return left.length ? { at, days: left } : null;
     } catch { return null; }
@@ -32,7 +32,7 @@ window.WEATHER = (() => {
 
   async function fetchDays(trips) {
     const response = await fetch(`https://api.open-meteo.com/v1/forecast?latitude=${trips.map((t) => t.lat)}&longitude=${trips.map((t) => t.lon)}`
-      + `&daily=${FIELDS}&timezone=Australia%2FMelbourne&forecast_days=7`, { signal: AbortSignal.timeout(12000) });
+      + `&daily=${FIELDS}&timezone=${encodeURIComponent(window.STATE.timeZone)}&forecast_days=7`, { signal: AbortSignal.timeout(12000) });
     if (!response.ok) throw new Error(`Forecast request failed: ${response.status}`);
     const places = await response.json();
     const days = places[0].daily.time.map((date, d) => ({

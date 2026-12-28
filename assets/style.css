@@ -293,6 +293,27 @@ select { min-height: 44px; padding: 6px 10px; border: 1px solid #8a97a6; border-
 .thumb, .photo, .scene, .pin-picture, .compare-picture { overflow: hidden; background: var(--cream-dark); }
 .thumb svg, .photo svg, .scene svg, .pin-picture svg, .compare-picture svg { display: block; width: 100%; height: 100%; }
 
+/* Which state */
+.where-to { background: var(--navy); color: #fff; }
+.where-to .wrap { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 460px); gap: 24px 56px; align-items: center; padding-top: 44px; padding-bottom: 44px; }
+.where-choices { display: grid; gap: 16px; margin: 22px 0 14px; max-width: 420px; }
+.where-choices label { display: grid; gap: 6px; font-weight: 600; }
+.where-choices select { width: 100%; min-height: 48px; font-size: 17px; }
+#state-note { margin: 0; color: #dfe5ec; }
+.australia svg { display: block; width: 100%; height: auto; }
+.australia path { fill: #2f4c6b; stroke: var(--navy); stroke-width: 2; stroke-linejoin: round; }
+.australia circle { fill: #2f4c6b; stroke: var(--navy); stroke-width: 2; }
+.australia text { fill: #fff; font: 600 14px var(--body); text-anchor: middle; pointer-events: none; }
+.where-to h2 { color: #fff; }
+.australia .reach.reach { fill: transparent; stroke: none; }
+.australia .count { font-weight: 400; font-size: 12px; }
+.australia a:hover :is(path, circle) { fill: #41648a; }
+.australia a[aria-current] :is(path, circle) { fill: var(--gold); }
+.australia a[aria-current] text { fill: var(--navy); }
+.australia a[aria-current] text.beside { fill: var(--gold); }
+.australia a:focus-visible { outline: none; }
+.australia a:focus-visible :is(path, circle) { stroke: #fff; stroke-width: 4; }
+
 /* Forecast */
 .forecast { padding-top: 56px; }
 .ask { margin: 18px 0 4px; }
@@ -433,6 +454,9 @@ footer p { margin: 0 0 6px; max-width: 75ch; }
   #features-list > :first-child { grid-column: 1 / -1; }
   #features-list > :first-child .photo { flex: none; aspect-ratio: 16 / 10; }
 }
+@media (max-width: 760px) {
+  .where-to .wrap { grid-template-columns: minmax(0, 1fr); padding-top: 32px; padding-bottom: 28px; }
+}
 @media (max-width: 560px) {
   .cover { min-height: 80svh; }
   .cover nav a:nth-child(2), .cover nav a:nth-child(3) { display: none; } /* the bar at the bottom has these */
@@ -515,6 +539,7 @@ footer p { margin: 0 0 6px; max-width: 75ch; }
 }
 @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
 @media print {
+  .where-to { display: none; }
   /* An open guide or a trip plan prints as one page. */
   @page { size: A4; margin: 12mm; }
   body.has-sheet > :not(.sheet) { display: none !important; }
