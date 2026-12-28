@@ -508,6 +508,13 @@ window.SITE = {
       name: "Fogg Dam and the Adelaide River",
       area: "Arnhem Highway",
       region: "darwin",
+      photo: {
+        alt: "Waterlilies on Fogg Dam with a storm coming",
+        credit: "Joshua Tagicakibau",
+        licence: "CC BY-SA 4.0",
+        licenceUrl: "https://creativecommons.org/licenses/by-sa/4.0/",
+        source: "https://commons.wikimedia.org/wiki/File:Fogg_Dam%2C_Northern_Territory.jpg",
+      },
       lat: -12.565,
       lon: 131.304,
       driveMinutes: 60,

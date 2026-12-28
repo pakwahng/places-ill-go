@@ -685,6 +685,13 @@ window.SITE = {
       name: "Stanley and the Nut",
       area: "North-west coast",
       region: "northwest",
+      photo: {
+        alt: "Cattle above the bay, with the Nut and Stanley behind",
+        credit: "Norton Ip",
+        licence: "CC BY-SA 2.0",
+        licenceUrl: "https://creativecommons.org/licenses/by-sa/2.0/",
+        source: "https://commons.wikimedia.org/wiki/File:Stanley_and_The_Nut_%286280265492%29.jpg",
+      },
       lat: -40.766,
       lon: 145.296,
       driveMinutes: 290,

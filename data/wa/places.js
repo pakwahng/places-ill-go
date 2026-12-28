@@ -1184,7 +1184,7 @@ window.SITE = {
       directionsTo: "Kununurra Visitor Centre, Coolibah Drive, Kununurra WA",
       summary: "Striped rock domes at the edge of town, and a lake like an inland sea.",
       when: "May to September.",
-      eat: "The Hoochery for rum cake, and the pumphouse on the river.",
+      eat: "The Hoochery distillery for rum and cake, with lunch from May to September, and the PumpHouse on the river.",
       cost: "A park fee applies at Mirima, by card. Lake cruises are paid.",
       parking: "Free.",
       dogs: "Not in Mirima.",
