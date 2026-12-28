@@ -724,6 +724,7 @@ window.SITE = {
       wetDay: "Good. Main Street is all shops and cafes.",
       eat: "Plenty of choice along Main Street.",
       hotDay: "Good. Mothers Beach is sheltered, and Main Street has cool cafes. Go early for a park.",
+      parking: "Street and foreshore parking is free. Watch the signed time limits.",
       link: ["RACV: Mornington Peninsula guide", "https://www.racv.com.au/royalauto/travel/victoria/mornington-peninsula-local-guide.html"],
     },
     {
@@ -859,6 +860,7 @@ window.SITE = {
       holidays: [
         { until: "2027-01-26", text: "The gondola runs 9 am to 7 pm daily until 3 January, then 10 am to 6 pm until 26 January." },
       ],
+      parking: "Free at both gondola stations. On busy days, overflow parking is at Seawinds Gardens.",
       link: ["Arthurs Seat Eagle", "https://aseagle.com.au/faq/"],
     },
     {
@@ -891,6 +893,7 @@ window.SITE = {
       wetDay: "Don't. The river section can flood and the rocks are slippery.",
       eat: "Pack lunch and plenty of water.",
       headsUp: "The river section can become impassable after rain. The Centenary Walk is closed beyond Junction Pool.",
+      parking: "Meikles Point has a large car park at the end of a gravel road. Several car parks link up here, so note which one you used.",
       link: ["Parks Victoria: circuit walk", "https://www.parks.vic.gov.au/places-to-see/sites/werribee-gorge-circuit-walk"],
     },
     {
@@ -1026,6 +1029,7 @@ window.SITE = {
       wetDay: "Good. The falls want rain and the town has cafes and a pub.",
       eat: "Cafes, a bakery and a pub in town.",
       headsUp: "There is no access to the base of the falls. The cliffs are unstable, so stay behind the barriers.",
+      parking: "A car park at the falls, about five minutes' walk from the lookout.",
       link: ["Parks Victoria: Trentham Falls", "https://www.parks.vic.gov.au/places-to-see/parks/coliban-river-scenic-reserve/attractions/trentham-falls"],
     },
     {
@@ -1096,6 +1100,7 @@ window.SITE = {
       wetDay: "Good with a raincoat. Both waterfalls improve.",
       eat: "The Toolshed for pub meals, open daily but only until 3 pm on Mondays and Tuesdays. The Noojee Hotel is by the river, and the Little Red Duck Cafe does pies.",
       headsUp: "Allow 7 to 8 hours all up, and leave by about 11 am. Phone reception is patchy, so download a map first.",
+      parking: "A car park beside the bridge, down a gravel road off Mount Baw Baw Tourist Road.",
       link: ["Visit Gippsland: Noojee", "https://www.visitgippsland.com.au/destinations/west-gippsland/noojee"],
     },
     {
@@ -1239,6 +1244,7 @@ window.SITE = {
       holidays: [
         { until: "2026-12-31", text: "The harbour has a ticketed New Year's Eve party from 6 pm, with fireworks at 9:30 pm and midnight." },
       ],
+      parking: "Free around town, with signed time limits.",
       link: ["Visit Geelong and the Bellarine", "https://www.visitgeelongbellarine.com.au/destinations/queenscliff/"],
     },
     {
@@ -1381,6 +1387,7 @@ window.SITE = {
       when: "Daily 9 am to 5 pm, last entry 4:30 pm. Spring has the most flowers.",
       eat: "Boon Wurrung Cafe on site.",
       headsUp: "The Rockpool Waterway and the Trig Point lookout tower are closed. The bushland shuts on Extreme fire danger days.",
+      parking: "Free, at the entrance to the Australian Garden.",
       link: ["Royal Botanic Gardens: Cranbourne", "https://www.rbg.vic.gov.au/cranbourne-gardens/"],
     },
     {
@@ -1413,6 +1420,7 @@ window.SITE = {
       when: "Mansion daily 10 am to 4 pm, last entry 3:30 pm.",
       eat: "A cafe in the mansion, Shadowfax winery's restaurant in the park, or a picnic on the lawns.",
       headsUp: "Car park gates close at 5:30 pm on weekdays and 6:30 pm on weekends. No prams in the mansion.",
+      parking: "Use Gate 2 on K Road. The car park gates close at 5:30 pm on weekdays and 6:30 pm on weekends and public holidays.",
       link: ["Parks Victoria: Werribee Park", "https://www.parks.vic.gov.au/places-to-see/parks/werribee-park"],
     },
     {
@@ -1559,6 +1567,7 @@ window.SITE = {
       holidays: [
         { until: "2026-12-31", text: "Free New Year's Eve fireworks over the bay at 9:30 pm and midnight. Eastern Beach Road closes from 6 pm to 1 am." },
       ],
+      parking: "Free all day on Garden Street and Hearne Parade, both near Eastern Beach. Closer to the water it costs about $10 a day.",
       link: ["City of Greater Geelong: Eastern Beach", "https://www.geelongcity.vic.gov.au/services/parks-and-outdoor-spaces/parks-and-reserves/eastern-beach-reserve"],
     },
     {
@@ -1744,7 +1753,7 @@ window.SITE = {
       area: "Goldfields",
       region: "goldfields",
       lat: -36.758, lon: 144.280, driveMinutes: 120,
-      tags: ["history", "food", "easy", "rain", "hot"],
+      tags: ["history", "food", "easy", "rain", "hot", "dogs"],
       directionsTo: "Pall Mall, Bendigo VIC",
       plan: [
         [120, "Central Deborah Gold Mine", 90],
@@ -1773,6 +1782,7 @@ window.SITE = {
         { until: "2026-12-31", text: "New Year's Eve fireworks are planned for about 9:15 pm and midnight." },
         { until: "2027-01-27", text: "The mine opens 9:30 am to 5 pm until 3 January, then until 4:30 pm. The dragon museum opens every day of the school holidays, 9:30 am to 5 pm." },
       ],
+      dogs: "On a lead in Rosalind Park. Friendly dogs ride the talking tram free, on a lead.",
       link: ["Central Deborah: tours and prices", "https://www.central-deborah.com/visit/tour-times-admission"],
     },
     {
@@ -1968,7 +1978,7 @@ window.SITE = {
       area: "High Country",
       region: "high-country",
       lat: -36.359, lon: 146.686, driveMinutes: 180,
-      tags: ["history", "food", "walk", "falls", "rain"],
+      tags: ["history", "food", "walk", "falls", "rain", "dogs"],
       directionsTo: "Beechworth Visitor Information Centre, Beechworth VIC",
       fireDistrict: "North East",
       weekend: [
@@ -1991,6 +2001,8 @@ window.SITE = {
       wetDay: "Good. Museum, gaol, brewery and bakery.",
       when: "Autumn for colour. Evenings are cool all year.",
       eat: "Beechworth Bakery, Bridge Road Brewers for pizza, and Last St Brewery (formerly Billson's), open daily from 10 am to 5 pm, for old-fashioned cordials.",
+      dogs: "On a lead at Lake Sambell, on the rail trail and in the historic park. Not at Woolshed Falls.",
+      parking: "Free but timed on Ford Street, and free on Loch Street behind the Town Hall Gardens. Caravans use Williams Street.",
       link: ["Explore Beechworth: Historic Precinct", "https://www.explorebeechworth.com.au/burke-museum-and-historic-precinct"],
     },
     {
@@ -2002,7 +2014,7 @@ window.SITE = {
       area: "Murray wine country",
       region: "murray",
       lat: -36.054, lon: 146.461, driveMinutes: 185,
-      tags: ["food", "easy", "rain"],
+      tags: ["food", "easy", "rain", "dogs"],
       directionsTo: "Rutherglen Wine Experience, Rutherglen VIC",
       fireDistrict: "North East",
       weekend: [
@@ -2023,6 +2035,7 @@ window.SITE = {
       eat: "Parker Pies on Main Street, or pizza by the lake at Bonnie, at All Saints Estate (lunch from noon, Wednesday to Sunday).",
       headsUp: "Choose a driver, or ride. Tastings add up quickly.",
       shut: {"Bonnie": [1, 2]},
+      dogs: "On local walks such as Lake Moodemere, and at some wineries, including Campbells and Cofield. Call the winery first.",
       link: ["Explore Rutherglen: itinerary", "https://www.explorerutherglen.com.au/rutherglen-itinerary/"],
     },
     {
@@ -2143,7 +2156,7 @@ window.SITE = {
       area: "High Country",
       region: "high-country",
       lat: -36.729, lon: 146.960, driveMinutes: 205,
-      tags: ["easy", "food", "walk"],
+      tags: ["easy", "food", "walk", "dogs"],
       directionsTo: "Howitt Park, Bright VIC",
       fireDistrict: "North East",
       weekend: [
@@ -2165,6 +2178,8 @@ window.SITE = {
       wetDay: "Fair. Cafes, a brewery and small galleries.",
       when: "Late April and early May for the famous autumn colour. Book early.",
       eat: "Bright Brewery by the river, and cafes on Ireland and Gavan streets.",
+      dogs: "On a lead in town and on the rail trail.",
+      parking: "Centenary Park has plenty of parking, close to the middle of town.",
       link: ["Visit Bright: rail trail to Porepunkah", "https://www.visitbright.com.au/listing/m2m-bright-to-porepunkah/"],
     },
     {
@@ -2487,7 +2502,7 @@ window.SITE = {
       eat: "Bring a picnic. Shops and cafes are in Point Cook and Sanctuary Lakes, about 10 minutes away.",
       parking: "Free at the museum and at the beach picnic area.",
       when: "The museum opens on most Thursdays and Sundays from 10 am to 3 pm, and on some extra days.",
-      headsUp: "Museum bookings are essential. Everyone over 16 needs original photo ID that matches the booking, because it's a working base.",
+      headsUp: "Museum bookings are essential. Everyone over 16 needs a physical photo ID or the official digital driver licence, matching the booking, because it's a working base.",
       link: ["RAAF Museum: visit us", "https://www.airforce.gov.au/raaf-museum/visit-us"],
     },
     {
@@ -2603,7 +2618,7 @@ window.SITE = {
       area: "Langwarrin",
       region: "peninsula",
       lat: -38.144, lon: 145.178, driveMinutes: 45,
-      tags: ["art", "easy", "food", "rain"],
+      tags: ["art", "easy", "food", "rain", "dogs"],
       directionsTo: "McClelland, 390 McClelland Drive, Langwarrin VIC",
       plan: [
         [45, "The sculpture trails", 75],
@@ -2626,6 +2641,7 @@ window.SITE = {
       parking: "Free on site. The gate opens at 9 am and the last cars enter at 3:30 pm.",
       when: "Open Wednesday to Sunday, 10 am to 4 pm.",
       headsUp: "Closed on Mondays and Tuesdays.",
+      dogs: "On a lead outdoors. The usual entry fee applies.",
       link: ["McClelland", "https://mcclelland.org.au/contact"],
     },
     {
@@ -2659,6 +2675,7 @@ window.SITE = {
       eat: "Cafes and bakeries on Main Street, or fruit from the stalls.",
       parking: "Pull into the farm gates, not on the shoulder of the avenue.",
       when: "Cherries in November and December, peaches and nectarines from December to February, apples from January to May. Berries run from November to April.",
+      dogs: "Off lead at Peppertree Park. Ask first at the orchards.",
       link: ["Moorabool Shire: fruit picking", "https://www.moorabool.vic.gov.au/Services-and-support/For-visitors/Things-to-do-in-Moorabool-Shire/Fruit-picking"],
     },
     {
@@ -2869,6 +2886,7 @@ window.SITE = {
         { until: "2026-12-31", text: "Family fireworks are planned for 9:30 pm on New Year's Eve. Check on the day, as wind or fire danger can cancel them." },
         { until: "2027-01-09", text: "The Mussel Festival is listed for Saturday 9 January, from 9:30 am to 5 pm, with $10 entry. Details were still to be confirmed." },
       ],
+      dogs: "On a lead along the foreshore, unless a sign says otherwise.",
       link: ["Visit Geelong and The Bellarine: Portarlington", "https://www.visitgeelongbellarine.com.au/destinations/portarlington/"],
     },
     {
@@ -3046,6 +3064,7 @@ window.SITE = {
       eat: "Bakeries and cafes on High Street, or a platter at a cellar door. Many wineries open only from Friday to Sunday.",
       parking: "Free at the reserve and in town.",
       when: "April to October. Summer afternoons are hot and the cliffs have no shade.",
+      dogs: "On a lead, in some parts of Pink Cliffs only. Follow the signs.",
       link: ["Bendigo Region: Pink Cliffs", "https://www.bendigoregion.com.au/explore-bendigo/pink-cliffs"],
     },
     {
@@ -3082,6 +3101,7 @@ window.SITE = {
       shut: { "Tahbilk's restaurant": [2, 3] },
       parking: "Free at the winery and by the lake.",
       when: "The cellar door opens at 11 am on weekdays and 10 am at weekends, and closes at 5 pm.",
+      dogs: "Not on the Tahbilk trails.",
       link: ["Tahbilk: visit", "https://tahbilk.com.au/visit-us"],
     },
     {
@@ -3220,6 +3240,7 @@ window.SITE = {
       eat: "The Station Cafe on the platform, or the bakeries and pubs on High Street.",
       parking: "Free at the station and in town.",
       when: "The visitor centre in the station opens daily from 10 am to 4 pm.",
+      dogs: "On a lead on the 1.7 km Goldfields Reservoir walk. Not in Paddys Ranges State Park.",
       link: ["Central Goldfields Shire: visitor centre", "https://centralgoldfields.vic.gov.au/Whats-Happening/Visit-Central-Goldfields/Visitor-Centre"],
     },
     {
@@ -3301,7 +3322,7 @@ window.SITE = {
       area: "High Country",
       region: "high-country",
       lat: -36.448, lon: 146.43, driveMinutes: 160,
-      tags: ["food", "views", "falls", "easy"],
+      tags: ["food", "views", "falls", "easy", "dogs"],
       directionsTo: "Milawa VIC",
       nights: 1,
       weekend: [
@@ -3325,6 +3346,7 @@ window.SITE = {
       parking: "Free at every cellar door.",
       when: "Harvest runs from February to April. Autumn leaves peak in late April.",
       headsUp: "Winding roads and wine don't mix. Pick a driver or stay the night.",
+      dogs: "At outdoor tables at Milawa Cheese and Dal Zotto. Ask first elsewhere.",
       link: ["Lancemore: a local's guide to Milawa", "https://www.lancemore.com.au/milawa/articles/locals-guide"],
     },
     {
@@ -3351,7 +3373,7 @@ window.SITE = {
         ["Karrs Reef gold mine", "A 150-metre tunnel you can only enter on a tour."],
       ],
       walks: [
-        ["Scenic Gorge Walk", "about 7 km along the creek from the middle of town, uneven in parts"],
+        ["Scenic Gorge Walk", "3.5 km return, about 75 minutes. Starting from the middle of town makes it about 7 km."],
         ["The Gorge from Bells Flat Road", "a much shorter walk from the car park"],
       ],
       cost: "Free. The mine tour is ticketed.",
@@ -3371,7 +3393,7 @@ window.SITE = {
       area: "Kelly country",
       region: "high-country",
       lat: -36.553, lon: 145.983, driveMinutes: 135,
-      tags: ["art", "history", "easy", "animals"],
+      tags: ["art", "history", "easy", "animals", "dogs"],
       directionsTo: "Benalla Art Gallery, Bridge Street, Benalla VIC",
       nights: 1,
       weekend: [
@@ -3386,7 +3408,7 @@ window.SITE = {
         ["Glenrowan", "Where the Kelly Gang was cornered in June 1880."],
       ],
       walks: [
-        ["Lake Benalla loop", "4.25 km, flat, on foot or by bike"],
+        ["Lake Benalla loop", "4 to 5 km depending on the route, flat, on foot or by bike"],
       ],
       cost: "Murals, gardens and wetlands are free. Museums charge a small fee.",
       wetDay: "Fair. Do the Costume and Kelly Museum and lunch at Glenrowan, and leave the wetland.",
@@ -3394,6 +3416,7 @@ window.SITE = {
       parking: "Free by the lake and in town.",
       when: "The roses are best from October to December and again in April.",
       headsUp: "The art gallery by the lake is closed for rebuilding. A free pop-up gallery at 75 Bridge Street East opens every day except Tuesday.",
+      dogs: "On a lead around the lake, with signed off-lead areas on the islands.",
       link: ["RACV: things to do in Benalla", "https://www.racv.com.au/royalauto/travel/victoria/best-things-to-do-see-and-places-to-eat-drink-benalla-victoria.html"],
     },
     {
@@ -3513,7 +3536,7 @@ window.SITE = {
       area: "East Gippsland high country",
       region: "gippsland",
       lat: -37.099, lon: 147.593, driveMinutes: 290,
-      tags: ["history", "walk", "views"],
+      tags: ["history", "walk", "views", "dogs"],
       directionsTo: "Omeo VIC",
       nights: 2,
       weekend: [
@@ -3538,6 +3561,7 @@ window.SITE = {
       parking: "Free.",
       when: "October to April. Snow can close the road over Hotham for short periods in winter.",
       headsUp: "Distances are long and fuel stops are few. Watch for wildlife and logging trucks.",
+      dogs: "On a lead at the Oriental Claims.",
       link: ["Visit East Gippsland: Oriental Claims", "https://www.visiteastgippsland.com.au/?p=14715"],
     },
     {
@@ -3641,6 +3665,7 @@ window.SITE = {
       parking: "Small free car park at the start.",
       when: "November to April, on a dry day.",
       headsUp: "The last part of the drive is on unsealed forest roads shared with trucks. Check that the road is open before you leave, and don't go in high wind, after heavy rain or on days of high fire danger.",
+      dogs: "On a lead or under close control, as in most state forests.",
       link: ["Trail Hiking Australia: Ada Tree", "https://www.trailhiking.com.au/hikes/ada-tree-rainforest-walk/"],
     },
     {
@@ -3756,6 +3781,7 @@ window.SITE = {
       holidays: [
         { until: "2026-12-31", text: "Family fireworks are planned for about 9:30 pm on New Year's Eve. Check on the day." },
       ],
+      dogs: "There is an off-lead dog beach. Check the signs for where and when.",
       link: ["Visit Gippsland: Port Albert", "https://www.visitgippsland.com.au/destinations/central-gippsland/port-albert"],
     },
     {
@@ -3864,10 +3890,11 @@ window.SITE = {
       ],
       cost: "Beaches and walks are free. Boats, cruises and camping are extra.",
       wetDay: "Fair. Visit the wartime bunker if it's an open day, and wait for a gap.",
-      eat: "Cafes and a pizza place by the lake, Lucy's for handmade rice noodles, and the pub.",
+      eat: "The bakery, Alf's Pizza, Lucy's for handmade rice noodles, and the pub.",
       parking: "Free around town.",
       when: "February to April for warm water and no crowds.",
       headsUp: "Some tracks and jetties in Croajingolong National Park are closed, so check before you plan a walk. One road in crosses a long stretch of forest, so don't travel on days of high fire danger.",
+      dogs: "On some beaches, with tighter limits from November to April. Not in the national park.",
       link: ["Visit Gippsland: Mallacoota", "https://www.visitgippsland.com.au/destinations/east-gippsland/mallacoota"],
     },
     {
@@ -3914,7 +3941,7 @@ window.SITE = {
       area: "Western plains",
       region: "western",
       lat: -38.249, lon: 143.508, driveMinutes: 145,
-      tags: ["views", "easy", "walk", "history"],
+      tags: ["views", "easy", "walk", "history", "dogs"],
       directionsTo: "Mount Leura Lookout, Camperdown VIC",
       nights: 1,
       weekend: [
@@ -3937,6 +3964,7 @@ window.SITE = {
       eat: "Bakeries and cafes on Manifold Street, or the Commercial Hotel for a pub dinner.",
       parking: "Free at every lookout.",
       when: "Winter and spring, when the lakes are full and the plains are green.",
+      dogs: "On a lead at Mount Leura. Kangaroos live there.",
       link: ["Visit Great Ocean Road: Camperdown", "https://visitgreatoceanroad.org.au/Itineraries/time-well-spent-in-camperdown/"],
     },
     {
@@ -3977,6 +4005,7 @@ window.SITE = {
       holidays: [
         { until: "2026-12-31", text: "Fireworks are planned for 10 pm and midnight on New Year's Eve. Check on the day." },
       ],
+      dogs: "Off lead on the beaches north of town. On a lead at Nuns Beach from 9 am to 6 pm in summer. Check the signs at Cape Bridgewater.",
       link: ["Visit Great Ocean Road: Cape Bridgewater", "https://visitgreatoceanroad.org.au/iamportland/local-attractions/exploring-cape-bridgewater/"],
     },
     {
@@ -4049,6 +4078,7 @@ window.SITE = {
       parking: "Free or metered in the centre, and free by the river.",
       when: "April to October. Summer days often pass 38 degrees.",
       headsUp: "Carry plenty of water if you leave town. Check the road to Mungo on the morning you go.",
+      dogs: "On the two-hour lock cruise and the Gol Gol lunch cruise, but call first. Not on dinner cruises.",
       link: ["Mildura Paddlesteamers: cruises", "https://www.paddlesteamers.com.au/"],
     },
     {
@@ -4082,6 +4112,7 @@ window.SITE = {
       eat: "Bakeries and cafes on Campbell Street, and dinner by the river or at the clubs.",
       parking: "Free at the settlement and in town.",
       when: "Open daily from 9:30 am to 4:30 pm, with last entry at 4 pm. April to October is most comfortable.",
+      dogs: "On a lead in Riverside Park. Not in the Pioneer Settlement.",
       link: ["Pioneer Settlement: visit", "https://www.pioneersettlement.com.au/Visit"],
     },
     {
