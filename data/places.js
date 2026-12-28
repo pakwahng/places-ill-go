@@ -20,7 +20,7 @@ window.SITE = {
     {
       until: "2026-12-29",
       title: "Dangerous fire weather on Tuesday 29 December",
-      text: "The Wimmera and Mallee are forecast Catastrophic, and Parks Victoria is closing all parks there, including the Grampians. The Central, North Central, Northern Country and South West districts are forecast Extreme. More parks may close at short notice, so stay out of the bush and check before any trip.",
+      text: "The Wimmera and Mallee are forecast Catastrophic, and Parks Victoria is closing all parks there, including the Grampians. The Central, North Central, Northern Country and South West districts are forecast Extreme. A Total Fire Ban covers seven of the state's nine districts. More parks may close at short notice, so stay out of the bush and check before any trip.",
       link: ["See current warnings on VicEmergency", "https://www.emergency.vic.gov.au/"],
       places: ["grampians"],
     },
