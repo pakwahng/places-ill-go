@@ -182,6 +182,7 @@
   function regionPage({ id, name, cover, summary, intro, best, stay, start }) {
     const list = regionTrips(id), { photo } = places.get(cover);
     const near = list[0].driveMinutes, far = list.at(-1).driveMinutes;
+    const rides = ideas.filter((idea) => idea.stops.some(([stop]) => tripById.get(stop).region === id));
     const toMap = el("button", { type: "button", className: "primary", textContent: "See these on the map" });
     toMap.addEventListener("click", async () => {
       await closeGuide();
@@ -205,6 +206,7 @@
           el("div", { className: "verdicts" }, el("div", {}, heading("Best time"), paragraph("", best)))),
         heading("Start here"),
         row("row region-start", start.map(([trip, why]) => photoButton(tripById.get(trip), why))),
+        ...(rides.length ? [heading(rides.length > 1 ? "Ready-made trips" : "A ready-made trip"), row("ideas", rides.map(ideaButton))] : []),
         heading(`All ${list.length}, closest first`),
         row("row region-all", list.map((t) => photoButton(t, `${formatDrive(t.driveMinutes)} drive. ${t.summary}`))),
         creditLine(photo)),
@@ -668,7 +670,9 @@
     byId("plan-date").value = plan.date;
     byId("plan-leave").value = plan.leave;
     byId("plan-order").disabled = plan.stops.length < 2;
-    byId("plan-days").replaceChildren(...days.map((d) => planDay(d, days.length === 1)));
+    const lastDate = plan.date && new Date(Date.parse(plan.date) + (days.length - 1) * 864e5).toISOString().slice(0, 10);
+    const warnings = plan.date ? notices.filter((n) => n.day >= plan.date && n.day <= lastDate) : [];
+    byId("plan-days").replaceChildren(...warnings.map(noticeBox), ...days.map((d) => planDay(d, days.length === 1)));
     if (any) {
       const nights = plan.stops.reduce((sum, s) => sum + s.nights, 0);
       byId("plan-total").textContent = `${plural(plan.stops.length, "stop")}, ${nights ? `${plural(nights, "night")} away, ` : ""}about ${formatDrive(days.reduce((sum, d) => sum + d.driving, 0))} of driving in light traffic.`;
@@ -723,22 +727,34 @@
     say("Calendar file saved. Open it to add the stops.");
   }
 
+  // Starts a trip from a ready-made one. Any trip already there can come back with Undo.
+  function ideaButton({ name, stops }) {
+    const nights = stops.reduce((sum, [, , n = 0]) => sum + n, 0);
+    const button = el("button", { type: "button" }, el("strong", { textContent: name }),
+      `${stops.map(([id]) => tripById.get(id).name).join(", ")}. ${nights ? plural(nights, "night") : "One day"}.`);
+    button.addEventListener("click", async () => {
+      await closeGuide();
+      const before = plan;
+      savePlan({ stops: stops.map(([id, stay, n = 0]) => ({ id, stay, nights: n })) });
+      if (before.stops.length) sayWithUndo("This replaced the trip you had. ", before);
+      document.getElementById("planner").scrollIntoView();
+    });
+    return button;
+  }
+
+  function sayWithUndo(text, before) {
+    const undo = el("button", { type: "button", textContent: "Undo" });
+    undo.addEventListener("click", () => savePlan(before));
+    document.getElementById("plan-status").replaceChildren(text, undo);
+  }
+
   function setUpPlanner() {
     const byId = (id) => document.getElementById(id);
     byId("plan-leave").append(...LEAVE_TIMES.map((t) => el("option", { value: t, textContent: formatClock(t) })));
     byId("plan-leave").addEventListener("change", (e) => savePlan({ leave: Number(e.target.value) }));
     byId("plan-date").min = melbourneToday();
     byId("plan-date").addEventListener("change", (e) => savePlan({ date: e.target.value }));
-    byId("ideas").append(...ideas.map(({ name, stops }) => {
-      const nights = stops.reduce((sum, [, , n = 0]) => sum + n, 0);
-      const button = el("button", { type: "button" }, el("strong", { textContent: name }),
-        `${stops.map(([id]) => tripById.get(id).name).join(", ")}. ${nights ? plural(nights, "night") : "One day"}.`);
-      button.addEventListener("click", () => {
-        savePlan({ stops: stops.map(([id, stay, n = 0]) => ({ id, stay, nights: n })) });
-        byId("planner").scrollIntoView();
-      });
-      return button;
-    }));
+    byId("ideas").append(...ideas.map(ideaButton));
     byId("plan-order").addEventListener("click", () => {
       const best = PLANNER.bestOrder(plan.stops, fromHome);
       const same = best.every((s, i) => s.id === plan.stops[i].id);
@@ -761,9 +777,7 @@
     byId("plan-clear").addEventListener("click", () => {
       const before = plan;
       savePlan(emptyPlan());
-      const undo = el("button", { type: "button", textContent: "Undo" });
-      undo.addEventListener("click", () => savePlan(before));
-      byId("plan-status").replaceChildren("Plan cleared. ", undo);
+      sayWithUndo("Plan cleared. ", before);
     });
     const leaveShared = (next) => {
       isShared = false;
@@ -1030,8 +1044,16 @@
     return { list: fresh.length ? fresh : fits, skipped: fresh.length ? fits.length - fresh.length : 0, allBeen: fits.length > 0 && !fresh.length };
   }
 
+  // The warning for a forecast day, or for the second day of a weekend.
+  function dangerOn(day) {
+    const dates = [forecast[day], ...(wish.time === TIMES[2][1] && forecast[day + 1] ? [forecast[day + 1]] : [])].map((d) => d.date);
+    return notices.find((n) => dates.includes(n.day));
+  }
+
   function rankedFor(day) {
-    return candidates().list.map((trip) => {
+    const calm = dangerOn(day)?.calmRegions;
+    const list = candidates().list.filter((t) => !calm || (calm.includes(t.region) && !t.tags.includes("walk") && !t.tags.includes("falls")));
+    return list.map((trip) => {
       // A weekend needs its second day to be good too.
       const days = [forecast[day], ...(isWeekend(trip) && forecast[day + 1] ? [forecast[day + 1]] : [])].map((d) => d.byTrip[trip.id]);
       return { trip, points: Math.min(...days.map((f) => window.WEATHER.score(trip, f))), rough: days.some(window.WEATHER.isRough) };
@@ -1100,7 +1122,11 @@
     const day = dayName(weatherDay);
     const note = byId("weather-note");
     note.classList.toggle("is-rough", mostlyRough);
-    if (!ranked.length) note.textContent = "Nothing fits both of those. Try another mood, or more time.";
+    const danger = dangerOn(weatherDay);
+    if (danger) note.classList.add("is-rough");
+    if (danger && picks.length) note.textContent = `${danger.title}. ${picks.length > 1 ? "These are" : "This one is"} in town or by the bay, but check the links below before you leave.`;
+    else if (danger) note.textContent = `${danger.title}. It's a day to stay close to home or pick another date.`;
+    else if (!ranked.length) note.textContent = "Nothing fits both of those. Try another mood, or more time.";
     else if (picks.length && mostlyRough) note.textContent = `${day} looks hot and windy, or stormy, in most places, and parks can close. ${picks.length > 1 ? "These look" : "This one looks"} calmer, but check the links below first.`;
     else if (picks.length) note.textContent = `${picks.length > 1 ? "These suit" : "This one suits"} the forecast for ${day}.`;
     else {
