@@ -208,4 +208,42 @@ window.STORIES = {
     ],
     skip: "Stopping for ten minutes at noon.",
   },
+  mataranka: {
+    intro: [
+      "The water comes out of the ground at about 33 degrees and moves at the speed of a slow walk. You get in at one end, lie back, and turtles go by underneath.",
+      "It's on the highway, so people plan ten minutes and stay two days. This is Mangarrayi and Yangman Country.",
+    ],
+    stops: [
+      ["Bitter Springs", "Natural banks, waterlilies and the current doing the work."],
+      ["Thermal Pool", "Sandy bottomed and edged with stone, under tall palms."],
+      ["Elsey Homestead replica", "From We of the Never Never, a famous old book about station life."],
+      ["Mataranka town", "Look for the big termite mound."],
+    ],
+    best: "Before 8 am.",
+    tips: [
+      "Bring a mask and a pool noodle.",
+      "Rinse off sunscreen first. The water is home to things.",
+      "Little red flying foxes sometimes move in. You'll smell them.",
+    ],
+    skip: "The pool when tour buses are in. Go to the springs.",
+  },
+  "finke-gorge": {
+    intro: [
+      "Red cabbage palms grow in this one valley and hardly anywhere else, and their closest relatives are about 1,000 km north. Western Aranda people say fire spirits carried them here. Recent genetic work suggests people did bring the seeds.",
+      "The Finke is one of the oldest rivers in the world. You'll be driving on it.",
+    ],
+    stops: [
+      ["Hermannsburg", "A Lutheran mission from 1877, whitewashed and shaded by date palms."],
+      ["Albert Namatjira's Country", "The ghost gums and purple ranges are just as he painted them."],
+      ["Kalarranga", "Climb for the view at the end of the day."],
+      ["Palm Valley", "Rock pools, cycads and tall palms."],
+    ],
+    best: "One night, so you see it at both ends of the day.",
+    tips: [
+      "No 4WD? Day tours run from Alice Springs in season.",
+      "Let some air out of your tyres for the sand, if you know how.",
+      "Carry water and a satellite phone or beacon.",
+    ],
+    skip: "Trying the river bed in a hire car that isn't allowed there.",
+  },
 };

@@ -298,4 +298,88 @@ window.STORIES = {
     tips: ["Fuel up at every town. The gaps are long.", "Carry far more water than you need.", "Prices change, so ring ahead in summer."],
     skip: "Driving the highway after dark.",
   },
+  remarkable: {
+    intro: [
+      "You go down a long stair and the gorge narrows until the quartzite is an arm's width away on each side. There are no alligators. A shepherd called Alli probably gave it the name.",
+      "It's the green end of the Flinders, three hours closer than Wilpena.",
+    ],
+    stops: [
+      ["The Narrows", "The bit you came for."],
+      ["The Terraces", "Rock laid down as ripples on an old sea floor."],
+      ["Hancocks Lookout", "The top of Spencer Gulf, all at once."],
+      ["Melrose", "The oldest town in the Flinders, and mad for mountain bikes."],
+      ["Mambray Creek", "Big river red gums, emus and an easy picnic."],
+    ],
+    best: "Spring, mid-morning, when sun gets into the gorge.",
+    tips: ["Wear shoes that can get wet.", "Yellow-footed rock wallabies live on the cliffs. Look up.", "Check Parks SA for which loops are open."],
+    skip: "Hot, windy days, for safety's sake.",
+  },
+  renmark: {
+    intro: [
+      "Two Canadian brothers dug the first irrigation channels here in 1887, and the desert turned into orchards. Stand at the edge and you can see the line where the water stops.",
+      "The river is wide and slow, and nobody hurries on it. That's most of the plan.",
+    ],
+    stops: [
+      ["PS Industry", "A 1911 steamer that still runs on certain Sundays."],
+      ["Paringa Bridge", "It lifts for boats at set times each day."],
+      ["Paringa silo", "A mural that's best early or late."],
+      ["Headings Cliffs", "Go for the last hour of light."],
+      ["Woolshed Brewery", "A deck, a river and a century-old shed. Wednesday to Sunday."],
+    ],
+    best: "Sunset at the cliffs.",
+    tips: [
+      "Steamer days are few, so look them up before you book.",
+      "You can't carry fruit into the Riverland. Bins are at the border.",
+      "Hire a houseboat if there are six of you.",
+    ],
+    skip: "The main highway through Berri.",
+  },
+  naracoorte: {
+    intro: [
+      "For 500,000 years animals fell through holes in this ground and couldn't get out. That was bad luck for them, and it's why you can now look at a marsupial lion lying where it died.",
+      "Half an hour south is a cigar-shaped strip of red earth over limestone, and nearly every metre has cabernet on it.",
+    ],
+    stops: [
+      ["Victoria Fossil Cave", "Tours at 10:15 am and 2:15 pm."],
+      ["Bat Tour", "Infrared cameras in a cave of mothers and pups, at 11:30 am and 3:30 pm."],
+      ["Wonambi Fossil Centre", "Megafauna that move. Children may object."],
+      ["Coonawarra", "Start with whoever has a chair in the sun."],
+      ["Penola", "Cottages, gardens and Mary MacKillop's schoolhouse."],
+    ],
+    best: "A cave tour in the morning and wine after lunch.",
+    tips: ["Book cave tours ahead in the holidays.", "Bring a jumper for underground.", "Choose a driver before Coonawarra, not after."],
+    skip: "Trying to see four caves in a day.",
+  },
+  robe: {
+    intro: [
+      "The Obelisk was built in 1855 so that ships could find the bay, and the sea has been trying to get it back. One day soon it will win.",
+      "In 1857 thousands of Chinese miners landed here to avoid a tax in Victoria, and walked more than 400 km to the goldfields.",
+    ],
+    stops: [
+      ["The Obelisk", "See it while it's there."],
+      ["Smillie Street", "Stone cottages, books and good coffee."],
+      ["Long Beach", "Firm sand, and cars in a row like it's 1965."],
+      ["Little Dip", "Lakes, dunes and wild beaches just south. Mostly 4WD."],
+      ["Beachport", "Half an hour on, with a very long jetty."],
+    ],
+    best: "The first week of March.",
+    tips: ["Check the sand and the tide before you drive on it.", "Don't swim at West Beach. It isn't safe.", "Book January a year ahead."],
+    skip: "New Year, unless you have a bed.",
+  },
+  "streaky-bay": {
+    intro: [
+      "A Scottish visitor saw them from a coach and asked how a farmer could grow that much hay. They're granite, about 1.6 billion years old, and pink when the sun gets low.",
+      "The town has a jetty with a shark-proof pool, a very good pub view and no traffic lights.",
+    ],
+    stops: [
+      ["Murphy's Haystacks", "Last light is best. It's on a farm, so shut nothing and take nothing."],
+      ["Baird Bay", "Sea lions come to look at you. Runs from October to April."],
+      ["Point Labatt", "Sea lions on the rocks below, from a lookout."],
+      ["Talia Caves", "The Woolshed, a great hollow under the cliff."],
+      ["Cape Bauer", "Blowholes and whistling rocks."],
+    ],
+    best: "Sunset at the Haystacks.",
+    tips: ["Fuel up when you can.", "Many side roads are gravel but fine for cars.", "Swim tours depend on the weather, so allow a spare day."],
+    skip: "Rushing across to the Nullarbor.",
+  },
 };

@@ -1,15 +1,15 @@
 // Estimated driving minutes from each starting town, in light traffic. Built by tools/build-starts.py, so don't edit by hand.
 // Roads: Overture Maps and OpenStreetMap contributors (ODbL).
 window.STARTS = {
-  places: ["darwin", "litchfield", "kakadu", "nitmiluk", "alice-springs", "west-macdonnell", "uluru", "kings-canyon", "berry-springs", "fogg-dam", "karlu-karlu"],
+  places: ["darwin", "litchfield", "kakadu", "nitmiluk", "alice-springs", "west-macdonnell", "uluru", "kings-canyon", "berry-springs", "fogg-dam", "karlu-karlu", "mataranka", "finke-gorge"],
   minutes: {
-    "darwin-city": [5,85,170,200,860,950,1185,1090,50,60,655],
-    "alice": [860,825,880,670,5,95,325,235,840,865,240],
-    "jabiru": [170,200,40,260,920,1010,1240,1150,165,135,710],
-    "katherine": [200,160,220,30,670,755,990,895,175,200,460],
-    "palmerston": [20,75,155,185,845,935,1170,1075,35,45,640],
-    "tennant-creek": [585,545,605,390,285,375,605,515,560,585,65],
-    "yulara": [1160,1120,1180,965,300,385,30,200,1135,1160,535],
+    "darwin-city": [5,85,170,200,860,950,1185,1090,50,60,655,265,1005],
+    "alice": [860,825,880,670,5,95,325,235,840,865,240,610,150],
+    "jabiru": [170,200,40,260,920,1010,1240,1150,165,135,710,325,1065],
+    "katherine": [200,160,220,30,670,755,990,895,175,200,460,70,810],
+    "palmerston": [20,75,155,185,845,935,1170,1075,35,45,640,250,990],
+    "tennant-creek": [585,545,605,390,285,375,605,515,560,585,65,330,430],
+    "yulara": [1160,1120,1180,965,300,385,30,200,1135,1160,535,905,440],
   },
   // Day plans whose first or last stop is well away from the place: minutes to the first, and home from the last.
   ends: {

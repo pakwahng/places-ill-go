@@ -285,4 +285,60 @@ window.STORIES = {
     ],
     skip: "February, unless you like stubble.",
   },
+  penguin: {
+    intro: [
+      "There's a three metre concrete penguin on the foreshore, and it has outfits. The bins have penguins too. Then at dusk, a few minutes east, the actual birds come up the beach and shout at each other.",
+      "Inland, the farmland drops into a limestone canyon 275 metres deep, and hardly anyone goes.",
+    ],
+    stops: [
+      ["The Big Penguin", "Check what it's wearing."],
+      ["The old coast road", "Rocks, gardens and the Three Sisters islands."],
+      ["Leven Canyon", "Cruikshanks Lookout hangs over the edge."],
+      ["Gunns Plains", "A soft green valley with a cave under it."],
+      ["Lillico Beach", "A platform with volunteer guides, September to April."],
+    ],
+    best: "A calm evening in December.",
+    tips: [
+      "No torches or flash at Lillico. The guides have red lights.",
+      "Return the way you came at the canyon to avoid the steep stairs.",
+      "The penguins arrive after sunset, so eat first.",
+    ],
+    skip: "The highway. The coast road is slower and better.",
+  },
+  wynyard: {
+    intro: [
+      "For about a month the top of the cape is striped like a jumper: red, yellow, pink and white, right up to the cliff. Then the flowers are cut and it goes back to being potatoes.",
+      "The rest of the year you still have the lighthouse, and a view along the coast to Stanley's own volcano.",
+    ],
+    stops: [
+      ["Table Cape Lookout", "180 metres straight down to Bass Strait."],
+      ["The lighthouse", "White, from 1888, with fields around it."],
+      ["Fossil Bluff", "Australia's oldest marsupial fossil came from this cliff."],
+      ["Boat Harbour Beach", "A steep road to a small, perfect bay."],
+      ["Burnie", "Penguins at dusk with free volunteer guides, October to March, 20 minutes east."],
+    ],
+    best: "Early October, in the morning.",
+    tips: ["Bloom dates move with the weather, so check before you book.", "It's always windier up top.", "Leave the fossils in the cliff."],
+    skip: "The farm outside tulip season. It's shut.",
+  },
+  hastings: {
+    intro: [
+      "Timber cutters found the cave in 1917. It's one of the few in the country made of dolomite, and it goes on in rooms of cream and pink until you lose track of up.",
+      "Then keep driving. The bitumen ends, the bays get smaller, and a sign tells you there's no more road. The next stop is Antarctica.",
+    ],
+    stops: [
+      ["Geeveston", "Carved timber locals on every corner."],
+      ["Newdegate Cave", "Bring a jumper. It's cold in there."],
+      ["Thermal pool", "Warm rather than hot, among ferns."],
+      ["Ida Bay and Lune River", "Old railway country, very quiet."],
+      ["Cockle Creek", "A bronze whale calf, life size, facing the bay."],
+    ],
+    best: "A morning tour, then the road south.",
+    tips: [
+      "Tickets are sold on the day. Get there 45 minutes early.",
+      "From 11 February tours run from 11 am to 3 pm.",
+      "The cave car park is a 20 minute drive from the ticket desk.",
+    ],
+    skip: "Cockle Creek in the dark.",
+  },
 };
