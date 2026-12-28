@@ -34,13 +34,6 @@
       }
     }
   </script>
-  <nav class="wrap" aria-label="Sections">
-    <a href="#features">Ideas for today</a>
-    <a href="#chooser">All places</a>
-    <a href="#planner">Plan a trip</a>
-    <a href="#where-to">Where you start</a>
-    <a href="#overseas" data-home-only>Overseas</a>
-  </nav>
   <div class="wrap cover-title">
     <h1>Places I'll Go</h1>
     <p data-state-line></p>
@@ -67,7 +60,7 @@
         <button type="button" id="locate">Use my location</button>
         <p id="locate-status" role="status"></p>
         <p id="start-note"></p>
-        <a class="button cover-start phone-only" href="#chooser">See the places</a>
+        <a class="button cover-start" href="#chooser">See the places</a>
       </div>
       <div class="australia" id="australia"></div>
     </div>
@@ -105,6 +98,9 @@
       <fieldset class="chips" id="collections"><legend class="visually-hidden">Show</legend></fieldset>
       <div id="features-list"></div>
     </div>
+    <div class="wrap by-region" id="by-region">
+      <h2>Pick a region</h2>
+    </div>
     <div class="chooser" id="chooser">
       <div class="wrap">
         <h2>Browse all <span data-trip-count></span> places</h2>
@@ -136,6 +132,10 @@
       </div>
     </div>
     <div class="wrap split">
+      <div>
+        <div class="places" id="day-list"><div class="band" id="found" hidden></div></div>
+        <p class="empty" id="empty" hidden></p>
+      </div>
       <div class="split-map">
         <div id="map-home">
           <div class="map-tools" id="map-tools">
@@ -148,10 +148,6 @@
         </div>
         <p class="map-note">Every place is coloured by region. Tap a region to zoom in and see names and numbers, which match the list. A gold ring marks places you've been. Drive times start from <span data-start></span> and are estimates in light traffic<span data-home-only>. Beach traffic can add plenty</span>.</p>
       </div>
-      <div>
-        <div class="places" id="day-list"><div class="band" id="found" hidden></div></div>
-        <p class="empty" id="empty" hidden></p>
-      </div>
     </div>
     <div class="planner" id="planner">
       <div class="wrap">
@@ -160,6 +156,7 @@
         <div class="ideas" id="ideas"></div>
         <p class="shared-note" id="plan-shared" hidden>Someone shared this plan with you. <button type="button" id="plan-keep">Keep it</button> <button type="button" id="plan-back">Back to my own</button></p>
         <div id="plan" hidden>
+          <div class="plan-map" id="plan-map-home"></div>
           <div class="plan-settings">
             <label>Date <input type="date" id="plan-date"></label>
             <label>Leave at <select id="plan-leave"></select></label>
@@ -233,9 +230,10 @@
 <nav class="tab-bar" aria-label="Parts of the guide">
   <a href="#cover" data-view="ideas"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="m15.5 8.5-2 5-5 2 2-5z"/></svg>Ideas</a>
   <a href="#chooser" data-view="places"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 6h11M9 12h11M9 18h11M4 6h.01M4 12h.01M4 18h.01"/></svg>Places</a>
-  <a href="#local-map" data-view="map"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21s7-6.2 7-11.5a7 7 0 0 0-14 0C5 14.8 12 21 12 21z"/><circle cx="12" cy="9.5" r="2.5"/></svg>Map</a>
+  <a class="bar-map" href="#local-map" data-view="map"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21s7-6.2 7-11.5a7 7 0 0 0-14 0C5 14.8 12 21 12 21z"/><circle cx="12" cy="9.5" r="2.5"/></svg>Map</a>
   <a href="#planner" data-view="trip"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="6" cy="18" r="2.5"/><circle cx="18" cy="6" r="2.5"/><path d="M8.5 18H15a3 3 0 0 0 0-6H9a3 3 0 0 1 0-6h6.5"/></svg><span id="bar-plan">Trip</span></a>
-  <a class="bar-start" href="#where-to">From <span data-start></span></a>
+  <a class="bar-overseas" href="#overseas" data-view="overseas" data-home-only>Overseas</a>
+  <a class="bar-start" href="#where-to" data-view="start">From <span data-start></span></a>
 </nav>
 
 <div id="sheet" class="sheet"></div>
