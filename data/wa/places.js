@@ -1068,6 +1068,13 @@ window.SITE = {
       name: "Kalgoorlie-Boulder",
       area: "The Goldfields",
       region: "goldfields",
+      photo: {
+        alt: "An old club with a long verandah, gables and a white picket fence",
+        credit: "JarrahTree",
+        licence: "CC BY-SA 4.0",
+        licenceUrl: "https://creativecommons.org/licenses/by-sa/4.0/",
+        source: "https://commons.wikimedia.org/wiki/File:Hannans_Club,_Kalgoorlie,_Western_Australia.jpg",
+      },
       from: { name: "Kalgoorlie", lat: -30.749, lon: 121.466 },
       lat: -30.749,
       lon: 121.466,
