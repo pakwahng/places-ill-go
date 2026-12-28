@@ -953,6 +953,13 @@ window.SITE = {
       name: "Geraldton and the Abrolhos",
       area: "Mid West",
       region: "coral",
+      photo: {
+        alt: "Turquoise water and coastal heath at Greys Beach, Geraldton",
+        credit: "Loomhigh223555",
+        licence: "CC0",
+        licenceUrl: "https://creativecommons.org/publicdomain/zero/1.0/",
+        source: "https://commons.wikimedia.org/wiki/File:Greys_Beach.jpg",
+      },
       lat: -28.774,
       lon: 114.611,
       driveMinutes: 275,
