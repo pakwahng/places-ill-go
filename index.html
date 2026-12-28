@@ -24,9 +24,12 @@
       const id = covers[Math.floor((Date.now() + 36e6) / 864e5) % covers.length];
       const photo = document.getElementById("cover-photo");
       document.getElementById("cover").dataset.place = id;
-      photo.sizes = "(max-aspect-ratio: 1/1) 130vh, 100vw";
-      photo.srcset = `photos/${id}.jpg 1200w, photos/cover/${id}.jpg 1920w`;
-      photo.src = `photos/${id}.jpg`;
+      if (matchMedia("(max-width: 760px) and (max-aspect-ratio: 3/4)").matches) photo.src = `photos/cover/${id}-phone.jpg`;
+      else {
+        photo.sizes = "(max-aspect-ratio: 1/1) 130vh, 100vw";
+        photo.srcset = `photos/${id}.jpg 1200w, photos/cover/${id}.jpg 1920w`;
+        photo.src = `photos/${id}.jpg`;
+      }
     }
   </script>
   <nav class="wrap" aria-label="Sections">
