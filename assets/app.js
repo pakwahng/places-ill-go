@@ -263,10 +263,10 @@
 
   /* ---------- A page for each region ---------- */
 
-  /* ---------- Screens on a phone ---------- */
+  /* ---------- Screens ---------- */
 
-  // A phone shows one part of the page at a time, and the bar at the bottom switches between them.
-  // Wider screens show it all, so there this only keeps track. Each screen has an address, so the back button works.
+  // The page shows one part at a time, and the bar switches between them. Each screen has an address, so the back button works.
+  // Wider screens have room for the map beside the places, and give overseas a screen of its own.
   const phone = matchMedia("(max-width: 560px)"); // the same width as in style.css
   const SCREEN_TOPS = ["cover", "chooser", "local-map", "planner", "where-to"];
   let view = "ideas", firstView = "ideas";
@@ -275,29 +275,34 @@
   function viewOf(id) {
     const node = document.getElementById(id);
     if (id.startsWith("region-") && !node) return "places";
-    for (const [name, parts] of [["trip", "#planner"], ["start", "#where-to"], ["map", "#map-tools"], ["places", "#chooser, .split"]]) if (node?.closest(parts)) return name;
+    for (const [name, parts] of [["map", "#map-tools"], ["trip", "#planner"], ["start", "#where-to"], ["places", "#chooser, .split"], ["overseas", "#overseas"]]) if (node?.closest(parts)) return onThisScreen(name);
     return "ideas";
   }
+  const onThisScreen = (name) => phone.matches ? (name === "overseas" ? "ideas" : name) : (name === "map" ? "places" : name);
+  const isTop = (id) => SCREEN_TOPS.includes(id) || (!phone.matches && id === "overseas");
 
   function setView(next) {
     if (next === view) return false;
     leftAt[view] = scrollY;
     view = document.body.dataset.view = next;
-    if (!phone.matches) return true;
-    for (const link of document.querySelectorAll(".tab-bar a")) link.ariaCurrent = link.dataset.view === view ? "page" : null;
+    markTab();
     scrollTo({ top: leftAt[view] ?? 0, behavior: "instant" });
-    if (view === "map") tripMap.invalidateSize({ animate: false });
+    homeMap();
     return true;
+  }
+  function markTab() {
+    for (const link of document.querySelectorAll(".tab-bar a")) link.ariaCurrent = link.dataset.view === view ? "page" : null;
   }
 
   function scrollToPart(id, options) {
-    if (phone.matches && SCREEN_TOPS.includes(id)) scrollTo({ top: 0, behavior: "instant" });
+    if (id === "local-map" && !phone.matches) document.getElementById(id).scrollIntoView({ block: "nearest", behavior: "instant" }); // it's usually on screen already
+    else if (isTop(id)) scrollTo({ top: 0, behavior: "instant" });
     else document.getElementById(id).scrollIntoView(options);
   }
 
   // Goes to a part of the page, on whichever screen it's on.
   function goTo(id, options) {
-    if (phone.matches && viewOf(id) !== view) {
+    if (viewOf(id) !== view) {
       history.pushState(null, "", `#${id}`);
       setView(viewOf(id));
     }
@@ -305,24 +310,33 @@
   }
 
   function setUpScreens() {
-    if (phone.matches) history.scrollRestoration = "manual"; // each screen remembers its own place
+    history.scrollRestoration = "manual"; // each screen remembers its own place
     // Runs after a link or the back button changes the address.
     const follow = () => {
       const id = location.hash.slice(1);
       if (hasPage(id)) return; // a guide opens over the screen
-      if (setView(id ? viewOf(id) : firstView) && phone.matches && id && !SCREEN_TOPS.includes(id)) document.getElementById(id)?.scrollIntoView({ behavior: "instant" });
+      if (setView(id ? viewOf(id) : firstView) && id && !isTop(id)) document.getElementById(id)?.scrollIntoView({ behavior: "instant" });
     };
     addEventListener("popstate", follow);
     addEventListener("hashchange", follow);
-    // Tapping the screen you're on goes back to its top.
+    // Choosing the screen you're on goes back to its top.
     for (const link of document.querySelectorAll(".tab-bar a")) link.addEventListener("click", (e) => {
-      if (!phone.matches || link.dataset.view !== view) return;
+      if (e.ctrlKey || e.metaKey || e.shiftKey) return; // a new tab or window
       e.preventDefault();
-      scrollTo({ top: 0 });
+      if (link.dataset.view === view) return scrollTo({ top: 0 });
+      history.pushState(null, "", link.hash);
+      setView(link.dataset.view);
     });
-    if (phone.matches) document.querySelector(".tab-bar a").ariaCurrent = "page";
-    // On a wider screen the same bar appears at the top once the cover has scrolled away.
-    new IntersectionObserver(([entry]) => document.body.classList.toggle("is-past-cover", !entry.isIntersecting)).observe(document.getElementById("cover"));
+    markTab();
+    // The region pictures sit with the ideas on a wider screen, where the map has the regions too.
+    const arrange = () => {
+      const regions = document.getElementById("regions");
+      if (phone.matches) document.querySelector("#chooser .shared-note").before(regions); else document.getElementById("by-region").append(regions);
+    };
+    arrange();
+    phone.addEventListener("change", () => { arrange(); setView(onThisScreen(view)); });
+    // On a wider screen the bar is clear over the cover, then solid.
+    new IntersectionObserver(([entry]) => document.body.classList.toggle("is-past-cover", !entry.isIntersecting), { rootMargin: "-53px 0px 0px" }).observe(document.getElementById("cover"));
   }
 
   const regionTrips = (id) => trips.filter((t) => t.region === id);
@@ -950,6 +964,7 @@
     say("");
     if (!route) return;
     route.setLatLngs(plan.stops.map((s) => latLng(tripById.get(s.id))));
+    if (view === "trip") homeMap();
   }
 
   // Places close to the stops so far, ready to add.
@@ -1058,8 +1073,7 @@
     byId("plan-calendar").addEventListener("click", saveCalendar);
     byId("plan-map").addEventListener("click", () => {
       goTo("local-map", { block: "center" });
-      tripMap.closePopup();
-      tripMap.fitBounds(tripBounds(plan.stops.map((s) => tripById.get(s.id))), { ...FIT, maxZoom: 11, animate: !REDUCED_MOTION });
+      fitPlan();
     });
     byId("plan-clear").addEventListener("click", () => {
       const before = plan;
@@ -1574,24 +1588,22 @@
           if (!searchFields) buildSearch();
           filter.words = readSearch(byId("search").value);
           applyFilters();
-          if (phone.matches) scrollTo({ top: 0, behavior: "instant" });
+          scrollTo({ top: 0, behavior: "instant" });
         });
       }, 250);
     });
     byId("search").addEventListener("keydown", (e) => {
-      if (e.key !== "Enter") return;
-      e.target.blur(); // puts the phone keyboard away
-      if (!phone.matches) byId("day-list").scrollIntoView(); // on a phone the matches are already at the top
+      if (e.key === "Enter") e.target.blur(); // puts the phone keyboard away
     });
     const showFilters = (open) => {
       byId("filters").classList.toggle("is-open", open);
       byId("filter-toggle").ariaExpanded = String(open);
     };
     byId("filter-toggle").addEventListener("click", () => {
-      // Search and Filters stay on a phone's screen, so the filters can open from far down the list.
-      const open = !byId("filters").classList.contains("is-open") || (phone.matches && scrollY > byId("filters").offsetHeight);
+      // Search and Filters stay on screen, so the filters can open from far down the list.
+      const open = !byId("filters").classList.contains("is-open") || scrollY > byId("filters").offsetHeight;
       showFilters(open);
-      if (open && phone.matches) scrollTo({ top: 0, behavior: "instant" });
+      if (open) scrollTo({ top: 0, behavior: "instant" });
     });
     byId("filters-done").addEventListener("click", () => {
       showFilters(false);
@@ -1795,7 +1807,7 @@
     L.marker(latLng(START), { icon: L.divIcon({ className: "start-pin", html: `<span>${START.name}</span>`, iconSize: [18, 18] }), interactive: false, keyboard: false, zIndexOffset: 500 }).addTo(tripMap);
     for (const [id, { short, label }] of Object.entries(regions)) {
       const icon = L.divIcon({ className: "region-label", html: `<span>${short}</span>`, iconSize: [0, 0] });
-      regionLabels.set(id, L.marker(label, { icon, keyboard: false, zIndexOffset: -500 }).on("click", () => zoomToRegion(id)));
+      regionLabels.set(id, L.marker(label, { icon, keyboard: false, zIndexOffset: -500 }).on("click", () => chooseRegion(id)));
     }
     setUpRegionButtons();
     setUpBigMap();
@@ -1823,6 +1835,34 @@
     placePins(); // even when the map didn't need to move
   }
 
+  // With the list beside the map, choosing a region narrows both.
+  function chooseRegion(id) {
+    if (!phone.matches && !document.getElementById("big-map").open && view === "places") {
+      filter.region = document.getElementById("region-filter").value = id;
+      applyFilters();
+    }
+    zoomToRegion(id);
+  }
+
+  // The map sits beside the list, or beside a trip's stops on a wide screen.
+  const besidePlan = matchMedia("(min-width: 1001px)"); // the same width as in style.css
+  const mapHome = () => document.getElementById(besidePlan.matches && view === "trip" && plan.stops.length ? "plan-map-home" : "map-home");
+  function homeMap() {
+    if (!tripMap || document.getElementById("big-map").open) return;
+    const tools = document.getElementById("map-tools"), home = mapHome(), moved = tools.parentNode !== home;
+    if (moved) home.append(tools);
+    if (!isMapShowing()) return;
+    tripMap.invalidateSize({ animate: false });
+    if (home.id === "plan-map-home") fitPlan(false);
+    else if (moved) fitShown(false);
+    placePins(); // even when the map didn't need to move
+  }
+  function fitPlan(animate = !REDUCED_MOTION) {
+    tripMap.closePopup();
+    pressRegion("");
+    tripMap.fitBounds(tripBounds(plan.stops.map((s) => tripById.get(s.id))), { ...FIT, maxZoom: 11, animate });
+  }
+
   let mapRegion = ""; // the region whose places are named, however far out the map is
   function pressRegion(id) {
     mapRegion = id;
@@ -1834,7 +1874,7 @@
       const button = el("button", { type: "button", ariaPressed: String(!id) }, ...(colour ? [el("i")] : []), name);
       button.dataset.region = id;
       if (colour) button.style.setProperty("--region", colour);
-      button.addEventListener("click", () => zoomToRegion(id));
+      button.addEventListener("click", () => chooseRegion(id));
       document.getElementById("map-regions").append(button);
     };
     add("", STATE.isHome ? "All Victoria" : `All ${STATE.short}`);
@@ -1859,7 +1899,7 @@
         button.addEventListener("click", () => {
           if (dialog.open) return dialog.close();
           const fitted = isFitted();
-          document.getElementById("map-home").style.minHeight = `${tools.offsetHeight}px`; // the page behind stays put
+          tools.parentNode.style.minHeight = `${tools.offsetHeight}px`; // the page behind stays put
           dialog.append(tools);
           dialog.showModal();
           button.textContent = "Close map";
@@ -1871,9 +1911,9 @@
     });
     new L.Control.Big({ position: "topleft" }).addTo(tripMap);
     dialog.addEventListener("close", () => {
-      const fitted = isFitted(), homeBox = document.getElementById("map-home");
+      const fitted = isFitted(), homeBox = mapHome();
       homeBox.append(tools);
-      homeBox.style.minHeight = "";
+      for (const id of ["map-home", "plan-map-home"]) document.getElementById(id).style.minHeight = "";
       button.textContent = "Full screen";
       button.focus({ preventScroll: true });
       settle(fitted);
@@ -1935,7 +1975,9 @@
     return card;
   }
 
-  const shownTrips = () => trips.filter((t) => matches(t));
+  const isBesidePlan = () => document.getElementById("plan-map-home").contains(document.getElementById("map-tools"));
+  // Beside a trip, the map shows only its stops.
+  const shownTrips = () => trips.filter((t) => isBesidePlan() ? plan.stops.some((s) => s.id === t.id) : matches(t));
 
   const isMapShowing = () => tripMap.getContainer().clientWidth > 0;
   let needsFit = false; // the map was on a hidden screen when its places changed
@@ -2151,6 +2193,7 @@
   showGuide();
   arrive();
   firstView = view;
+  besidePlan.addEventListener("change", homeMap);
   forecastReady.then(() => { if (!moved) arrive(); });
   if (document.readyState === "complete") loadDetails(); else addEventListener("load", loadDetails);
 
