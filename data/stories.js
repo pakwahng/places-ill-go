@@ -1564,4 +1564,580 @@ window.STORIES = {
     ],
     skip: "Trying to reach the Twelve Apostles on the same day. It's another two hours each way.",
   },
+  kyneton: {
+    intro: [
+      "Wagons stopped here on the way to the diggings, and the town built itself out of the dark local stone. When the highway moved away, low rents let cooks and makers move in.",
+    ],
+    stops: [
+      ["The gardens", "Look for the huge elms and oaks, then follow the path down."],
+      ["The river", "Platypus live in the Campaspe. Early or late is your best chance."],
+      ["Lower Piper Street", "Start at the old flour mill end and work up one side."],
+      ["The museum", "Two storeys of bluestone, once a bank, open from Friday to Sunday."],
+      ["The mineral spring", "Taste it before you fill a bottle. It's strong."],
+    ],
+    best: "A cold, clear Saturday with a booking for lunch.",
+    tips: [
+      "The train from Southern Cross stops here, so nobody has to drive after lunch.",
+      "Trentham, trip 19, is about 20 minutes away and makes a good pair.",
+    ],
+    skip: "A Monday or Tuesday visit, unless you like your towns quiet.",
+  },
+  heathcote: {
+    intro: [
+      "Tens of thousands of people were here in 1853, and they left a mess that turned out beautiful. The cliffs are the clay they couldn't be bothered with. The soil that matters now is older: a thin strip more than 500 million years old that grows very good shiraz.",
+    ],
+    stops: [
+      ["Pink Cliffs", "Walk the short trail and stay off the soft edges. The light is best early or late."],
+      ["High Street", "One of the longest main streets in the state, with a gold-era courthouse and gaol."],
+      ["The Valley of the Liquidambars", "Cross the swing bridge. Worth a special trip in late April."],
+      ["Viewing Rock", "A stiff half hour up for the whole valley."],
+      ["A cellar door", "Heathcote Winery is right in town if you don't want to drive further."],
+    ],
+    best: "A Saturday in autumn.",
+    tips: [
+      "The O'Keefe Rail Trail starts here and runs 50 km to Bendigo.",
+      "Ring ahead for small wineries. The person pouring may also be on the tractor.",
+    ],
+    skip: "Climbing on the cliffs for a photo. They crumble.",
+  },
+  nagambie: {
+    intro: [
+      "You go down worn steps into cellars dug by hand, and it's 15 degrees whatever the day is doing. Upstairs, the wooden tower and the barrels look much as they did when the winery opened.",
+    ],
+    stops: [
+      ["The old cellar", "Walk through on your own. There are barrels from the 1860s."],
+      ["The tasting room", "Ask about the marsanne. Few places in the world have grown it for so long."],
+      ["Lunch", "Take a table on the deck over the billabong."],
+      ["The eco trail", "Look for turtles, azure kingfishers and the odd koala."],
+      ["Lake Nagambie", "A stroll along the shore before the drive home."],
+    ],
+    best: "A Thursday or Friday in autumn or spring.",
+    tips: [
+      "Mitchelton, nearby, has an Aboriginal art gallery and a tall lookout tower.",
+      "Bring insect repellent for the wetlands in summer.",
+    ],
+    skip: "The full 8 km on a hot day. The first loop has the best water views.",
+  },
+  clunes: {
+    intro: [
+      "Victoria's first registered gold strike was here in 1851, months before Ballarat. The rush built handsome streets, then left them alone, which is why Mad Max and Ned Kelly films both used them.",
+      "In 2007 the town filled its empty shops with books for a weekend. It worked so well that Clunes became an international Booktown.",
+    ],
+    stops: [
+      ["The bookshops", "Begin at one end of Fraser Street and allow longer than you think."],
+      ["The old banks and post office", "Look up. The best detail is above the verandahs."],
+      ["The museum and bottle collection", "Thousands of bottles, displayed in an 1881 schoolhouse."],
+      ["Creswick Creek", "A quiet path behind the main street."],
+      ["Mount Beckworth", "Finish with a short climb if you have the legs."],
+    ],
+    best: "A Saturday or Sunday morning.",
+    tips: [
+      "Carry cash. Some of the smallest shops prefer it.",
+      "Creswick, trip 79, and Ballarat, trip 36, are both on the way home.",
+    ],
+    skip: "A Tuesday. Too many doors are shut.",
+  },
+  creswick: {
+    intro: [
+      "Miners stripped these hills bare, then the state's first forestry school replanted them. That's why a small town has groves of redwood, oak and pine where you'd expect scrub.",
+    ],
+    stops: [
+      ["St Georges Lake", "Walk it first. The shaded northern bank is lovely in the morning."],
+      ["Town centre", "A grand bluestone and brick town hall for a place this size."],
+      ["The mill", "See how alpaca and wool become blankets, then try not to buy one."],
+      ["The forestry school grounds", "Specimen trees from around the world, a short walk from town."],
+      ["Hammon Park", "The start of a 60 km mountain bike network, if you've brought a bike."],
+    ],
+    best: "A still autumn morning, with mist on the lake.",
+    tips: [
+      "Swim at Calembeen Park in summer. It's a deep old mine hole with a diving tower.",
+      "Combine with Clunes, trip 78, for a full day.",
+    ],
+    skip: "Rushing through to Daylesford without stopping. Most people do.",
+  },
+  "brisbane-ranges": {
+    intro: [
+      "Steiglitz had hotels, shops, a newspaper and four churches. The gold ran thin in the 1890s and the buildings were carted off one by one. You can stand in the main street and hear nothing at all.",
+    ],
+    stops: [
+      ["The courthouse", "Small and brick, with photos inside showing how much has gone."],
+      ["The walk through town", "Signs mark where the hotels and shops stood."],
+      ["The gorge", "Park at the Stony Creek or lower picnic area and follow the creek."],
+      ["Look up", "Scan the forks of the manna gums for grey, round shapes."],
+    ],
+    best: "A Sunday in September or October.",
+    tips: [
+      "Mobile reception is patchy, so save the map first.",
+      "The You Yangs, trip 32, are 25 minutes away if you want a second walk.",
+    ],
+    skip: "The gorge in high summer. The creek dries up and the fire risk is real.",
+  },
+  maryborough: {
+    intro: [
+      "Mark Twain is said to have called Maryborough a railway station with a town attached. Local legend has it that the plans were meant for somewhere bigger. Either way, the result has 25 rooms, a glass-roofed platform and very few trains.",
+    ],
+    stops: [
+      ["The station", "Walk the whole platform, then see the short film about the Welcome Stranger."],
+      ["The gold scales", "Stand something on them and find out what it would be worth in gold."],
+      ["McLandress Square", "The town hall, courthouse and post office around a small civic square."],
+      ["The gallery", "Small, serious and in a lovely old fire station."],
+      ["Dunolly", "Twenty minutes north, with replicas of famous nuggets in the museum on open days."],
+    ],
+    best: "A Thursday to Sunday stay in spring or autumn.",
+    tips: [
+      "Stay in town and see the station lit up at night.",
+      "You need a miner's right to use a metal detector.",
+    ],
+    skip: "The drive up and back in one day. It's worth a night.",
+  },
+  avoca: {
+    intro: [
+      "The explorer Thomas Mitchell thought these hills looked like the mountains between France and Spain. That was generous, but the French did come later, planting vines here in the 1960s to make brandy.",
+    ],
+    stops: [
+      ["The Chinese garden", "Twenty quiet minutes with rock, water and bamboo."],
+      ["High Street", "A main street wide enough to turn a bullock team, with a garden down the middle."],
+      ["Blue Pyrenees", "The one the French started, just out of town."],
+      ["Moonambel", "A tiny village with several of the best cellar doors within ten minutes."],
+      ["The ranges", "Take a picnic up into the forest to finish."],
+    ],
+    best: "A cool weekend from April to August.",
+    tips: [
+      "Fuel up in Avoca. There's little beyond it.",
+      "Call small wineries first, as many open only at weekends.",
+    ],
+    skip: "Trying to visit more than three wineries in a day. They're spread out.",
+  },
+  "lake-eildon": {
+    intro: [
+      "Six times the size of Sydney Harbour when it's full, the lake fills the valleys like fingers. A township lies underneath it. Houseboats drift about at the pace of cattle.",
+    ],
+    stops: [
+      ["Alexandra", "Coffee and a look at the old timber tramway museum if it's open."],
+      ["The dam wall", "Read the history, then look down the other side."],
+      ["The pondage", "A flat walk by the water. Don't feed the ducks, which are bold enough already."],
+      ["Skyline Road", "The drive to Fraser has the best roadside views of the lake."],
+      ["Fraser", "Arrive in the last two hours of light for the kangaroos."],
+    ],
+    best: "A mild weekday in October or April.",
+    tips: [
+      "Drive home slowly at dusk. There are wombats and kangaroos on every bend.",
+      "Stay a night if you can, as the stars are excellent.",
+    ],
+    skip: "Long weekends on the water. The ramps queue from breakfast.",
+  },
+  "king-valley": {
+    intro: [
+      "Italian migrants came here to grow tobacco. When that ended they planted the grapes they missed from home, and in 1999 the Dal Zotto family put in the country's first prosecco vines. Everyone still cooks as though you're staying for the weekend.",
+    ],
+    stops: [
+      ["Milawa Cheese", "Build a picnic, or eat it on the spot with bread from the bakery."],
+      ["Brown Brothers", "Rows of small-batch wines you won't find in shops."],
+      ["The road south", "The valley narrows and the hills close in after Moyhu."],
+      ["Whitfield", "Dal Zotto and Pizzini are both here. Play bocce between glasses."],
+      ["Powers Lookout", "Go up for the last of the light over the vines."],
+    ],
+    best: "A long weekend in March, April or October.",
+    tips: [
+      "Two cellar doors before lunch and one after is plenty.",
+      "Stay in Whitfield if you want to walk to dinner.",
+    ],
+    skip: "The falls in late summer. They can be a trickle.",
+  },
+  yackandandah: {
+    intro: [
+      "Say it once and you'll want to say it again. The locals bought their own petrol station when the last one was closing, and are well on the way to running the town on solar power. It's that sort of place.",
+    ],
+    stops: [
+      ["High Street", "Start at the top and let the hill do the work."],
+      ["The creek", "Follow it past the tennis courts, where platypus are sometimes seen."],
+      ["The Gorge", "Bare granite, dark pools and drill marks from the 1850s."],
+      ["The Star Hotel", "Known as the Top Pub, with a beer garden and its own brew."],
+      ["Allans Flat", "An old dredge hole that's now a swimming and picnic spot, ten minutes north."],
+    ],
+    best: "Late April, or a warm long weekend.",
+    tips: [
+      "Ride here from Beechworth or Baranduda if you like hills and back roads.",
+      "The folk festival in March fills every bed in town.",
+    ],
+    skip: "The full gorge walk in thongs. It's rougher than it looks.",
+  },
+  benalla: {
+    intro: [
+      "Most people know Benalla as a freeway sign. Pull off and you find a lake, a famous rose garden and walls painted by artists from around the world. Twenty minutes on is the most argued-over patch of ground in the country.",
+    ],
+    stops: [
+      ["The murals", "Allow an hour on foot. New ones appear every few years."],
+      ["The ceramic mural", "A strange, wonderful wall of clay beside the lake, made by the community."],
+      ["The Costume and Kelly Museum", "Look for the green sash Kelly wore under his armour."],
+      ["Winton Wetlands", "Best in the first or last hour of light, with the drowned trees in silhouette."],
+      ["Glenrowan", "Walk the siege precinct with the signs, and form your own view."],
+    ],
+    best: "A cool weekend in autumn or October.",
+    tips: [
+      "Winton Wetlands is very dark at night and good for stars.",
+      "King Valley, trip 84, is 30 minutes away.",
+    ],
+    skip: "The souvenir shops, unless you truly need a tea towel with a helmet on it.",
+  },
+  chiltern: {
+    intro: [
+      "The freeway passes a kilometre away and most drivers never know. Behind the trees is a complete small gold town, down to the bottles on the chemist's shelves and what's said to be the largest grapevine in the country.",
+    ],
+    stops: [
+      ["Conness Street", "Walk it slowly. Nearly every building has a sign with its story."],
+      ["The Star Hotel", "Peer into the courtyard for the huge old vine, planted in 1867."],
+      ["Dow's Pharmacy", "Usually open from 10 am to 3 pm if there's a volunteer."],
+      ["Lake View House", "Childhood home of the novelist Henry Handel Richardson, facing Lake Anderson."],
+      ["The ironbarks", "Black, furrowed trunks and pink blossom in late winter."],
+    ],
+    best: "A sunny weekend in September.",
+    tips: [
+      "Beechworth, trip 46, and Rutherglen, trip 47, are each about 25 minutes away.",
+      "Bring binoculars and start walking at dawn.",
+    ],
+    skip: "Relying on any one museum being open. Ring first.",
+  },
+  "falls-creek": {
+    intro: [
+      "When Melbourne bakes, it can be 20 degrees up here. The ski runs turn to meadow, the lake fills, and you can walk for hours on nearly level ground at the top of the state.",
+    ],
+    stops: [
+      ["Mount Beauty", "Swim at the regional park or walk the gorge before the climb."],
+      ["The village", "Pick up a walking map. The tracks are well marked with snow poles."],
+      ["Rocky Valley Lake", "Hire a kayak, or watch rowers training at altitude."],
+      ["Wallace Hut", "The oldest cattlemen's hut on the plains, among twisted snow gums."],
+      ["Ropers Lookout", "Sunset over Mount Bogong, the state's highest mountain."],
+    ],
+    best: "Mid January for wildflowers.",
+    tips: [
+      "Fill the tank in Mount Beauty.",
+      "Late summer brings big march flies. Light-coloured clothes help.",
+    ],
+    skip: "The high plains in cloud or a storm forecast. There's no shelter from lightning.",
+  },
+  "mount-hotham": {
+    intro: [
+      "The road climbs from fern gullies to bare rock in half an hour, then runs along the top of the range with a drop on each side. In summer you share it with cyclists, motorbikes and very few others.",
+    ],
+    stops: [
+      ["The climb from Harrietville", "Slow, steep and beautiful. Use the pull-outs."],
+      ["Danny's Lookout", "The view of the Razorback and Feathertop."],
+      ["The Razorback", "Even 30 minutes out along the ridge feels like flying."],
+      ["Mount Hotham summit", "A short walk up from the road, best at sunset."],
+      ["Dinner Plain", "Look at the architecture. It was designed to match old cattlemen's huts."],
+    ],
+    best: "A settled week in February or early March.",
+    tips: [
+      "Start the Razorback at first light and be off the ridge by early afternoon.",
+      "Phone reception is better up here than in the valleys.",
+    ],
+    skip: "Feathertop in one day unless you're a fit, equipped walker.",
+  },
+  omeo: {
+    intro: [
+      "Omeo was the wildest of the goldfields, so remote that the law took years to arrive. Earthquakes and the 1939 fires knocked it about, and it rebuilt each time.",
+    ],
+    stops: [
+      ["Day Avenue", "The old bank, post office and that curved Art Deco pub."],
+      ["The justice precinct", "The log gaol was in use until 1981."],
+      ["Livingstone Creek", "Swim, then find the tunnel miners cut to turn the creek."],
+      ["Oriental Claims", "Walk down to the creek and up to the lookout."],
+      ["Anglers Rest", "The Blue Duck Inn sits where three rivers meet, about 30 minutes north."],
+    ],
+    best: "Late spring or early autumn, as part of a loop over the Alps.",
+    tips: [
+      "Drive in over Hotham and out through Bruthen, so you see both sides.",
+      "Buy food in Bairnsdale or Bright. The town has one small supermarket.",
+    ],
+    skip: "Doing the whole road in a day. You'd see only bends.",
+  },
+  corryong: {
+    intro: [
+      "There's no quicker way here, which is why it still looks like a painting. Cattle stand in river flats, poplars line the lanes, and behind it all is a wall of mountains with snow on top for half the year.",
+    ],
+    stops: [
+      ["Jim Newman's Lookout", "The Murray in loops below, on the road from Walwa."],
+      ["Tintaldra", "An old general store by the river, run with great care."],
+      ["The museum", "Open daily from 10 am to 4 pm from September to May, and shorter hours in winter."],
+      ["Jack Riley's grave", "In the hillside cemetery, looking towards the country he rode."],
+      ["Playles Lookout", "Picnic tables above the town, for sunset."],
+    ],
+    best: "April or May, with frost in the morning and sun by ten.",
+    tips: [
+      "Fill up in Tallangatta or Corryong.",
+      "The Snowy Mountains Highway side is only an hour away if you want to keep going.",
+    ],
+    skip: "A one-night dash. It's more than four hours each way.",
+  },
+  "loch-korumburra": {
+    intro: [
+      "These hills are so green and steep that the cows look tilted. Loch sat on the highway until a bypass took the traffic away, and did better without it. Korumburra dug coal for Melbourne's trains, then kept the village that went with it.",
+    ],
+    stops: [
+      ["Victoria Road", "Ten minutes end to end if you don't go in, two hours if you do."],
+      ["The bridge", "Follow the old railway cutting. It bounces."],
+      ["The distillery", "Gin and beer made in a former bank, with tables in the sun."],
+      ["Coal Creek", "Go into the mine first, then the blacksmith and the old school."],
+    ],
+    best: "A Saturday or Sunday in spring, when the hills glow.",
+    tips: [
+      "The rail trail makes a fine half-day ride. It's downhill in parts both ways, somehow.",
+      "Inverloch, trip 38, is 30 minutes beyond Korumburra for a swim.",
+    ],
+    skip: "A Tuesday or Wednesday in term time, when Coal Creek is closed.",
+  },
+  "ada-tree": {
+    intro: [
+      "It was already a big tree when Cook sailed past. The forest around it was logged for a hundred years, and burnt in 1926 and 1939, and somehow this one stayed up. Nobody told the outside world about it until the 1980s.",
+    ],
+    stops: [
+      ["The drive", "From Powelltown the bitumen ends and the ferns close in. Use your headlights."],
+      ["The boardwalks", "The path follows a creek, crossing it on small bridges."],
+      ["The myrtle beeches", "Mossy and ancient, the last of a much older, wetter forest."],
+      ["The tree", "Walk right around the platform and try to see the top."],
+    ],
+    best: "A still, dry weekday in summer or early autumn.",
+    tips: [
+      "Download the map first. There's no phone signal.",
+      "Keep to the boardwalk near the trunk, because the roots are shallow.",
+    ],
+    skip: "Going in a very low car after rain.",
+  },
+  "mount-baw-baw": {
+    intro: [
+      "Sports cyclists speak of this road in lowered voices. For everyone else it's a slow half hour in second gear that ends in another climate: cool, bright and scented with snow gum.",
+    ],
+    stops: [
+      ["The climb", "Give yourself time and let faster cars go by."],
+      ["The village lookout", "On a clear day you can see to Bass Strait and the Prom."],
+      ["The summit", "A low hill on the plateau. The boulders are better than the top."],
+      ["The plateau tracks", "Follow the poles out as far as you like and come back the same way."],
+      ["Noojee", "Trip 21, for lunch by the river on the way home."],
+    ],
+    best: "January and February, when the alpine flowers are out and it's cooler than the city.",
+    tips: [
+      "It's often 10 degrees colder than Melbourne. Pack for it.",
+      "Fuel up in Noojee or Yarra Junction.",
+    ],
+    skip: "The drive in fog or ice unless you're used to mountain roads.",
+  },
+  "tarra-bulga": {
+    intro: [
+      "These ranges were once covered in forest like this. Settlers cleared nearly all of it, and in 1903 a shire council asked for a few gullies to be kept. What's left is small, and it's perfect.",
+    ],
+    stops: [
+      ["Balook", "Start at the visitor centre and take the Lyrebird Ridge Track down."],
+      ["The bridge", "Stand in the middle and look along the tops of the ferns."],
+      ["The mountain ash", "Some of the trunks behind the bridge are more than 60 metres tall."],
+      ["Grand Ridge Road", "The drive between the two halves has long views through gaps in the trees."],
+      ["Cyathea Falls", "A quiet end to the day."],
+    ],
+    best: "A misty weekday morning.",
+    tips: [
+      "Two short walks beat one long one here.",
+      "Leeches come out in the wet. Tuck trousers into socks.",
+    ],
+    skip: "The Grand Ridge Road in the dark. The bends are blind and the wombats are solid.",
+  },
+  "port-albert": {
+    intro: [
+      "For 30 years everyone who came to Gippsland stepped off a boat here: settlers, diggers and cattle dealers. Then the railway came by another route, and the port simply went quiet. The buildings stayed where they were.",
+    ],
+    stops: [
+      ["Tarraville Road and Wharf Street", "Little timber houses, a former bank and one of the state's oldest hotel sites."],
+      ["The museum", "The wreck of the Clonmel in 1841 is how the harbour was found."],
+      ["The wharf", "Eat outside, and hold on to your chips. The gulls are professionals."],
+      ["The old port trail", "A flat walk to where the first settlement stood."],
+      ["Alberton", "A graveyard and a tiny old school on the way to Yarram."],
+    ],
+    best: "A calm evening in February.",
+    tips: [
+      "Launch a kayak at high tide. The channels empty fast.",
+      "Wilsons Promontory, trip 44, is just over an hour away by road.",
+    ],
+    skip: "Coming for a surf beach. The port faces mudflats and islands.",
+  },
+  "mitchell-river": {
+    intro: [
+      "The Nargun of Gunaikurnai story is a creature of stone that lives in a cave behind the water and can't be harmed. Children were warned about her, and it kept them away from a place meant for women's ceremonies and learning.",
+      "The river itself is the largest in the state that has never been dammed.",
+    ],
+    stops: [
+      ["The Bluff lookout", "See the whole gorge before you go down into it."],
+      ["The descent", "Dry forest gives way to a pocket of rainforest in a few minutes."],
+      ["The Den", "Stop at the stepping stones. Be quiet, and leave everything as it is."],
+      ["The river", "A bend of clear water and pale stones, and the best place to sit."],
+      ["Lindenow Flat", "Rows of vegetables on rich river soil, seen from the road back."],
+    ],
+    best: "A mild morning in April, May, September or October.",
+    tips: [
+      "Walk the loop clockwise so that you reach the lookout first.",
+      "Carry water. There's none at the picnic area.",
+    ],
+    skip: "Swimming after rain. The river rises quickly and carries logs.",
+  },
+  "cape-conran": {
+    intro: [
+      "By the time you've driven this far, you've left almost everyone behind. The 2020 fires went through most of this park. The banksias are back, the beaches never left, and the cabins have been rebuilt.",
+    ],
+    stops: [
+      ["Marlo", "Watch the Snowy River slide out through the sandbar."],
+      ["Cape Conran Coastal Drive", "Stop at Point Ricardo for a long, wild beach."],
+      ["East Cape", "Boardwalk, rock pools and picnic tables."],
+      ["Salmon Rocks", "Early or late, when the lichen looks lit from inside."],
+      ["The Yeerung", "Float on your back in water the colour of tea."],
+    ],
+    best: "February, once school goes back.",
+    tips: [
+      "Bring everything. The nearest supermarket is in Orbost.",
+      "Snorkel at Salmon Rocks on a calm day only.",
+    ],
+    skip: "Coming for one night. It's nearly five hours each way.",
+  },
+  mallacoota: {
+    intro: [
+      "Closer to Canberra than to Melbourne, and in no hurry to be near either. People know the name from the red skies of New Year's Eve 2019. Come and see it as it is: green again, blue all round and full of birds.",
+    ],
+    stops: [
+      ["The main wharf", "Pelicans, stingrays and people cleaning fish."],
+      ["The inlet by boat", "Hire a small motorboat and make for Goodwin Sands or the Top Lake."],
+      ["Bastion Point", "Surf, a lookout and a stroll for sunrise."],
+      ["Betka and Quarry beaches", "Folded red and yellow rock with sand in between."],
+      ["The bunker", "A secret air force operations room from the Second World War, open on set days."],
+    ],
+    best: "A week in March.",
+    tips: [
+      "Break the drive with a night in Lakes Entrance, trip 54.",
+      "Lyrebirds and goannas cross the road. Drive in daylight.",
+    ],
+    skip: "A normal weekend. Stay three nights or save it for longer.",
+  },
+  forrest: {
+    intro: [
+      "When logging ended here in 2003, a town of 200 people had to think of something else. They built bike trails and a brewery, which turned out to be exactly what people wanted at the end of a wet forest road.",
+    ],
+    stops: [
+      ["Lake Elizabeth", "The valley was dammed by a hillside that slid down after heavy rain, and nobody noticed for weeks."],
+      ["The shore", "Sit still at dusk and watch for a V of ripples. That's your platypus."],
+      ["The brewery", "Sit on the verandah and pretend you rode here."],
+      ["Stevensons Falls", "Tall redwoods line the river on the way in."],
+      ["Turtons Track", "A narrow, ferny road over the ridge towards Apollo Bay. Take it slowly."],
+    ],
+    best: "A still evening from September to March.",
+    tips: [
+      "Book the canoe tour for the best chance of a platypus.",
+      "Rug up. The lake is cold before sunrise, even in summer.",
+    ],
+    skip: "Turtons Track with a caravan. It's one lane in places.",
+  },
+  camperdown: {
+    intro: [
+      "This is one of the largest volcanic plains in the world, and some of it is recent enough that Aboriginal people saw it burn. The hills are cones, the round lakes are craters, and the stone walls are what farmers did with the lava.",
+    ],
+    stops: [
+      ["Red Rock", "Stand on one volcano and count the others."],
+      ["Finlay Avenue", "Two kilometres of enormous elms leading into town."],
+      ["Mount Leura", "The view that makes sense of the whole landscape."],
+      ["The lookout between the lakes", "Bullen Merri is deep and blue. Gnotuk, saltier than the sea, is often green."],
+      ["South Beach", "A calm swim inside a crater."],
+    ],
+    best: "A clear afternoon in September or October.",
+    tips: [
+      "It breaks up the inland drive to Warrnambool, trip 52.",
+      "Many shops shut early on Saturday and all day Sunday.",
+    ],
+    skip: "Red Rock at noon in a drought. Without water the lakes are white dust.",
+  },
+  portland: {
+    intro: [
+      "Most people turn around at the Twelve Apostles. Keep going for two more hours and you get cliffs as high, water as blue and car parks with room in them. Portland was the state's first permanent European settlement, and it still smells of fish and salt.",
+    ],
+    stops: [
+      ["Bridgewater Bay", "Walk the sand first. Lifesavers patrol at weekends in summer."],
+      ["The seal walk", "A stiff climb, then a platform over the caves. You'll smell them first."],
+      ["The Blowholes", "Black rock and booming water. Best with a southerly swell."],
+      ["The Petrified Forest", "Sand once buried this cliff top, and rain dissolved it into pipes."],
+      ["Cape Nelson Lighthouse", "White and red on a bare headland, with tours on most days in the holidays."],
+    ],
+    best: "Late winter for whales, or February for the beach.",
+    tips: [
+      "Gannets nest at Point Danger. Ask in town about seeing the colony.",
+      "Budj Bim, trip 103, is less than an hour inland.",
+    ],
+    skip: "Princess Margaret Rose Cave until it reopens, which is expected in the first half of 2027.",
+  },
+  "budj-bim": {
+    intro: [
+      "When the volcano erupted, Gunditjmara people were here. They used the lava to build channels and ponds that trapped and fattened short-finned eels, and smoked them to trade. Some of it is dated to 6,600 years ago, which makes it one of the oldest farming systems on earth.",
+      "In 2019 it became the first place in Australia on the World Heritage List solely for its Aboriginal cultural value.",
+    ],
+    stops: [
+      ["Tae Rak", "Start with a guide, who'll show you how the water was made to work."],
+      ["The cafe", "Lunch above the water. Try the smoked eel."],
+      ["The stone country", "Low walls of basalt, once the bases of round houses."],
+      ["Budj Bim National Park", "Walk the crater rim above Lake Surprise under the manna gums."],
+      ["After dark", "Koalas grunt and gliders move about in the campground."],
+    ],
+    best: "A Wednesday to Sunday visit in spring or autumn.",
+    tips: [
+      "The two-hour walk is a good first tour. A full day goes much deeper.",
+      "Bookings are essential in winter, when tours run less often.",
+    ],
+    skip: "Coming on a Monday or Tuesday, when the centre is shut.",
+  },
+  mildura: {
+    intro: [
+      "Two Canadian brothers turned a sheep station into an orchard in the 1880s by pumping the Murray over red sand. The result is an odd and lovely thing: palm trees, art deco, Italian cooking and grapes, with desert on every side.",
+    ],
+    stops: [
+      ["The wharf", "Join a cruise, then walk along the bank to watch boats use Lock 11 for nothing."],
+      ["Rio Vista", "The Chaffeys' mansion, beside a good regional gallery."],
+      ["Wentworth", "Climb the viewing tower where the Darling meets the Murray in two colours."],
+      ["Perry Sandhills", "Take off your shoes as the sand cools."],
+      ["Mungo", "Go with an Aboriginal guide to walk out on the lunette."],
+    ],
+    best: "May, August or September: warm days, cold nights and huge skies.",
+    tips: [
+      "You can't carry fresh fruit into some areas. Look for the quarantine signs.",
+      "The flight from Melbourne takes about an hour and saves a day each way.",
+    ],
+    skip: "Mungo in January. It's dangerous, not brave.",
+  },
+  "swan-hill": {
+    intro: [
+      "Major Mitchell couldn't sleep here in 1836 because of the noise the swans made, and wrote it on the map. The river still sets the pace: slow, brown and lined with red gums that were old when he arrived.",
+    ],
+    stops: [
+      ["Pioneer Settlement", "Get your photo taken in costume and don't be too proud about it."],
+      ["The Pyap", "The hour-long cruise is the best seat in town on a warm day."],
+      ["The giant Murray cod", "It's by the railway station. You'll know it."],
+      ["The lift-span bridge", "An 1896 bridge to New South Wales that rose for the steamers."],
+      ["Lake Boga", "A secret wartime base, with a flying boat on dry land."],
+    ],
+    best: "A mild weekend in autumn or spring.",
+    tips: [
+      "Buy a package for the settlement, cruise and night show together.",
+      "Stone fruit from roadside stalls is excellent from December to February.",
+    ],
+    skip: "The outdoor streets at midday in summer. Go early, then swim.",
+  },
+  "lake-tyrrell": {
+    intro: [
+      "The Boorong people read the night sky here in the reflection, and their names for the stars are some of the best recorded in the country. Then for a long time only salt miners came. Photographs changed that, and now visitors fly across the world to stand in two inches of water.",
+    ],
+    stops: [
+      ["Nullawil", "A kelpie and his farmer, thirty metres high."],
+      ["Sea Lake", "A silo and a gallery about the lake and its stars."],
+      ["The Sky Lounge", "Learn where the firm ground is while you still have light."],
+      ["Sunset", "Step out a little way and stand still until the ripples stop."],
+      ["The stars", "On a calm night they're under your feet as well."],
+    ],
+    best: "A still, cool evening near a new moon, from May to October.",
+    tips: [
+      "Bring old shoes and a bucket of water. Salt mud gets everywhere.",
+      "Dress for cold nights, even after a warm day.",
+    ],
+    skip: "The midday glare. Sleep then, because sunrise and stars are the reason to come.",
+  },
 };
