@@ -13,10 +13,11 @@ Everything comes from [`data/places.js`](data/places.js):
 - **Fuller guides:** [`data/stories.js`](data/stories.js) holds the longer guides, matched by `id`: an introduction, stops in order, the best time, tips and what to skip. Every place has one, overseas included. A new place without one shows its `things` instead. The front page features five a day.
 - **Covers:** the front page photo changes daily. The list is at the top of `index.html`, with 1920 px copies in `photos/cover`.
 - **Closing days:** `shut` lists food stops named in `eat` and the weekdays they are usually closed. Suggestions and trip plans warn about them.
-- **Drawings:** [`assets/scenes.js`](assets/scenes.js) holds one per day trip, matched by `id`. It shows when a trip has no photo, or the photo can't load.
+- **Drawings:** [`assets/scenes.js`](assets/scenes.js) holds one per day trip, matched by `id`. It shows when a trip has no photo, or the photo can't load. A trip without a drawing borrows one of the same kind.
 - **Move home:** change `home`. Overseas distances are measured from it. The day trips and their drive times are written for `driveFrom`, so swap those too.
 - **Move home to another country:** rebuild the detailed outline with `tools/build-geo.mjs` (instructions are at the top of the file).
 - **Closures:** they live in `headsUp`. Update `checked` when you review them.
+- **Regions:** each place has a `region`, and `regions` holds the 11 region pages: their words, cover and three places to start with. Each page has its own address, such as `#region-gippsland`.
 - **Months and collections:** `months` lists what each month is good for, and `collections` holds the themed fives in "Worth the drive".
 - **Printing:** an open guide or a trip plan prints as one A4 page, drawn by `fillSheet` in `assets/app.js`.
 - **Warnings and holiday hours:** `notices` shows a dated warning at the top of the page, and `holidays` adds hours or events to one guide. Both disappear after their `until` date.
@@ -25,7 +26,7 @@ This repository is public, so keep travel dates, bookings, addresses and names o
 
 ## Help me choose
 
-The first thing on the page. It takes a day, a length and a mood, leaves out places marked as been there, and ranks the rest by the forecast. `TIMES` and `MOODS` in `assets/app.js` hold the choices, and moods match the `tags` in `data/places.js`. Search and filters only change the map and list.
+The first thing on the page. It takes a day, a length and a mood, leaves out places marked as been there, and ranks the rest by the forecast. `TIMES` and `MOODS` in `assets/app.js` hold the choices, and moods match the `tags` in `data/places.js`. Search and filters only change the map and list. Search looks through the whole guide, puts the best matches first, and corrects small spelling mistakes in place names.
 
 ## Toilets
 

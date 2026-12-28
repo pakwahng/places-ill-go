@@ -1244,4 +1244,324 @@ window.STORIES = {
     ],
     skip: "Queuing for tram 28 in the middle of the day. Waits can reach 30 to 40 minutes in season, so ride before 9 am or walk.",
   },
+  "st-kilda": {
+    intro: [
+      "Melbourne's old seaside playground, with a wooden roller coaster, palm trees and a pier that points straight at the sunset. Brighton, just down the bay, has the postcard beach huts.",
+      "Penguins nest in the rocks of the breakwater, a few kilometres from the middle of a city of five million.",
+    ],
+    stops: [
+      ["Dendy Street Beach", "Start here in the morning, when the sun is on the fronts of the bathing boxes and the tour buses haven't arrived."],
+      ["The Bay Trail", "Drive, ride or walk north beside the water through Elwood."],
+      ["Acland Street", "Continental cake shops with crowded windows. Choose with your eyes."],
+      ["The Esplanade", "Luna Park's grinning entrance and the Palais Theatre stand side by side."],
+      ["St Kilda Pier", "Finish at the end of the pier as the lights come on across the bay."],
+    ],
+    best: "Late afternoon into evening. Go to Brighton first if you want photos without a crowd.",
+    tips: [
+      "Book the penguins before you plan anything else. The free places go quickly.",
+      "Bring a jacket even in summer. The wind at the end of the pier is cold after dark.",
+    ],
+    skip: "Driving between the two on a hot Sunday. The beach road crawls, so ride or walk it instead.",
+  },
+  "botanic-gardens": {
+    intro: [
+      "Paths curve so that a new view opens every minute, which was the whole idea when William Guilfoyle reshaped the gardens in the 1870s. The city towers show above the trees, then disappear again.",
+    ],
+    stops: [
+      ["Guilfoyle's Volcano", "A Victorian-era reservoir planted with cacti and succulents, with a boardwalk to the rim."],
+      ["Fern Gully", "The coolest place in the gardens, with a stream and tall tree ferns."],
+      ["Ornamental Lake", "Take the long way round. The far side is quieter and has the best reflections."],
+      ["The Children's Garden", "For anyone small enough for the tunnels."],
+      ["The Shrine", "Cross Birdwood Avenue and climb to the balcony, then see the galleries below."],
+    ],
+    best: "A weekday morning, or the last two hours before closing.",
+    tips: [
+      "Enter from Birdwood Avenue for the Shrine, or from Anderson Street for the river side.",
+      "Free guided walks run on many days. Ask at the visitor centre by the Observatory.",
+    ],
+    skip: "Trying to see every collection. Pick the lake, the volcano and the fern gully.",
+  },
+  abbotsford: {
+    intro: [
+      "For more than a century this was a closed world of nuns, orphans and laundries. Locals fought to stop it becoming apartments, and it's now a place where you can wander in, eat and look at art.",
+      "Its history includes hard stories about the women and girls who worked in the laundries. The self-guided audio tour tells them plainly.",
+    ],
+    stops: [
+      ["The main building and gardens", "Walk through the courtyard and out to the heritage garden first."],
+      ["The studios", "Dozens of artists work here. The Makers Map shows whose doors are open."],
+      ["The bakery", "Bread and pies from the old convent ovens."],
+      ["Main Yarra Trail", "Drop down past the farm paddocks to the river and turn right."],
+      ["Dights Falls", "Watch the water from the platform, then come back the same way."],
+    ],
+    best: "A Saturday or Sunday morning, when more studios are open.",
+    tips: [
+      "Tours led by She Shapes History run on weekends from 2 pm.",
+      "The river path is shared with fast cyclists, so keep left.",
+    ],
+    skip: "The river path straight after heavy rain. Low parts can flood.",
+  },
+  "point-cook": {
+    intro: [
+      "Australian military flying began on this flat piece of coast in 1914, and the base is one of the oldest continually operating military airfields in the world. The museum's hangars hold everything from a wood and fabric Boxkite replica to jet bombers.",
+    ],
+    stops: [
+      ["The security gate", "Have your booking and ID ready. Photos of a licence aren't accepted."],
+      ["The hangars", "Follow them in order, from the first flying school to the jet age."],
+      ["The flight line", "On some days a historic aircraft flies. Ask when you arrive."],
+      ["Coastal park", "Ten minutes away, with barbecues and shade for lunch."],
+      ["The bluestone homestead", "Walk along the shore towards the Chirnside family's 1857 farmhouse. Look from outside."],
+    ],
+    best: "A Sunday, starting when the museum opens.",
+    tips: [
+      "Check the booking page a week ahead. Open days change with base activity.",
+      "Take binoculars for the wetlands tower from September to March.",
+    ],
+    skip: "Turning up without a booking. You won't get past the gate.",
+  },
+  "plenty-gorge": {
+    intro: [
+      "Thousands of people live within a short walk of this gorge and have never seen it. The river runs along the seam between old basalt plains and older hills, so the two banks look like different countries.",
+    ],
+    stops: [
+      ["Yellow Gum", "Park here and walk the loop clockwise, with the river first and the lake at the end."],
+      ["Blue Lake platform", "The best view of the colour, and the only sensible place to stand."],
+      ["Hawkstowe", "Drive around to the other side for lunch. Kangaroos graze close to the lawns."],
+      ["Le Page homestead", "Stone farm buildings from the 1860s and 1870s."],
+      ["Middle Gorge", "A short walk to a platform above the river."],
+    ],
+    best: "A sunny morning in winter, for both the colour and the wildlife.",
+    tips: [
+      "Snakes use the same tracks in warm weather, so stay in the middle of the path.",
+      "The two halves of the park aren't joined by a road. Allow 15 minutes to drive round.",
+    ],
+    skip: "The lake in summer if you're coming for the colour. It's usually green.",
+  },
+  "emerald-lake": {
+    intro: [
+      "The narrow little railway was built in 1900 to reach farms in the hills. A landslide closed it in 1953, and volunteers brought it back. Most people only see it from Belgrave, but this end is calmer, with a lake to sit beside while you wait.",
+    ],
+    stops: [
+      ["Lake Treganowan", "Arrive early for a table near the water."],
+      ["Lake Nobelius", "A quieter lake on the edge of an old plant nursery that once supplied trees across the country."],
+      ["The model railway", "Tiny trains for small people, and for everyone else."],
+      ["Lakeside station", "Watch the engine take on water even if you haven't booked a ride."],
+      ["Emerald village", "Coffee and a browse on the way home."],
+    ],
+    best: "A weekday in term time, or before 11 am in the holidays.",
+    tips: [
+      "Book the train first. Popular departures sell out days ahead.",
+      "Swimming in the lakes isn't allowed. The outdoor pool opens in summer on warm days only.",
+    ],
+    skip: "The full trip from Belgrave with toddlers. It takes most of a day, and the lake is the part they'll remember.",
+  },
+  "cardinia-reservoir": {
+    intro: [
+      "If you have visitors who want to see kangaroos in the wild, this is the easy answer. The reservoir holds much of Melbourne's water, and the grass around it holds hundreds of eastern greys.",
+    ],
+    stops: [
+      ["The dam wall", "Walk out along the top for the view before the heat builds."],
+      ["Crystal Brook", "The best picnic area for families."],
+      ["Duffys Lookout", "Follow the Tea-tree Trail through the bush for a higher view."],
+      ["Spillway", "Finish on the viewing trail in the last two hours before the gates close."],
+    ],
+    best: "Late afternoon in autumn or spring.",
+    tips: [
+      "Stay well back from the kangaroos and never feed them.",
+      "Read the closing time on the gate as you drive in.",
+    ],
+    skip: "The middle of a hot day. The animals hide, and the wall has no shade at all.",
+  },
+  mcclelland: {
+    intro: [
+      "A brother and sister left their land and money to make this place, and it became one of the country's most important homes for outdoor sculpture. You turn a corner in ordinary bush and find something three metres high and made of steel.",
+    ],
+    stops: [
+      ["The front lawns", "The largest works stand here, with room to walk right around them."],
+      ["The bush trails", "Quieter and more surprising. Look up as well as ahead."],
+      ["The water", "Several pieces are placed for their reflections."],
+      ["The gallery", "Leave this for after lunch, when it's hot outside."],
+    ],
+    best: "A mild weekday morning.",
+    tips: [
+      "Wear closed shoes for the bush trails.",
+      "It pairs well with Cranbourne Gardens, which is trip 29.",
+    ],
+    skip: "Rushing it on the way to the beach. It needs two hours.",
+  },
+  "bacchus-marsh": {
+    intro: [
+      "Two rivers left deep soil in the bottom of this valley, and people have grown fruit on it since the 1840s. You drop off a dry plain into a pocket of green, then drive under elms that meet overhead.",
+    ],
+    stops: [
+      ["The Avenue of Honour", "Drive it slowly. Each tree has a plaque with a name."],
+      ["A farm gate", "Try two or three. Prices and varieties differ."],
+      ["Main Street", "Bluestone and brick from the coaching days to Ballarat."],
+      ["Maddingley Park", "Old trees and lawns next to the station, good for eating what you bought."],
+    ],
+    best: "A weekday morning in December or January, while the fruit is still cool.",
+    tips: [
+      "Ring the farm on the day. Picking depends on weather and ripeness.",
+      "Bring an esky and a box. Soft fruit doesn't survive a hot boot.",
+    ],
+    skip: "Coming only for the avenue in winter. The branches are bare and most stalls are shut.",
+  },
+  lerderderg: {
+    intro: [
+      "The wild one. Werribee Gorge, trip 15, gets the crowds and the handrails. This gorge is longer, rougher and much emptier, and starts only an hour or so from the city.",
+    ],
+    stops: [
+      ["Mackenzies Flat", "Check the river level and read the notices before you set out."],
+      ["The first bends", "The walls close in within a few minutes and the road noise stops."],
+      ["Grahams Dam", "Sit on the rocks, then go back the way you came."],
+      ["Bacchus Marsh", "Fruit or coffee on the way home. It's trip 65."],
+    ],
+    best: "A cool, settled day in April, May, September or October.",
+    tips: [
+      "Wear shoes that can get wet and still grip.",
+      "There's no phone signal in the gorge, so tell someone when you'll be back.",
+    ],
+    skip: "The full circuit as a first visit. People are rescued from it regularly.",
+  },
+  "red-hill": {
+    intro: [
+      "The middle of the peninsula is a different place from its beaches: high, green, a few degrees cooler and very keen on lunch. Orchards came first, and vines followed in the 1970s and 1980s.",
+    ],
+    stops: [
+      ["The market or a farm gate", "Go early and buy something for later."],
+      ["One small cellar door", "Pick a family place where the winemaker might pour."],
+      ["A long lunch", "Choose the view or the food. A few places have both."],
+      ["The old railway line", "Walk off lunch on the rail trail."],
+      ["The way home", "Go by Arthurs Seat, trip 14, for the bay at sunset."],
+    ],
+    best: "A Friday or a Monday in autumn, when the tables are free and the vines are turning.",
+    tips: [
+      "Two wineries and a lunch is a full day. Three is too many.",
+      "Many kitchens close on Tuesdays and Wednesdays.",
+    ],
+    skip: "Driving over without a booking on a long weekend.",
+  },
+  "hot-springs": {
+    intro: [
+      "The water comes from more than 600 metres underground, already hot. The brothers behind the place got the idea in Japan, and spent years drilling for it in sheep country.",
+    ],
+    stops: [
+      ["Arrive early", "Your ticket is for an entry time. Get changed and go straight up the hill."],
+      ["The hilltop pool", "Sunrise here is worth the alarm. At noon there's a queue."],
+      ["The lower pools", "Work your way down through the caves, the reflexology walk and the hot and cold plunges."],
+      ["The amphitheatre", "Pools arranged around a stage, with music on some days."],
+    ],
+    best: "Sunrise or after dark, midweek, in winter.",
+    tips: [
+      "Bring your own towel, robe and thongs to avoid hire fees.",
+      "Alba, a few minutes away, is a sleeker alternative if this one is full.",
+      "Pools and pregnancy, or a heart condition, need a doctor's advice first.",
+    ],
+    skip: "A 35 degree afternoon. Go to the back beach instead.",
+  },
+  balnarring: {
+    intro: [
+      "Everyone else turns right for Sorrento. This side faces Phillip Island across flat water, with horses on the sand in the mornings and hardly any traffic.",
+    ],
+    stops: [
+      ["Balnarring Beach", "Swim near high tide. At low tide it's a long walk to deep water."],
+      ["Point Leo foreshore", "Good for a surf lesson or a second swim."],
+      ["Pt. Leo Estate", "Look for Yayoi Kusama's pumpkin and Jaume Plensa's huge, narrow head of Laura."],
+      ["Merricks", "An old general store and small cellar doors, five minutes away."],
+    ],
+    best: "A hot weekday near high tide, with the sculpture park in the late afternoon.",
+    tips: [
+      "Check the tide before you leave home. It makes or breaks the beach.",
+      "The estate's main restaurant books out weeks ahead. The wine terrace is easier.",
+    ],
+    skip: "The sculpture park at midday in summer. There isn't much shade.",
+  },
+  flinders: {
+    intro: [
+      "The peninsula's last village before the ocean, where the calm water of Western Port meets Bass Strait. It has kept its general store, its fishing boats and most of its manners.",
+    ],
+    stops: [
+      ["Cook Street", "Galleries, a good bakery and people who say hello."],
+      ["The pier", "Lie down and look through the gaps. On a clear day you may see a sea dragon without getting wet."],
+      ["The lookout by the golf course", "Phillip Island and the Nobbies across the water."],
+      ["Mushroom Reef", "Look, touch nothing and take nothing. It's a marine sanctuary."],
+      ["The Blowhole", "Finish with the wild side. Cape Schanck, trip 18, is ten minutes further on."],
+    ],
+    best: "A calm morning with a low tide before lunch.",
+    tips: [
+      "Come on a Friday, Saturday or Sunday if you want the bakery.",
+      "Cold water needs a wetsuit, even in February.",
+    ],
+    skip: "The ocean beach for swimming. It isn't patrolled and has strong currents.",
+  },
+  portarlington: {
+    intro: [
+      "The Bellarine's north shore faces the city across the bay, so you sit on a quiet beach and look at the towers you left behind. Most of Victoria's mussels grow on ropes just offshore.",
+    ],
+    stops: [
+      ["The pier", "Buy a bag of mussels from a boat if one is in."],
+      ["The foreshore", "Swim here. It's shallow, north facing and hardly ever rough."],
+      ["Portarlington Mill", "A tall stone flour mill from 1857, cared for by the National Trust. Admire it from outside unless it's an open day."],
+      ["A winery with a view", "The road to Bellarine Estate and Jack Rabbit climbs just enough."],
+    ],
+    best: "A warm weekday, coming by ferry.",
+    tips: [
+      "Take a bike on the ferry and ride the foreshore trail.",
+      "Cook mussels the day you buy them. They need five minutes and a splash of wine.",
+    ],
+    skip: "Driving on a summer Saturday. The Geelong Ring Road is slow, and the ferry isn't.",
+  },
+  "barwon-heads": {
+    intro: [
+      "You may know it from SeaChange, which was filmed here in the 1990s and set off a rush of people who wanted the same life. The river, the bridge and the pelicans haven't changed.",
+    ],
+    stops: [
+      ["The Bluff", "Start at the car park below and climb the steps first, while it's cool."],
+      ["The river beach", "Shallow and calm on the Barwon Heads side, away from the mouth."],
+      ["The bridge", "People fish from it all day. Walk over and back."],
+      ["Hitchcock Avenue", "Coffee, bread and shops you'll enjoy browsing."],
+      ["Thirteenth Beach", "A long, empty surf beach on the other side. Look rather than swim."],
+    ],
+    best: "The last three hours of a warm day, ending on the Bluff at sunset.",
+    tips: [
+      "Look for the shipwreck signs on the Bluff. This was a bad place to arrive by sail.",
+      "Snorkel the marine sanctuary only at low tide, in calm conditions.",
+    ],
+    skip: "The river mouth for swimming, however inviting it looks.",
+  },
+  anglesea: {
+    intro: [
+      "A family beach town that doesn't try very hard, which is the point. The river spreads out behind the sand, the cliffs glow orange in the evening, and kangaroos hold up play on the golf course.",
+    ],
+    stops: [
+      ["The golf course", "Watch from Golf Links Road, or take a tour to get closer safely."],
+      ["The riverbank", "Hire a boat or walk the flat path with an ice cream."],
+      ["Main Beach", "Patrolled in summer, with softer waves than Torquay or Bells."],
+      ["Loveridge Lookout", "A few minutes up the hill for the whole curve of the coast."],
+      ["Point Roadknight", "Save the best swim for last."],
+    ],
+    best: "A weekday in late February or March, when the water is warm and the holidays are over.",
+    tips: [
+      "Bring a boogie board. This is a good first surf beach.",
+      "Heathland behind the town is full of orchids in spring.",
+    ],
+    skip: "The full walk to Aireys Inlet unless you've arranged a lift back.",
+  },
+  "aireys-inlet": {
+    intro: [
+      "Anyone who watched Australian television in the 1990s will know this lighthouse from Round the Twist. The White Queen, as locals call it, stands on cliffs striped red and cream.",
+    ],
+    stops: [
+      ["The lighthouse", "Join a tour for the balcony, or walk around the base for free."],
+      ["The lookouts", "Eagle Rock and the reef are right below. Kestrels hang in the updraught."],
+      ["The inlet", "Walk down through town to Painkalac Creek, where the horses graze."],
+      ["Fairhaven", "A walk on the hard sand. Swim only between the flags."],
+      ["The Pole House", "The square house on a single column above the road. You'll see it from the beach."],
+    ],
+    best: "Late afternoon, when the cliffs turn deep red.",
+    tips: [
+      "Lorne, trip 41, is only 20 minutes further on.",
+      "Book lighthouse tours ahead in the school holidays.",
+    ],
+    skip: "Trying to reach the Twelve Apostles on the same day. It's another two hours each way.",
+  },
 };

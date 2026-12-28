@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <title>Places I'll Go</title>
-<meta name="claude:search" content="A travel guide to 56 day trips and weekends around Victoria, with a numbered map, search and filters, weather picks, month by month ideas, collections, one page sheets to print, a saved shortlist to share, private notes and a plan for each trip. Works offline after the first visit. A world map of overseas places follows. Large photos first, with magazine style guides that open over the page.">
+<meta name="claude:search" content="A travel guide to day trips and weekends around Victoria, with a page for each region, a numbered map, search and filters, weather picks, month by month ideas, collections, one page sheets to print, a saved shortlist to share, private notes and a plan for each trip. Works offline after the first visit. A world map of overseas places follows. Large photos first, with magazine style guides that open over the page.">
 <meta name="description" content="Day trips and weekends around Victoria with a map, plans and a shortlist to share, plus a few places overseas.">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <link rel="icon" href="assets/icon.svg" type="image/svg+xml">
@@ -79,6 +79,7 @@
     <div class="chooser" id="chooser">
       <div class="wrap">
         <h2>Browse all <span data-trip-count></span> places</h2>
+        <ul class="regions" id="regions" aria-label="Regions"></ul>
         <p class="shared-note" id="shared-note" hidden>Someone shared this shortlist with you. <button type="button" id="compare-shared">Compare these</button> <button type="button" id="show-all">Show every trip</button></p>
         <div class="find">
           <label for="search">Search</label>
@@ -86,6 +87,7 @@
           <button type="button" id="filter-toggle" aria-expanded="false" aria-controls="filters">Filters</button>
         </div>
         <div class="filters" id="filters">
+        <p class="where"><label for="region-filter">Where?</label> <select id="region-filter"><option value="">Anywhere in Victoria</option></select></p>
         <fieldset class="chips" id="drive-filter"><legend>How far?</legend></fieldset>
         <fieldset class="chips" id="day-filter"><legend>How long have you got?</legend></fieldset>
         <fieldset class="chips" id="type-filter"><legend>What kind of day?</legend></fieldset>
@@ -107,8 +109,8 @@
         <p class="map-note">Drag and zoom the map, or tap a pin. Numbers match the list. "Show all pins" zooms out to the weekends away, with day trips as dots. Drive times are estimates in light traffic, and beach traffic can add plenty. Green pins are places you've marked as been there.</p>
       </div>
       <div>
-        <div class="places" id="day-list"></div>
-        <p class="empty" id="empty" hidden>No trips match. Try another word, or clear the filters to see them all.</p>
+        <div class="places" id="day-list"><div class="band" id="found" hidden></div></div>
+        <p class="empty" id="empty" hidden>No trips match. Try a different word, or clear the filters to see them all.</p>
       </div>
     </div>
     <div class="planner" id="planner">
@@ -196,9 +198,7 @@
 
 <noscript><p class="wrap">The maps and places on this page need JavaScript turned on.</p></noscript>
 <script src="data/places.js"></script>
-<script src="data/stories.js"></script>
 <script src="data/drives.js"></script>
-<script src="data/toilets.js"></script>
 <script src="assets/planner.js"></script>
 <script src="assets/leaflet/leaflet.js"></script>
 <script src="assets/geo.js"></script>
