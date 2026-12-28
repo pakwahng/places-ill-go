@@ -481,6 +481,21 @@ th .primary { background: var(--navy); border-color: var(--navy); color: #fff; }
 .season-card strong { color: var(--navy); font-size: 18px; }
 .season-card small { margin-top: auto; padding-top: 8px; font-size: 15px; font-weight: 600; }
 
+/* What's on */
+.events { margin-top: 40px; }
+.events h3 { margin-bottom: 6px; font-size: 26px; }
+.events h4 { margin: 28px 0 6px; font-size: 19px; }
+#events-list ul { display: block; margin: 0; padding: 0; overflow: visible; }
+#events-list li { display: grid; grid-template-columns: 150px 1fr; gap: 4px 24px; padding: 16px 0; border-top: 1px solid var(--cream-dark); }
+#events-list p { margin: 0; max-width: 68ch; }
+#events-list .event-dates { color: var(--navy); font-weight: 600; }
+#events-list strong { color: var(--navy); font-size: 18px; }
+#events-list .event-where { color: var(--text-mid); }
+.event-links { display: flex; flex-wrap: wrap; gap: 0 22px; }
+.event-links > * { display: inline-flex; align-items: center; min-height: 44px; padding: 0; border: 0; background: none; color: var(--navy); font: inherit; font-weight: 600; text-align: left; text-decoration: underline; cursor: pointer; }
+#events-list .event-links { margin-bottom: -10px; }
+.events-note { color: var(--text-mid); }
+
 /* Trip planner */
 .planner { padding: 32px 0; background: var(--cream); }
 .planner h2 { margin-bottom: 8px; }
@@ -621,6 +636,7 @@ footer p { margin: 0 0 6px; max-width: 75ch; }
   .tab-bar :is(.bar-start, .bar-overseas) { display: none; }
   #toast { bottom: calc(74px + env(safe-area-inset-bottom)); width: calc(100vw - 28px); justify-content: space-between; }
   .season { padding-block: 36px 24px; }
+  #events-list li { grid-template-columns: 1fr; }
   .from-start a { display: inline-block; margin: -10px -8px; padding: 10px 8px; }
   .reader-bar { gap: 10px; }
   #reader-place { font-size: 19px; }

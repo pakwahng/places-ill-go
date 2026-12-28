@@ -257,8 +257,6 @@ window.SITE = {
 
   season: {
     picks: [
-      { id: "geelong", until: "2026-12-31", name: "New Year's Eve fireworks", text: "Free over the bay at 9:30 pm and midnight. Eastern Beach Road closes from 6 pm. Weather could change the plan, so check on the day." },
-      { id: "hanging-rock", until: "2027-01-01", name: "New Year's Day races", text: "On Friday 1 January from 11 am. The rock is closed that day unless you have a race ticket." },
       { id: "arthurs-seat", until: "2027-01-26", name: "Longer gondola hours", text: "9 am to 7 pm daily until 3 January, then 10 am to 6 pm. Go late for softer light." },
       { id: "warburton", until: "2027-01-17", name: "Lavender in bloom", text: "Warratina Lavender Farm in Wandin North is on the way. Open Wednesday to Sunday, plus 28 and 29 December, 10 am to 4 pm. Adults $16.50, under 16s free." },
       { id: "cape-schanck", until: "2027-02-14", name: "Pick your own berries", text: "Rocky Creek Strawberry Farm in Main Ridge has picking from 10 am, last entry 4:30 pm. Closed New Year's Day. Strawberries from $12 for adults." },

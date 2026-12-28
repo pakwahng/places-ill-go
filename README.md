@@ -55,6 +55,8 @@ If the service can't be reached, the last saved forecast shows with its age.
 
 ## Seasonal ideas
 
+`data/events.js` holds "What's on" for the whole country. Add an event only when its date is on the organiser's, council's or tourism body's own page. Each one drops off after its last day.
+
 `season` in `data/places.js` holds the "Good this summer" row. Each idea disappears after its `until` date, so check the source again before reusing one.
 
 ## Trip planner

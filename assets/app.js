@@ -1239,6 +1239,59 @@
     document.getElementById("season").hidden = false;
   }
 
+  /* ---------- What's on ---------- */
+
+  const NEAR_EVENT = 250; // kilometres from the start
+  const FIRST_EVENTS = 5;
+
+  // "Thu 31 Dec", "Fri 8 to Sun 10 Jan", or "Until Sun 3 Jan" once it has started.
+  function eventDates({ from, until }) {
+    const day = (date, month = true) => new Intl.DateTimeFormat("en-AU", { weekday: "short", day: "numeric", ...(month && { month: "short" }), timeZone: "UTC" })
+      .format(new Date(`${date}T12:00Z`)).replaceAll(",", "");
+    if (!until) return day(from);
+    if (from < localToday()) return `Until ${day(until)}`;
+    return `${day(from, from.slice(0, 7) !== until.slice(0, 7))} to ${day(until)}`;
+  }
+
+  function eventRow(event) {
+    const { name, where, text, link, guide: [state, id], km } = event;
+    const guideName = state === STATE.id ? tripById.get(id)?.name : null;
+    const open = guideName
+      ? el("button", { type: "button", textContent: `Guide: ${guideName}` })
+      : el("a", { href: `${state === "vic" ? "./" : `./?state=${state}`}#${id}`, textContent: "Guide to the area" });
+    if (guideName) open.addEventListener("click", () => openPlace(id));
+    return el("li", {}, el("p", { className: "event-dates", textContent: eventDates(event) }),
+      el("div", {}, el("strong", { textContent: name }), el("p", { className: "event-where", textContent: `${where}, ${window.STATES[state].short}. ${km < 10 ? `Close to ${START.name}` : `About ${formatKm(km)} away`}` }),
+        el("p", { textContent: text }), el("p", { className: "event-links" }, el("a", { href: link, textContent: "Dates and details" }), open)));
+  }
+
+  function drawEvents() {
+    const today = localToday(), starts = (e) => e.from < today ? today : e.from;
+    const coming = (window.EVENTS ?? []).filter((e) => (e.until ?? e.from) >= today).map((e) => ({ ...e, km: kmFromStart(e) }));
+    if (!coming.length) return;
+    const near = coming.filter((e) => e.km <= NEAR_EVENT).sort((a, b) => starts(a).localeCompare(starts(b)) || a.km - b.km);
+    const far = coming.filter((e) => e.km > NEAR_EVENT).sort((a, b) => a.km - b.km);
+    const title = document.getElementById("events-title"), list = document.getElementById("events-list"), all = document.getElementById("events-all");
+    title.textContent = near.length ? `What's on near ${START.name}` : `What's on, closest to ${START.name} first`;
+    const listOf = (events) => el("ul", {}, ...events.map(eventRow));
+    let open = false;
+    // The short list takes two from any one day, so New Year's Eve doesn't fill it.
+    const first = (near.length ? near : far).filter((e, i, from) => from.slice(0, i).filter((o) => starts(o) === starts(e)).length < 2).slice(0, FIRST_EVENTS);
+    const draw = () => {
+      list.replaceChildren(...(open ? [...(near.length ? [listOf(near), ...(far.length ? [el("h4", { textContent: "Further away, closest first" })] : [])] : []), ...(far.length ? [listOf(far)] : [])] : [listOf(first)]));
+      all.textContent = open ? "Show fewer" : `Show all ${coming.length} across Australia`;
+      all.setAttribute("aria-expanded", open);
+      all.hidden = coming.length <= first.length;
+    };
+    all.addEventListener("click", () => {
+      open = !open;
+      draw();
+      if (!open) title.scrollIntoView({ block: "center" });
+    });
+    draw();
+    document.getElementById("events").hidden = false;
+  }
+
   /* ---------- One page to print ---------- */
 
   // The page is drawn just before printing, from the open guide or the trip plan, so Ctrl+P works as well as the buttons.
@@ -2159,6 +2212,7 @@
   drawFeatures();
   document.getElementById("notices").append(...currentNotices().map(foldedNotice));
   drawSeason();
+  drawEvents();
   drawRegions();
   setUpWhereTo();
   setUpFilters();
