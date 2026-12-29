@@ -1,0 +1,40 @@
+// The best known places in each state, best known first. They come first in their group in the list,
+// answer to the "Best known" filter, and lead "Worth the drive".
+window.POPULAR = {
+  vic: ["twelve-apostles", "southbank", "phillip-island", "yarra-glen", "healesville", "wilsons-promontory", "mornington", "daylesford", "city-laneways", "st-kilda", "grampians", "sorrento", "olinda", "lorne", "ballarat", "bright", "echuca", "mount-buller", "hanging-rock", "hot-springs"],
+  nsw: ["sydney-harbour", "bondi-coogee", "blue-mountains", "byron-bay", "hunter-valley", "taronga", "jervis-bay", "port-stephens", "thredbo", "lord-howe", "coffs-harbour", "kiama"],
+  qld: ["outer-reef", "gold-coast", "whitsundays", "noosa", "cairns", "port-douglas", "kgari", "daintree", "brisbane", "australia-zoo", "hamilton-island", "kuranda", "magnetic-island", "mooloolaba"],
+  sa: ["barossa", "adelaide", "kangaroo-island", "mclaren-vale", "flinders-ranges", "adelaide-hills", "coober-pedy", "victor-harbor", "port-lincoln", "mount-gambier"],
+  wa: ["margaret-river", "rottnest", "ningaloo", "broome", "fremantle", "kings-park", "karijini", "esperance", "cottesloe", "pinnacles", "swan-valley", "shark-bay"],
+  tas: ["cradle-mountain", "hobart", "freycinet", "port-arthur", "bay-of-fires", "bruny-island", "launceston", "strahan", "kunanyi", "maria-island"],
+  nt: ["uluru", "kakadu", "kings-canyon", "litchfield", "darwin", "nitmiluk", "alice-springs", "kata-tjuta"],
+  act: ["war-memorial", "parliament-house", "lake-burley-griffin", "arboretum"],
+};
+
+// The front page: the trips Australians talk about most, from every state.
+window.BIG_NAMES = [
+  { state: "nsw", id: "sydney-harbour", name: "Sydney Harbour", why: "The bridge, the Opera House and a ferry to Manly." },
+  { state: "qld", id: "outer-reef", name: "Great Barrier Reef", why: "A day over living coral, from Cairns or Port Douglas." },
+  { state: "nt", id: "uluru", name: "Uluru", why: "Sunrise, the base walk and a sky full of stars." },
+  { state: "vic", id: "twelve-apostles", name: "Great Ocean Road", why: "Surf towns, rainforest and the Twelve Apostles." },
+  { state: "qld", id: "gold-coast", name: "Gold Coast", why: "Golden beaches, tall towers and the big theme parks." },
+  { state: "tas", id: "cradle-mountain", name: "Cradle Mountain", why: "Wombats, dark lakes and Tasmania's best known peak." },
+  { state: "wa", id: "margaret-river", name: "Margaret River", why: "Wine, caves, tall trees and serious surf." },
+  { state: "qld", id: "whitsundays", name: "Whitsundays", why: "White sand, blue water and 74 islands." },
+  { state: "nsw", id: "byron-bay", name: "Byron Bay", why: "The lighthouse walk, the surf and a slow breakfast." },
+  { state: "sa", id: "barossa", name: "Barossa Valley", why: "Old vines, long lunches and very good bread." },
+  { state: "nsw", id: "blue-mountains", name: "Blue Mountains", why: "Cliffs, waterfalls and the Three Sisters." },
+  { state: "qld", id: "noosa", name: "Noosa", why: "A calm beach at the edge of a national park." },
+  { state: "wa", id: "rottnest", name: "Rottnest Island", why: "Quokkas, bikes and 63 beaches." },
+  { state: "vic", id: "phillip-island", name: "Phillip Island", why: "Penguins at dusk and wild southern beaches." },
+  { state: "wa", id: "broome", name: "Broome", why: "Camels, pearls and red cliffs over turquoise sea." },
+  { state: "tas", id: "hobart", name: "Hobart", why: "MONA, Salamanca Market and a mountain behind town." },
+  { state: "nt", id: "kakadu", name: "Kakadu", why: "Ancient rock art, wetlands and waterfalls." },
+  { state: "qld", id: "port-douglas", name: "Port Douglas", why: "Between the reef and the Daintree." },
+  { state: "sa", id: "kangaroo-island", name: "Kangaroo Island", why: "Sea lions, wild coast and good honey." },
+  { state: "nsw", id: "hunter-valley", name: "Hunter Valley", why: "Semillon, cellar doors and hot air balloons." },
+  { state: "wa", id: "ningaloo", name: "Ningaloo Reef", why: "Swim off the beach to coral and turtles." },
+  { state: "tas", id: "freycinet", name: "Freycinet", why: "The climb to the view over Wineglass Bay." },
+  { state: "vic", id: "wilsons-promontory", name: "Wilsons Promontory", why: "Granite, wallabies and squeaky white sand." },
+  { state: "act", id: "war-memorial", name: "Canberra", why: "The Australian War Memorial and the national collections." },
+];

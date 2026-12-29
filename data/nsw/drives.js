@@ -2,7 +2,7 @@
 // Roads: Overture Maps 2026-12-16.0 and OpenStreetMap contributors (ODbL).
 // Row n holds the minutes from place n to each place before it.
 window.DRIVES = {
-  places: ["sydney-harbour", "bondi-coogee", "royal-national-park", "blue-mountains", "hunter-valley", "jervis-bay", "port-stephens", "byron-bay", "kiama", "thredbo", "ku-ring-gai", "palm-beach", "southern-highlands", "bouddi", "newcastle", "kangaroo-valley", "watsons-bay", "mudgee", "orange", "dubbo", "coffs-harbour", "sapphire-coast", "armidale", "tamworth", "warrumbungle", "broken-hill", "mungo", "griffith", "wagga", "bathurst", "port-macquarie", "south-west-rocks", "murramarang", "narooma", "glen-innes", "menindee", "parkes", "cowra", "yamba", "gloucester", "gundagai", "eden", "norah-head", "lightning-ridge"],
+  places: ["sydney-harbour", "bondi-coogee", "royal-national-park", "blue-mountains", "hunter-valley", "jervis-bay", "port-stephens", "byron-bay", "kiama", "thredbo", "ku-ring-gai", "palm-beach", "southern-highlands", "bouddi", "newcastle", "kangaroo-valley", "watsons-bay", "mudgee", "orange", "dubbo", "coffs-harbour", "sapphire-coast", "armidale", "tamworth", "warrumbungle", "broken-hill", "mungo", "griffith", "wagga", "bathurst", "port-macquarie", "south-west-rocks", "murramarang", "narooma", "glen-innes", "menindee", "parkes", "cowra", "yamba", "gloucester", "gundagai", "eden", "norah-head", "lightning-ridge", "taronga", "lord-howe"],
   minutes: [
     [],
     [15],
@@ -48,6 +48,8 @@ window.DRIVES = {
     [370,375,350,420,480,245,500,825,280,190,405,420,290,435,470,275,380,515,430,515,690,30,730,645,630,905,735,475,335,410,605,650,180,100,795,885,455,355,765,550,285],
     [90,100,135,150,80,220,105,425,170,410,105,120,175,55,65,190,105,260,270,325,290,425,330,250,345,810,755,465,350,230,205,255,290,345,400,835,375,305,370,150,300,445],
     [555,565,600,495,460,665,515,580,630,730,570,585,605,540,485,620,570,345,375,265,530,750,380,315,220,620,780,540,540,415,535,570,675,710,355,650,335,425,520,470,545,770,515],
+    [15,25,65,95,130,150,150,475,105,350,50,60,110,85,120,130,30,235,225,345,340,360,380,295,395,825,690,405,290,180,255,300,225,280,445,845,330,260,415,200,235,375,95,560],
+    [170,175,195,240,285,285,305,630,240,480,205,220,245,240,275,260,180,380,375,495,490,495,530,450,545,975,825,535,425,330,410,455,360,415,600,975,475,405,570,355,370,510,250,715,175],
   ],
   byFerry: [],
 };

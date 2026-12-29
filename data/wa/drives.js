@@ -2,7 +2,7 @@
 // Roads: Overture Maps 2026-12-16.0 and OpenStreetMap contributors (ODbL).
 // Row n holds the minutes from place n to each place before it.
 window.DRIVES = {
-  places: ["fremantle", "rottnest", "swan-valley", "pinnacles", "margaret-river", "albany", "esperance", "ningaloo", "broome", "karijini", "penguin-island", "mandurah", "yanchep", "mundaring", "york", "busselton", "pemberton", "wave-rock", "kalbarri", "geraldton", "shark-bay", "carnarvon", "kalgoorlie", "denmark", "karratha", "dampier-peninsula", "kununurra", "purnululu", "kings-park", "serpentine", "new-norcia", "bunbury", "porongurup", "hopetoun", "lake-ballard", "dongara", "wyndham", "port-hedland", "coral-bay", "charles-knife", "millstream", "point-samson", "cape-arid"],
+  places: ["fremantle", "rottnest", "swan-valley", "pinnacles", "margaret-river", "albany", "esperance", "ningaloo", "broome", "karijini", "penguin-island", "mandurah", "yanchep", "mundaring", "york", "busselton", "pemberton", "wave-rock", "kalbarri", "geraldton", "shark-bay", "carnarvon", "kalgoorlie", "denmark", "karratha", "dampier-peninsula", "kununurra", "purnululu", "kings-park", "serpentine", "new-norcia", "bunbury", "porongurup", "hopetoun", "lake-ballard", "dongara", "wyndham", "port-hedland", "coral-bay", "charles-knife", "millstream", "point-samson", "cape-arid", "cottesloe"],
   minutes: [
     [],
     [50],
@@ -47,6 +47,7 @@ window.DRIVES = {
     [1100,1145,1075,970,1255,1350,1500,520,685,295,1135,1125,1055,1100,1090,1220,1300,1255,810,810,730,535,1185,1370,140,800,1330,1270,1085,1120,1020,1190,1340,1415,1155,855,1330,275,445,445],
     [1030,1075,1005,905,1185,1280,1525,450,565,335,1065,1060,985,1030,1065,1150,1230,1235,745,745,660,465,1225,1305,70,680,1210,1145,1015,1050,965,1120,1270,1390,1190,785,1210,155,375,375,155],
     [575,620,575,700,595,410,110,1435,1895,1335,595,580,605,570,520,580,550,345,965,825,1115,1195,360,455,1550,2010,2540,2480,575,555,630,555,390,245,490,780,2540,1485,1285,1360,1540,1565],
+    [15,60,45,145,190,295,545,895,1475,915,65,60,55,65,95,155,235,255,430,290,580,655,420,320,1010,1590,2115,2055,20,60,105,125,285,405,550,245,2120,1065,750,820,1095,1030,580],
   ],
   byFerry: [],
 };

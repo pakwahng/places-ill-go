@@ -6,21 +6,21 @@
 // numbers  start with the state's postcode digit, so 701 is always in Tasmania. The ACT uses 9. Never reuse one
 window.STATES = {
   vic: {
-    name: "Victoria", short: "Vic", count: 161, at: [-36.85, 144.1], timeZone: "Australia/Melbourne", capital: { name: "Melbourne", lat: -37.814, lon: 144.963 },
+    name: "Victoria", short: "Vic", count: 162, at: [-36.85, 144.1], timeZone: "Australia/Melbourne", capital: { name: "Melbourne", lat: -37.814, lon: 144.963 },
     line: "Day trips, weekends and longer trips around Victoria, measured from where you start.",
     covers: ["twelve-apostles", "warburton", "cape-schanck"], wideCovers: true,
     checks: [["fire bans and danger ratings", "https://www.cfa.vic.gov.au/warnings-restrictions/total-fire-bans-and-ratings"], ["park closures", "https://www.parks.vic.gov.au/coc-listing"], ["VicEmergency", "https://www.emergency.vic.gov.au/"]],
     hotline: "VicEmergency hotline 1800 226 226.", fireDistrict: "Central",
   },
   nsw: {
-    name: "New South Wales", short: "NSW", count: 44, at: [-32.4, 146.6], timeZone: "Australia/Sydney", capital: { name: "Sydney", lat: -33.868, lon: 151.209 },
+    name: "New South Wales", short: "NSW", count: 46, at: [-32.4, 146.6], timeZone: "Australia/Sydney", capital: { name: "Sydney", lat: -33.868, lon: 151.209 },
     line: "Harbour walks, white beaches and mountain valleys, from the middle of Sydney to Byron Bay and the Snowy Mountains.",
     covers: ["blue-mountains", "jervis-bay", "byron-bay"],
     checks: [["fire bans and danger ratings", "https://www.rfs.nsw.gov.au/fire-information/fdr-and-tobans"], ["park closures", "https://www.nationalparks.nsw.gov.au/alerts/map"], ["Hazards Near Me", "https://www.nsw.gov.au/emergency/hazards-near-me-app"]],
     hotline: "NSW RFS bush fire line 1800 679 737.",
   },
   qld: {
-    name: "Queensland", short: "Qld", count: 42, at: [-23.2, 144.6], timeZone: "Australia/Brisbane", capital: { name: "Brisbane", lat: -27.47, lon: 153.025 },
+    name: "Queensland", short: "Qld", count: 48, at: [-23.2, 144.6], timeZone: "Australia/Brisbane", capital: { name: "Brisbane", lat: -27.47, lon: 153.025 },
     line: "Islands, reef and rainforest, from Brisbane and the Gold Coast hinterland to Cairns and the Daintree.",
     covers: ["whitsundays", "noosa", "daintree"],
     checks: [["fire warnings", "https://www.fire.qld.gov.au/Current-Incidents"], ["park closures", "https://parks.qld.gov.au/park-alerts"], ["weather warnings", "https://www.bom.gov.au/qld/warnings/"]],
@@ -34,7 +34,7 @@ window.STATES = {
     hotline: "CFS bushfire information 1800 362 361.",
   },
   wa: {
-    name: "Western Australia", short: "WA", count: 43, at: [-25.6, 121.6], timeZone: "Australia/Perth", capital: { name: "Perth", lat: -31.953, lon: 115.857 },
+    name: "Western Australia", short: "WA", count: 44, at: [-25.6, 121.6], timeZone: "Australia/Perth", capital: { name: "Perth", lat: -31.953, lon: 115.857 },
     line: "Island beaches and wine near Perth, then reef, red gorges and some of the longest, emptiest coast in the country.",
     covers: ["esperance", "karijini", "broome"],
     checks: [["Emergency WA fire bans and warnings", "https://www.emergency.wa.gov.au/"], ["park closures", "https://alerts.dbca.wa.gov.au/"], ["main roads", "https://travelmap.mainroads.wa.gov.au/"]],
