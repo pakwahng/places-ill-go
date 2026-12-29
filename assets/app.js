@@ -139,6 +139,9 @@
     fact("Dogs", place.dogs);
     fact("If it rains", place.wetDay);
     fact("If it's hot", place.hotDay);
+    const beaches = window.BEACH_LINKS[place.id];
+    if (beaches) facts.append(el("div", {}, el("dt", { textContent: "Swimming" }), el("dd", {}, "Surf, rips, sand and food at ",
+      ...beaches.flatMap(([id, name], i) => [i ? (i === beaches.length - 1 ? " and " : ", ") : "", el("a", { href: `beaches.html#${id}`, textContent: name })]), ".")));
     if (number && window.TOILETS) facts.append(toiletFact(place));
     if (number) fact("Fire district", place.fireDistrict ?? STATE.fireDistrict);
     const [linkText, url] = place.link;

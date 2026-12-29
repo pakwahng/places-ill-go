@@ -380,7 +380,7 @@ th .primary { background: var(--navy); border-color: var(--navy); color: #fff; }
 .tab-bar .bar-start { display: block; line-height: 52px; margin-left: auto; font-weight: 400; text-decoration-color: var(--gold-light); }
 /* One screen at a time */
 @media screen {
-  body:not([data-view="ideas"]) :is(.cover, #notices, #big-names, #practical, #forecast, #season, #features, .by-region),
+  body:not([data-view="ideas"]) :is(.cover, #notices, #big-names, .beaches-banner, #practical, #forecast, #season, #features, .by-region),
   body:not([data-view="places"]) :is(#chooser, #day-list, #empty),
   body:not([data-view="places"], [data-view="map"]) .split,
   body:not([data-view="trip"]) #planner,
