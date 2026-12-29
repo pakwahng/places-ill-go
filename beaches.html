@@ -1,0 +1,137 @@
+<!DOCTYPE html>
+<html lang="en-AU">
+<head>
+<meta charset="utf-8">
+<title>Summer beaches | Places I'll Go</title>
+<meta name="description" content="Popular Australian beaches compared for surf, families, rips, food, sand and reviews, with distances from where you start.">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="icon" href="assets/icon.svg" type="image/svg+xml">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="apple-touch-icon" href="assets/icon-192.png">
+<meta name="theme-color" content="#0d1b2a">
+<link rel="stylesheet" href="assets/leaflet/leaflet.css">
+<link rel="stylesheet" href="assets/style.css">
+<link rel="stylesheet" href="assets/beaches.css">
+</head>
+<body class="beaches">
+<a class="skip" href="#list">Skip to the beaches</a>
+
+<nav class="beach-bar" aria-label="Guide">
+  <a href="./">Places I'll Go</a>
+  <a href="#find">Find a beach</a>
+  <a href="#map-part">Map</a>
+  <a href="#rips">Rips</a>
+</nav>
+
+<header class="beach-cover">
+  <img src="photos/whitsundays.jpg" alt="" fetchpriority="high">
+  <div class="wrap">
+    <h1>Summer beaches</h1>
+    <p><span data-count></span> popular Australian beaches, compared for surf, families, rips, food, sand and reviews.</p>
+  </div>
+</header>
+
+<main>
+  <section class="wrap finder" id="find" aria-labelledby="find-title">
+    <h2 id="find-title">What do you want most?</h2>
+    <fieldset class="chips" id="needs"><legend class="visually-hidden">What do you want most?</legend></fieldset>
+    <div class="finder-row">
+      <label>Starting from <select id="start"></select></label>
+      <label>How far? <select id="far">
+        <option value="">Anywhere</option>
+        <option value="60">Within 60 km</option>
+        <option value="150">Within 150 km</option>
+        <option value="400">Within 400 km</option>
+      </select></label>
+      <label>State <select id="state"><option value="">All of Australia</option></select></label>
+      <label>Order <select id="order"><option value="best">Best match first</option><option value="near">Nearest first</option></select></label>
+    </div>
+    <div class="finder-row">
+      <label class="tick"><input type="checkbox" id="patrolled"> Lifesavers or lifeguards in summer</label>
+      <button type="button" id="locate">Use my location</button>
+      <button type="button" id="as-table" aria-pressed="false">Compare in a table</button>
+    </div>
+    <p id="result-line" role="status"></p>
+    <p id="live-line" hidden></p>
+  </section>
+
+  <section class="wrap" aria-label="Beaches">
+    <ol class="beach-list" id="list"></ol>
+    <div class="beach-table" id="table" tabindex="0" role="region" aria-label="Beaches compared" hidden></div>
+    <button type="button" id="more" hidden></button>
+    <p class="empty" id="none" hidden>No beach fits all of that. <button type="button" id="reset">Clear the choices</button></p>
+  </section>
+
+  <section class="wrap" id="map-part" aria-labelledby="map-title">
+    <h2 id="map-title">On the map</h2>
+    <p class="intro">The number is the beach's place in your list. Tap one for its details.</p>
+    <div class="map map-local" id="beach-map"></div>
+  </section>
+
+  <section class="rips" id="rips" aria-labelledby="rips-title">
+    <div class="wrap">
+      <h2 id="rips-title">Before you swim</h2>
+      <div class="rips-parts">
+        <div>
+          <h3>Spot a rip</h3>
+          <ul>
+            <li>Darker, deeper water between lines of white water.</li>
+            <li>A gap where fewer waves are breaking.</li>
+            <li>Rippled water when the sea around it is smooth.</li>
+            <li>Foam, sand or seaweed moving out to sea.</li>
+          </ul>
+        </div>
+        <div>
+          <h3>Caught in one</h3>
+          <ul>
+            <li>Stay calm and float. Rips pull you out, not under.</li>
+            <li>Raise an arm and call for help.</li>
+            <li>The current may bring you back to a sandbank by itself.</li>
+            <li>If you're a strong swimmer, swim across the beach towards breaking waves, not straight back in.</li>
+          </ul>
+        </div>
+        <div>
+          <h3>Every time</h3>
+          <ul>
+            <li>Swim between the red and yellow flags. No flags means no lifesavers on duty.</li>
+            <li>Keep little kids within arm's reach, even in calm water.</li>
+            <li>Check <a href="https://beachsafe.org.au/">Beachsafe</a> for today's patrols and warnings.</li>
+            <li>In an emergency, call Triple Zero (000).</li>
+          </ul>
+        </div>
+      </div>
+      <p id="deaths"></p>
+    </div>
+  </section>
+
+  <section class="wrap how" id="how" aria-labelledby="how-title">
+    <h2 id="how-title">How the scores work</h2>
+    <p><strong>Surf, family, food and sand</strong> are this guide's own scores out of 5, from the facts given beside each one. Nobody visited to score them, so treat them as a way to sort, not a verdict.</p>
+    <p><strong>Hazard</strong> is Surf Life Saving Australia's general rating out of 10 from Beachsafe, where 10 is the most dangerous. It's about waves and rips on a usual day, so it leaves out stingers, crocodiles and heavy weather. Where those matter, the beach is marked down in our order and says why.</p>
+    <p><strong>Reviews</strong> are Tripadvisor's average out of 5 and the number of reviews, copied on 29 December 2026. The comment beside each score is usually one visitor's, in our words. "Top reviews" gives more weight to scores from many people.</p>
+    <p><strong>Waves and weather</strong> are computer forecasts from <a href="https://open-meteo.com/">Open-Meteo</a> (<a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>) for the sea near the beach. They aren't warnings, and surf at the sand can be bigger or smaller.</p>
+    <p>Distances are in a straight line. The road is longer.</p>
+  </section>
+</main>
+
+<dialog id="beach" aria-labelledby="beach-name">
+  <button type="button" id="beach-close">Back</button>
+  <article id="beach-page"></article>
+</dialog>
+
+<footer>
+  <div class="wrap">
+    <p>Checked 29 December 2026. Patrols, food and access change, so check the links before you go.</p>
+    <p>Photos come from Wikimedia Commons and are resized. Each one is credited in the beach's details. Street map by <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> contributors.</p>
+    <p><a href="./">Back to all the places</a></p>
+  </div>
+</footer>
+
+<noscript><p class="wrap">The beaches on this page need JavaScript turned on.</p></noscript>
+<script src="data/start-towns.js"></script>
+<script src="data/beaches.js"></script>
+<script src="assets/leaflet/leaflet.js"></script>
+<script src="assets/australia.js"></script>
+<script src="assets/beaches.js"></script>
+</body>
+</html>
