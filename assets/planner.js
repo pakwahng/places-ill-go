@@ -1,7 +1,7 @@
 // Works out a trip with several stops: driving between them, the clock, the quickest order, and a calendar file.
 // A stop is { id, stay, nights }: minutes spent there, then nights before moving on. No screen code in here.
 window.PLANNER = (() => {
-  const { places, minutes, byFerry } = window.DRIVES;
+  const { places, minutes, byFerry, by = {} } = window.DRIVES;
   const row = new Map(places.map((id, i) => [id, i]));
   const ferries = new Set(byFerry);
   const MORNING = 540; // later days start at 9 am
@@ -13,6 +13,9 @@ window.PLANNER = (() => {
     return i === j ? 0 : minutes[Math.max(i, j)][Math.min(i, j)];
   }
   const usesFerry = (a, b) => ferries.has(`${a} ${b}`) || ferries.has(`${b} ${a}`);
+
+  // "boat" or "plane" when a leg overseas needs one.
+  const howBetween = (a, b) => Object.keys(by).find((how) => by[how].includes(`${a} ${b}`) || by[how].includes(`${b} ${a}`));
 
   // Days of { day, leave, legs: [{ id, drive, ferry, arrive, stay }], home, end, driving, nights }.
   function schedule(stops, leave, fromHome) {
@@ -95,5 +98,5 @@ window.PLANNER = (() => {
     return ["BEGIN:VCALENDAR", "VERSION:2.0", "PRODID:-//Places I'll Go//Trip plan//EN", ...events.flat(), "END:VCALENDAR", ""].map(fold).join("\r\n");
   }
 
-  return { MAX_STOPS, driveBetween, schedule, bestOrder, encode, decode, calendar };
+  return { MAX_STOPS, driveBetween, howBetween, schedule, bestOrder, encode, decode, calendar };
 })();

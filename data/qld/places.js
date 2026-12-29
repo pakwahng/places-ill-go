@@ -2220,7 +2220,7 @@ window.SITE = {
         ["Day three", "Mossman Gorge, then the Daintree River."],
         ["Day four", "The Sunday market if it's on, a swim, and the drive back."],
       ],
-      link: ["Tropical North Queensland: Port Douglas", "https://tropicalnorthqueensland.org.au/explore/port-douglas/"],
+      link: ["Tropical North Queensland: Port Douglas", "https://tropicalnorthqueensland.org.au/where-to-go/port-douglas/"],
       good: [[[5, 6, 7, 8, 9, 10], "Dry, warm days. July and August are the busiest."]],
     },
     {

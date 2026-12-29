@@ -1,0 +1,30 @@
+// Estimated minutes by car in normal daytime traffic, with waiting time for boats. Built by tools/build-legs.mjs, so don't edit by hand.
+// Row n holds the minutes from place n to each place before it. `by` lists the pairs that need a boat or a plane.
+window.DRIVES = {
+  places: ["ubud","tegallalang","seminyak","canggu","kuta","uluwatu","jimbaran","nusa-dua","sanur","tanah-lot","bedugul","munduk","jatiluwih","kintamani","nusa-penida","nusa-lembongan","sidemen","lempuyang","amed","lovina","gili-islands"],
+  minutes: [
+    [],
+    [25],
+    [80,105],
+    [75,100,35],
+    [80,105,15,50],
+    [125,150,75,110,60],
+    [105,130,40,75,25,35],
+    [85,110,50,85,35,40,25],
+    [50,75,40,75,30,75,55,35],
+    [110,135,55,35,70,130,95,105,95],
+    [85,110,120,100,135,195,160,170,135,120],
+    [115,140,150,130,165,225,190,200,165,150,30],
+    [75,100,100,85,115,175,140,150,125,75,45,75],
+    [70,45,150,145,150,195,175,155,120,180,140,125,145],
+    [130,155,120,155,110,155,135,115,80,175,215,245,205,200],
+    [115,140,105,140,95,140,120,100,65,160,200,230,190,185,30],
+    [65,90,115,140,105,150,130,110,75,170,150,180,140,75,155,140],
+    [115,140,150,185,140,185,165,145,110,205,200,205,190,135,190,175,65],
+    [125,145,185,200,175,220,200,180,145,235,185,170,200,100,225,210,85,35],
+    [145,125,180,160,195,255,220,230,195,180,60,45,105,80,275,260,155,160,125],
+    [245,265,240,275,230,275,255,235,200,295,305,290,320,220,280,265,205,155,120,245],
+  ],
+  byFerry: [],
+  by: {"boat":["ubud nusa-penida","tegallalang nusa-penida","seminyak nusa-penida","canggu nusa-penida","kuta nusa-penida","uluwatu nusa-penida","jimbaran nusa-penida","nusa-dua nusa-penida","sanur nusa-penida","tanah-lot nusa-penida","bedugul nusa-penida","munduk nusa-penida","jatiluwih nusa-penida","kintamani nusa-penida","ubud nusa-lembongan","tegallalang nusa-lembongan","seminyak nusa-lembongan","canggu nusa-lembongan","kuta nusa-lembongan","uluwatu nusa-lembongan","jimbaran nusa-lembongan","nusa-dua nusa-lembongan","sanur nusa-lembongan","tanah-lot nusa-lembongan","bedugul nusa-lembongan","munduk nusa-lembongan","jatiluwih nusa-lembongan","kintamani nusa-lembongan","nusa-penida nusa-lembongan","nusa-penida sidemen","nusa-lembongan sidemen","nusa-penida lempuyang","nusa-lembongan lempuyang","nusa-penida amed","nusa-lembongan amed","nusa-penida lovina","nusa-lembongan lovina","ubud gili-islands","tegallalang gili-islands","seminyak gili-islands","canggu gili-islands","kuta gili-islands","uluwatu gili-islands","jimbaran gili-islands","nusa-dua gili-islands","sanur gili-islands","tanah-lot gili-islands","bedugul gili-islands","munduk gili-islands","jatiluwih gili-islands","kintamani gili-islands","nusa-penida gili-islands","nusa-lembongan gili-islands","sidemen gili-islands","lempuyang gili-islands","amed gili-islands","lovina gili-islands"]},
+};

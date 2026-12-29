@@ -1,13 +1,16 @@
-// The states and territories, and which one this page shows. ?state=tas opens Tasmania, and no state means Victoria.
+// The states and territories, then the countries, and which one this page shows. ?state=tas opens Tasmania, ?state=bali
+// opens Bali, and no state means Victoria.
 //
 // Each state has the same files: places.js, stories.js, drives.js and toilets.js, in data/ for Victoria and data/<id>/ for the rest.
 // covers   places whose photo can lead the front page
 // checks   where to look for fire bans, park closures and emergencies
-// numbers  start with the state's postcode digit, so 701 is always in Tasmania. The ACT uses 9. Never reuse one
+// numbers  start with the state's postcode digit, so 701 is always in Tasmania. The ACT uses 9, Bali 301 to 349 and Japan 351 to 399. Never reuse one
+// abroad   a country: its places.js has `practical` facts for Australians, there are no toilets, and starts are places to stay
+// byTrain  times are by train, not by car
 window.STATES = {
   vic: {
     name: "Victoria", short: "Vic", count: 162, at: [-36.85, 144.1], timeZone: "Australia/Melbourne", capital: { name: "Melbourne", lat: -37.814, lon: 144.963 },
-    line: "Day trips, weekends and longer trips around Victoria, measured from where you start.",
+    line: "The best known trips around Australia, Bali and Japan, measured from where you start.",
     covers: ["twelve-apostles", "warburton", "cape-schanck"], wideCovers: true,
     checks: [["fire bans and danger ratings", "https://www.cfa.vic.gov.au/warnings-restrictions/total-fire-bans-and-ratings"], ["park closures", "https://www.parks.vic.gov.au/coc-listing"], ["VicEmergency", "https://www.emergency.vic.gov.au/"]],
     hotline: "VicEmergency hotline 1800 226 226.", fireDistrict: "Central",
@@ -60,6 +63,24 @@ window.STATES = {
     covers: ["lake-burley-griffin", "arboretum", "tidbinbilla"],
     checks: [["fire bans and emergencies", "https://esa.act.gov.au/"], ["park closures", "https://www.parks.act.gov.au/"], ["ACT fire ban rules", "https://www.environment.act.gov.au/ACT-parks-conservation/bushfire-management/total-fire-ban"]],
     hotline: "ACT SES 132 500.",
+  },
+  bali: {
+    name: "Bali", short: "Bali", abroad: true, count: 21, at: [-8.4, 115.19], timeZone: "Asia/Makassar", capital: { name: "Seminyak and Kuta", lat: -8.705, lon: 115.169, maps: "Kuta, Bali" },
+    line: "Temples, rice fields, surf and reefs, with what Australians need to know before they fly.",
+    teaser: "21 places from Uluwatu to Amed, plus visas, money and getting around.",
+    covers: ["bedugul", "jatiluwih", "uluwatu"],
+    checks: [["Smartraveller", "https://www.smartraveller.gov.au/destinations/asia/indonesia"], ["Indonesia's official travel site", "https://www.indonesia.travel/"]],
+    emergency: "Police 110 or 112, ambulance 118 or 119. Australian consular help +61 2 6261 3305.",
+    timesNote: "Times are estimates in normal daytime traffic, and can double at busy times.",
+  },
+  japan: {
+    name: "Japan", short: "Japan", abroad: true, byTrain: true, count: 37, at: [36.2, 138.3], timeZone: "Asia/Tokyo", capital: { name: "Tokyo", lat: 35.681, lon: 139.767, maps: "Tokyo Station" },
+    line: "Cities, temples, hot springs and snow, with what Australians need to know before they fly.",
+    teaser: "37 places from Hokkaido to Okinawa, plus trains, money and when to go.",
+    covers: ["fuji-lakes", "kyoto", "miyajima"],
+    checks: [["Smartraveller", "https://www.smartraveller.gov.au/destinations/asia/japan"], ["japan-guide.com", "https://www.japan-guide.com/"]],
+    emergency: "Police 110, fire and ambulance 119. Japan Visitor Hotline 050 3816 2787. Australian consular help +61 2 6261 3305.",
+    timesNote: "Times are estimates by train from station to station, with time for changes, and by plane where that's quicker.",
   },
 };
 
