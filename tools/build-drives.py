@@ -34,6 +34,8 @@ ISLANDS = {"rottnest": (-32.0560, 115.7400, 45), "minjerribah": (-27.5290, 153.2
            "kangaroo-island": (-35.6050, 138.0960, 135), "bruny-island": (-43.1260, 147.2460, 60),
            "moreton-island": (-27.4270, 153.1440, 90), "magnetic-island": (-19.2520, 146.8220, 40), "penguin-island": (-32.3060, 115.6960, 15),
            "maria-island": (-42.5080, 147.9140, 50),
+           "outer-reef": (-16.9190, 145.7780, 90), "hamilton-island": (-20.2672, 148.7089, 60),
+           "lord-howe": (-33.9361, 151.1660, 150),  # by plane from Sydney Airport
            "flinders-island": (-41.5450, 147.2110, 150)}  # by plane from Launceston Airport
 CAR_FERRIES = {"qld": ((-16.2606, 145.3920), (-16.2583, 145.4000), 15)}  # the only way over the Daintree River
 TOWN_MINUTES = 4  # lights, turns and parking on every leg

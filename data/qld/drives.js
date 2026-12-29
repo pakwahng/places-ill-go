@@ -2,7 +2,7 @@
 // Roads: Overture Maps 2026-12-16.0 and OpenStreetMap contributors (ODbL).
 // Row n holds the minutes from place n to each place before it.
 window.DRIVES = {
-  places: ["brisbane", "minjerribah", "noosa", "glass-house-mountains", "springbrook", "kgari", "whitsundays", "cairns", "daintree", "kuranda", "mount-coot-tha", "lamington", "tamborine", "burleigh", "moreton-island", "redcliffe", "toowoomba", "magnetic-island", "atherton", "bundaberg", "seventeen-seventy", "rockhampton", "eungella", "longreach", "mount-isa", "carnarvon-gorge", "townsville", "rainbow-beach", "stanthorpe", "roma", "bowen", "winton", "hervey-bay", "mission-beach", "wallaman-falls", "charters-towers", "cape-hillsborough", "bunya-mountains", "kondalilla", "cloncurry", "boodjamulla", "julia-creek"],
+  places: ["brisbane", "minjerribah", "noosa", "glass-house-mountains", "springbrook", "kgari", "whitsundays", "cairns", "daintree", "kuranda", "mount-coot-tha", "lamington", "tamborine", "burleigh", "moreton-island", "redcliffe", "toowoomba", "magnetic-island", "atherton", "bundaberg", "seventeen-seventy", "rockhampton", "eungella", "longreach", "mount-isa", "carnarvon-gorge", "townsville", "rainbow-beach", "stanthorpe", "roma", "bowen", "winton", "hervey-bay", "mission-beach", "wallaman-falls", "charters-towers", "cape-hillsborough", "bunya-mountains", "kondalilla", "cloncurry", "boodjamulla", "julia-creek", "gold-coast", "outer-reef", "port-douglas", "mooloolaba", "australia-zoo", "hamilton-island"],
   minutes: [
     [],
     [115],
@@ -46,6 +46,12 @@ window.DRIVES = {
     [1145,1245,1190,1175,1205,1180,695,750,875,740,1145,1230,1180,1185,1245,1175,1065,575,670,1040,985,860,800,340,90,825,535,1165,1195,810,645,230,1100,705,670,440,765,1050,1190],
     [1565,1665,1610,1595,1625,1600,1100,910,1040,905,1565,1650,1600,1605,1665,1595,1485,980,835,1460,1405,1280,1210,765,430,1245,940,1585,1615,1230,1050,650,1520,910,1045,850,1175,1470,1610,425],
     [1115,1215,1160,1145,1175,1150,600,670,800,665,1115,1200,1150,1155,1215,1145,1035,480,595,1010,955,830,710,310,185,795,440,1130,1165,780,550,195,1070,610,575,345,670,1020,1160,100,510],
+    [60,145,150,105,50,330,825,1250,1420,1280,70,95,50,20,150,85,130,1040,1225,305,395,525,785,840,1265,570,1000,215,230,380,860,955,250,1170,1135,990,755,220,140,1180,1600,1150],
+    [1295,1390,1240,1255,1370,1230,555,95,265,130,1305,1400,1345,1350,1385,1280,1310,400,185,1085,1035,880,665,875,920,965,355,1210,1440,1055,505,760,1150,205,335,440,625,1280,1250,840,1000,760,1340],
+    [1265,1360,1205,1225,1340,1200,525,70,125,70,1270,1370,1315,1320,1355,1250,1280,370,135,1055,1005,850,635,815,865,935,325,1180,1410,1025,475,705,1120,175,305,410,595,1245,1220,785,945,705,1310,160],
+    [70,170,40,35,145,230,730,1150,1320,1180,80,180,125,125,160,60,160,940,1125,205,295,425,685,850,1275,575,900,115,260,385,760,965,150,1070,1035,900,655,170,40,1190,1610,1155,120,1240,1210],
+    [65,160,60,15,135,240,735,1160,1325,1190,70,170,115,115,155,50,150,950,1135,215,305,435,695,830,1255,560,905,120,250,370,765,945,160,1080,1045,910,665,155,35,1170,1590,1140,110,1250,1220,30],
+    [840,940,785,805,915,775,70,525,690,555,850,945,890,895,930,830,880,310,500,635,580,425,210,705,840,625,270,755,1010,715,130,660,695,445,410,320,170,825,795,755,1160,660,885,615,585,790,795],
   ],
   byFerry: [],
 };

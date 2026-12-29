@@ -827,4 +827,44 @@ window.STORIES = {
     ],
     skip: "Wandering off the track to look down a hole.",
   },
+  taronga: {
+    intro: [
+      "The zoo steps down a hillside to the water, so the giraffes stand in front of the Opera House. The ferry ride across is half the fun.",
+      "It's also a working conservation centre. Money from tickets goes to its wildlife hospital and breeding programs.",
+    ],
+    stops: [
+      ["The top gate", "Start high and walk down, so the hills are on your side."],
+      ["Australian animals", "Koalas, wallabies and echidnas, close to the path."],
+      ["The giraffe view", "The photo everyone takes, and it earns it."],
+      ["Seal presentation", "Check the day's times when you arrive, then sit early."],
+      ["Bradleys Head", "Free, just outside the gates, and quiet by late afternoon."],
+    ],
+    best: "At opening time, before the heat and the school groups.",
+    tips: [
+      "Catch the ferry one way and the bus the other.",
+      "Book online. It's cheaper than the gate.",
+      "Allow at least four hours. The site is large and steep.",
+    ],
+    skip: "Driving on a sunny Sunday. The car park fills and the ferry is prettier.",
+  },
+  "lord-howe": {
+    intro: [
+      "The island is about 11 km long and mostly covered in forest. Two dark peaks rise at one end, and a reef shelters the lagoon along one side.",
+      "Only 400 visitors can stay at once. Nobody locks a bike, and phones mostly don't work outside the wifi.",
+    ],
+    stops: [
+      ["The lagoon", "Calm, clear and full of fish, a few steps from the lodges."],
+      ["Neds Beach", "Fish swim around your ankles in the shallows."],
+      ["Malabar Hill", "Red-tailed tropicbirds do backward loops in the updraft."],
+      ["Mount Gower", "One of the great day walks in Australia, if you're fit and steady."],
+      ["Balls Pyramid", "A sea stack 550 metres high, seen by boat on a calm day."],
+    ],
+    best: "October to December, when the birds are nesting and the water is warming.",
+    tips: [
+      "Skytrans flies from Sydney. Check the schedule before you book leave, as it has changed this year.",
+      "Pack light and pack a rain jacket.",
+      "Bring reef-safe sunscreen and sturdy shoes.",
+    ],
+    skip: "A two-night stay. The flight costs too much for that.",
+  },
 };

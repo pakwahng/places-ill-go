@@ -1,6 +1,8 @@
 {
   const { STATE, START } = window;
-  const { overseas = [], dayTrips, tripTypes, checked, season = { picks: [] }, ideas = [], months, collections = [], regions, notices = [] } = window.SITE;
+  const { overseas = [], dayTrips, checked, season = { picks: [] }, ideas = [], months, collections = [], regions, notices = [] } = window.SITE;
+  const popular = window.POPULAR[window.STATE.id] ?? [];
+  const tripTypes = { popular: "Best known", ...window.SITE.tripTypes };
   let geo; // map projections for the world map, loaded when it comes near
   const SVG = "http://www.w3.org/2000/svg";
   const EARTH_KM = 6371;
@@ -36,8 +38,12 @@
   let details, detailsLoaded = false;
   const loadDetails = () => details ??= Promise.allSettled([script(`${STATE.folder}stories.js`), script(`${STATE.folder}toilets.js`)]).then(() => { detailsLoaded = true; });
   const storyOf = (id) => window.STORIES?.[id];
+  const BIG_NAMES_SHOWN = 8;
   const FEATURED = 5; // how many places the front page shows, a different set each day
+  for (const trip of dayTrips) if (popular.includes(trip.id)) trip.tags = ["popular", ...trip.tags];
   const trips = [...dayTrips].sort((a, b) => a.fromStart - b.fromStart);
+  // In a list grouped by distance, the best known places come first.
+  const bestKnownFirst = [...trips].sort((a, b) => popular.includes(b.id) - popular.includes(a.id));
 
   // "Paysanne is usually closed on Mondays.", for a date like 2026-12-28.
   function shutNote(trip, date) {
@@ -1113,13 +1119,41 @@
   // The same all day, different tomorrow.
   const luck = (id) => [...(localToday() + id)].reduce((sum, c) => (sum * 31 + c.charCodeAt(0)) % 9973, 7);
 
+  // The best known places in the whole country, on every state's front page.
+  function drawBigNames() {
+    const section = document.getElementById("big-names"), list = document.getElementById("big-names-list");
+    const items = window.BIG_NAMES.map(({ state, id, name, why }) => {
+      const here = state === STATE.id;
+      const link = el("a", { href: here ? `#${id}` : `${state === "vic" ? "./" : `./?state=${state}`}#${id}` },
+        el("img", { className: "photo", src: `photos/medium/${id}.jpg`, srcset: `photos/small/${id}.jpg 480w, photos/medium/${id}.jpg 800w`, sizes: "(max-width: 560px) 46vw, 300px", alt: "", loading: "lazy", decoding: "async" }),
+        el("strong", { textContent: name }), el("span", { className: "in-state", textContent: window.STATES[state].name }), el("span", { textContent: why }));
+      if (here) link.addEventListener("click", (e) => {
+        if (e.ctrlKey || e.metaKey || e.shiftKey) return;
+        e.preventDefault();
+        openPlace(id);
+      });
+      return el("li", {}, link);
+    });
+    items.slice(BIG_NAMES_SHOWN).forEach((item) => { item.hidden = true; });
+    list.append(...items);
+    const more = document.getElementById("big-names-all");
+    more.textContent = `Show all ${items.length}`;
+    more.addEventListener("click", () => {
+      items.forEach((item) => { item.hidden = false; });
+      more.remove();
+      items[BIG_NAMES_SHOWN].querySelector("a").focus({ preventScroll: true });
+    });
+    if (!STATE.isHome) document.getElementById("features").after(section); // someone on a state's page has already chosen it
+  }
+
   function drawFeatures() {
     const all = [...trips].sort((a, b) => luck(a.id) - luck(b.id));
+    const known = popular.slice(0, FEATURED).map((id) => tripById.get(id));
     const show = (list) => document.getElementById("features-list").replaceChildren(...list.map((trip) => photoButton(trip, trip.summary)));
     const today = all.slice(0, FEATURED);
-    show(today);
-    for (const [name, list] of [["Today's five", today], ...collections.map(([title, ids]) => [title, ids.map((id) => tripById.get(id))])]) {
-      const input = el("input", { type: "radio", name: "collection", checked: list === today });
+    show(known);
+    for (const [name, list] of [["Best known", known], ["Today's five", today], ...collections.map(([title, ids]) => [title, ids.map((id) => tripById.get(id))])]) {
+      const input = el("input", { type: "radio", name: "collection", checked: list === known });
       input.addEventListener("change", () => show(list));
       document.getElementById("collections").append(el("label", {}, input, name));
     }
@@ -1574,13 +1608,13 @@
       const best = trips.filter((t) => shown.has(t.id)).map((t) => [t, searchPoints(t)]).sort((a, b) => b[1] - a[1]);
       for (const trip of trips) if (!shown.has(trip.id)) putBack(trip);
       box.append(...best.map(([t]) => card(t)));
-    } else trips.forEach(putBack);
+    } else bestKnownFirst.forEach(putBack);
     box.hidden = !searching;
   }
   function putBack(trip) {
     const card = document.getElementById(trip.id), band = homeBands.get(trip.id);
     if (card.parentNode === band) return;
-    const after = [...band.querySelectorAll(".place")].find((other) => trips.indexOf(tripById.get(other.id)) > trips.indexOf(trip));
+    const after = [...band.querySelectorAll(".place")].find((other) => bestKnownFirst.indexOf(tripById.get(other.id)) > bestKnownFirst.indexOf(trip));
     band.insertBefore(card, after ?? band.querySelector(".band-more"));
   }
 
@@ -2199,7 +2233,7 @@
     ...[...overseas].sort((a, b) => kmFromStart(a) - kmFromStart(b))
       .map((p) => placeCard(p, formatKm(kmFromStart(p)))));
   document.getElementById("day-list").append(...DRIVE_BANDS.flatMap(({ title, over, upTo }) => {
-    const cards = trips.flatMap((p) =>
+    const cards = bestKnownFirst.flatMap((p) =>
       p.fromStart > over && p.fromStart <= upTo ? [placeCard(p, driveLabel(p), p.number)] : []);
     if (!cards.length) return [];
     const band = drawBand(title, cards);
@@ -2210,6 +2244,7 @@
   setUpReader();
   setUpScreens();
   drawFeatures();
+  drawBigNames();
   document.getElementById("notices").append(...currentNotices().map(foldedNotice));
   drawSeason();
   drawEvents();

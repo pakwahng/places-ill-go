@@ -794,4 +794,23 @@ window.STORIES = {
     ],
     skip: "Mount Ragged, unless you have a 4WD, a plan and several days.",
   },
+  cottesloe: {
+    intro: [
+      "Everyone in Perth has an opinion about beaches, and most of them start here. The water is clear, the grass is shaded by tall pines and the sun sets straight into the ocean.",
+      "In March the sand usually fills with sculptures for Sculpture by the Sea. The dates change each year.",
+    ],
+    stops: [
+      ["The main beach", "Patrolled, with a gentle slope and a pylon to swim to."],
+      ["Indiana", "The old tea house on the sand, and Perth's best known beach photo."],
+      ["The terraces", "Grass and Norfolk pines, for lunch or a nap."],
+      ["Mudurup Rocks", "Rock pools and snorkelling when it's calm."],
+    ],
+    best: "A summer morning, then again for sunset.",
+    tips: [
+      "Catch the train and walk down Forrest Street.",
+      "The afternoon sea breeze is strong. Plan the swim for the morning.",
+      "Pair it with Fremantle, 15 minutes south.",
+    ],
+    skip: "Hunting for a park at 4 pm on a 38 degree day.",
+  },
 };

@@ -769,4 +769,123 @@ window.STORIES = {
     ],
     skip: "Trying to do it from Mount Isa and back in one day.",
   },
+  "gold-coast": {
+    intro: [
+      "It's loud, sunny and very good at holidays. The beach runs for more than 50 kilometres, and the towers of Surfers Paradise stand right behind it.",
+      "Families come for the theme parks: Dreamworld, Movie World, Sea World and Wet'n'Wild. They're 10 to 25 minutes from the beach.",
+    ],
+    stops: [
+      ["Surfers Paradise Beach", "The famous stretch. Go early, before the crowd."],
+      ["SkyPoint", "The 77th floor of the Q1 tower, with views to Byron Bay on a clear day."],
+      ["The theme parks", "Dreamworld for a mix of ages, Movie World for big rides, Sea World for smaller children."],
+      ["HOTA", "A bright gallery by a lake, with a Sunday market."],
+      ["Broadbeach", "Dinner, without the Surfers Paradise noise."],
+    ],
+    best: "A weekday outside school holidays, for the rides and the beach.",
+    tips: [
+      "One theme park a day is plenty.",
+      "Compare multi-park passes before you buy single tickets.",
+      "Stay in Broadbeach or Main Beach if you want to sleep.",
+    ],
+    skip: "Cavill Avenue late on a Saturday night, unless that's what you came for.",
+  },
+  "outer-reef": {
+    intro: [
+      "The reef runs for about 2,300 kilometres. The outer edge has the clearest water and the widest choice of coral, and fast boats reach it in about 90 minutes.",
+      "The reef has been through several bleaching years. There is still a great deal to see, and guides are frank about both.",
+    ],
+    stops: [
+      ["The ride out", "Take the seasickness tablet before you leave, not after."],
+      ["A reef platform", "Easy for families and new swimmers, with steps, helpers and a semi-submarine."],
+      ["A smaller dive boat", "Fewer people, two or three sites, and more time in the water."],
+      ["Agincourt Reef", "Reached from Port Douglas, right on the edge of the shelf."],
+      ["Green or Fitzroy Island", "Closer, cheaper and good for small children."],
+    ],
+    best: "A morning with less than 15 knots of wind.",
+    tips: [
+      "Go on your first full day, so you can shift it if it's windy.",
+      "Look for operators with Advanced Ecotourism certification.",
+      "Wear a rash vest, and don't touch or stand on coral.",
+    ],
+    skip: "The cheapest boat with the most people on it.",
+  },
+  "port-douglas": {
+    intro: [
+      "The drive from Cairns is one of the best in Queensland, with the road squeezed between rainforest hills and the sea.",
+      "The town is small enough to walk, and it's the closest base for both the outer reef and the Daintree.",
+    ],
+    stops: [
+      ["Rex Lookout", "Pull over on the way for a view back down the coast."],
+      ["Flagstaff Hill", "The postcard view of Four Mile Beach."],
+      ["Four Mile Beach", "Palms, flat sand and a stinger net in season."],
+      ["The marina", "Where the reef boats leave from."],
+      ["Mossman Gorge", "Clear water over granite boulders, on Kuku Yalanji country."],
+    ],
+    best: "May or June: the rain has gone and the winter crowd hasn't arrived.",
+    tips: [
+      "Fill the car before you go north of Mossman.",
+      "Do the reef on the least windy day.",
+      "Stay near Macrossan Street and you can leave the car alone.",
+    ],
+    skip: "Swimming in the inlet or any creek, however good it looks.",
+  },
+  mooloolaba: {
+    intro: [
+      "Noosa gets the magazine covers. Mooloolaba and Caloundra get the families, year after year, because the swimming is easy and lunch comes off the boat.",
+      "It works as a day out from Brisbane or a slow few days by the sea.",
+    ],
+    stops: [
+      ["Mooloolaba Beach", "Sheltered, patrolled and close to coffee."],
+      ["The Loo with a View", "A viewing deck with a very practical name."],
+      ["The trawler wharf", "Buy cooked prawns and a lemon."],
+      ["Point Cartwright", "The best place to watch boats come over the bar."],
+      ["Kings Beach, Caloundra", "A free ocean pool next to the sand."],
+    ],
+    best: "Early morning, when the locals swim.",
+    tips: [
+      "Book ahead for the September and Christmas school holidays.",
+      "Bring a cool bag for the prawns.",
+      "Combine it with Australia Zoo, 25 minutes inland.",
+    ],
+    skip: "Driving to the beach at 11 am on a sunny Sunday.",
+  },
+  "australia-zoo": {
+    intro: [
+      "Steve Irwin's parents opened a small reptile park here in 1970. It's now one of the biggest zoos in the country, and the family still runs it.",
+      "The wildlife hospital next door treats thousands of injured animals, and your ticket gets you in to see it.",
+    ],
+    stops: [
+      ["The Crocoseum", "Birds, snakes and a large crocodile, in front of a full crowd."],
+      ["Koalas and kangaroos", "You can get close, with staff nearby."],
+      ["The Wildlife Hospital", "Watch vets at work through the window."],
+      ["Africa", "Giraffes, zebras and rhinos on open grass."],
+    ],
+    best: "In the gate at 9 am on a school day.",
+    tips: [
+      "Book encounters before you go. They sell out in the holidays.",
+      "Bring hats and water. Shade is patchy.",
+      "The free courtesy bus meets some trains at Beerwah. Book it ahead.",
+    ],
+    skip: "Squeezing it in with the Glass House Mountains on a hot day. Pick one.",
+  },
+  "hamilton-island": {
+    intro: [
+      "Most of the Whitsundays are national park with nobody on them. Hamilton is the busy one: a harbour, hotels at several prices, a school, and golf buggies everywhere.",
+      "That makes it the simple choice. You land, you swim, and the boats to Whitehaven and the reef leave from the marina.",
+    ],
+    stops: [
+      ["Catseye Beach", "Calm water in front of the hotels, with paddle boards to borrow."],
+      ["One Tree Hill", "Everyone comes at sunset. Go anyway."],
+      ["Passage Peak", "Start before 7 am."],
+      ["The marina", "Bakery breakfasts and the boats."],
+      ["Whitehaven Beach", "A half or full day by boat."],
+    ],
+    best: "June or September, outside the school holidays and Race Week in August.",
+    tips: [
+      "Check if a buggy is included with your room.",
+      "Compare flying direct with flying to Proserpine.",
+      "Bring groceries if you have a kitchen. Island prices are high.",
+    ],
+    skip: "A day trip from the mainland, if you only have one day. Go to Whitehaven instead.",
+  },
 };

@@ -72,6 +72,11 @@
   </section>
 
   <section id="state-guide">
+    <section class="wrap big-names" id="big-names" aria-labelledby="big-names-title">
+      <h2 id="big-names-title">Australia's best known trips</h2>
+      <ul id="big-names-list"></ul>
+      <button type="button" id="big-names-all"></button>
+    </section>
     <div class="wrap forecast" id="forecast">
       <h2>Help me choose</h2>
       <p class="from-start">Starting from <strong data-start></strong>. <a href="#where-to">Change</a></p>
@@ -110,7 +115,7 @@
     <div class="chooser" id="chooser">
       <div class="wrap">
         <h2>Browse all <span data-trip-count></span> places</h2>
-        <p class="from-start">Closest to <strong data-start></strong> first. <a href="#where-to">Change where you start</a></p>
+        <p class="from-start">In order of distance from <strong data-start></strong>, with the best known places first in each group. <a href="#where-to">Change where you start</a></p>
         <ul class="regions" id="regions" aria-label="Regions"></ul>
         <p class="shared-note" id="shared-note" hidden>Someone shared this shortlist with you. <button type="button" id="compare-shared">Compare these</button> <button type="button" id="show-all">Show every trip</button></p>
         <div class="find">
@@ -252,6 +257,7 @@
 <script src="data/start-towns.js"></script>
 <script src="assets/start.js"></script>
 <script src="data/events.js"></script>
+<script src="data/popular.js"></script>
 <script src="assets/planner.js"></script>
 <script src="assets/leaflet/leaflet.js"></script>
 <script>if (window.STATE.isHome) document.write('<script src="assets/geo.js"><\/script>');</script>

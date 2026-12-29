@@ -2997,4 +2997,24 @@ window.STORIES = {
     tips: ["Book a year ahead for Easter.", "It's a cheaper base for the Grampians than Halls Gap."],
     skip: "Main Street on a Sunday, if you want the shops.",
   },
+  southbank: {
+    intro: [
+      "If it's your first time in Melbourne, start here. The market, the gallery, the river and the MCG line up along a walk you can do in a day.",
+      "The trams in the centre are free, so you can ride whenever your feet have had enough.",
+    ],
+    stops: [
+      ["Queen Victoria Market", "Go for the deli hall first, then the open sheds."],
+      ["Flinders Street Station", "The yellow dome where everyone meets, under the clocks."],
+      ["Federation Square and ACMI", "Free screen culture museum, with a good shop."],
+      ["NGV International", "Walk past the water wall, and lie down under the stained glass ceiling."],
+      ["The MCG", "The Long Room, the change rooms and the edge of the grass."],
+    ],
+    best: "A Saturday or Sunday with the market open and a game on at night.",
+    tips: [
+      "You need a myki, or a tapped card where it's accepted, only if you leave the free tram zone.",
+      "The Melbourne Skydeck view is ticketed. The Shrine of Remembrance balcony is free.",
+      "Pair it with the laneways and arcades, a few minutes away on foot.",
+    ],
+    skip: "Driving between any of these.",
+  },
 };
