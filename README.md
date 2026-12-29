@@ -32,6 +32,8 @@ This repository is public, so keep travel dates, bookings, addresses and names o
 - `data/states.js` lists the states with their capital, front page photos, emergency links and **the number of places, which must match**.
 - Victoria's places are in `data/`. Each other state has the same files in its own folder, such as `data/tas/`, and its photos sit in `photos/` with all the rest.
 - Place numbers start with the state's postcode digit: 2 for NSW, 4 Queensland, 5 SA, 6 WA, 7 Tasmania, 8 NT, 9 ACT. Victoria uses 1 to 199. Never reuse a number.
+- Bali uses 301 to 349 and Japan 351 to 399. They load like a state (`?state=japan`), with `abroad: true` in `data/states.js`, plus `byTrain: true` where people travel by train. Their starts are places to stay, they have `practical` facts with the date each was checked, and they have no toilets or events.
+- `tools/build-legs.mjs` holds the travel times for Bali and Japan as a list of legs, and writes their `drives.js` and `starts.js`. Rerun it after adding a place or a base there: `node tools/build-legs.mjs`. Their outlines come from Natural Earth's 1:10m countries file, not from `build-outlines.py`.
 - `data/popular.js` lists each state's best known places, which come first in every group, and the big names on the front page.
 - Drives start from the capital, or from the `from` city of the region or place, such as Cairns.
 - `offSeason: { months: [12, 1, 2], why: "..." }` warns about a place in those months and leaves it out of "Help me choose".

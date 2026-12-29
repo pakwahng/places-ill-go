@@ -152,4 +152,26 @@ window.START_TOWNS = {
     { id: "gungahlin", name: "Gungahlin", lat: -35.186, lon: 149.133 },
     { id: "tuggeranong", name: "Tuggeranong", lat: -35.415, lon: 149.066 },
   ],
+  // Overseas, these are places to stay, and `maps` is what a map app is given. Times come from tools/build-legs.mjs.
+  bali: [
+    { id: "seminyak-kuta", name: "Seminyak and Kuta", lat: -8.705, lon: 115.169, maps: "Kuta, Bali" },
+    { id: "canggu-bali", name: "Canggu", lat: -8.65, lon: 115.13, maps: "Canggu, Bali" },
+    { id: "ubud-bali", name: "Ubud", lat: -8.507, lon: 115.263, maps: "Ubud, Bali" },
+    { id: "sanur-bali", name: "Sanur", lat: -8.693, lon: 115.262, maps: "Sanur, Bali" },
+    { id: "nusa-dua-bali", name: "Nusa Dua", lat: -8.8, lon: 115.231, maps: "Nusa Dua, Bali" },
+    { id: "uluwatu-bali", name: "Uluwatu", lat: -8.82, lon: 115.09, maps: "Uluwatu, Bali" },
+    { id: "amed-bali", name: "Amed", lat: -8.337, lon: 115.653, maps: "Amed, Bali" },
+    { id: "lovina-bali", name: "Lovina", lat: -8.158, lon: 115.025, maps: "Lovina, Bali" },
+  ],
+  japan: [
+    { id: "tokyo-japan", name: "Tokyo", lat: 35.681, lon: 139.767, maps: "Tokyo Station" },
+    { id: "kyoto-japan", name: "Kyoto", lat: 34.986, lon: 135.759, maps: "Kyoto Station" },
+    { id: "osaka-japan", name: "Osaka", lat: 34.667, lon: 135.5, maps: "Namba Station, Osaka" },
+    { id: "hiroshima-japan", name: "Hiroshima", lat: 34.397, lon: 132.475, maps: "Hiroshima Station" },
+    { id: "kanazawa-japan", name: "Kanazawa", lat: 36.578, lon: 136.648, maps: "Kanazawa Station" },
+    { id: "nagoya-japan", name: "Nagoya", lat: 35.171, lon: 136.882, maps: "Nagoya Station" },
+    { id: "sapporo-japan", name: "Sapporo", lat: 43.069, lon: 141.351, maps: "Sapporo Station" },
+    { id: "fukuoka-japan", name: "Fukuoka", lat: 33.59, lon: 130.421, maps: "Hakata Station, Fukuoka" },
+    { id: "naha-japan", name: "Naha", lat: 26.212, lon: 127.679, maps: "Naha, Okinawa" },
+  ],
 };

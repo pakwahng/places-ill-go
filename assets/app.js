@@ -2,6 +2,9 @@
   const { STATE, START } = window;
   const { overseas = [], dayTrips, checked, season = { picks: [] }, ideas = [], months, collections = [], regions, notices = [] } = window.SITE;
   const popular = window.POPULAR[window.STATE.id] ?? [];
+  const ABROAD = Boolean(STATE.abroad);
+  const BY = STATE.byTrain ? "by train" : "drive"; // "20 min drive", "20 min by train"
+  const pageOf = (state) => state === "vic" ? "./" : `./?state=${state}`;
   const tripTypes = { popular: "Best known", ...window.SITE.tripTypes };
   let geo; // map projections for the world map, loaded when it comes near
   const SVG = "http://www.w3.org/2000/svg";
@@ -16,9 +19,9 @@
     { title: "Up to an hour away", over: 0, upTo: 60 },
     { title: "Up to an hour and a half", over: 60, upTo: 90 },
     { title: "Up to two hours", over: 90, upTo: DAY_TRIP_LIMIT },
-    { title: "Weekends and longer", over: DAY_TRIP_LIMIT, upTo: Infinity },
+    { title: ABROAD ? "Further, so stay a night or more" : "Weekends and longer", over: DAY_TRIP_LIMIT, upTo: Infinity },
   ];
-  const DRIVE_CHOICES = [["Any drive", { over: 0, upTo: Infinity }], ["Up to 1 hour", { over: 0, upTo: 60 }], ["Up to 1.5 hours", { over: 0, upTo: 90 }],
+  const DRIVE_CHOICES = [[ABROAD ? "Any distance" : "Any drive", { over: 0, upTo: Infinity }], ["Up to 1 hour", { over: 0, upTo: 60 }], ["Up to 1.5 hours", { over: 0, upTo: 90 }],
     ["Up to 2 hours", { over: 0, upTo: DAY_TRIP_LIMIT }], ["Over 2 hours", { over: DAY_TRIP_LIMIT, upTo: Infinity }]];
   const DAY_CHOICES = [["Any length", Infinity], ["Up to 5 hours", 300], ["Up to 7 hours", 420]]; // door to door
   const LEAVE_TIMES = [420, 450, 480, 510, 540, 570, 600, 630, 660, 690, 720]; // minutes after midnight
@@ -30,13 +33,15 @@
   const PAGE_JOIN = STATE.isHome ? "?" : "&";
   const PLAN_KEY = keyFor("plan");
   const PLANNER = window.PLANNER;
+  // Kyoto had a page here before Japan had its own, so old links still get there.
+  if (STATE.isHome && location.hash === "#kyoto") location.replace("?state=japan#kyoto");
   const STAY_CHOICES = [30, 45, 60, 90, 120, 150, 180, 210, 240, 300, 360, 420, 480];
   const LATE = 1200; // 8 pm
   const VISITS_KEY = keyFor("visits");
   const script = (src) => new Promise((resolve, reject) => document.body.append(el("script", { src, onload: resolve, onerror: reject })));
   // The longer guides and the toilets are big and the front page works without them, so they load just after it.
   let details, detailsLoaded = false;
-  const loadDetails = () => details ??= Promise.allSettled([script(`${STATE.folder}stories.js`), script(`${STATE.folder}toilets.js`)]).then(() => { detailsLoaded = true; });
+  const loadDetails = () => details ??= Promise.allSettled([script(`${STATE.folder}stories.js`), ...(ABROAD ? [] : [script(`${STATE.folder}toilets.js`)])]).then(() => { detailsLoaded = true; });
   const storyOf = (id) => window.STORIES?.[id];
   const BIG_NAMES_SHOWN = 8;
   const FEATURED = 5; // how many places the front page shows, a different set each day
@@ -142,7 +147,7 @@
     const actions = el("p", { className: "reader-actions" });
     if (place.directionsTo) actions.append(el("a", {
       className: "button primary",
-      href: `https://www.google.com/maps/dir/?api=1&travelmode=driving${place.number ? originFor(place) : ""}&destination=${encodeURIComponent(place.directionsTo)}`,
+      href: `https://www.google.com/maps/dir/?api=1&travelmode=${place.number ? TRAVEL_MODE : "driving"}${place.number ? originFor(place) : ""}&destination=${encodeURIComponent(place.directionsTo)}`,
       textContent: "Directions",
     }));
     if (number) {
@@ -156,7 +161,7 @@
         .map(([term, text]) => el("div", {}, el("dt", { textContent: term }), el("dd", { textContent: text }))),
       ...(forecast ? [el("div", {}, el("dt", { textContent: `Forecast, ${shortDay(weatherDay)}` }), el("dd", {}, weatherLine(place, false)))] : [])),
       locator([place], `${regions[place.region].name}. ${whereIs(place)}.`),
-      ...((START.isStandard || START.name === cityNear(place).name) && !place.flyTo ? [] : place.byAir ? [paragraph("start-note", "There's no road or car ferry, so everyone arrives by plane. Drive times are from the airport.")] : [paragraph("start-note", `${place.flyTo ? `By road it's about ${formatDrive(roundHour(place.fromStart))} from ${START.name}.` : `Times are estimates from ${START.name}.`} The words below were written for people coming from ${cityNear(place).name}, so a stop on the way may not suit you.`)])] : [];
+      ...((START.isStandard || START.name === cityNear(place).name) && !place.flyTo ? [] : place.byAir ? [paragraph("start-note", "There's no road or car ferry, so everyone arrives by plane. Drive times are from the airport.")] : [paragraph("start-note", `${place.flyTo ? `${ABROAD ? "The whole way is" : "By road it's"} about ${formatDrive(roundHour(place.fromStart))} from ${START.name}.` : `Times are estimates from ${START.name}.`} The words below were written for people coming from ${cityNear(place).name}, so a stop on the way may not suit you.`)])] : [];
 
     const second = place.secondPhoto ? [photoFigure(place.secondPhoto, `photos/${place.id}-2.jpg`, () => [])] : [];
     const main = el("div", { className: "story" },
@@ -218,14 +223,16 @@
   const cityNear = (place) => place.from ?? regions[place.region].from ?? STATE.capital;
   const startOf = (place) => place.flyTo ?? START;
   const roundHour = (minutes) => Math.round(minutes / 60) * 60;
-  const driveLabel = (place) => `${place.flyTo ? `Fly to ${place.flyTo.name}, then ` : ""}${formatDrive(place.driveMinutes)}${place.byBoat ? " with the ferry" : ""}`;
-  const driveWords = (place) => place.flyTo ? driveLabel(place) : `${driveLabel(place)}${place.byBoat ? "" : " drive"}`;
+  const driveLabel = (place) => `${place.flyTo ? `Fly to ${place.flyTo.name}, then ` : ""}${formatDrive(place.driveMinutes)}${place.flyTo ? "" : place.byPlane ? " with a flight" : place.byBoat ? ` with the ${ABROAD ? "boat" : "ferry"}` : ""}`;
+  const driveWords = (place) => place.flyTo ? driveLabel(place) : `${driveLabel(place)}${place.byBoat || place.byPlane ? "" : ` ${BY}`}`;
   // Maps start from the town that was chosen. After "Use my location" they start from the phone, which is closer to the truth.
   const originFor = (place) => {
     const from = startOf(place);
-    return from.noOrigin || (from === START && START.located) ? "" : `&origin=${encodeURIComponent(`${from.name} ${window.STATES[from.state ?? STATE.id].short}, Australia`)}`;
+    return from.noOrigin || (from === START && START.located) ? "" : `&origin=${encodeURIComponent(from.maps ?? `${from.name} ${window.STATES[from.state ?? STATE.id].short}, Australia`)}`;
   };
   const backTo = (place) => `Back in ${startOf(place).name}`;
+
+  const TRAVEL_MODE = STATE.byTrain ? "transit" : "driving";
 
   // "110 km north-east of Melbourne"
   function whereIs(place) {
@@ -369,7 +376,7 @@
       el("header", { className: "reader-cover" }, coverPhoto(places.get(cover)),
         el("div", { className: "wrap" }, el("h2", { id: "reader-title", tabIndex: -1, textContent: name }), paragraph("", summary))),
       el("div", { className: "wrap region-page" },
-        el("dl", { className: "glance" }, fact("Places", list.length), fact(near.flyTo ? "Getting there" : `Drive from ${START.name}`, howFar), fact("Where to stay", stay)),
+        el("dl", { className: "glance" }, fact("Places", list.length), fact(near.flyTo ? "Getting there" : `${ABROAD ? "F" : "Drive f"}rom ${START.name}`, howFar), fact("Where to stay", stay)),
         locator(list, `Where the ${list.length} places are.`),
         el("p", { className: "reader-actions" }, toMap, share), told,
         el("div", { className: "region-words" }, paragraph("standfirst", intro),
@@ -402,12 +409,37 @@
 
   const theState = ({ name }) => /Territory$/.test(name) ? `the ${name}` : name;
 
+  // Bali and Japan, which have guides like a state's.
+  const abroad = Object.entries(window.STATES).filter(([, s]) => s.abroad);
+  function countryCards() {
+    return el("ul", { className: "countries" }, ...abroad.map(([id, { name, covers, teaser }]) => el("li", {}, el("a", { href: pageOf(id), ariaCurrent: id === STATE.id ? "true" : null },
+      el("img", { className: "photo", src: `photos/medium/${covers[0]}.jpg`, srcset: `photos/small/${covers[0]}.jpg 480w, photos/medium/${covers[0]}.jpg 800w`, sizes: "(max-width: 760px) 46vw, 560px", alt: "", loading: "lazy", decoding: "async" }),
+      el("strong", { textContent: name }), el("span", { textContent: teaser })))));
+  }
+
+  // What Australians need to sort out before flying: visas, money, health and so on.
+  function drawPractical() {
+    const { practical } = window.SITE;
+    if (!practical) return;
+    Object.assign(document.querySelector(".cover-title h1"), { textContent: STATE.name, className: "country" });
+    document.querySelector("[data-practical-checked]").textContent = practical.checked;
+    document.getElementById("practical-facts").append(...practical.facts.map(([title, text, ...links]) => el("details", { open: !phone.matches }, el("summary", { textContent: title }),
+      el("p", { textContent: text }), ...(links.length ? [el("p", { className: "practical-links" }, ...links.map(([textContent, href]) => el("a", { href, textContent })))] : []))));
+    // The country's own places and rules come first here, and today's weather matters less.
+    document.getElementById("features").after(document.getElementById("practical"));
+    document.getElementById("state-guide").prepend(document.getElementById("features"));
+    document.getElementById("by-region").after(document.getElementById("forecast"));
+    Object.assign(document.querySelector(".cover-actions .cover-start"), { href: "#practical", textContent: "Before you go" });
+  }
+
   function setUpWhereTo() {
     const byId = (id) => document.getElementById(id);
     const states = byId("state-choice"), starts = byId("start-choice");
-    const pageOf = (id) => `${id === "vic" ? "./" : `./?state=${id}`}#where-to`;
-    states.append(...Object.entries(window.STATES).map(([value, { name }]) => el("option", { value, textContent: name, selected: value === STATE.id })));
-    states.addEventListener("change", () => { location.href = pageOf(states.value); });
+    const inAustralia = Object.entries(window.STATES).filter(([, s]) => !s.abroad);
+    for (const [label, list] of [["Australia", inAustralia], ["Overseas", abroad]]) {
+      states.append(el("optgroup", { label }, ...list.map(([value, { name }]) => el("option", { value, textContent: name, selected: value === STATE.id }))));
+    }
+    states.addEventListener("change", () => { location.href = `${pageOf(states.value)}#where-to`; });
 
     const inCity = START.usable.filter((t) => t.state === STATE.id && t.city), others = START.usable.filter((t) => t.state === STATE.id && !t.city), border = START.usable.filter((t) => t.state !== STATE.id);
     const group = (label, list) => list.length ? [el("optgroup", { label }, ...list.map((t) => el("option", { value: t.id, textContent: t.state === STATE.id ? t.name : `${t.name}, ${window.STATES[t.state].short}` })))] : [];
@@ -416,7 +448,7 @@
     starts.addEventListener("change", () => START.change(starts.value));
 
     const close = trips.filter((t) => !isWeekend(t)).length;
-    byId("start-note").textContent = `${START.located ? `${START.name} is the closest starting point to you. ` : ""}Drive times, day plans and suggestions are worked out from ${START.name}. ${close ? `${plural(close, "place")} ${close === 1 ? "is" : "are"} within two hours` : START.over.some((p) => p.minutes <= DAY_TRIP_LIMIT) ? `Nothing in ${theState(STATE)} is within two hours, but there are day trips over the border below` : "Nothing is within two hours, so these are all trips with a night away"}. Times are estimates in light traffic.`;
+    byId("start-note").textContent = `${START.located ? `${START.name} is the closest starting point to you. ` : ""}${ABROAD ? "Travel" : "Drive"} times, day plans and suggestions are worked out from ${START.name}. ${close ? `${plural(close, "place")} ${close === 1 ? "is" : "are"} within two hours` : START.over.some((p) => p.minutes <= DAY_TRIP_LIMIT) ? `Nothing in ${theState(STATE)} is within two hours, but there are day trips over the border below` : "Nothing is within two hours, so these are all trips with a night away"}. ${STATE.timesNote ?? "Times are estimates in light traffic."}`;
     if (START.isLinked) {
       const mine = el("button", { type: "button", className: "text-button", textContent: `Start from ${START.own.name} instead` });
       mine.addEventListener("click", () => START.change(START.own.id));
@@ -447,8 +479,8 @@
       parent.append(node);
       return node;
     };
-    for (const [id, state] of Object.entries(window.STATES)) {
-      const link = add(svg, "a", { href: pageOf(id), "aria-label": `${state.short} ${state.count}: ${state.name}, ${plural(state.count, "place")}`, ...(id === STATE.id && { "aria-current": "true" }) });
+    for (const [id, state] of inAustralia) {
+      const link = add(svg, "a", { href: `${pageOf(id)}#where-to`, "aria-label": `${state.short} ${state.count}: ${state.name}, ${plural(state.count, "place")}`, ...(id === STATE.id && { "aria-current": "true" }) });
       if (id === "tas") add(link, "circle", { class: "reach", cx: x(state.at[1]), cy: y(state.at[0]), r: 26 }); // a finger is bigger than Tasmania
       add(link, "path", { d: window.AUSTRALIA[id].map((ring) => `M${ring.map(([lon, lat]) => `${x(lon)} ${y(lat)}`).join("L")}Z`).join("") });
       if (id === "act") add(link, "circle", { cx: x(152.9), cy: y(-36.6), r: 21 }); // too small to tap where it really is
@@ -456,7 +488,7 @@
       add(link, "text", { x: x(lon), y: y(lat), ...(id === "tas" && { class: "beside" }) }, `${state.short} `);
       add(link, "text", { class: id === "tas" ? "count beside" : "count", x: x(lon), y: Number(y(lat)) + 13 }, state.count);
     }
-    document.getElementById("australia").append(svg);
+    document.getElementById("australia").append(...(ABROAD ? [countryCards(), svg] : [svg, countryCards()]));
   }
 
   // The closest places in the next state. They open on that state's page, with the same start.
@@ -599,11 +631,11 @@
   function dayRows(trip) {
     const stays = isWeekend(trip) && !trip.flyTo;
     let clock = leaveAt;
-    const rows = stays ? [] : [[clock, `Leave ${startOf(trip).name}`, `${formatDrive(trip.plan[0][0])} drive`]];
+    const rows = stays ? [] : [[clock, `Leave ${startOf(trip).name}`, `${formatDrive(trip.plan[0][0])} ${BY}`]];
     trip.plan.forEach(([drive, name, stay], i) => {
       if (i || !stays) clock += drive;
       const next = trip.plan[i + 1]?.[0] ?? (stays ? 0 : trip.driveHome);
-      rows.push([clock, name, `${formatDrive(stay)} here${next ? `, then ${formatDrive(next)} drive` : ""}`]);
+      rows.push([clock, name, `${formatDrive(stay)} here${next ? `, then ${formatDrive(next)} ${STATE.byTrain ? "of travel" : "drive"}` : ""}`]);
       clock += stay;
     });
     if (!stays) clock += trip.driveHome;
@@ -868,10 +900,11 @@
   function routeLinks(day) {
     const names = day.legs.map((leg) => tripById.get(leg.id).directionsTo);
     const links = [];
-    for (let i = 0; i < names.length; i += 4) {
-      const part = names.slice(i, i + 4), to = part.pop();
+    const most = STATE.byTrain ? 1 : 4; // Google's train directions take no stops on the way
+    for (let i = 0; i < names.length; i += most) {
+      const part = names.slice(i, i + most), to = part.pop();
       const origin = i ? `&origin=${encodeURIComponent(names[i - 1])}` : day.from ? "" : originFor(tripById.get(day.legs[0].id));
-      links.push(`https://www.google.com/maps/dir/?api=1&travelmode=driving${origin}&destination=${encodeURIComponent(to)}`
+      links.push(`https://www.google.com/maps/dir/?api=1&travelmode=${TRAVEL_MODE}${origin}&destination=${encodeURIComponent(to)}`
         + (part.length ? `&waypoints=${encodeURIComponent(part.join("|"))}` : ""));
     }
     return links;
@@ -885,6 +918,14 @@
   const longDate = (at) => new Intl.DateTimeFormat("en-AU", { weekday: "long", day: "numeric", month: "long", timeZone: "UTC" }).format(at);
   const dayTitle = (day) => plan.date ? longDate(dateOf(day.day)) : `Day ${day.day}`;
   const plural = (n, word) => `${n} ${word}${n === 1 ? "" : "s"}`;
+
+  // A leg can need a boat or a plane, which depends on both ends.
+  function legWords(trip, leg, day) {
+    if (!ABROAD) return trip.byBoat ? "including the ferry" : "drive";
+    const before = day.legs[day.legs.indexOf(leg) - 1]?.id ?? day.from;
+    const how = before ? PLANNER.howBetween(before, trip.id) : trip.byPlane ? "plane" : trip.byBoat ? "boat" : null;
+    return how ? `including the ${how === "plane" ? "flight" : "boat"}` : BY;
+  }
 
   function stopRow(leg, day) {
     const trip = tripById.get(leg.id);
@@ -913,7 +954,7 @@
     const stays = STAY_CHOICES.includes(leg.stay) ? STAY_CHOICES : [...STAY_CHOICES, leg.stay].sort((a, b) => a - b);
     const row = el("li", { className: "stop" }, el("time", { textContent: formatClock(leg.arrive) }),
       el("div", {},
-        el("p", { className: "stop-drive", textContent: `${formatDrive(leg.drive)} ${leg.ferry ? "with the Sorrento to Queenscliff car ferry. Check its times and fares" : trip.byBoat ? "including the ferry" : "drive"}` }),
+        el("p", { className: "stop-drive", textContent: `${formatDrive(leg.drive)} ${leg.ferry ? "with the Sorrento to Queenscliff car ferry. Check its times and fares" : legWords(trip, leg, day)}` }),
         name,
         ...(f ? [el("p", { className: `weather${window.WEATHER.isRough(f) ? " is-rough" : ""}`, textContent: window.WEATHER.describe(f) })] : []),
         ...(plan.date && !isWeekend(trip) ? [shutNote(trip, dateOf(day.day).toISOString().slice(0, 10))].filter(Boolean).map((text) => el("p", { className: "stop-note", textContent: text })) : []),
@@ -940,7 +981,7 @@
       ...(only && !plan.date ? [] : [el("h4", { textContent: dayTitle(day) })]),
       ...late,
       el("ol", { className: "stops" }, line(day.leave, start), ...day.legs.map((leg) => stopRow(leg, day)),
-        day.home ? line(day.end, backTo(last), `${formatDrive(fromHome(last.id))} drive. ${formatDrive(day.driving)} of driving in the day.`)
+        day.home ? line(day.end, backTo(last), `${formatDrive(fromHome(last.id))} ${last.byPlane ? "with a flight" : BY}. ${formatDrive(day.driving)} of ${ABROAD ? "travel" : "driving"} in the day.`)
           : line(day.end, `Stay the night near ${last.name}`, free ? `Then ${free === 1 ? "a full day" : `${free} full days`} to explore.` : "")),
       ...(day.legs.length ? [el("p", { className: "actions" }, ...routeLinks(day).map((href, i, all) =>
         el("a", { className: "button", href, textContent: `Directions${only ? "" : ` for ${plan.date ? longDate(dateOf(day.day)).split(" ")[0].replace(",", "") : `day ${day.day}`}`}${all.length > 1 ? `, part ${i + 1}` : ""}` })))] : []));
@@ -962,7 +1003,7 @@
     byId("plan-days").replaceChildren(...warnings.map(noticeBox), ...days.map((d) => planDay(d, days.length === 1)));
     if (any) {
       const nights = plan.stops.reduce((sum, s) => sum + s.nights, 0);
-      byId("plan-total").textContent = `${plural(plan.stops.length, "stop")}, ${nights ? `${plural(nights, "night")} away, ` : ""}about ${formatDrive(days.reduce((sum, d) => sum + d.driving, 0))} of driving in light traffic.`;
+      byId("plan-total").textContent = `${plural(plan.stops.length, "stop")}, ${nights ? `${plural(nights, "night")} away, ` : ""}about ${formatDrive(days.reduce((sum, d) => sum + d.driving, 0))} of ${ABROAD ? "travel" : "driving in light traffic"}.`;
     }
     drawPlanNear();
     byId("bar-plan").textContent = any ? `Trip (${plan.stops.length})` : "Trip";
@@ -1067,7 +1108,7 @@
       const best = PLANNER.bestOrder(plan.stops, fromHome);
       const same = best.every((s, i) => s.id === plan.stops[i].id);
       savePlan({ stops: best });
-      say(same ? "This is already the quickest order." : "Reordered for the least driving.");
+      say(same ? "This is already the quickest order." : `Reordered for the least ${ABROAD ? "travel" : "driving"}.`);
     });
     byId("plan-saved").addEventListener("click", () => {
       const picks = trips.filter((t) => saved.has(t.id)).slice(0, PLANNER.MAX_STOPS).map((t) => plan.stops.find((s) => s.id === t.id) ?? newStop(t.id));
@@ -1121,10 +1162,11 @@
 
   // The best known places in the whole country, on every state's front page.
   function drawBigNames() {
+    if (ABROAD) return document.getElementById("big-names").remove();
     const section = document.getElementById("big-names"), list = document.getElementById("big-names-list");
     const items = window.BIG_NAMES.map(({ state, id, name, why }) => {
       const here = state === STATE.id;
-      const link = el("a", { href: here ? `#${id}` : `${state === "vic" ? "./" : `./?state=${state}`}#${id}` },
+      const link = el("a", { href: here ? `#${id}` : `${pageOf(state)}#${id}` },
         el("img", { className: "photo", src: `photos/medium/${id}.jpg`, srcset: `photos/small/${id}.jpg 480w, photos/medium/${id}.jpg 800w`, sizes: "(max-width: 560px) 46vw, 300px", alt: "", loading: "lazy", decoding: "async" }),
         el("strong", { textContent: name }), el("span", { className: "in-state", textContent: window.STATES[state].name }), el("span", { textContent: why }));
       if (here) link.addEventListener("click", (e) => {
@@ -1300,6 +1342,7 @@
   }
 
   function drawEvents() {
+    if (ABROAD) return;
     const today = localToday(), starts = (e) => e.from < today ? today : e.from;
     const coming = (window.EVENTS ?? []).filter((e) => (e.until ?? e.from) >= today).map((e) => ({ ...e, km: kmFromStart(e) }));
     if (!coming.length) return;
@@ -1377,8 +1420,8 @@
   function sheetFooter(list, local) {
     const goingTo = list.filter((p) => p.directionsTo).map((p) => `${list.length > 1 ? `${p.name}: ` : ""}${p.directionsTo}`);
     return el("footer", {},
-      ...(goingTo.length ? [el("p", { textContent: `Drive to ${goingTo.join("; ")}.` })] : []),
-      el("p", { textContent: `${local ? `Emergency 000. ${STATE.hotline} ` : ""}Drive times are estimates. Details checked ${checked}, so confirm hours and closures before you leave.` }));
+      ...(goingTo.length ? [el("p", { textContent: `${ABROAD ? "Go" : "Drive"} to ${goingTo.join("; ")}.` })] : []),
+      el("p", { textContent: `${local ? `${STATE.emergency ?? `Emergency 000. ${STATE.hotline}`} ` : ""}${ABROAD ? "Travel" : "Drive"} times are estimates. Details checked ${checked}, so confirm hours and closures before you leave.` }));
   }
 
   function fillSheet() {
@@ -1432,7 +1475,7 @@
 
   const TIMES = [["Half a day", (t) => dayMinutes(t) <= 300], ["A full day", (t) => !isWeekend(t)], ["A night or more", isWeekend]];
   const MOODS = [["Anything", []], ["An easy wander", ["easy"]], ["A big walk", ["walk"]], ["Somewhere cool", ["hot"]], ["The coast", ["coast"]], ["Waterfalls", ["falls"]],
-    ["Animals", ["animals"]], ["Food and wine", ["food"]], ["History and art", ["history", "art"]], ["A day with the dog", ["dogs"]]];
+    ["Animals", ["animals"]], ["Food and wine", ["food"]], ["History and art", ["history", "art"]], ["A day with the dog", ["dogs"]]].filter(([, tags]) => !tags.length || trips.some((t) => tags.some((tag) => t.tags.includes(tag))));
   const PICKS = 3;
   const wish = { time: TIMES[1][1], mood: MOODS[0][1], page: 0 };
 
@@ -1514,7 +1557,9 @@
     drawWeatherLines();
 
     const ranked = rankedFor(weatherDay);
-    const good = ranked.filter(isGood);
+    const best = ranked.filter(isGood);
+    const unsettled = ABROAD && !best.length && ranked.length > 0; // most days in the wet season or the snow
+    const good = unsettled ? ranked : best;
     const picks = drawPicks(good.map((r) => r.trip));
     const { savedAt } = window.WEATHER;
     byId("forecast-age").hidden = !savedAt;
@@ -1528,6 +1573,7 @@
     if (danger && picks.length) note.textContent = `${danger.title}. ${picks.length > 1 ? "These are" : "This one is"} in town or by the bay, but check the links below before you leave.`;
     else if (danger) note.textContent = `${danger.title}. It's a day to stay close to home or pick another date.`;
     else if (!ranked.length) note.textContent = `Nothing within reach of ${START.name} fits both of those. Try another mood, or more time.`;
+    else if (unsettled) note.textContent = `${day} looks wet, stormy or cold in most places, so start with these and keep an indoor plan. Showers here often pass quickly.`;
     else if (picks.length && mostlyRough) note.textContent = `${day} looks hot and windy, or stormy, in most places, and parks can close. ${picks.length > 1 ? "These look" : "This one looks"} calmer, but check the links below first.`;
     else if (picks.length) note.textContent = `${picks.length > 1 ? "These suit" : "This one suits"} the forecast for ${day}.`;
     else {
@@ -1711,7 +1757,8 @@
 
   /* ---------- Side by side ---------- */
 
-  function compare(ids) {
+  async function compare(ids) {
+    await loadDetails(); // the longer guides name the things to see
     const dialog = document.getElementById("comparison");
     const picks = trips.filter((t) => ids.has(t.id));
     const heading = (trip) => {
@@ -1726,7 +1773,7 @@
       [`Back if you leave at ${formatClock(leaveAt)}`, (t) => isWeekend(t) ? "Stay the night" : formatClock(leaveAt + dayMinutes(t))],
       ...(forecast ? [[`Forecast for ${dayName(weatherDay)}`, (t) => window.WEATHER.describe(forecastFor(t))]] : []),
       ["Kind of day", (t) => t.tags.map((tag) => tripTypes[tag]).join(", ")],
-      ["Things to do", (t) => t.things.map(([name]) => name).join(", ")],
+      ["Things to do", (t) => (t.things ?? storyOf(t.id)?.stops ?? []).map(([name]) => name).join(", ")],
       ["Eat", (t) => t.eat],
       ["Cost", (t) => t.cost ?? "Not noted"],
       ["Parking", (t) => t.parking ?? "Not noted"],
@@ -1807,7 +1854,7 @@
       return node;
     };
     const links = pins.map((p) => {
-      const link = el("a", { className: `pin label-${p.label ?? "right"}`, href: `#${p.id}` });
+      const link = el("a", { className: `pin label-${p.label ?? "right"}`, href: p.href ?? `#${p.id}` });
       link.append(el("span", { textContent: p.name }));
       link.dataset.place = p.id;
       linkHighlight(link, p.id);
@@ -1830,14 +1877,15 @@
     for (let lon = -180; lon < 180; lon += 10) frame.coordinates.push([lon, 74], [lon, 0], [lon, -52]);
     projection.fitExtent([[8, 8], [width - 8, height - 8]], frame);
 
+    const sights = [...overseas, ...abroad.map(([id, { name, at: [lat, lon] }]) => ({ id, name, lat, lon, href: pageOf(id) }))];
     drawMap(box, {
       projection,
       land: window.WORLD,
       homeLabel: "left",
-      pins: overseas,
+      pins: sights,
       lines: [
         { shape: geo.geoGraticule10(), className: "graticule" },
-        ...overseas.map((p) => ({
+        ...sights.map((p) => ({
           shape: { type: "LineString", coordinates: [lonLat(START), lonLat(p)] },
           className: "flight",
           id: p.id,
@@ -1898,7 +1946,7 @@
     }
     setUpRegionButtons();
     setUpBigMap();
-    setUpToilets();
+    if (!ABROAD) setUpToilets();
     // Controls stay at the bottom because pin cards open upwards.
     L.control.zoom({ position: "bottomright" }).addTo(tripMap);
     tripMap.setView(tripBounds(trips).getCenter(), 6);
@@ -2224,9 +2272,12 @@
   document.querySelector("[data-state-line]").textContent = STATE.line;
   for (const node of document.querySelectorAll("[data-state]")) node.textContent = STATE.isHome ? STATE.name : theState(STATE);
   if (!STATE.isHome) for (const node of document.querySelectorAll("[data-home-only]")) node.remove();
+  for (const node of document.querySelectorAll(ABROAD ? "[data-australia]" : "[data-abroad]")) node.remove();
+  for (const node of document.querySelectorAll("[data-times-note]")) node.textContent = STATE.timesNote;
+  for (const list of document.querySelectorAll("ul.countries")) list.replaceWith(countryCards());
   const checkLink = ([textContent, href]) => el("a", { href, textContent });
   document.getElementById("checks").append(...STATE.checks.flatMap((link, i) => [i ? ", " : "", checkLink(link)]));
-  document.querySelector("#footer-check a").replaceWith(checkLink(STATE.checks.at(STATE.isHome ? -1 : 0)));
+  document.querySelector("#footer-check a")?.replaceWith(checkLink(STATE.checks.at(STATE.isHome ? -1 : 0)));
   document.querySelector("[data-checked]").textContent = checked;
 
   document.getElementById("overseas-list")?.append(
@@ -2245,6 +2296,7 @@
   setUpScreens();
   drawFeatures();
   drawBigNames();
+  drawPractical();
   document.getElementById("notices").append(...currentNotices().map(foldedNotice));
   drawSeason();
   drawEvents();

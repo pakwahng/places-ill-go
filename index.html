@@ -3,8 +3,8 @@
 <head>
 <meta charset="utf-8">
 <title>Places I'll Go</title>
-<meta name="claude:search" content="A travel guide to day trips, weekends and longer trips around Australia, with a state picker, Victoria first, then New South Wales, Queensland, South Australia, Western Australia, Tasmania, the Northern Territory and the ACT. Each has a page for each region, a numbered map, search and filters, weather picks, month by month ideas, collections, one page sheets to print, a saved shortlist to share, private notes and a plan for each trip. Works offline after the first visit. A world map of overseas places follows. Large photos first, with magazine style guides that open over the page.">
-<meta name="description" content="Day trips, weekends and longer trips around Australia, with a map, plans and a shortlist to share. Choose a state and where you start, and every drive time follows.">
+<meta name="claude:search" content="A travel guide to day trips, weekends and longer trips around Australia, with a state picker, Victoria first, then New South Wales, Queensland, South Australia, Western Australia, Tasmania, the Northern Territory and the ACT. Each has a page for each region, a numbered map, search and filters, weather picks, month by month ideas, collections, one page sheets to print, a saved shortlist to share, private notes and a plan for each trip. Works offline after the first visit. Bali and Japan have full guides too, with visas, money and transport for Australian travellers. A world map of more overseas places follows. Large photos first, with magazine style guides that open over the page.">
+<meta name="description" content="A travel guide for Australians: the best known places around Australia, plus Bali and Japan, with maps, plans and a shortlist to share. Choose where you start, and every travel time follows.">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <link rel="icon" href="assets/icon.svg" type="image/svg+xml">
 <link rel="manifest" href="manifest.webmanifest">
@@ -52,10 +52,11 @@
   <section class="where-to" id="where-to">
     <div class="wrap">
       <div class="where-words">
-        <h2>Where are you starting?</h2>
+        <h2 data-australia>Where are you starting?</h2>
+        <h2 data-abroad>Where are you staying?</h2>
         <div class="where-choices">
-          <label>State or territory <select id="state-choice"></select></label>
-          <label>Starting from <select id="start-choice"></select></label>
+          <label>State or country <select id="state-choice"></select></label>
+          <label><span data-australia>Starting from</span><span data-abroad>Staying in</span> <select id="start-choice"></select></label>
         </div>
         <button type="button" id="locate">Use my location</button>
         <p id="locate-status" role="status"></p>
@@ -76,6 +77,13 @@
       <h2 id="big-names-title">Australia's best known trips</h2>
       <ul id="big-names-list"></ul>
       <button type="button" id="big-names-all"></button>
+      <h2>Ready for a flight?</h2>
+      <ul class="countries"></ul>
+    </section>
+    <section class="wrap practical" id="practical" data-abroad>
+      <h2>Before you go</h2>
+      <p>For Australian travellers, checked <span data-practical-checked></span>. Rules and prices change, so open the official links before you book.</p>
+      <div id="practical-facts"></div>
     </section>
     <div class="wrap forecast" id="forecast">
       <h2>Help me choose</h2>
@@ -103,7 +111,8 @@
     </div>
     <div class="wrap features" id="features">
       <div class="section-top">
-        <h2>Worth the drive</h2>
+        <h2 data-australia>Worth the drive</h2>
+        <h2 data-abroad>Where to go first</h2>
         <button type="button" id="features-all"></button>
       </div>
       <fieldset class="chips" id="collections"><legend class="visually-hidden">Show</legend></fieldset>
@@ -157,7 +166,7 @@
             <ul class="map-key" id="map-key" aria-label="Places on the map now"></ul>
           </div>
         </div>
-        <p class="map-note">Every place is coloured by region. Tap a region to zoom in and see names and numbers, which match the list. A gold ring marks places you've been. Drive times start from <span data-start></span> and are estimates in light traffic<span data-home-only>. Beach traffic can add plenty</span>.</p>
+        <p class="map-note">Every place is coloured by region. Tap a region to zoom in and see names and numbers, which match the list. A gold ring marks places you've been. <span data-australia>Drive times start from <span data-start></span> and are estimates in light traffic<span data-home-only>. Beach traffic can add plenty</span>.</span><span data-abroad data-times-note></span></p>
       </div>
     </div>
     <div class="planner" id="planner">
@@ -193,7 +202,10 @@
     <div class="world">
       <div class="wrap">
         <h2>Overseas</h2>
-        <p class="intro">For when a day isn't enough. Nearest first, measured in a straight line from <span data-start></span>.</p>
+        <p class="intro">Bali and Japan have full guides of their own, with maps, day plans and what to know before you fly.</p>
+        <ul class="countries"></ul>
+        <h3>Further ideas</h3>
+        <p class="intro">One page each. Nearest first, measured in a straight line from <span data-start></span>.</p>
       </div>
       <div class="map map-world" id="world-map"></div>
     </div>
@@ -232,8 +244,8 @@
     <p>Open this page once with reception and the guides will work without it, which helps in the bush. Your hearts, ratings, notes and trip plan stay in this browser, so clearing its data removes them. A backup file holds your private notes, so keep it to yourself.</p>
     <p>Photos come from Wikimedia Commons and are resized. Each one is credited in its guide.</p>
     <p id="cover-credit"></p>
-    <p id="footer-check">On hot or windy days, check <a></a> before heading into the bush.</p>
-    <p>Forecast by <a href="https://open-meteo.com/">Open-Meteo</a> (<a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>). It is a computer forecast, not an official warning. Street map by OpenStreetMap contributors. Toilets are from OpenStreetMap and can be locked or out of date. Driving times between places are estimates from <a href="https://overturemaps.org/">Overture Maps</a> and <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> roads, in light traffic. Outlines from Natural Earth.</p>
+    <p id="footer-check" data-australia>On hot or windy days, check <a></a> before heading into the bush.</p>
+    <p>Forecast by <a href="https://open-meteo.com/">Open-Meteo</a> (<a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>). It is a computer forecast, not an official warning. Street map by OpenStreetMap contributors. <span data-australia>Toilets are from OpenStreetMap and can be locked or out of date. Driving times between places are estimates from <a href="https://overturemaps.org/">Overture Maps</a> and <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> roads, in light traffic.</span><span data-abroad data-times-note></span> Outlines from Natural Earth.</p>
   </div>
 </footer>
   <dialog class="big-map" id="big-map" aria-label="Map"></dialog>

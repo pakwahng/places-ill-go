@@ -8,6 +8,8 @@ window.POPULAR = {
   wa: ["margaret-river", "rottnest", "ningaloo", "broome", "fremantle", "kings-park", "karijini", "esperance", "cottesloe", "pinnacles", "swan-valley", "shark-bay"],
   tas: ["cradle-mountain", "hobart", "freycinet", "port-arthur", "bay-of-fires", "bruny-island", "launceston", "strahan", "kunanyi", "maria-island"],
   nt: ["uluru", "kakadu", "kings-canyon", "litchfield", "darwin", "nitmiluk", "alice-springs", "kata-tjuta"],
+  bali: ["ubud", "seminyak", "uluwatu", "canggu", "nusa-penida", "sanur", "nusa-dua", "tanah-lot", "kuta"],
+  japan: ["kyoto", "shibuya", "osaka", "fuji-lakes", "asakusa", "hakone", "fushimi-inari", "tokyo-disney", "nara", "hiroshima", "niseko", "universal-osaka", "arashiyama", "miyajima"],
   act: ["war-memorial", "parliament-house", "lake-burley-griffin", "arboretum"],
 };
 
