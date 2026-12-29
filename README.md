@@ -70,6 +70,15 @@ If the service can't be reached, the last saved forecast shows with its age.
 
 These are saved in the visitor's own browser, like hearts. They aren't part of shared links. "Save a backup" at the bottom of the page makes a file that another device can restore, notes included.
 
+## Summer beaches
+
+`beaches.html` compares popular beaches. Its data is in `data/beaches.js`, and the notes at the top of that file explain each field. `assets/beaches.js` ranks them.
+
+- Hazard ratings, rips and patrols come from each beach's page on [Beachsafe](https://beachsafe.org.au/). Leave `hazard` or `patrol` as `null` when it gives none, and never guess. Patrol hours change each season.
+- Set `noSwim` where people shouldn't swim, `stingers` in the tropics and `strong` for currents the rating leaves out. All three mark a beach down.
+- Copy review scores with their count, source and date.
+- Each beach needs `photos/beaches/medium/<id>.jpg` (800 px), and `photos/beaches/<id>.jpg` (1200 px) unless `photo.use` names one already in `photos/`.
+
 ## Without reception
 
 [`sw.js`](sw.js) saves the page, the data and the small photos on the first visit. New versions still show straight away when there is a connection. If you add a file the page needs, add it to `SHELL` in `sw.js`. If you replace a photo but keep its name, raise the number in `PHOTOS`. Map tiles are not saved, because OpenStreetMap doesn't allow bulk downloads.

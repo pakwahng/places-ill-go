@@ -9,7 +9,8 @@ const PHOTOS = "places-ill-go:photos-1"; // raise the number after replacing a p
 const SLOW = 4000;
 const SHELL = ["./", "manifest.webmanifest", "data/places.js", "data/states.js", "data/stories.js", "data/drives.js", "data/starts.js", "data/start-towns.js", "data/events.js", "data/popular.js", "assets/start.js", "assets/app.js", "assets/planner.js", "assets/weather.js", "assets/scenes.js", "assets/geo.js", "assets/world.js", "assets/australia.js", "data/toilets.js",
   "assets/d3-geo.js", "assets/style.css", "assets/icon.svg", "assets/icon-192.png", "assets/leaflet/leaflet.js", "assets/leaflet/leaflet.css",
-  "assets/fonts/inter-latin-400-normal.woff2", "assets/fonts/inter-latin-600-normal.woff2", "assets/fonts/playfair-display-latin-400-normal.woff2"];
+  "assets/fonts/inter-latin-400-normal.woff2", "assets/fonts/inter-latin-600-normal.woff2", "assets/fonts/playfair-display-latin-400-normal.woff2",
+  "beaches.html", "data/beaches.js", "assets/beaches.css", "assets/beaches.js"];
 const SMALL_PHOTOS = [...self.SITE.dayTrips, ...self.SITE.overseas].filter((t) => t.photo).map((t) => `photos/small/${t.id}.jpg`);
 
 self.addEventListener("install", (event) => {
@@ -66,7 +67,8 @@ async function photo(request) {
 async function page(event) {
   const { request } = event;
   const cache = await caches.open(PAGES);
-  const key = request.mode === "navigate" ? "./" : request; // shared shortlist links open the same page
+  // Shared shortlist links open the same page. The beaches page is the only other one.
+  const key = request.mode !== "navigate" ? request : new URL(request.url).pathname.endsWith("/beaches.html") ? "beaches.html" : "./";
   const kept = await cache.match(key);
   const fresh = fetch(request).then(async (response) => {
     if (response.ok) await cache.put(key, response.clone());
