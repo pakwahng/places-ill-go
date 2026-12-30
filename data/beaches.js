@@ -1,6 +1,7 @@
 // The summer beaches page. Scores for surf, family, food and sand are this guide's own, out of 5, best 5.
 // hazard, rips and patrol come from each beach's Beachsafe page (null: no rating, or no patrol listed).
-// Patrol hours are from the roster for 28 December 2026 to 3 January 2027, so recheck them each season.
+// patrol is the usual summer pattern, checked 30 December 2026, and data/patrols.js has the hours for each day of one week.
+// patrolUnsure: other lifeguards work here, but their hours couldn't be confirmed.
 // reviews are Tripadvisor's, copied 29 December 2026. noSwim: a reason not to swim there. strong: strong currents.
 // bay: inside a bay or behind a reef, so the open-sea wave forecast is left out.
 // photo.use names a photo in photos/, and the rest are in photos/beaches/. Every beach has a photos/beaches/medium/ copy.
@@ -711,6 +712,7 @@ window.BEACHES = {
     },
     {
       id: "scarborough",
+      patrolUnsure: true,
       name: "Scarborough Beach",
       area: "Perth",
       state: "wa",
@@ -893,7 +895,7 @@ window.BEACHES = {
       best: "White sand and clear water beside boulders covered in orange lichen.",
       rips: "Moderately hazardous. Waves average a metre, and a few rips form when it's bigger.",
       patrol: null,
-      patrolNote: "No regular patrol. Beachsafe lists one for New Year's Day only, 11 am to 4 pm.",
+      patrolNote: "No regular patrol. Beachsafe listed one for New Year's Day only.",
       family: [4,"Rock pools, a lagoon and room to play. The water is cold and mostly unpatrolled."],
       surf: [3,"Gentle, clean waves, often with an offshore wind."],
       food: [2,"Very little here. St Helens, 11 km away, has cafes and a bakery."],
@@ -914,7 +916,7 @@ window.BEACHES = {
       best: "A bright little bay below green hills, with a new surf club and cafe.",
       rips: "Moderately hazardous. Waves average over a metre, with rips forming in bigger seas and around the rocks.",
       patrol: null,
-      patrolNote: "There's a surf club here, but Beachsafe lists no patrols for this week. Look for the flags.",
+      patrolNote: "There's a surf club here, but Beachsafe listed no patrols in late December. Look for the flags.",
       family: [4,"New toilets, paths, lawns and easier access. The water is cold."],
       surf: [3,"A small, friendly beach break."],
       food: [4,"The new surf club has a cafe and bar at the sand."],

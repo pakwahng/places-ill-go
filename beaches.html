@@ -36,22 +36,28 @@
     <h2 id="find-title">What do you want most?</h2>
     <fieldset class="chips" id="needs"><legend class="visually-hidden">What do you want most?</legend></fieldset>
     <div class="finder-row">
-      <label>Starting from <select id="start"></select></label>
+      <label>When? <select id="day"></select></label>
       <label>How far? <select id="far">
         <option value="">Anywhere</option>
-        <option value="60">Within 60 km</option>
-        <option value="150">Within 150 km</option>
-        <option value="400">Within 400 km</option>
+        <option value="60">Close by, 60 km</option>
+        <option value="150">A day trip, 150 km</option>
+        <option value="400">A weekend, 400 km</option>
       </select></label>
-      <label>State <select id="state"><option value="">All of Australia</option></select></label>
-      <label>Order <select id="order"><option value="best">Best match first</option><option value="near">Nearest first</option></select></label>
-    </div>
-    <div class="finder-row">
-      <label class="tick"><input type="checkbox" id="patrolled"> Lifesavers or lifeguards in summer</label>
+      <label>Starting from <select id="start"></select></label>
       <button type="button" id="locate">Use my location</button>
+    </div>
+    <details class="more-choices">
+      <summary>More choices</summary>
+      <div class="finder-row">
+        <label>State <select id="state"><option value="">All of Australia</option></select></label>
+        <label>Order <select id="order"><option value="best">Best match first</option><option value="near">Nearest first</option></select></label>
+        <label class="tick"><input type="checkbox" id="patrolled"> Only beaches patrolled that day</label>
+      </div>
+    </details>
+    <div class="result-row">
+      <p id="result-line" role="status"></p>
       <button type="button" id="as-table" aria-pressed="false">Compare in a table</button>
     </div>
-    <p id="result-line" role="status"></p>
     <p id="live-line" hidden></p>
   </section>
 
@@ -110,18 +116,20 @@
     <p><strong>Hazard</strong> is Surf Life Saving Australia's general rating out of 10 from Beachsafe, where 10 is the most dangerous. It's about waves and rips on a usual day, so it leaves out stingers, crocodiles and heavy weather. Where those matter, the beach is marked down in our order and says why.</p>
     <p><strong>Reviews</strong> are Tripadvisor's average out of 5 and the number of reviews, copied on 29 December 2026. The comment beside each score is usually one visitor's, in our words. "Top reviews" gives more weight to scores from many people.</p>
     <p><strong>Waves and weather</strong> are computer forecasts from <a href="https://open-meteo.com/">Open-Meteo</a> (<a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>) for the sea near the beach. They aren't warnings, and surf at the sand can be bigger or smaller.</p>
+    <p><strong>The day you pick</strong> changes the order. Big waves, strong wind, rain and cold move a beach down for swimming, and a little swell moves it up for surf.</p>
+    <p><strong>Patrol hours</strong> are Beachsafe's for one week at a time. For days we don't have, we say so and give the usual summer pattern.</p>
     <p>Distances are in a straight line. The road is longer.</p>
   </section>
 </main>
 
 <dialog id="beach" aria-labelledby="beach-name">
-  <button type="button" id="beach-close">Back</button>
+  <div class="beach-top"><button type="button" id="beach-close">Back</button><button type="button" id="beach-share">Share</button></div>
   <article id="beach-page"></article>
 </dialog>
 
 <footer>
   <div class="wrap">
-    <p>Checked 29 December 2026. Patrols, food and access change, so check the links before you go.</p>
+    <p>Checked 30 December 2026. Patrols, food and access change, so check the links before you go.</p>
     <p>Photos come from Wikimedia Commons and are resized. Each one is credited in the beach's details. Street map by <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> contributors.</p>
     <p><a href="./">Back to all the places</a></p>
   </div>
@@ -130,6 +138,7 @@
 <noscript><p class="wrap">The beaches on this page need JavaScript turned on.</p></noscript>
 <script src="data/start-towns.js"></script>
 <script src="data/beaches.js"></script>
+<script src="data/patrols.js"></script>
 <script src="assets/leaflet/leaflet.js"></script>
 <script src="assets/australia.js"></script>
 <script src="assets/beaches.js"></script>

@@ -22,7 +22,11 @@ html:has(.beaches) { scroll-padding-top: 64px; }
 .tick { display: flex; align-items: center; gap: 10px; min-height: 44px; cursor: pointer; }
 .tick input { width: 22px; height: 22px; accent-color: var(--navy); }
 #as-table[aria-pressed="true"] { background: var(--navy); border-color: var(--navy); color: #fff; }
-#result-line { margin: 8px 0 0; font-weight: 600; color: var(--navy); }
+#result-line { margin: 0; font-weight: 600; color: var(--navy); }
+.result-row { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 8px 24px; margin-top: 6px; }
+.more-choices { margin-bottom: 10px; }
+.more-choices summary { display: inline-flex; align-items: center; min-height: 44px; font-weight: 600; color: var(--navy); cursor: pointer; text-decoration: underline; text-decoration-color: var(--gold); text-underline-offset: 4px; }
+.more-choices .finder-row { margin-top: 6px; }
 #live-line { margin: 4px 0 0; color: var(--text-mid); }
 
 .beach-list { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 340px), 1fr)); gap: 32px 24px; margin: 0; padding: 0; list-style: none; }
@@ -38,6 +42,10 @@ html:has(.beaches) { scroll-padding-top: 64px; }
 .beach-card p { margin: 0; }
 .beach-where { color: var(--text-mid); }
 .beach-why { padding-left: 10px; border-left: 2px solid var(--gold); }
+.beach-day { padding: 10px 12px; border-radius: 6px; background: var(--cream); font-size: 15px; line-height: 1.45; }
+.beach-day p { color: var(--navy); }
+.beach-day .beach-day-name { font-weight: 600; }
+.is-patrolled::before { content: ""; display: inline-block; width: 14px; height: 12px; margin-right: 7px; border-radius: 2px; vertical-align: -1px; background: linear-gradient(#c8321f 50%, #f2c230 50%); } /* the flags to swim between */
 .beach-live { font-weight: 600; color: var(--navy); font-size: 15px; }
 
 .scores { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 6px clamp(10px, 5%, 22px); margin: auto 0 0; padding-top: 6px; }
@@ -78,8 +86,10 @@ html:has(.beaches) { scroll-padding-top: 64px; }
 .how p { max-width: 72ch; }
 
 dialog#beach { width: min(860px, 100% - 24px); }
-#beach-close { position: absolute; z-index: 2; left: 14px; top: 14px; background: #fff; border-color: #fff; color: var(--navy); font-weight: 600; box-shadow: 0 2px 12px rgb(13 27 42 / .3); }
-#beach-page { overflow: auto; overscroll-behavior: contain; }
+dialog#beach[open] { display: flex; flex-direction: column; }
+.beach-top { flex: none; display: flex; justify-content: space-between; padding: 8px 12px; background: var(--navy); }
+.beach-top button { border-color: #fff; color: #fff; font-weight: 600; }
+#beach-page { flex: 1; min-height: 0; overflow: auto; overscroll-behavior: contain; }
 #beach-page > img, #beach-page > .no-photo { display: block; width: 100%; height: clamp(200px, 38vh, 380px); object-fit: cover; background: var(--cream-dark); }
 #beach-page > .no-photo { height: 70px; background: var(--navy); }
 .beach-body { padding: 22px 26px 30px; }
@@ -97,6 +107,13 @@ dialog#beach { width: min(860px, 100% - 24px); }
 }
 @media (max-width: 560px) {
   .finder .chips label { padding: 8px 13px; }
+  .beach-cover { min-height: 200px; }
+  .beach-cover .wrap { padding: 28px 0 18px; }
+  .beach-cover h1 { font-size: 40px; }
+  .beach-cover p { font-size: 16px; margin-top: 6px; }
+  .finder { padding-top: 24px; }
+  .finder .chips { margin: 12px 0 14px; }
+  #locate { flex: 1 1 calc(50% - 10px); justify-content: center; padding-inline: 8px; }
   .beach-bar { gap: 20px; }
   .beach-bar a:first-child { font-size: 18px; }
   .finder-row > label:not(.tick) { flex: 1 1 calc(50% - 10px); min-width: 0; }
