@@ -37,8 +37,13 @@
   <div class="wrap cover-title">
     <h1>Places I'll Go</h1>
     <p data-state-line></p>
+    <form class="cover-search" id="cover-search" role="search">
+      <label class="visually-hidden" for="anywhere">Search every place in Australia, Bali and Japan</label>
+      <input type="search" id="anywhere" placeholder="Try Uluru, Bondi or Kyoto" autocomplete="off" enterkeyhint="search">
+      <button type="submit" class="button cover-start">Search</button>
+    </form>
     <div class="cover-actions">
-      <a class="button cover-start" href="#forecast">Help me choose</a>
+      <a class="button cover-choose" href="#forecast">Help me choose</a>
       <button type="button" id="cover-link"></button>
     </div>
   </div>
@@ -159,6 +164,12 @@
     </div>
     <div class="wrap split">
       <div>
+        <section class="elsewhere" id="elsewhere" aria-labelledby="elsewhere-title" hidden>
+          <h3 id="elsewhere-title"></h3>
+          <p class="actions" id="elsewhere-states"></p>
+          <ul id="elsewhere-list"></ul>
+          <button type="button" id="elsewhere-more"></button>
+        </section>
         <div class="places" id="day-list"><div class="band" id="found" hidden></div></div>
         <p class="empty" id="empty" hidden></p>
       </div>
@@ -208,7 +219,7 @@
     <div class="world">
       <div class="wrap">
         <h2>Overseas</h2>
-        <p class="intro">Bali and Japan have full guides of their own, with maps, day plans and what to know before you fly.</p>
+        <p class="intro countries-intro">Bali and Japan have full guides of their own, with maps, day plans and what to know before you fly.</p>
         <ul class="countries"></ul>
         <h3>Further ideas</h3>
         <p class="intro">One page each. Nearest first, measured in a straight line from <span data-start></span>.</p>

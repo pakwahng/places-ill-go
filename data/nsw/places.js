@@ -2,15 +2,7 @@
 // This repository is public: keep travel dates, bookings, addresses and names out.
 window.SITE = {
   checked: "28 December 2026",
-  notices: [
-    {
-      until: "2026-12-29",
-      title: "Total Fire Ban in the Southern Riverina on Tuesday 29 December",
-      text: "Extreme fire danger was forecast for the Southern Riverina, with High danger across the rest of the Riverina, the Snowy Mountains and the west. Check for warnings and closed parks before you travel inland.",
-      link: ["See NSW fire bans and ratings", "https://www.rfs.nsw.gov.au/fire-information/fdr-and-tobans"],
-      places: ["griffith", "wagga"],
-    },
-  ],
+  notices: [],
   // Ready-made trips. Each stop is an id, minutes there and nights before moving on.
   ideas: [
     { name: "The coast south of Sydney", stops: [["royal-national-park", 150], ["kiama", 120, 1], ["jervis-bay", 360, 1]] },
