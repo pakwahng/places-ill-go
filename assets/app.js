@@ -432,7 +432,7 @@
     document.getElementById("features").after(document.getElementById("practical"));
     document.getElementById("state-guide").prepend(document.getElementById("features"));
     document.getElementById("by-region").after(document.getElementById("forecast"));
-    Object.assign(document.querySelector(".cover-actions .cover-start"), { href: "#practical", textContent: "Before you go" });
+    Object.assign(document.querySelector(".cover-choose"), { href: "#practical", textContent: "Before you go" });
   }
 
   function setUpWhereTo() {
@@ -714,6 +714,17 @@
   /* ---------- Search ---------- */
 
   const plain = (text) => text.toLowerCase().normalize("NFD").replace(/[\u0300-\u036f'\u2019]/g, "");
+  const searchable = (points, text) => ({ points, text, words: ` ${plain(text).replace(/[^a-z0-9]+/g, " ")}` });
+
+  // Every place in the other states and countries, so a search from any page finds Uluru. It loads with the first search.
+  let everywhere, loadingEverywhere;
+  const loadEverywhere = () => loadingEverywhere ??= script("data/search.js").then(() => {
+    everywhere = Object.entries(window.SEARCH).filter(([state]) => state !== STATE.id).flatMap(([state, rows]) => rows.map(([id, name, area, summary, things, photo]) => ({
+      state, id, name, area, summary, photo,
+      fields: [searchable(60, name), searchable(40, area), searchable(35, window.STATES[state].name), searchable(20, things), searchable(10, summary)],
+    })));
+  }).catch(() => { loadingEverywhere = undefined; }); // no reception, so try again next time
+
   // What each trip can be found by, best kind of match first: [points, text]. A match in a name beats one in the story.
   let searchFields, knownWords;
   function buildSearch() {
@@ -722,12 +733,12 @@
       return [t.id, [[60, t.name], [40, t.area], [25, regions[t.region].name], [25, t.tags.map((tag) => tripTypes[tag]).join(". ")],
         ...(t.things ?? []).map(([name, text]) => [20, `${name}: ${text}`]), ...stops.map(([name, text]) => [15, `${name}: ${text}`]), [15, t.eat],
         ...(t.walks ?? []).map(([name, text]) => [15, `${name}: ${text}`]), [10, t.summary], ...[...intro, ...tips].map((text) => [5, text])]
-        .map(([points, text]) => ({ points, text, words: ` ${plain(text).replace(/[^a-z0-9]+/g, " ")}` }))];
+        .map(([points, text]) => searchable(points, text))];
     }));
     // Names people might misspell.
-    knownWords = [...new Set(trips.flatMap((t) => [t.name, t.area, ...(t.things ?? []).map(([name]) => name)]).flatMap((text) => plain(text).split(/[^a-z]+/)).filter((w) => w.length > 3))];
+    knownWords = [...new Set([...(everywhere ?? []).flatMap((p) => [p.name, p.area]), ...trips.flatMap((t) => [t.name, t.area, ...(t.things ?? []).map(([name]) => name)])].flatMap((text) => plain(text).split(/[^a-z]+/)).filter((w) => w.length > 3))];
   }
-  const found = (word) => [...searchFields.values()].some((fields) => fields.some((f) => f.words.includes(` ${word}`)));
+  const found = (word) => [...searchFields.values(), ...(everywhere ?? []).map((p) => p.fields)].some((fields) => fields.some((f) => f.words.includes(` ${word}`)));
 
   // How many letters to add, drop or change to turn one word into the other.
   function editsBetween(a, b) {
@@ -739,8 +750,11 @@
   }
 
   // Words start-match, so "water" finds waterfalls. A word that finds nothing is swapped for the closest known name.
+  const SMALL_WORDS = new Set("a an and at best do for in me my near of on places the things to visit".split(" "));
   function readSearch(text) {
-    return plain(text).split(/[^a-z0-9]+/).filter(Boolean).map((typed) => {
+    const short = Object.values(window.STATES).find((s) => plain(s.short ?? "") === plain(text).trim()); // "WA" or "Tas"
+    const all = plain(short?.name ?? text).split(/[^a-z0-9]+/).filter(Boolean), telling = all.filter((word) => !SMALL_WORDS.has(word));
+    return (telling.length ? telling : all).map((typed) => {
       const word = typed.length > 4 ? typed.replace(/ies$|(?<=[cs]h)es$|(?<!s)s$/, "") : typed; // beaches, bakeries, gardens
       if (word.length < 4 || found(word)) return word;
       const [best] = knownWords.map((known) => ({ known, edits: editsBetween(word, known) })).sort((a, b) => a.edits - b.edits);
@@ -749,8 +763,8 @@
   }
 
   // Zero when any word is missing.
-  function searchPoints(trip) {
-    const fields = searchFields.get(trip.id);
+  const searchPoints = (trip) => pointsFor(searchFields.get(trip.id));
+  function pointsFor(fields) {
     let total = 0;
     for (const word of filter.words) {
       const points = Math.max(0, ...fields.filter((f) => f.words.includes(` ${word}`)).map((f) => f.points));
@@ -758,6 +772,55 @@
       total += points;
     }
     return total;
+  }
+
+  // Matches in the other states and countries. They go above this page's own when they fit the words better.
+  const ELSEWHERE_SHOWN = 6;
+  const known = ({ state, id }) => window.POPULAR[state]?.includes(id) ? 25 : 0;
+  function drawElsewhere(shown) {
+    const byId = (id) => document.getElementById(id), box = byId("elsewhere"), list = byId("elsewhere-list");
+    const words = filter.words;
+    const hits = !words.length || !everywhere ? [] : everywhere.map((p) => ({ p, points: pointsFor(p.fields) })).filter((h) => h.points)
+      .sort((a, b) => b.points + known(b.p) - a.points - known(a.p));
+    const states = !words.length ? [] : Object.entries(window.STATES).filter(([id, s]) => id !== STATE.id && words.every((word) => ` ${plain(s.name)}`.includes(` ${word}`)));
+    box.hidden = !hits.length && !states.length;
+    if (box.hidden) return false;
+    byId("elsewhere-title").textContent = ABROAD ? "In Australia and overseas" : "In other states, Bali and Japan";
+    byId("elsewhere-states").replaceChildren(...states.map(([id, s]) => leaving(el("a", { className: "button", href: `${pageOf(id)}#chooser`, textContent: `All ${s.count} places in ${theState(s)}` }))));
+    list.replaceChildren(...hits.map(({ p }, i) => el("li", { hidden: i >= ELSEWHERE_SHOWN }, leaving(el("a", { href: `${pageOf(p.state)}#${p.id}` },
+      ...picture({ id: p.id, photo: p.photo === 1 && {}, drawing: p.photo }, "photo"),
+      el("span", {}, el("strong", { textContent: p.name }), el("span", { className: "in-state", textContent: window.STATES[p.state].name }), el("span", { textContent: p.summary })))))));
+    const more = byId("elsewhere-more");
+    more.hidden = hits.length <= ELSEWHERE_SHOWN;
+    more.textContent = `Show ${hits.length - ELSEWHERE_SHOWN} more`;
+    const here = Math.max(0, ...trips.filter((t) => shown.has(t.id)).map(searchPoints));
+    byId("day-list")[states.length || Math.max(...hits.map((h) => h.points)) > here ? "before" : "after"](box);
+    return true;
+  }
+
+  // Back from a place in another state returns to the same search.
+  function leaving(link) {
+    link.addEventListener("click", () => sessionStorage.setItem(keyFor("search"), document.getElementById("search").value));
+    return link;
+  }
+
+  function search() {
+    return Promise.all([loadDetails(), loadEverywhere()]).then(() => {
+      if (!searchFields || (everywhere && !searchFields.everywhere)) {
+        buildSearch();
+        searchFields.everywhere = Boolean(everywhere);
+      }
+      filter.words = readSearch(document.getElementById("search").value);
+      applyFilters();
+      scrollTo({ top: 0, behavior: "instant" });
+    });
+  }
+
+  function searchFor(text) {
+    clearFilters();
+    document.getElementById("search").value = text;
+    goTo("chooser");
+    return search();
   }
 
   // The part of the guide that matched, when the name doesn't already explain it.
@@ -1275,7 +1338,6 @@
 
   /* ---------- Good right now ---------- */
 
-
   const currentNotices = () => notices.filter((n) => n.until >= localToday() && !(n.from > localToday()));
 
   function noticeBox({ title, text, link: [name, url] }) {
@@ -1299,9 +1361,13 @@
     const monthName = (m) => new Intl.DateTimeFormat("en-AU", { month: "long", timeZone: "UTC" }).format(new Date(Date.UTC(2026, m - 1, 1)));
     // Starts at this month and runs through the year ahead.
     select.append(...Array.from({ length: 12 }, (_, i) => (thisMonth - 1 + i) % 12 + 1).map((m) => el("option", { value: m, textContent: monthName(m) })));
+    // In a month's last days, people are planning the next one.
+    const nextMonth = thisMonth % 12 + 1, nextStarts = `${Number(localToday().slice(0, 4)) + (thisMonth === 12)}-${String(nextMonth).padStart(2, "0")}-01`;
+    if (Number(localToday().slice(8)) > 28) select.value = nextMonth;
     const draw = () => {
       const month = Number(select.value);
-      const dated = month === thisMonth ? season.picks.filter((p) => p.until >= localToday()) : [];
+      const from = { [thisMonth]: localToday(), [nextMonth]: nextStarts }[month];
+      const dated = from ? season.picks.filter((p) => p.until >= from) : [];
       const usual = (months?.[month] ?? inSeason(month)).filter(([id]) => !dated.some((p) => p.id === id)).map(([id, text]) => ({ id, text }));
       list.replaceChildren(...[...dated, ...usual].map(({ id, name, text }) => {
         const trip = tripById.get(id);
@@ -1469,8 +1535,14 @@
     weatherDay = hour >= 15 && forecast.length > 1 ? 1 : 0;
     const select = byId("weather-day");
     select.append(...forecast.map((_, i) => el("option", { value: i, textContent: dayName(i, { weekday: "short", day: "numeric", month: "short" }) + (["  (today)", "  (tomorrow)"][i] ?? "") })));
-    select.value = weatherDay;
-    select.addEventListener("change", () => { weatherDay = Number(select.value); wish.page = 0; drawForecast(); });
+    select.prepend(el("option", { value: "any", textContent: "Any day, not sure yet" }));
+    select.value = wish.anyDay ? "any" : weatherDay;
+    select.addEventListener("change", () => {
+      wish.anyDay = select.value === "any";
+      if (!wish.anyDay) weatherDay = Number(select.value);
+      wish.page = 0;
+      drawForecast();
+    });
     byId("day-choice").hidden = false;
     drawForecast();
     if (plan.date) drawPlan();
@@ -1480,7 +1552,7 @@
   const MOODS = [["Anything", []], ["An easy wander", ["easy"]], ["A big walk", ["walk"]], ["Somewhere cool", ["hot"]], ["The coast", ["coast"]], ["Waterfalls", ["falls"]],
     ["Animals", ["animals"]], ["Food and wine", ["food"]], ["History and art", ["history", "art"]], ["A day with the dog", ["dogs"]]].filter(([, tags]) => !tags.length || trips.some((t) => tags.some((tag) => t.tags.includes(tag))));
   const PICKS = 3;
-  const wish = { time: TIMES[1][1], mood: MOODS[0][1], page: 0 };
+  const wish = { time: TIMES[1][1], mood: MOODS[0][1], page: 0, anyDay: ABROAD }; // few people fly out this week
 
   // What fits the time and mood. Places already visited drop out while there is somewhere new to go,
   // and places with a current warning drop out until it ends.
@@ -1514,13 +1586,22 @@
     const start = (wish.page % pages) * PICKS;
     const picks = pool.slice(start, start + PICKS);
     document.getElementById("picks").replaceChildren(...picks.map((trip) => {
-      const shut = forecast && !isWeekend(trip) ? shutNote(trip, forecast[weatherDay].date) : "";
+      const shut = forecast && !wish.anyDay && !isWeekend(trip) ? shutNote(trip, forecast[weatherDay].date) : "";
       return el("li", {}, photoButton(trip, trip.summary,
-        el("span", { className: "pick-facts", textContent: `${forecast ? `${window.WEATHER.describe(forecastFor(trip))}. ` : ""}${driveWords(trip)}, ${lengthOf(trip)}.` }),
+        el("span", { className: "pick-facts", textContent: `${forecast && !wish.anyDay ? `${window.WEATHER.describe(forecastFor(trip))}. ` : ""}${driveWords(trip)}, ${lengthOf(trip)}.` }),
         ...(shut ? [el("span", { className: "pick-shut", textContent: shut })] : [])));
     }));
     document.getElementById("more-picks").hidden = pages < 2;
     return picks;
+  }
+
+  // For a trip further ahead: the best known places that fit, then the rest.
+  function drawAnyDay() {
+    const { list } = candidates(), rank = (t) => popular.includes(t.id) ? popular.indexOf(t.id) : popular.length + luck(t.id);
+    drawPicks([...list].sort((a, b) => rank(a) - rank(b)));
+    const note = document.getElementById("weather-note");
+    note.classList.remove("is-rough");
+    note.textContent = list.length ? `Best known places first.${forecast ? " Choose a day this week to match them to the forecast." : ""}` : `Nothing within reach of ${START.name} fits both of those. Try another mood, or more time.`;
   }
 
   // For when there is no forecast to rank by: the same suggestions all day, different ones tomorrow.
@@ -1554,6 +1635,10 @@
   }
 
   function drawForecast() {
+    if (wish.anyDay) {
+      drawWeatherLines();
+      return drawAnyDay();
+    }
     if (noForecast) return drawWithoutForecast();
     if (!forecast) return;
     const byId = (id) => document.getElementById(id);
@@ -1629,7 +1714,8 @@
     byId("share").hidden = byId("plan-saved").hidden = !saved.size;
     byId("compare").hidden = saved.size < 2;
     byId("compare-shared").hidden = filter.shared?.size < 2;
-    byId("empty").hidden = shown.size > 0;
+    const elsewhere = drawElsewhere(shown);
+    byId("empty").hidden = shown.size > 0 || elsewhere;
     byId("empty").textContent = filter.savedOnly && !saved.size ? "Nothing saved yet. Tap the heart on a place to keep it here." : "No trips match. Try a different word, or clear the filters to see them all.";
     byId("chooser").classList.toggle("is-narrowed", shown.size < trips.length);
     byId("chooser").classList.toggle("is-saved", filter.savedOnly);
@@ -1643,7 +1729,7 @@
     byId("filter-toggle").textContent = narrowed ? `Filters (${narrowed})` : "Filters";
     byId("send-list").hidden = !shown.size;
     byId("send-list").textContent = shown.size === 1 ? "Send this place" : `Send ${shown.size === trips.length ? "all" : "these"} ${shown.size} as a list`;
-    byId("status").textContent = shown.size === trips.length ? "" : `Showing ${shown.size} of ${trips.length}`;
+    byId("status").textContent = shown.size === trips.length ? "" : elsewhere ? `${shown.size || "None"} in ${theState(STATE)}, more elsewhere` : `Showing ${shown.size} of ${trips.length}`;
   }
 
   // A search lists its best matches first, so cards move out of their distance groups and back again afterwards.
@@ -1720,14 +1806,28 @@
     byId("search").addEventListener("input", (e) => {
       clearTimeout(typing);
       typing = setTimeout(() => {
-        loadDetails().then(() => {
-          if (!searchFields) buildSearch();
-          filter.words = readSearch(byId("search").value);
-          applyFilters();
-          scrollTo({ top: 0, behavior: "instant" });
-        });
+        search();
       }, 250);
     });
+    byId("search").addEventListener("focus", loadEverywhere, { once: true });
+    byId("anywhere").addEventListener("focus", loadEverywhere, { once: true });
+    byId("cover-search").addEventListener("submit", (e) => {
+      e.preventDefault();
+      byId("anywhere").blur(); // puts the phone keyboard away
+      if (byId("anywhere").value.trim()) searchFor(byId("anywhere").value);
+    });
+    byId("elsewhere-more").addEventListener("click", () => {
+      const items = [...byId("elsewhere-list").children];
+      items.forEach((item) => { item.hidden = false; });
+      byId("elsewhere-more").hidden = true;
+      items[ELSEWHERE_SHOWN].querySelector("a").focus({ preventScroll: true });
+    });
+    const left = sessionStorage.getItem(keyFor("search"));
+    sessionStorage.removeItem(keyFor("search"));
+    if (left && performance.getEntriesByType("navigation")[0]?.type === "back_forward") {
+      byId("search").value = left;
+      search();
+    }
     byId("search").addEventListener("keydown", (e) => {
       if (e.key === "Enter") e.target.blur(); // puts the phone keyboard away
     });

@@ -2,17 +2,7 @@
 // This repository is public: keep travel dates, bookings, addresses and names out.
 window.SITE = {
   checked: "28 December 2026",
-  notices: [
-    {
-      until: "2026-12-29",
-      day: "2026-12-29",
-      calmRegions: [],
-      title: "Dangerous fire weather on Tuesday 29 December",
-      text: "The south-east, the Murraylands and the Riverland have Catastrophic fire danger. The Mount Lofty Ranges, Mid North, Flinders and North East Pastoral districts are Extreme. Total Fire Bans cover all eight of those districts, national parks are closed in the Catastrophic areas, and power may be cut off. Put off trips to the hills, the south-east and the bush, and check before you go anywhere.",
-      link: ["See fire bans and ratings", "https://cfs.sa.gov.au/warnings-restrictions/restrictions/total-fire-bans-ratings/"],
-      places: ["adelaide-hills", "barossa", "burra", "clare-valley", "coorong", "deep-creek", "flinders-ranges", "mannum", "mclaren-vale", "monarto", "mount-gambier", "naracoorte", "renmark", "robe", "victor-harbor"],
-    },
-  ],
+  notices: [],
   // Ready-made trips. Each stop is an id, minutes there and nights before moving on.
   ideas: [
     { name: "Hills and Barossa weekend", stops: [["adelaide-hills", 180, 1], ["barossa", 300, 1]] },

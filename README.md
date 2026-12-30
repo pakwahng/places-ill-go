@@ -42,6 +42,10 @@ This repository is public, so keep travel dates, bookings, addresses and names o
 - After adding a place, run `tools/build-drives.py tas` and `tools/build-toilets.py 2026-12-16.0 tas`.
 - `tools/build-outlines.py` draws the state shapes in `assets/geo.js`, `assets/australia.js` and each `outline.js`.
 
+## Search
+
+The search box, on the front page and on Places, looks through the open state's full guides and through `data/search.js` for everywhere else. `data/search.js` is generated. Rerun `node tools/build-search.mjs` after adding, renaming or rewriting a place in any state.
+
 ## Help me choose
 
 The first thing on the page. It takes a day, a length and a mood, leaves out places marked as been there, and ranks the rest by the forecast. `TIMES` and `MOODS` in `assets/app.js` hold the choices, and moods match the `tags` in `data/places.js`. Search and filters only change the map and list. Search looks through the whole guide, puts the best matches first, and corrects small spelling mistakes in place names.

@@ -1,14 +1,14 @@
 // Tasmania. The fields are explained in data/places.js, and the extra ones for other states in README.md.
 // This repository is public: keep travel dates, bookings, addresses and names out.
 window.SITE = {
-  checked: "28 December 2026",
+  checked: "30 December 2026",
   notices: [
     {
-      until: "2026-12-30",
-      title: "Total Fire Ban in the north and south until Thursday",
-      text: "A Total Fire Ban covers northern and southern Tasmania until 2 am on Thursday 31 December, and fire permits are suspended in the north-west. Strong wind and dry lightning are forecast for Tuesday 29 December. The Three Capes Track is closed by a fire at Cape Pillar, and crews are still working on a large fire on Flinders Island.",
+      until: "2027-01-06",
+      title: "Fires in the south-west and on Flinders Island",
+      text: "The South Coast Track is closed between South Cape Rivulet and Melaleuca because of a fire. A large fire on Flinders Island will take weeks to contain. The Three Capes Track was due to reopen on Thursday 31 December, so check before you go.",
       link: ["See current warnings on TasALERT", "https://alert.tas.gov.au/"],
-      places: ["port-arthur", "flinders-island"],
+      places: ["flinders-island"],
     },
   ],
   // Ready-made trips. Each stop is an id, minutes there and nights before moving on.
