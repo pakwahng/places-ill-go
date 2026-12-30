@@ -52,7 +52,7 @@
   function swimDay(b) {
     const d = liveDay(b);
     if (!d) return 0;
-    return -Math.min(5, Math.max(0, (d.wave ?? 0) - 1.2) * 2 + Math.max(0, d.wind - 25) / 10 + (d.rain > 60 ? 0.5 : 0) + Math.max(0, 20 - d.max) / 5);
+    return -Math.min(5, Math.max(0, (d.wave ?? 0) - 1.2) * 2 + Math.max(0, (d.wind ?? 0) - 25) / 10 + (d.rain > 60 ? 0.5 : 0) + Math.max(0, 20 - (d.max ?? 20)) / 5);
   }
   function surfDay(b) {
     const wave = liveDay(b)?.wave;
@@ -93,7 +93,7 @@
   let live = null;
   async function loadLive() {
     const kept = read(LIVE_KEY);
-    if (kept && Date.now() - kept.at < HOUR && BEACHES.list.every((b) => kept.byId[b.id])) return kept.byId;
+    if (kept && Date.now() - kept.at < HOUR && BEACHES.list.every((b) => kept.byId[b.id])) return { byBeach: kept.byId, missing: "" };
     const at = `latitude=${BEACHES.list.map((b) => b.lat)}&longitude=${BEACHES.list.map((b) => b.lon)}&timezone=auto&forecast_days=${DAYS + 1}`;
     const get = async (url) => {
       const response = await fetch(url, { signal: AbortSignal.timeout(12000) });
@@ -104,25 +104,28 @@
       get(`https://api.open-meteo.com/v1/forecast?${at}&daily=temperature_2m_max,wind_speed_10m_max,uv_index_max,precipitation_probability_max`),
       get(`https://marine-api.open-meteo.com/v1/marine?${at}&daily=wave_height_max`),
     ]);
-    if (air.status === "rejected") throw air.reason;
+    if (air.status === "rejected" && sea.status === "rejected") throw air.reason;
     const byBeach = Object.fromEntries(BEACHES.list.map((b, i) => {
-      const { daily, utc_offset_seconds } = air.value[i];
-      const waves = b.bay ? null : sea.value?.[i]?.daily.wave_height_max;
-      return [b.id, { offset: utc_offset_seconds, days: daily.time.map((date, d) => ({
-        date, max: Math.round(daily.temperature_2m_max[d]), wind: Math.round(daily.wind_speed_10m_max[d]),
-        uv: Math.round(daily.uv_index_max[d]), rain: daily.precipitation_probability_max[d], wave: waves?.[d] ?? null,
+      const daily = air.value?.[i].daily;
+      const water = sea.value?.[i].daily;
+      return [b.id, { days: (daily ?? water).time.map((date, d) => ({
+        date, wave: b.bay ? null : water?.wave_height_max[d] ?? null,
+        ...(daily && { max: Math.round(daily.temperature_2m_max[d]), wind: Math.round(daily.wind_speed_10m_max[d]), uv: Math.round(daily.uv_index_max[d]), rain: daily.precipitation_probability_max[d] }),
       })) }];
     }));
-    write(LIVE_KEY, { at: Date.now(), byId: byBeach });
-    return byBeach;
+    // Half a forecast is still useful, but only a whole one is worth keeping.
+    const missing = air.status === "rejected" ? "The weather" : sea.status === "rejected" ? "The wave forecast" : "";
+    if (!missing) write(LIVE_KEY, { at: Date.now(), byId: byBeach });
+    return { byBeach, missing };
   }
   const liveDay = (b) => live?.[b.id]?.days.find((d) => d.date === day.iso);
   function liveText(b, full) {
     const d = liveDay(b);
     if (!d) return "";
     const size = d.wave == null ? "" : d.wave < 1 ? "small" : d.wave < 2 ? "medium" : "big";
-    const parts = [`${d.max}°`, size && `${size} waves to ${d.wave.toFixed(1)} m`, `wind to ${d.wind} km/h`];
-    if (full) parts.push(`UV ${d.uv}`, `${d.rain}% chance of rain`);
+    const known = d.max != null;
+    const parts = [known && `${d.max}°`, size && `${size} waves to ${d.wave.toFixed(1)} m`, known && `wind to ${d.wind} km/h`];
+    if (full && known) parts.push(`UV ${d.uv}`, `${d.rain}% chance of rain`);
     return parts.filter(Boolean).join(", ");
   }
 
@@ -160,7 +163,7 @@
         el("div", { className: "beach-day" },
           el("p", { className: "beach-day-name", textContent: day.short }),
           !b.noSwim && el("p", { className: patrolled(b) ? "is-patrolled" : "", textContent: patrolText(b) }),
-          liveDay(b) && el("p", { textContent: liveText(b) })),
+          liveText(b) && el("p", { textContent: liveText(b) })),
         scores(b)));
   }
   function table(list) {
@@ -238,7 +241,7 @@
         el("p", { className: "beach-where", textContent: `${b.area}, ${STATES[b.state]}. ${kmText(b)} from ${start.name}, in a straight line.` }),
         el("p", { textContent: b.best }),
         b.boat && el("p", { textContent: b.boat }),
-        liveDay(b) && el("p", { className: "beach-live", textContent: `${day.long}: ${liveText(b, true)}.` }),
+        liveText(b) && el("p", { className: "beach-live", textContent: `${day.long}: ${liveText(b, true)}.` }),
         b.noSwim && el("p", { className: "heads-up", textContent: b.noSwim }),
         stingersNow(b) && el("p", { className: "heads-up", textContent: b.stingers }),
         b.know && !(b.until && new Date() > new Date(`${b.until}T23:59`)) && el("p", { className: "heads-up", textContent: b.know }),
@@ -265,6 +268,20 @@
   function closeBeach() {
     if (!byId.has(location.hash.slice(1))) return;
     if (opened) history.back(); else history.replaceState(null, "", location.pathname + location.search);
+  }
+
+  async function showLive() {
+    const line = $("live-line");
+    line.textContent = "Loading the weather and waves.";
+    let missing = "The weather and wave forecast";
+    try {
+      const result = await loadLive();
+      ({ missing } = result);
+      live = result.byBeach;
+      render();
+    } catch { /* the page works without it */ }
+    if (!missing) line.textContent = "Waves, wind and temperature are a computer forecast. Check Beachsafe before you swim.";
+    else line.replaceChildren(`${missing} didn't load, so the order leaves it out. `, el("button", { type: "button", textContent: "Try again", onclick: showLive }));
   }
 
   // ---- Set up
@@ -326,12 +343,7 @@
     setUpMap();
     render();
     follow();
-    loadLive().then((result) => {
-      live = result;
-      $("live-line").hidden = false;
-      $("live-line").textContent = "Waves, wind and temperature are a computer forecast. Check Beachsafe before you swim.";
-      render();
-    }).catch(() => { /* the page works without it */ });
+    showLive();
     if ("serviceWorker" in navigator && location.protocol !== "file:") navigator.serviceWorker.register("sw.js").catch(() => {});
   }
   setUp();
