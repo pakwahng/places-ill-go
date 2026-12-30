@@ -1,4 +1,4 @@
-// The summer beaches page: ranks data/beaches.js by what the visitor wants, and opens a page for each one.
+// The summer beaches page: ranks data/beaches.js by what the visitor wants and the day they're going, and opens a page for each one.
 (() => {
   const { BEACHES, START_TOWNS } = window;
   const $ = (id) => document.getElementById(id);
@@ -6,15 +6,40 @@
   const SHORT = { nsw: "NSW", qld: "Qld", vic: "Vic", sa: "SA", wa: "WA", tas: "Tas", nt: "NT" };
   const FIRST = 12; // cards shown before "Show more"
   const START_KEY = "places-ill-go:beach-start";
-  const LIVE_KEY = "places-ill-go:beach-live";
+  const LIVE_KEY = "places-ill-go:beach-week";
   const HOUR = 36e5;
   const byId = new Map(BEACHES.list.map((b) => [b.id, b]));
 
   const el = (tag, props = {}, ...children) => {
     const node = Object.assign(document.createElement(tag), props);
-    node.append(...children.filter((c) => c != null && c !== ""));
+    node.append(...children.filter((c) => c != null && c !== false && c !== ""));
     return node;
   };
+
+  // ---- The day they're going. Dates are ISO text, and the first choice after 5 pm is tomorrow.
+  const DAYS = 7;
+  const now = new Date();
+  const dates = Array.from({ length: DAYS }, (_, i) => {
+    const day = new Date(now.getFullYear(), now.getMonth(), now.getDate() + i, 12);
+    const iso = [day.getFullYear(), day.getMonth() + 1, day.getDate()].map((n) => String(n).padStart(2, "0")).join("-");
+    const long = day.toLocaleDateString("en-AU", { weekday: "long", day: "numeric", month: "long" }).replace(",", "");
+    const short = day.toLocaleDateString("en-AU", { weekday: "short", day: "numeric", month: "short" }).replace(",", "");
+    return { iso, long, short, label: ["Today", "Tomorrow"][i] ?? short };
+  });
+  let day = dates[now.getHours() >= 17 ? 1 : 0];
+
+  // ---- Lifesavers on that day, from Beachsafe's week. `null` means the week we have doesn't reach that day.
+  const { PATROLS } = window;
+  const hoursOn = (b) => (PATROLS && day.iso >= PATROLS.from && day.iso <= PATROLS.to ? PATROLS.beaches[b.id]?.[day.iso] ?? [] : null);
+  const inSeason = () => { const m = Number(day.iso.slice(5, 7)); return m >= 11 || m <= 4; }; // the shortest season we rely on
+  const patrolled = (b) => { const hours = hoursOn(b); return hours ? hours.length > 0 : Boolean(b.patrol) && inSeason(); };
+  const clock = (time) => { const [h, m] = time.split(":").map(Number); return `${h % 12 || 12}${m ? `.${String(m).padStart(2, "0")}` : ""} ${h < 12 ? "am" : "pm"}`; };
+  function patrolText(b) {
+    const hours = hoursOn(b);
+    if (hours?.length) return `Patrolled ${hours.map(([from, to]) => `${clock(from)} to ${clock(to)}`).join(" and ")}`;
+    if (!hours && b.patrol) return inSeason() ? "Usually patrolled in summer, check the hours" : "Patrols may have stopped for the season, check Beachsafe";
+    return b.patrolUnsure ? "Patrol not confirmed, check Beachsafe" : "No patrol listed";
+  }
 
   // ---- What people want. `score` puts the best first, and `why` says so on the card.
   // Beachsafe's rating is about waves and rips, so stingers, crocodiles and other currents count on top of it.
@@ -23,14 +48,24 @@
   const safety = (b) => (b.noSwim ? 0 : Math.max(0, 10 - (b.hazard ?? 6) - (stingersNow(b) ? 4 : 0) - (b.strong ? 4 : 0)));
   // A 4.8 from five people shouldn't beat a 4.7 from two thousand, so small counts lean towards the usual 4.4.
   const wellLiked = (b) => (b.reviews ? (b.reviews.score * b.reviews.count + 4.4 * 100) / (b.reviews.count + 100) : 4.4);
+  // A rough, wet or cold day moves a swimming beach down. Surfers want some waves, but not huge ones.
+  function swimDay(b) {
+    const d = liveDay(b);
+    if (!d) return 0;
+    return -Math.min(5, Math.max(0, (d.wave ?? 0) - 1.2) * 2 + Math.max(0, d.wind - 25) / 10 + (d.rain > 60 ? 0.5 : 0) + Math.max(0, 20 - d.max) / 5);
+  }
+  function surfDay(b) {
+    const wave = liveDay(b)?.wave;
+    return wave == null ? 0 : wave < 0.7 ? -4 : wave < 1 ? -1 : wave <= 2.5 ? 1 : -3;
+  }
   const NEEDS = {
-    all: { label: "Best all round", score: (b) => b.family[0] + b.food[0] + b.sand[0] + b.surf[0] / 2 + safety(b) / 3 + (wellLiked(b) - 4) * 3 - (b.noSwim ? 6 : 0), why: (b) => b.best },
-    kids: { label: "Little kids", score: (b) => b.family[0] * 3 + safety(b) + b.food[0] / 2, why: (b) => b.family[1], part: "family" },
-    calm: { label: "An easy swim", score: (b) => safety(b) * 2 + (b.patrol ? 2 : 0) + b.family[0], why: (b) => b.rips, part: "hazard" },
-    surf: { label: "Surf", score: (b) => b.surf[0] * 5 + wellLiked(b), why: (b) => b.surf[1], part: "surf" },
-    food: { label: "Food nearby", score: (b) => b.food[0] * 5 + b.family[0] + wellLiked(b), why: (b) => b.food[1], part: "food" },
-    sand: { label: "Beautiful sand", score: (b) => b.sand[0] * 5 + wellLiked(b), why: (b) => b.sand[1], part: "sand" },
-    reviews: { label: "Top reviews", score: wellLiked, why: (b) => (b.reviews ? `${b.reviews.score} out of 5 from ${b.reviews.count.toLocaleString("en-AU")} Tripadvisor reviews.` : "No score found."), part: "reviews" },
+    all: { label: "Best all round", order: "best all round first", score: (b) => b.family[0] + b.food[0] + b.sand[0] + b.surf[0] / 2 + safety(b) / 3 + (wellLiked(b) - 4) * 3 - (b.noSwim ? 6 : 0) + swimDay(b), why: (b) => b.best },
+    kids: { label: "Little kids", order: "best for little kids first", score: (b) => b.family[0] * 3 + safety(b) + b.food[0] / 2 + (patrolled(b) ? 1 : 0) + swimDay(b) * 1.5, why: (b) => b.family[1], part: "family" },
+    calm: { label: "An easy swim", order: "easiest swims first", score: (b) => safety(b) * 2 + (patrolled(b) ? 2 : 0) + b.family[0] + swimDay(b) * 2, why: (b) => b.rips, part: "hazard" },
+    surf: { label: "Surf", order: "best surf first", score: (b) => b.surf[0] * 5 + wellLiked(b) + surfDay(b), why: (b) => b.surf[1], part: "surf" },
+    food: { label: "Food nearby", order: "best for food first", score: (b) => b.food[0] * 5 + b.family[0] + wellLiked(b), why: (b) => b.food[1], part: "food" },
+    sand: { label: "Beautiful sand", order: "best sand first", score: (b) => b.sand[0] * 5 + wellLiked(b), why: (b) => b.sand[1], part: "sand" },
+    reviews: { label: "Top reviews", order: "best reviews first", score: wellLiked, why: (b) => (b.reviews ? `${b.reviews.score} out of 5 from ${b.reviews.count.toLocaleString("en-AU")} Tripadvisor reviews.` : "No score found."), part: "reviews" },
   };
   const hazardLevel = (n) => (n >= 9 ? "extreme" : n >= 7 ? "high" : n >= 4 ? "moderate" : "low");
   const hazardBadge = (b, short) => (b.noSwim ? el("span", { className: "hazard hazard-extreme", textContent: "Don't swim" })
@@ -59,7 +94,7 @@
   async function loadLive() {
     const kept = read(LIVE_KEY);
     if (kept && Date.now() - kept.at < HOUR && BEACHES.list.every((b) => kept.byId[b.id])) return kept.byId;
-    const at = `latitude=${BEACHES.list.map((b) => b.lat)}&longitude=${BEACHES.list.map((b) => b.lon)}&timezone=auto&forecast_days=2`;
+    const at = `latitude=${BEACHES.list.map((b) => b.lat)}&longitude=${BEACHES.list.map((b) => b.lon)}&timezone=auto&forecast_days=${DAYS + 1}`;
     const get = async (url) => {
       const response = await fetch(url, { signal: AbortSignal.timeout(12000) });
       if (!response.ok) throw new Error(`Forecast request failed: ${response.status}`);
@@ -81,21 +116,14 @@
     write(LIVE_KEY, { at: Date.now(), byId: byBeach });
     return byBeach;
   }
-  // After 5 pm at the beach, tomorrow is more use than today.
-  function liveDay(b) {
-    const entry = live?.[b.id];
-    if (!entry) return null;
-    const there = new Date(Date.now() + entry.offset * 1000);
-    const today = there.toISOString().slice(0, 10);
-    const day = entry.days.find((d) => (there.getUTCHours() >= 17 ? d.date > today : d.date >= today));
-    return day && { ...day, label: day.date === today ? "Today" : "Tomorrow" };
-  }
+  const liveDay = (b) => live?.[b.id]?.days.find((d) => d.date === day.iso);
   function liveText(b, full) {
     const d = liveDay(b);
     if (!d) return "";
-    const parts = [`${d.max}°`, d.wave != null && `waves to ${d.wave.toFixed(1)} m`, `wind to ${d.wind} km/h`];
+    const size = d.wave == null ? "" : d.wave < 1 ? "small" : d.wave < 2 ? "medium" : "big";
+    const parts = [`${d.max}°`, size && `${size} waves to ${d.wave.toFixed(1)} m`, `wind to ${d.wind} km/h`];
     if (full) parts.push(`UV ${d.uv}`, `${d.rain}% chance of rain`);
-    return `${d.label}: ${parts.filter(Boolean).join(", ")}`;
+    return parts.filter(Boolean).join(", ");
   }
 
   // ---- The list
@@ -103,7 +131,7 @@
   function found() {
     const need = NEEDS[choice.need];
     return BEACHES.list
-      .filter((b) => (!choice.state || b.state === choice.state) && (!choice.far || km(b) <= Number(choice.far)) && (!choice.patrolled || b.patrol))
+      .filter((b) => (!choice.state || b.state === choice.state) && (!choice.far || km(b) <= Number(choice.far)) && (!choice.patrolled || patrolled(b)))
       .sort(choice.order === "near" ? (a, b) => km(a) - km(b) : (a, b) => need.score(b) - need.score(a));
   }
 
@@ -129,16 +157,20 @@
         el("div", {}, el("h3", {}, open), el("p", { className: "beach-where", textContent: `${b.area}, ${SHORT[b.state]}. ${kmText(b)}` })),
         el("p", { className: "beach-why", textContent: NEEDS[choice.need].why(b) }),
         b.noSwim && el("p", { className: "heads-up", textContent: b.noSwim }),
-        live && el("p", { className: "beach-live", textContent: liveText(b) }),
+        el("div", { className: "beach-day" },
+          el("p", { className: "beach-day-name", textContent: day.short }),
+          !b.noSwim && el("p", { className: patrolled(b) ? "is-patrolled" : "", textContent: patrolText(b) }),
+          liveDay(b) && el("p", { textContent: liveText(b) })),
         scores(b)));
   }
   function table(list) {
-    const head = el("tr", {}, ...["Beach", "Surf", "Family", "Hazard", "Food", "Sand", "Reviews", "Summer patrols", "Distance"].map((t) => el("th", { scope: "col", textContent: t })));
+    const head = el("tr", {}, ...["Beach", "Surf", "Family", "Hazard", "Food", "Sand", "Reviews", `Patrol, ${day.short}`, "Weather", "Distance"].map((t) => el("th", { scope: "col", textContent: t })));
     const rows = list.map((b) => el("tr", {},
       el("th", { scope: "row" }, el("button", { type: "button", textContent: b.name, onclick: () => show(b.id) })),
       el("td", {}, dots(b.surf[0])), el("td", {}, dots(b.family[0])), el("td", {}, hazardBadge(b)), el("td", {}, dots(b.food[0])), el("td", {}, dots(b.sand[0])),
       el("td", { textContent: b.reviews ? `${b.reviews.score} (${b.reviews.count.toLocaleString("en-AU")})` : "Not found" }),
-      el("td", { textContent: b.patrol ? "Yes" : "No" }),
+      el("td", { textContent: b.noSwim ? "Don't swim" : patrolText(b).replace("Patrolled ", "") }),
+      el("td", { textContent: liveText(b) || "Not loaded" }),
       el("td", { textContent: kmText(b).replace(" away", "") })));
     return el("table", {}, el("thead", {}, head), el("tbody", {}, ...rows));
   }
@@ -154,8 +186,8 @@
     $("more").hidden = choice.table || shown.length === list.length;
     $("more").textContent = `Show all ${list.length} beaches`;
     $("as-table").setAttribute("aria-pressed", choice.table);
-    const order = choice.order === "near" ? `nearest to ${start.name} first` : `best for "${NEEDS[choice.need].label.toLowerCase()}" first`;
-    $("result-line").textContent = none ? "" : `${list.length} ${list.length === 1 ? "beach" : "beaches"}, ${order}.`;
+    const order = choice.order === "near" ? `nearest to ${start.name} first` : NEEDS[choice.need].order;
+    $("result-line").textContent = none ? "" : `${list.length} ${choice.patrolled ? "patrolled " : ""}${list.length === 1 ? "beach" : "beaches"}${choice.state ? ` in ${STATES[choice.state]}` : ""} for ${day.long}, ${order}.`;
     pins(list);
   }
 
@@ -190,8 +222,8 @@
     const fact = (label, badge, text, ...more) => facts.append(el("div", {}, el("dt", {}, el("span", { textContent: label }), badge), el("dd", {}, text, ...more)));
     const link = (text, href) => el("a", { textContent: text, href });
     fact("Rips and hazards", hazardBadge(b), `${b.rips} `, link("Check Beachsafe for today", b.beachsafe));
-    if (b.patrol) fact("Lifesavers", null, `${b.patrol} From Beachsafe's roster for 28 December 2026 to 3 January 2027, so check the day you go.`);
-    else fact("Lifesavers", null, b.patrolNote || "No patrol listed. With no flags, there's nobody to help if you get into trouble.");
+    const usual = b.patrol ? ` The usual summer pattern: ${b.patrol}` : b.patrolNote ? ` ${b.patrolNote}` : " With no flags, there's nobody to help if you get into trouble.";
+    fact("Lifesavers", null, `${day.long}: ${patrolText(b)}.${usual} `, link("Check Beachsafe before you go", b.beachsafe));
     fact("Family", dots(b.family[0]), b.family[1]);
     fact("Surf", dots(b.surf[0]), b.surf[1]);
     fact("Food", dots(b.food[0]), b.food[1]);
@@ -206,7 +238,7 @@
         el("p", { className: "beach-where", textContent: `${b.area}, ${STATES[b.state]}. ${kmText(b)} from ${start.name}, in a straight line.` }),
         el("p", { textContent: b.best }),
         b.boat && el("p", { textContent: b.boat }),
-        live && el("p", { className: "beach-live", textContent: `${liveText(b, true)}.` }),
+        liveDay(b) && el("p", { className: "beach-live", textContent: `${day.long}: ${liveText(b, true)}.` }),
         b.noSwim && el("p", { className: "heads-up", textContent: b.noSwim }),
         stingersNow(b) && el("p", { className: "heads-up", textContent: b.stingers }),
         b.know && !(b.until && new Date() > new Date(`${b.until}T23:59`)) && el("p", { className: "heads-up", textContent: b.know }),
@@ -225,6 +257,7 @@
     const box = $("beach");
     if (!b) { if (box.open) box.close(); return; }
     $("beach-page").replaceChildren(...page(b));
+    $("beach-share").textContent = "Share";
     if (!box.open) box.showModal();
     $("beach-page").scrollTop = 0;
     $("beach-name").focus();
@@ -243,6 +276,9 @@
       input.addEventListener("change", () => { choice.need = id; choice.all = false; render(); });
       $("needs").append(el("label", {}, input, need.label));
     }
+    $("day").append(...dates.map((d) => el("option", { value: d.iso, textContent: d.label })));
+    $("day").value = day.iso;
+    $("day").addEventListener("change", (e) => { day = dates.find((d) => d.iso === e.target.value); render(); });
     for (const state of Object.keys(START_TOWNS)) if (STATES[state]) {
       $("start").append(Object.assign(el("optgroup", {}, ...START_TOWNS[state].map((t) => el("option", { value: t.id, textContent: t.name }))), { label: STATES[state] }));
     }
@@ -271,6 +307,14 @@
         choice.order = $("order").value = "near";
         render(); done();
       }, () => done("Your location wasn't shared. Choose a town instead."), { timeout: 10000, maximumAge: 6e5 });
+    });
+    $("beach-share").addEventListener("click", async () => {
+      const b = byId.get(location.hash.slice(1));
+      const about = { title: b.name, text: `${b.name}, ${b.area}`, url: location.href };
+      try {
+        if (navigator.share) await navigator.share(about);
+        else { await navigator.clipboard.writeText(about.url); $("beach-share").textContent = "Link copied"; }
+      } catch (error) { if (error.name !== "AbortError") $("beach-share").textContent = "Copy the address above"; }
     });
     $("beach-close").addEventListener("click", closeBeach);
     $("beach").addEventListener("cancel", (e) => { e.preventDefault(); closeBeach(); });
