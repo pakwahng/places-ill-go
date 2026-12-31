@@ -19,7 +19,7 @@ window.SITE = {
   notices: [
     {
       from: "2026-12-30",
-      until: "2026-12-31",
+      until: "2027-01-03",
       title: "Check that your park has reopened",
       text: "Many parks closed on Tuesday 29 December for dangerous fire weather, including the Grampians, the Dandenong Ranges, the Great Otway National Park and every park in the Wimmera, Mallee and South West. Parks Victoria reopens each one only once it's safe, so check yours before you leave.",
       link: ["See closures on Parks Victoria's site", "https://www.parks.vic.gov.au/news/2026/12/27/21/35/wimmera-and-mallee-park-closures-catastrophic-fire-danger-tuesday-29-december-2026"],
@@ -106,7 +106,7 @@ window.SITE = {
       ["grampians", "The wildflowers begin."],
       ["warrnambool", "Whales and their calves close to shore."],
       ["agnes-falls", "At its best the morning after heavy rain."],
-      ["noojee", "Toorongo Falls runs strong in a misty forest."],
+      ["marysville", "Steavenson Falls runs strong after winter rain."],
       ["lake-tyrrell", "A little winter rain turns the salt lake into a mirror."],
     ],
     9: [

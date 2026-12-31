@@ -111,8 +111,9 @@
       <p class="checks" id="checks">Before you go: </p>
     </div>
     <div class="wrap season" id="season" hidden>
-      <h2><label for="season-month">Good in</label> <select id="season-month"></select></h2>
+      <h2><label for="season-month">Good in</label> <select id="season-month"></select> <select id="season-where" aria-label="Where"></select></h2>
       <ul id="season-picks"></ul>
+      <p class="credit" id="season-credits"></p>
       <section class="events" id="events" aria-labelledby="events-title" hidden>
         <h3 id="events-title"></h3>
         <div id="events-list"></div>
@@ -287,6 +288,8 @@
 <script src="assets/start.js"></script>
 <script src="data/events.js"></script>
 <script src="data/popular.js"></script>
+<script src="data/best-months.js"></script>
+<script src="data/season-photos.js"></script>
 <script src="assets/planner.js"></script>
 <script src="assets/leaflet/leaflet.js"></script>
 <script>if (window.STATE.isHome) document.write('<script src="assets/geo.js"><\/script>');</script>

@@ -1353,7 +1353,17 @@
 
   // Outside Victoria, each place says which months it's good in and why: `good: [[months], text]`, once or more.
   const inSeason = (month) => trips.flatMap((t) => (t.good ?? []).filter(([when]) => when.includes(month)).map(([when, text]) => [t.id, text, when.length]))
-    .sort((a, b) => a[2] - b[2]).slice(0, 5); // the shortest seasons first
+    // The shortest seasons first, then the ones with a photo to match, then the best known.
+    .sort((a, b) => a[2] - b[2] || !madeFor(a[0], month) - !madeFor(b[0], month) || popular.includes(b[0]) - popular.includes(a[0])).slice(0, 5);
+
+  // A photo that shows what the month is good for: one made for the season, the guide's second photo, or its main one.
+  // Each seasonal photo shows once in a row.
+  const madeFor = (id, month) => Object.entries(window.SEASON_PHOTOS).find(([, photo]) => photo.places[id]?.includes(month));
+  function seasonPhoto(id, month, used) {
+    const made = madeFor(id, month);
+    if (made && !used.has(`photos/season/${made[0]}.jpg`)) return [`photos/season/${made[0]}.jpg`, made[1]];
+    return [`photos/small/${id}${window.SECOND_PHOTO_MONTHS[id]?.includes(month) ? "-2" : ""}.jpg`];
+  }
 
   function drawSeason() {
     const thisMonth = Number(localToday().slice(5, 7));
@@ -1364,22 +1374,39 @@
     // In a month's last days, people are planning the next one.
     const nextMonth = thisMonth % 12 + 1, nextStarts = `${Number(localToday().slice(0, 4)) + (thisMonth === 12)}-${String(nextMonth).padStart(2, "0")}-01`;
     if (Number(localToday().slice(8)) > 28) select.value = nextMonth;
-    const draw = () => {
-      const month = Number(select.value);
+    // Victoria's page is the front door, so it starts with everywhere. The others start with their own places.
+    const where = document.getElementById("season-where");
+    where.append(el("option", { value: "all", textContent: "around Australia, Bali and Japan" }), el("option", { value: "here", textContent: `in ${STATE.name}` }));
+    where.value = STATE.isHome ? "all" : "here";
+    const credits = document.getElementById("season-credits");
+    const everywhere = (month) => window.BEST_MONTHS[month].map(([state, id, name, text]) => ({ state, id, name, text, small: window.STATES[state].name }));
+    const here = (month) => {
       const from = { [thisMonth]: localToday(), [nextMonth]: nextStarts }[month];
       const dated = from ? season.picks.filter((p) => p.until >= from) : [];
       const usual = (months?.[month] ?? inSeason(month)).filter(([id]) => !dated.some((p) => p.id === id)).map(([id, text]) => ({ id, text }));
-      list.replaceChildren(...[...dated, ...usual].map(({ id, name, text }) => {
-        const trip = tripById.get(id);
-        const open = el("button", { type: "button", className: "season-card" }, ...picture(trip, "photo", "290px"),
-          el("strong", { textContent: name ?? trip.name }), el("span", { textContent: text }),
-          ...(name ? [el("small", { textContent: numbered(trip) })] : []));
-        open.addEventListener("click", () => openPlace(id));
+      return [...dated, ...usual].map(({ id, name, text }) => ({ state: STATE.id, id, name: name ?? tripById.get(id).name, text, small: name && numbered(tripById.get(id)) }));
+    };
+    const draw = () => {
+      const month = Number(select.value), used = new Map();
+      list.replaceChildren(...(where.value === "all" ? everywhere : here)(month).map(({ state, id, name, text, small }) => {
+        const trip = state === STATE.id ? tripById.get(id) : null;
+        const [src, photo] = seasonPhoto(id, month, used);
+        if (photo) used.set(src, photo);
+        const img = el("img", { className: "photo", alt: "", loading: "lazy", src });
+        img.style.objectPosition = photo ? photo.focus ?? "" : trip?.photo?.focus ?? "";
+        img.addEventListener("error", () => img.replaceWith(...(trip ? drawingOf(trip, "photo") : [])));
+        const face = trip && !trip.photo && !photo ? drawingOf(trip, "photo") : [img];
+        const open = el(trip ? "button" : "a", { className: "season-card", ...(trip ? { type: "button" } : { href: `./?state=${state}#${id}` }) }, ...face,
+          el("strong", { textContent: name }), el("span", { textContent: text }), ...(small ? [el("small", { textContent: small })] : []));
+        if (trip) open.addEventListener("click", () => openPlace(id));
         return el("li", {}, open);
       }));
+      // Other photos are credited in their own guides.
+      credits.replaceChildren(...[...used.values()].flatMap((photo, i) => [i ? ". " : "Photos: ", ...creditLine(photo, photo.alt).childNodes]));
       list.scrollLeft = 0;
     };
     select.addEventListener("change", draw);
+    where.addEventListener("change", draw);
     draw();
     document.getElementById("season").hidden = false;
   }

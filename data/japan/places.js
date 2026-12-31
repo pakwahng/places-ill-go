@@ -969,7 +969,6 @@ window.SITE = {
       good: [
         [[3, 4], "Cherry blossom, usually from late March to early April here."],
         [[10, 11], "Clear days and autumn colour."],
-        [[1, 2], "Snow, and the quietest months outside the ski towns."],
       ],
     },
     {
@@ -1418,7 +1417,6 @@ window.SITE = {
       link: ["japan-guide.com: Beppu", "https://www.japan-guide.com/e/e4700.html"],
       good: [
         [[10, 11], "Clear days and autumn colour."],
-        [[1, 2], "Snow, and the quietest months outside the ski towns."],
       ],
     },
     {
