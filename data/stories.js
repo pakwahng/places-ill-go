@@ -3017,4 +3017,44 @@ window.STORIES = {
     ],
     skip: "Driving between any of these.",
   },
+  "melbourne-zoo": {
+    intro: [
+      "This is Australia's oldest zoo, open since 1862, and its gardens are nearly as good as the animals. Old palms and lawns make it a gentle day out.",
+      "It works hard on saving local species too. Ask about the little Lord Howe Island stick insect, once thought extinct.",
+    ],
+    stops: [
+      ["The butterfly house", "They land on you if you stand still."],
+      ["The gorilla forest", "Rainforest paths and big glass windows."],
+      ["Lion Gorge", "Lions, wild dogs and other hunters."],
+      ["Wild Sea", "Seals from below, and penguins from above."],
+      ["The old carousel", "Hand-carved, and well over a century old."],
+    ],
+    best: "At 9 am, when the animals are moving and the paths are clear.",
+    tips: [
+      "Book online, and check the free entry rules for children.",
+      "The elephants moved to Werribee Open Range Zoo in 2025.",
+      "Bring a picnic to save money and queues.",
+    ],
+    skip: "The car on a sunny Sunday. Take the train.",
+  },
+  fitzroy: {
+    intro: [
+      "Fitzroy was Melbourne's first suburb, and it has been rough, radical and fashionable in turn. Terraces and old factories now hold bars, studios and shops.",
+      "Three long streets do most of the work. Walk them as a loop and you'll pass more good food than you can manage in a day.",
+    ],
+    stops: [
+      ["Gertrude Street", "Galleries, bookshops and small restaurants."],
+      ["Smith Street", "Bars, bakeries and the liveliest nights."],
+      ["The Keith Haring mural", "Painted in 1984 on Johnston Street in Collingwood."],
+      ["Rose Street", "A makers' market on weekends."],
+      ["Carlton Gardens", "World Heritage gardens at the city end."],
+    ],
+    best: "Saturday, from late breakfast to an early dinner.",
+    tips: [
+      "Take the tram, and read the parking signs twice if you don't.",
+      "Look down the side lanes for the newest street art.",
+      "Many of the best places don't open on Monday.",
+    ],
+    skip: "Brunswick Street late on a Friday, unless that's what you came for.",
+  },
 };

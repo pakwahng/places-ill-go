@@ -4,7 +4,7 @@
   const popular = window.POPULAR[window.STATE.id] ?? [];
   const ABROAD = Boolean(STATE.abroad);
   const BY = STATE.byTrain ? "by train" : "drive"; // "20 min drive", "20 min by train"
-  const pageOf = (state) => state === "vic" ? "./" : `./?state=${state}`;
+  const pageOf = (state) => `./?state=${state}`; // always named, because a bare address opens the city someone lives near
   const tripTypes = { popular: "Best known", ...window.SITE.tripTypes };
   let geo; // map projections for the world map, loaded when it comes near
   const SVG = "http://www.w3.org/2000/svg";
@@ -433,6 +433,19 @@
     document.getElementById("state-guide").prepend(document.getElementById("features"));
     document.getElementById("by-region").after(document.getElementById("forecast"));
     Object.assign(document.querySelector(".cover-choose"), { href: "#practical", textContent: "Before you go" });
+  }
+
+  // Remembers the city someone lives near, so the plain address opens there next time.
+  function setUpHomeCity() {
+    for (const button of document.querySelectorAll("[data-home]")) {
+      const city = button.dataset.home, here = city === STATE.id;
+      button.setAttribute("aria-pressed", here);
+      button.addEventListener("click", () => {
+        try { localStorage.setItem("places-ill-go:home", city); } catch { /* private browsing: it just isn't remembered */ }
+        if (here) toast(`This page starts from ${START.name}, and will open here next time.`);
+        else location.href = pageOf(city);
+      });
+    }
   }
 
   function setUpWhereTo() {
@@ -1234,7 +1247,7 @@
       const here = state === STATE.id;
       const link = el("a", { href: here ? `#${id}` : `${pageOf(state)}#${id}` },
         el("img", { className: "photo", src: `photos/medium/${id}.jpg`, srcset: `photos/small/${id}.jpg 480w, photos/medium/${id}.jpg 800w`, sizes: "(max-width: 560px) 46vw, 300px", alt: "", loading: "lazy", decoding: "async" }),
-        el("strong", { textContent: name }), el("span", { className: "in-state", textContent: window.STATES[state].name }), el("span", { textContent: why }));
+        el("strong", { textContent: name }), el("span", { className: "in-state", textContent: window.STATES[state].name }), el("span", { textContent: why }), ...(STATE.isFront ? [el("span", { className: "getting" })] : []));
       if (here) link.addEventListener("click", (e) => {
         if (e.ctrlKey || e.metaKey || e.shiftKey) return;
         e.preventDefault();
@@ -1251,7 +1264,18 @@
       more.remove();
       items[BIG_NAMES_SHOWN].querySelector("a").focus({ preventScroll: true });
     });
-    if (!STATE.isHome) document.getElementById("features").after(section); // someone on a state's page has already chosen it
+    if (STATE.isFront) {
+      const choice = document.getElementById("getting-there");
+      const show = (city) => window.BIG_NAMES.forEach(({ getThere }, i) => { items[i].querySelector(".getting").textContent = getThere[city]; });
+      choice.append(...[["vic", "Melbourne"], ["nsw", "Sydney"]].map(([city, name]) => {
+        const input = el("input", { type: "radio", name: "getting-there", checked: city === STATE.id });
+        input.addEventListener("change", () => show(city));
+        return el("label", {}, input, name);
+      }));
+      show(STATE.id);
+      choice.hidden = document.getElementById("getting-there-note").hidden = false;
+    }
+    if (!STATE.isFront) document.getElementById("features").after(section); // someone on a state's page has already chosen it
   }
 
   function drawFeatures() {
@@ -1374,10 +1398,10 @@
     // In a month's last days, people are planning the next one.
     const nextMonth = thisMonth % 12 + 1, nextStarts = `${Number(localToday().slice(0, 4)) + (thisMonth === 12)}-${String(nextMonth).padStart(2, "0")}-01`;
     if (Number(localToday().slice(8)) > 28) select.value = nextMonth;
-    // Victoria's page is the front door, so it starts with everywhere. The others start with their own places.
+    // Victoria's and New South Wales's pages are the front doors, so they start with everywhere. The others start with their own places.
     const where = document.getElementById("season-where");
     where.append(el("option", { value: "all", textContent: "around Australia, Bali and Japan" }), el("option", { value: "here", textContent: `in ${STATE.name}` }));
-    where.value = STATE.isHome ? "all" : "here";
+    where.value = STATE.isFront ? "all" : "here";
     const credits = document.getElementById("season-credits");
     const everywhere = (month) => window.BEST_MONTHS[month].map(([state, id, name, text]) => ({ state, id, name, text, small: window.STATES[state].name }));
     const here = (month) => {
@@ -2519,6 +2543,7 @@
   drawBreaks();
   drawRegions();
   setUpWhereTo();
+  setUpHomeCity();
   setUpFilters();
   setUpPicker();
   setUpTripMap();

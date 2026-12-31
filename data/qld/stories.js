@@ -888,4 +888,62 @@ window.STORIES = {
     ],
     skip: "A day trip from the mainland, if you only have one day. Go to Whitehaven instead.",
   },
+  "lady-elliot": {
+    intro: [
+      "You land on a grass strip on a speck of coral, and walk from the plane to the reef. There are no boat trips and no seasickness.",
+      "The island sits at the southern end of the Great Barrier Reef, in its highest protection zone. The fish act as though nobody has ever bothered them.",
+    ],
+    stops: [
+      ["The lagoon", "Shallow and calm, for learning to snorkel."],
+      ["The lighthouse side", "Deeper water, and the best chance of mantas."],
+      ["The coral gardens", "Turtles resting under ledges."],
+      ["The old lighthouse", "Lit since 1873, and a good place at sunset."],
+    ],
+    best: "Stay two nights, so one windy day doesn't spoil it.",
+    tips: [
+      "Planes leave from Hervey Bay, Bundaberg, the Gold Coast and Redcliffe, near Brisbane.",
+      "Pack reef shoes and a rash vest.",
+      "Weigh your bag at home.",
+    ],
+    skip: "The day trip from the Gold Coast, if you can manage a night here. It's a long, costly day.",
+  },
+  "fitzroy-island": {
+    intro: [
+      "If a day on a reef boat sounds like too much, come here. You can swim off the beach to the coral, and walk through rainforest back to lunch.",
+      "Its best beach is Nudey, which isn't a nudist beach. The sand is broken coral, bright white against the granite.",
+    ],
+    stops: [
+      ["Nudey Beach", "Go early, before the later ferry."],
+      ["Welcome Bay", "Calm water near the jetty."],
+      ["The turtle rehabilitation centre", "Sick turtles recover here before release. Tours are limited."],
+      ["The Secret Garden", "Cool, green and short."],
+      ["The summit", "269 metres up, with the reef laid out below."],
+    ],
+    best: "The first ferry, which leaves Cairns at 8:45 am.",
+    tips: [
+      "Bring shoes. Broken coral is hard on bare feet.",
+      "Book the turtle tour as soon as you know your day.",
+      "The day ferry leaves the island at 3:30 pm.",
+    ],
+    skip: "It on a very windy day, when the water turns cloudy.",
+  },
+  "great-keppel": {
+    intro: [
+      "In the 1980s this was a famous party island. The big resort closed long ago, and what's left is sand, bush and quiet.",
+      "The Woppaburra people are its traditional owners. You can walk between beaches all day and have some to yourself.",
+    ],
+    stops: [
+      ["Fishermans Beach", "Where the ferry lands."],
+      ["Monkey Beach", "Coral close to the sand."],
+      ["Shelving Beach", "Another good snorkel, nearer to the boat."],
+      ["Long Beach", "The big empty one on the southern side."],
+    ],
+    best: "A weekday between May and October.",
+    tips: [
+      "Boats leave Rosslyn Bay at 7:30 am and 9 am, and return at 2 pm and 4 pm.",
+      "Carry water on every walk.",
+      "Fly to Rockhampton. The coast is about 45 minutes from there.",
+    ],
+    skip: "It if you want shops and nightlife.",
+  },
 };
