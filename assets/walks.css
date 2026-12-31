@@ -1,0 +1,7 @@
+/* The bushwalks page. It shares its layout with beaches.css, so only the differences are here. */
+.walk-size { display: flex; flex-wrap: wrap; align-items: center; gap: 6px 14px; font-weight: 600; color: var(--navy); }
+.walk-no-photo { display: grid; place-items: center; aspect-ratio: 3 / 2; padding: 20px; background: var(--navy); color: #fff; font: 400 26px/1.2 var(--display); text-align: center; }
+.walks .beach-card .closed-now { margin: 0; }
+.walks .beach-pin { background: #2d6a45; }
+.walks .beach-pin:hover { background: var(--gold-light); }
+.walk-known { margin-top: auto !important; font-size: 15px; color: var(--text-mid); }

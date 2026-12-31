@@ -91,6 +91,15 @@ These are saved in the visitor's own browser, like hearts. They aren't part of s
 - Copy review scores with their count, source and date.
 - Each beach needs `photos/beaches/medium/<id>.jpg` (800 px), and `photos/beaches/<id>.jpg` (1200 px) unless `photo.use` names one already in `photos/`.
 
+## Bushwalks
+
+`walks.html` lists bushwalks across Australia. Its data is in `data/walks.js`, and the notes at the top of that file explain each field. `assets/walks.js` filters them, and the page shares `assets/beaches.css`.
+
+- Take distance, time, grade and closures from the park's own page. Mark `ours` when the park gives no grade.
+- A dated closure goes in `closedUntil`, and drops off by itself. Recheck closures at least each season.
+- `WALK_LINKS` in `data/popular.js` links guides to their walks. Keep it matching each walk's `guide`.
+- `photo.use` names a file in both `photos/` and `photos/medium/`. A walk without a photo shows its park's name instead.
+
 ## Without reception
 
 [`sw.js`](sw.js) saves the page, the data and the small photos on the first visit. New versions still show straight away when there is a connection. If you add a file the page needs, add it to `SHELL` in `sw.js`. If you replace a photo but keep its name, raise the number in `PHOTOS`. Map tiles are not saved, because OpenStreetMap doesn't allow bulk downloads.
