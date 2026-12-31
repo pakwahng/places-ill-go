@@ -867,4 +867,528 @@ window.STORIES = {
     ],
     skip: "A two-night stay. The flight costs too much for that.",
   },
+  "the-rocks": {
+    intro: [
+      "This is where the colony began, on Gadigal land. The lanes twist because people built where the rock allowed.",
+      "Barangaroo, around the corner, was a container wharf not long ago. Now it's a headland of sandstone blocks and native trees.",
+    ],
+    stops: [
+      ["Nurses Walk and Suez Canal", "Two narrow lanes most people miss."],
+      ["Observatory Hill", "A steep little climb to a lawn above the harbour."],
+      ["Under the Harbour Bridge", "Hickson Road runs right beneath it, and the size surprises you."],
+      ["Barangaroo Reserve", "Walk the lower path beside the water."],
+      ["Barangaroo's waterfront", "Restaurants, ferries and a good place to end."],
+    ],
+    best: "Saturday or Sunday morning, before lunch crowds fill the lanes.",
+    tips: [
+      "Start at Circular Quay and finish at Barangaroo, so you don't backtrack.",
+      "Several pubs here say they're the oldest. Just pick one with a courtyard.",
+      "From Barangaroo you can carry on to Darling Harbour on the flat.",
+    ],
+    skip: "The souvenir shops on George Street. The lanes behind are better.",
+  },
+  "cockatoo-island": {
+    intro: [
+      "Convicts cut the island's docks and grain silos by hand. Later it built warships, and the cranes are still standing.",
+      "The convict site is on the World Heritage list, and you can wander most of it freely. You can also camp here, with the city lights across the water.",
+    ],
+    stops: [
+      ["The convict precinct", "Barracks and cells on the high ground, with the best view."],
+      ["The Dog Leg Tunnel", "A cool walk straight through the island."],
+      ["The turbine shop", "An enormous empty hall, often used for art and film sets."],
+      ["Fitzroy Dock", "Cut from solid rock by prisoners."],
+    ],
+    best: "Late morning on a weekday, home on a ferry at dusk.",
+    tips: [
+      "The island is open from the first ferry to the last, so check the timetable home.",
+      "Pick up an audio tour at the visitor centre.",
+      "Wear shoes with grip. There's a lot of old concrete and stairs.",
+    ],
+    skip: "It if you're short on time and haven't been on the Manly ferry yet.",
+  },
+  "darling-harbour": {
+    intro: [
+      "Darling Harbour is built for families, and it does that job well. The surprise is the garden, which goes quiet the moment you step through the wall.",
+      "Chinatown is next door. Come hungry, and come late if you like, because it keeps longer hours than most of Sydney.",
+    ],
+    stops: [
+      ["Chinese Garden of Friendship", "Ponds, pavilions and very relaxed lizards. Fish feeding is at 11:30 am."],
+      ["Darling Quarter playground", "Water channels, ropes and slides. Bring a change of clothes."],
+      ["Australian National Maritime Museum", "Climb aboard a submarine and a destroyer."],
+      ["Dixon Street", "The old gates mark the middle of Chinatown."],
+    ],
+    best: "The garden at 10 am, or dinner in Chinatown after 6 pm.",
+    tips: [
+      "The garden opens every day from 10 am to 5 pm, except Christmas Day and Good Friday.",
+      "Look upstairs and down side lanes for the better noodles.",
+      "The light rail links Central, Chinatown and Darling Harbour.",
+    ],
+    skip: "Buying separate tickets to every attraction. Pick one.",
+  },
+  newtown: {
+    intro: [
+      "Newtown is the easiest place in Sydney to spend a day doing not very much. King Street runs for more than two kilometres, and almost nothing on it is a chain.",
+      "It wears its politics and its paint on its walls. The mural of Martin Luther King, called I Have a Dream, has been here since 1991.",
+    ],
+    stops: [
+      ["The I Have a Dream mural", "On King Street, a short walk from the station."],
+      ["Gould's and the other bookshops", "Leave time. They're bigger than they look."],
+      ["Enmore Road", "Small restaurants, plus the old Enmore Theatre."],
+      ["Camperdown Memorial Rest Park", "Locals, dogs and a walled cemetery behind."],
+      ["Sydney Park", "Wetlands and grassy hills over the old brickworks."],
+    ],
+    best: "Saturday from late morning into the evening.",
+    tips: [
+      "Start at the station and walk south, then come back up the other side.",
+      "Check what's on at the Enmore Theatre before you book dinner.",
+      "Book ahead on Friday and Saturday nights.",
+    ],
+    skip: "Bringing the car on a Saturday.",
+  },
+  "spit-to-manly": {
+    intro: [
+      "Of all Sydney's walks, this one feels furthest from the city. For long stretches it's just bush, birds and boats.",
+      "It ends at Manly, so your reward is a swim and one of the world's great ferry rides back to town.",
+    ],
+    stops: [
+      ["Clontarf Beach", "Flat, calm and good for a first stop."],
+      ["Grotto Point", "Aboriginal engravings beside the track. Stay behind the barriers."],
+      ["Crater Cove lookout", "Little huts cling to the slope below."],
+      ["Dobroyd Head", "The big view out through the Heads."],
+      ["Forty Baskets Beach", "The best swim on the way."],
+    ],
+    best: "A weekday morning, walking towards Manly.",
+    tips: [
+      "Carry at least two litres of water each. There isn't much along the way.",
+      "You can leave at several points and catch a bus if you've had enough.",
+      "Bring swimmers.",
+    ],
+    skip: "Sandals. It looks like a harbour stroll, but it isn't.",
+  },
+  "northern-beaches": {
+    intro: [
+      "Manly gets the crowds and Palm Beach gets the cameras. The beaches in between are where locals go.",
+      "The lagoon loop is one of the best easy walks in Sydney. It's flat, shady in parts, and has water beside you nearly all the way.",
+    ],
+    stops: [
+      ["Narrabeen Lagoon", "Boardwalks, bridges and paperbarks."],
+      ["Narrabeen Beach", "A long, open surf beach."],
+      ["Collaroy rock pool", "A safe ocean swim when the surf is up."],
+      ["Long Reef Headland", "Rock platforms at low tide, and whales in winter."],
+      ["Dee Why", "The end of the run, with the most places to eat."],
+    ],
+    best: "Early on a weekday, or on a winter afternoon.",
+    tips: [
+      "Walk or ride the lagoon anticlockwise and finish near the cafes.",
+      "Look for the rock platform at Long Reef at low tide, but leave the animals alone.",
+      "The B-Line bus runs from the city to Narrabeen.",
+    ],
+    skip: "Driving up at 10 am on a hot Sunday.",
+  },
+  "la-perouse": {
+    intro: [
+      "La Perouse is named for a French navigator who sailed out of here in 1788 and was never seen in Europe again. Aboriginal families have lived here all the way through.",
+      "It feels nothing like the rest of the eastern suburbs. There are old forts, heath and small beaches that face the bay instead of the surf.",
+    ],
+    stops: [
+      ["Bare Island", "A footbridge leads to a fort finished in the 1880s. You go inside on a tour."],
+      ["The Laperouse monument", "On the grassy headland, near the old cable station."],
+      ["Congwong Beach", "Clear, calm water below the bush."],
+      ["Henry Head", "Gun pits, then cliffs and open ocean."],
+    ],
+    best: "Sunday, when the headland is lively, or a weekday for quiet.",
+    tips: [
+      "Book a Bare Island tour before you go. They don't run every day.",
+      "Take a hat. The heath has no shade.",
+      "Carry on to Little Bay for another good swim.",
+    ],
+    skip: "The far side of the bay on the same day. Kurnell is a long drive around.",
+  },
+  cronulla: {
+    intro: [
+      "Cronulla is the only ocean beach in Sydney with its own train station. You can be in the surf an hour after leaving Central.",
+      "The ferry is the real treat. It's an old wooden boat, and it takes you across to Bundeena, where the road runs out into Royal National Park.",
+    ],
+    stops: [
+      ["North Cronulla", "The long surf beach."],
+      ["The Esplanade", "Rock pools and big houses, all the way to the point."],
+      ["The ferry", "Runs about once an hour across Port Hacking."],
+      ["Jibbon Beach", "A curve of sand with bush behind it."],
+      ["The Jibbon engravings", "A boardwalk looks over whales, a stingray and figures cut in the rock."],
+    ],
+    best: "A weekday, or early on a summer weekend.",
+    tips: [
+      "Check the last ferry back before you start walking.",
+      "Bundeena is quiet. Bring water and a hat.",
+      "Keep going past Jibbon for the clifftops, if you have the legs.",
+    ],
+    skip: "Driving to Bundeena. It's a long way around, and the ferry is better.",
+  },
+  parramatta: {
+    intro: [
+      "The Burramattagal people have been here for tens of thousands of years, and the town takes its name from theirs. The British arrived in 1788, looking for better soil.",
+      "Today Parramatta is a second city centre. Come for the oldest public building in the country, and stay for dinner.",
+    ],
+    stops: [
+      ["Old Government House", "Furnished rooms from the early governors, in the middle of the park."],
+      ["Parramatta Park", "World Heritage lawns, bikes and river bends."],
+      ["Elizabeth Farm", "The oldest surviving homestead, a short trip to the east."],
+      ["Church Street", "Tables on the footpath from lunch until late."],
+      ["Harris Park", "A few streets of excellent Indian restaurants."],
+    ],
+    best: "A Friday or Saturday afternoon that runs into dinner.",
+    tips: [
+      "Take the ferry one way. The trip up the river is the best part for many people.",
+      "Last entry at Old Government House is 3:30 pm.",
+      "Harris Park is one station away, or a 15 minute walk.",
+    ],
+    skip: "The middle of a heatwave. It's often much hotter than the coast.",
+  },
+  "olympic-park": {
+    intro: [
+      "Before the Games this was a brickworks, an abattoir and a rubbish tip. The clean-up left Sydney with one of its best family parks.",
+      "You can cycle for hours without crossing a road. Most people see only the stadium, so the wetlands stay peaceful.",
+    ],
+    stops: [
+      ["Badu Mangroves", "Crabs in the mud and birds overhead."],
+      ["Bicentennial Park", "Lawns, a lake and a tower with a view."],
+      ["The Brick Pit", "Walk the ring and listen for frogs."],
+      ["The Cauldron", "The flame from the 2000 opening ceremony, now a fountain."],
+      ["Blaxland Riverside Park", "Tunnels, slides and a flying fox."],
+    ],
+    best: "A weekend morning, with bikes.",
+    tips: [
+      "Check there's no concert or big match. Traffic and parking change completely.",
+      "The ferry stops at Sydney Olympic Park wharf, but it's a fair way from the playgrounds.",
+      "Bring insect repellent for the mangroves.",
+    ],
+    skip: "Driving in on an event night.",
+  },
+  cabramatta: {
+    intro: [
+      "Many families came here after the war in Vietnam and built a town centre around the food they missed. It now draws people from across Sydney.",
+      "There's no need for a plan. Walk the arcades, follow the queues and order what the next table is having.",
+    ],
+    stops: [
+      ["Freedom Plaza", "The decorated gate marks the middle of it all."],
+      ["The arcades", "Fabric, herbs, phone cases and tiny kitchens."],
+      ["A pho shop", "Several do only that, and have for decades."],
+      ["The bakeries", "Pork rolls with pate, pickles and chilli."],
+      ["Fruit shops", "Mangosteens, longans and dragon fruit in season."],
+    ],
+    best: "Between 10 am and 2 pm, before the popular dishes run out.",
+    tips: ["Bring some cash.", "Order a small pho first, because you'll want to eat again.", "Ask for less chilli if you need to. They mean it."],
+    skip: "Coming for dinner without checking hours. Many kitchens close early.",
+  },
+  featherdale: {
+    intro: [
+      "Featherdale is small, and that's its strength. Everything is Australian, and most of it is close.",
+      "It's also on the way to the Blue Mountains. Two hours here makes a good first stop for visitors from overseas.",
+    ],
+    stops: [
+      ["Wallabies and kangaroos", "They hop up for food in the open areas."],
+      ["Koalas", "Ask a keeper when they're usually awake."],
+      ["Quokkas", "You don't have to fly to Rottnest."],
+      ["Little penguins and the crocodile", "At opposite ends of the park, wisely."],
+    ],
+    best: "At 8 am when it opens, before the tour buses.",
+    tips: [
+      "Pair it with Katoomba for a full day.",
+      "By train, go to Blacktown and take bus 729 from stand E.",
+      "Wear closed shoes in the kangaroo areas.",
+    ],
+    skip: "It if you're going to Taronga as well. One is enough for most people.",
+  },
+  "mount-annan": {
+    intro: [
+      "This garden grows only Australian plants, over more than 400 hectares of hills and lakes. It's so big that people drive between the parts.",
+      "In spring the paper daisies open in long rows. For a few weeks it's the best photo in western Sydney.",
+    ],
+    stops: [
+      ["The Connections Garden", "The daisies, plus plants from across the country."],
+      ["The Stolen Generations Memorial", "A quiet sandstone figure by a creek."],
+      ["Lake Fitzpatrick", "Picnic lawns and water birds."],
+      ["Wollemi pines", "A tree known only from fossils until 1994."],
+      ["Sundial Hill", "Finish with the view."],
+    ],
+    best: "A sunny weekday morning in September. The flowers close in dull weather.",
+    tips: [
+      "It opens at 8 am. The gates shut at 5 pm in the cooler months and 7 pm during summer.",
+      "Check the garden's website for the daisy dates before you drive out.",
+      "Bring bikes for the internal roads.",
+    ],
+    skip: "The daisies in the rain.",
+  },
+  hawkesbury: {
+    intro: [
+      "An hour from the city, the Hawkesbury spreads out between steep, forested hills. Some houses here can only be reached by boat.",
+      "Brooklyn is the easy way in. The train stops beside the river, and the ferry to Dangar Island leaves from the wharf.",
+    ],
+    stops: [
+      ["Brooklyn wharf", "Boats, pelicans and seafood."],
+      ["Dangar Island", "No cars. People move their shopping in wheelbarrows."],
+      ["The old rail bridge piers", "Sandstone pillars left standing in the river."],
+      ["Berowra Waters", "Drive on to the little ferry and across."],
+    ],
+    best: "A calm weekday, with lunch booked.",
+    tips: [
+      "Cash isn't taken on the Dangar Island ferry any more.",
+      "Check the last ferry back before you order dessert.",
+      "Hire a small boat at Berowra or Brooklyn if you know what you're doing.",
+    ],
+    skip: "Trying to do both villages by train. Pick Brooklyn.",
+  },
+  windsor: {
+    intro: [
+      "Governor Macquarie laid out Windsor in 1810, on rich river flats that fed the colony. A handful of its buildings are still in use.",
+      "Then the road follows the river north, past turf farms and orange stalls, to a ferry that has crossed here since the 1820s.",
+    ],
+    stops: [
+      ["Thompson Square", "One of the oldest public squares in the country."],
+      ["St Matthew's Church", "Designed by the convict architect Francis Greenway."],
+      ["The river road", "Slow bends and roadside fruit stalls."],
+      ["Wisemans Ferry", "A sandstone pub above the water."],
+      ["The Old Great North Road", "Hand-cut walls, built by men in chains, and World Heritage listed."],
+    ],
+    best: "A Sunday, when stalls and cafes are open.",
+    tips: ["Fill up with fuel before leaving Windsor.", "The ferry is small, but the queue moves.", "Expect motorbikes on the bends on weekends."],
+    skip: "The drive after dark. There are too many wallabies.",
+  },
+  blackheath: {
+    intro: [
+      "Most visitors stop at Katoomba. Carry on for ten minutes and you get deeper valleys, fewer buses and a better walk.",
+      "The Grand Canyon drops from dry bush into a slot of ferns and dripping rock. You walk beside the creek, behind a waterfall and back out to the sun.",
+    ],
+    stops: [
+      ["The descent", "Steps down through a cool gully."],
+      ["The tunnel and overhangs", "The path runs along a ledge above the slot."],
+      ["Beauchamp Falls turn-off", "A good place to rest before the climb."],
+      ["Evans Lookout", "The Grose Valley opens in front of you."],
+      ["Govetts Leap", "A 180 metre waterfall drops off the cliff to your right."],
+    ],
+    best: "Start by 8 am, and walk the loop so you finish at Evans Lookout.",
+    tips: [
+      "Bring a warm layer. It's cold down there, even in summer.",
+      "The climb out is long and steep, so save some water.",
+      "Trains from Central stop at Blackheath, but it's about 5 km to the start.",
+    ],
+    skip: "The canyon after heavy rain.",
+  },
+  "mount-tomah": {
+    intro: [
+      "Bells Line of Road is the quieter way across the Blue Mountains. At the top, about 1,000 metres up, is a garden for plants that like the cold.",
+      "On the way home, Bilpin is all orchards and roadside stalls. Few people drive past without buying a pie.",
+    ],
+    stops: [
+      ["The visitor centre deck", "The first look over the ranges."],
+      ["The rock garden", "Built from basalt, and stepped down the hill."],
+      ["The conifers and the beech", "Best in late April and May."],
+      ["The Wollemi pines", "Not far from where they were found."],
+      ["Bilpin", "Apples, cider and honey."],
+    ],
+    best: "A clear morning in autumn.",
+    tips: [
+      "It's open every day from 9 am to 5 pm, except Christmas Day.",
+      "It can be ten degrees colder than Sydney, so bring a coat.",
+      "Phone the orchards before you go. Picking depends on the crop.",
+    ],
+    skip: "Trying to add Katoomba the same day, unless you leave very early.",
+  },
+  lithgow: {
+    intro: [
+      "In the 1860s the railway had to get down a cliff, so engineers made it zigzag. The train ran forwards, then backwards, then forwards again.",
+      "Volunteers brought it back to life, and trains returned in 2023 after years of bushfires and repairs.",
+    ],
+    stops: [
+      ["Clarence Station", "The start, and the place to buy a snack."],
+      ["The tunnels", "Dark, loud and a hit with children."],
+      ["The sandstone viaducts", "The photo stop."],
+      ["Bottom Points", "The end of the line, below the cliffs."],
+      ["Hassans Walls", "A dramatic lookout above Lithgow."],
+    ],
+    best: "The first train of the day.",
+    tips: [
+      "Book online, and check the timetable the day before.",
+      "For the Glow Worm Tunnel, bring a torch for every person and keep it off the walls. Light stops the worms glowing.",
+      "Check National Parks' alerts for the tunnel road, as roadworks can close it.",
+    ],
+    skip: "The Glow Worm Tunnel in a small car after rain.",
+  },
+  wollongong: {
+    intro: [
+      "Wollongong squeezes between a green escarpment and the sea. That makes it easy to have a temple, a mountain and a swim in one day.",
+      "Drive down through Stanwell Park if you can. The road hangs over the ocean on Sea Cliff Bridge before it reaches town.",
+    ],
+    stops: [
+      ["Sea Cliff Bridge", "Park at either end and walk across."],
+      ["Nan Tien Temple", "Tiled roofs, a pagoda and very good manners."],
+      ["Flagstaff Hill", "The white lighthouse, with cannons beside it."],
+      ["The harbour", "Fishing boats, rock pools and lunch."],
+      ["Mount Keira", "The view that explains the whole place."],
+    ],
+    best: "Tuesday to Sunday, because the temple closes on Mondays.",
+    tips: [
+      "The temple opens from 9 am to 5 pm. Cover your shoulders and knees.",
+      "Take the coast road one way and the motorway the other.",
+      "Trains run from Central, and the last half hour is beside the sea.",
+    ],
+    skip: "The motorway on the way down.",
+  },
+  "reptile-park": {
+    intro: [
+      "This is a wildlife park with a serious job. It supplies the venom used to make antivenom for snake and funnel-web spider bites.",
+      "Children come for the crocodile and leave talking about the spiders. It's right by the motorway, so it's an easy day from Sydney.",
+    ],
+    stops: [
+      ["The crocodile show", "Check the day's times at the gate."],
+      ["Spider World", "Funnel-webs behind very solid glass."],
+      ["Kangaroos and koalas", "The gentle side of the park."],
+      ["The giant tortoises", "Slow, enormous and very popular."],
+      ["Somersby Falls", "A cool walk to finish, just up the road."],
+    ],
+    best: "At 9 am when it opens, so you see the first shows.",
+    tips: [
+      "It opens every day except Christmas Day, from 9 am to 5 pm.",
+      "Somersby Falls car park closes at 8 pm in daylight saving time and 6 pm otherwise.",
+      "The rocks at the falls are slippery. Stay on the track.",
+    ],
+    skip: "Arriving after lunch on a wet school holiday.",
+  },
+  "the-entrance": {
+    intro: [
+      "Tuggerah Lake meets the sea here, so you get calm water on one side of town and surf on the other.",
+      "The pelicans are the stars. Wildlife rescuers check them for hooks and fishing line while the crowd learns something.",
+    ],
+    stops: [
+      ["Memorial Park", "Pelican Time, by the water."],
+      ["The ocean baths", "A free swim beside the surf."],
+      ["Toowoon Bay", "The calmest beach nearby, with a curve of palms."],
+      ["Long Jetty", "Old jetties, op shops and sunset over the lake."],
+    ],
+    best: "An afternoon that ends with sunset at Long Jetty.",
+    tips: [
+      "Pelican Time is at 3:30 pm on Wednesdays, Saturdays and Sundays, and every day in NSW school holidays.",
+      "Get there 15 minutes early for a step at the front.",
+      "Bring bikes for the lake path.",
+    ],
+    skip: "Feeding the pelicans yourself.",
+  },
+  wollombi: {
+    intro: [
+      "Wollombi was once a stop on the convict-built road north. Then the traffic went another way, and the village stayed as it was.",
+      "It's a drive as much as a destination. The last half hour winds through a valley with more horses than houses.",
+    ],
+    stops: [
+      ["The village", "A handful of sandstone buildings from the 1840s on."],
+      ["Wollombi Tavern", "Home of Dr Jurd's Jungle Juice, a drink to treat with respect."],
+      ["The old courthouse", "Now a small local museum, open some days."],
+      ["The drive to Broke or Cessnock", "Vines begin about half an hour on."],
+    ],
+    best: "Saturday or Sunday, for lunch.",
+    tips: [
+      "Fill the tank first, and don't count on phone reception.",
+      "Make it the slow way to the Hunter Valley.",
+      "If you're driving, take the Jungle Juice home unopened.",
+    ],
+    skip: "Mondays and Tuesdays, when little is open.",
+  },
+  morpeth: {
+    intro: [
+      "Steamers once ran from here to Sydney with wool and coal. The railway ended that, and left a whole street of 19th century shopfronts.",
+      "People come to potter. There are sweets, ceramics, bread and a lot of tea.",
+    ],
+    stops: [
+      ["Swan Street", "Wide verandahs and iron lace."],
+      ["The old Arnott bakehouse", "William Arnott baked here before the biscuits made him famous."],
+      ["Morpeth Bridge", "A timber bridge from 1898."],
+      ["Maitland Regional Art Gallery", "A good collection in a grand old building, 15 minutes away."],
+    ],
+    best: "A weekday, when it's quiet but still open.",
+    tips: [
+      "Go to the bakery first, before the loaves sell out.",
+      "Combine it with Newcastle, about 40 minutes away.",
+      "The road from Maitland crosses river flats that can flood.",
+    ],
+    skip: "Maitland Gaol, until it reopens.",
+  },
+  mollymook: {
+    intro: [
+      "Three places in ten minutes: a beach town, a hill town and a fishing harbour. Together they make one of the easiest weekends south of Sydney.",
+      "Behind them stands Didthul, the peak Captain Cook called Pigeon House. The last part is on steel ladders, and the view runs from the ocean to the ranges.",
+    ],
+    stops: [
+      ["Mollymook Beach", "Two kilometres of sand, patrolled in season."],
+      ["The Bogey Hole", "A natural pool at the southern end, for low tide."],
+      ["Milton", "Bookshops, galleries and old stone buildings."],
+      ["Didthul Pigeon House Mountain", "Start at breakfast time."],
+      ["Ulladulla harbour", "Fishing boats and the sea pool."],
+    ],
+    best: "Two nights in March or April.",
+    tips: [
+      "Skip the mountain if anyone dislikes heights or ladders.",
+      "Book the big restaurants weeks ahead in summer.",
+      "Drive back through Berry for a late lunch.",
+    ],
+    skip: "The highway south of Nowra on the first day of the school holidays.",
+  },
+  "myall-lakes": {
+    intro: [
+      "Seal Rocks is a few houses, a store and some of the best beaches in the state. The road was dirt until not long ago, and it still feels like a secret.",
+      "Behind the dunes lie the Myall Lakes, a chain of still water edged with paperbarks. You can surf before breakfast and paddle after.",
+    ],
+    stops: [
+      ["Number One Beach", "A curve of white sand below the houses."],
+      ["Sugarloaf Point Lighthouse", "Built in 1875, with whales below in winter."],
+      ["Lighthouse Beach", "Long, wild and usually empty."],
+      ["Bombah Point", "Cross on the little ferry."],
+      ["Mungo Brush", "Lake swimming with room to spread out."],
+    ],
+    best: "Midweek in February or March.",
+    tips: [
+      "Carry cash for the ferry. It runs from 8 am to 6 pm.",
+      "Fill up on food and fuel in Bulahdelah.",
+      "Lighthouse Beach has rips and no patrol. Swim at Number One instead.",
+    ],
+    skip: "The first week of January without a booking.",
+  },
+  "byron-hinterland": {
+    intro: [
+      "Fifteen minutes from Byron's beaches, the hills turn green and the crowds thin out. This is where many locals would rather be.",
+      "Each village has its own character. Bangalow is polished, Federal is sleepy, and Nimbin has been painting its shopfronts since the 1973 Aquarius Festival.",
+    ],
+    stops: [
+      ["Bangalow", "Old shopfronts, good coffee and a market on the fourth Sunday."],
+      ["Newrybar", "A tiny village with a very good lunch."],
+      ["Minyon Falls", "A sheer drop off the edge of an ancient volcano."],
+      ["Nimbin", "Murals, candles and strong opinions."],
+      ["Federal", "A general store, a cafe and not much else, happily."],
+    ],
+    best: "Midweek in winter.",
+    tips: [
+      "The lookout is easy. The full walk is a proper half day.",
+      "Roads are narrow and steep, so allow more time than the map says.",
+      "Cannabis is still illegal in NSW, whatever Nimbin's murals suggest. Police test drivers here.",
+    ],
+    skip: "Trying to see it all on market Sunday.",
+  },
+  tweed: {
+    intro: [
+      "The Tweed Valley is the floor of a vast old volcano. Wollumbin, its core, stands in the middle and catches the first sun on the mainland.",
+      "Margaret Olley's Sydney studio was moved here piece by piece. You look at her famous mess, then turn around and see the mountain.",
+    ],
+    stops: [
+      ["Tweed Regional Gallery", "The Margaret Olley Art Centre and that view."],
+      ["Murwillumbah", "Art deco shops, cafes and the railway station."],
+      ["The rail trail", "A tunnel, old bridges and cane fields."],
+      ["Uki", "A small village under the mountain."],
+      ["Cabarita Beach", "A headland, clear water and few towers."],
+    ],
+    best: "Wednesday to Sunday, when the gallery is open from 10 am to 4 pm.",
+    tips: [
+      "Fly to the Gold Coast. The airport is on the border.",
+      "Bike hire shops at Murwillumbah can shuttle you back.",
+      "Queensland doesn't have daylight saving, so watch the time in summer.",
+    ],
+    skip: "The Wollumbin summit. The Bundjalung people have asked visitors not to climb.",
+  },
 };

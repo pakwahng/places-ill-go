@@ -18,6 +18,10 @@
 
 <header class="cover" id="cover">
   <img alt="" id="cover-photo" fetchpriority="high">
+  <script>
+    // Someone who has said they live near Sydney lands on that page. Links to a place, plan or state are left alone.
+    try { if (!location.search && !location.hash && localStorage.getItem("places-ill-go:home") === "nsw") location.replace("./?state=nsw"); } catch { /* private browsing */ }
+  </script>
   <script src="data/states.js"></script>
   <script>
     { // A different cover each day. Victoria's have larger and phone sized copies in photos/cover.
@@ -37,6 +41,12 @@
   <div class="wrap cover-title">
     <h1>Places I'll Go</h1>
     <p data-state-line></p>
+    <div class="home-city" role="group" aria-labelledby="home-city-title" data-australia>
+      <span id="home-city-title"><span class="wide">I live near</span><span class="narrow">Near</span></span>
+      <button type="button" data-home="vic">Melbourne</button>
+      <button type="button" data-home="nsw">Sydney</button>
+      <a href="#where-to">Elsewhere</a>
+    </div>
     <form class="cover-search" id="cover-search" role="search">
       <label class="visually-hidden" for="anywhere">Search every place in Australia, Bali and Japan</label>
       <input type="search" id="anywhere" placeholder="Try Uluru, Bondi or Kyoto" autocomplete="off" enterkeyhint="search">
@@ -80,6 +90,8 @@
   <section id="state-guide">
     <section class="wrap big-names" id="big-names" aria-labelledby="big-names-title">
       <h2 id="big-names-title">Australia's best known trips</h2>
+      <fieldset class="chips" id="getting-there" hidden><legend>Getting there from</legend></fieldset>
+      <p class="events-note" id="getting-there-note" hidden>Flight times are approximate. Routes change with the season, so check before you plan around one.</p>
       <ul id="big-names-list"></ul>
       <button type="button" id="big-names-all"></button>
       <h2>Ready for a flight?</h2>

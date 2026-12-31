@@ -1,40 +1,22 @@
-// Estimated minutes by train from station to station, with time for changes, and airport time for flights. Built by tools/build-legs.mjs, so don't edit by hand.
+// Estimated driving minutes from each starting town, in light traffic. Built by tools/build-starts.py, so don't edit by hand.
+// Roads: Overture Maps and OpenStreetMap contributors (ODbL).
 window.STARTS = {
-  places: ["asakusa","shibuya","shinjuku","ginza","ueno","tokyo-bay","tokyo-disney","yokohama","kamakura","nikko","hakone","fuji-lakes","matsumoto","snow-monkeys","hakuba","takayama","shirakawa-go","kanazawa","kyoto","fushimi-inari","arashiyama","nara","osaka","universal-osaka","himeji","kobe","koyasan","hiroshima","miyajima","naoshima","fukuoka","beppu","nagasaki","okinawa","sapporo","niseko","furano"],
+  places: ["asakusa", "shibuya", "shinjuku", "ginza", "ueno", "tokyo-bay", "tokyo-disney", "yokohama", "kamakura", "nikko", "hakone", "fuji-lakes", "matsumoto", "snow-monkeys", "hakuba", "takayama", "shirakawa-go", "kanazawa", "kyoto", "fushimi-inari", "arashiyama", "nara", "osaka", "universal-osaka", "himeji", "kobe", "koyasan", "hiroshima", "miyajima", "naoshima", "fukuoka", "beppu", "nagasaki", "okinawa", "sapporo", "niseko", "furano"],
   minutes: {
     "tokyo-japan": [20,25,20,10,10,30,35,35,60,120,95,130,165,180,210,260,255,165,145,160,170,195,170,195,210,200,280,260,310,300,255,380,355,345,250,400,400],
-    "kyoto-japan": [165,170,165,155,155,175,180,180,205,265,150,270,175,290,250,200,230,140,10,15,25,50,40,65,65,55,150,115,165,155,190,315,290,355,295,445,445],
-    "osaka-japan": [190,195,190,180,180,200,205,205,230,290,170,290,195,305,270,220,245,155,40,50,65,45,10,25,65,35,110,110,160,140,170,295,270,315,255,405,405],
-    "hiroshima-japan": [280,285,280,270,270,290,295,295,320,380,265,385,290,405,365,315,345,255,115,130,140,155,110,130,75,90,220,10,50,140,75,200,175,345,365,515,515],
-    "kanazawa-japan": [185,190,185,175,175,195,200,200,225,285,260,295,245,150,170,140,90,10,140,155,165,190,155,180,205,190,265,255,305,295,325,450,425,470,410,560,560],
-    "nagoya-japan": [125,130,125,115,115,135,140,140,165,225,105,225,130,260,205,155,220,160,45,60,70,95,65,90,110,100,175,160,210,200,235,360,335,315,250,400,400],
-    "sapporo-japan": [270,275,270,260,260,280,285,285,310,370,345,380,380,430,455,405,470,410,295,305,320,300,255,280,320,290,365,365,415,395,290,415,390,415,10,150,150],
-    "fukuoka-japan": [275,280,275,265,265,285,290,290,315,375,340,385,365,435,440,390,415,325,190,205,215,215,170,195,150,165,280,75,125,215,10,125,100,270,290,440,440],
-    "naha-japan": [290,295,290,280,280,300,305,305,330,390,345,400,370,450,445,395,460,395,280,290,305,285,240,265,305,275,350,270,320,380,195,320,295,75,340,490,490],
+    "kyoto-japan": [12590,12580,12585,12580,12590,9725,9725,9700,9685,9875,9675,9715,9820,9880,9885,9815,6755,6790,6575,6570,6575,6535,6530,6525,6545,6530,6470,6475,6465,6490,6370,6325,6260,5430,10700,10675,10735],
+    "osaka-japan": [12590,12580,12585,12580,12590,9725,9725,9700,9685,9875,9675,9715,9820,9880,9885,9815,6755,6790,6575,6570,6575,6535,6530,6525,6545,6530,6470,6475,6465,6490,6370,6325,6260,5430,10700,10675,10735],
+    "hiroshima-japan": [12590,12580,12585,12580,12590,9725,9725,9700,9685,9875,9675,9715,9820,9880,9885,9815,6755,6790,6575,6570,6575,6535,6530,6525,6545,6530,6470,6475,6465,6490,6370,6325,6260,5430,10700,10675,10735],
+    "kanazawa-japan": [12590,12580,12585,12580,12590,9725,9725,9700,9685,9875,9675,9715,9820,9880,9885,9815,6755,6790,6575,6570,6575,6535,6530,6525,6545,6530,6470,6475,6465,6490,6370,6325,6260,5430,10700,10675,10735],
+    "nagoya-japan": [12590,12580,12585,12580,12590,9725,9725,9700,9685,9875,9675,9715,9820,9880,9885,9815,6755,6790,6575,6570,6575,6535,6530,6525,6545,6530,6470,6475,6465,6490,6370,6325,6260,5430,10700,10675,10735],
+    "sapporo-japan": [9510,9500,9510,9505,9510,6645,6645,6625,6605,6800,6600,6640,6745,6805,6805,6740,8910,8945,8730,8725,8730,8685,8680,8680,8700,8680,8620,8630,8615,8645,8525,8480,8415,7580,7620,7595,7655],
+    "fukuoka-japan": [12590,12580,12585,12580,12590,9725,9725,9700,9685,9875,9675,9715,9820,9880,9885,9815,6755,6790,6575,6570,6575,6535,6530,6525,6545,6530,6470,6475,6465,6490,6370,6325,6260,5430,10700,10675,10735],
+    "naha-japan": [12590,12580,12585,12580,12590,9725,9725,9700,9685,9875,9675,9715,9820,9880,9885,9815,6755,6790,6575,6570,6575,6535,6530,6525,6545,6530,6470,6475,6465,6490,6370,6325,6260,5430,10700,10675,10735],
   },
-  ends: {},
-  over: {},
-  // Places that need a boat or a plane from each start.
-  boat: {
-    "tokyo-japan": [],
-    "kyoto-japan": [],
-    "osaka-japan": [],
-    "hiroshima-japan": [],
-    "kanazawa-japan": [],
-    "nagoya-japan": [],
-    "sapporo-japan": [],
-    "fukuoka-japan": [],
-    "naha-japan": [],
+  // Day plans whose first or last stop is well away from the place: minutes to the first, and home from the last.
+  ends: {
   },
-  plane: {
-    "tokyo-japan": ["fukuoka","beppu","nagasaki","okinawa","sapporo","niseko","furano"],
-    "kyoto-japan": ["okinawa","sapporo","niseko","furano"],
-    "osaka-japan": ["okinawa","sapporo","niseko","furano"],
-    "hiroshima-japan": ["okinawa","sapporo","niseko","furano"],
-    "kanazawa-japan": ["okinawa","sapporo","niseko","furano"],
-    "nagoya-japan": ["okinawa","sapporo","niseko","furano"],
-    "sapporo-japan": ["asakusa","shibuya","shinjuku","ginza","ueno","tokyo-bay","tokyo-disney","yokohama","kamakura","nikko","hakone","fuji-lakes","matsumoto","snow-monkeys","hakuba","takayama","shirakawa-go","kanazawa","kyoto","fushimi-inari","arashiyama","nara","osaka","universal-osaka","himeji","kobe","koyasan","hiroshima","miyajima","naoshima","fukuoka","beppu","nagasaki","okinawa"],
-    "fukuoka-japan": ["asakusa","shibuya","shinjuku","ginza","ueno","tokyo-bay","tokyo-disney","yokohama","kamakura","nikko","fuji-lakes","snow-monkeys","okinawa","sapporo","niseko","furano"],
-    "naha-japan": ["asakusa","shibuya","shinjuku","ginza","ueno","tokyo-bay","tokyo-disney","yokohama","kamakura","nikko","hakone","fuji-lakes","matsumoto","snow-monkeys","hakuba","takayama","shirakawa-go","kanazawa","kyoto","fushimi-inari","arashiyama","nara","osaka","universal-osaka","himeji","kobe","koyasan","hiroshima","miyajima","naoshima","fukuoka","beppu","nagasaki","sapporo","niseko","furano"],
+  // The closest places in other states, within 180 minutes.
+  over: {
   },
 };
