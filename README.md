@@ -64,6 +64,8 @@ If the service can't be reached, the last saved forecast shows with its age.
 
 `data/events.js` holds "What's on" for the whole country. Add an event only when its date is on the organiser's, council's or tourism body's own page. Each one drops off after its last day.
 
+"Good in <month>" on the front page has two lists. `data/best-months.js` holds popular places around Australia, Bali and Japan, and only repeats what each guide says. The state's own list comes from `months` in Victoria and from each place's `good` months elsewhere. A card shows the guide's main photo unless `data/season-photos.js` names a better one, so check the row by eye after adding to it: the photo should show what the words promise.
+
 `season` in `data/places.js` holds the "Good this summer" row. Each idea disappears after its `until` date, so check the source again before reusing one.
 
 ## Trip planner
