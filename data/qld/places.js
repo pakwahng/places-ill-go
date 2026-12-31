@@ -4,10 +4,10 @@ window.SITE = {
   checked: "28 December 2026",
   notices: [
     {
-      until: "2027-01-02",
-      title: "Flooding in the tropical north",
-      text: "A tropical low crossed the coast of Far North Queensland on Monday 28 December, with heavy rain and flash flooding north of Cairns. Roads, ferries and tours around the Daintree, Port Douglas and Kuranda may be closed for days. Check before you travel.",
-      link: ["See Queensland weather warnings", "https://www.bom.gov.au/qld/warnings/"],
+      until: "2027-01-07",
+      title: "Cyclone risk and heavy rain in the north",
+      text: "The Bureau of Meteorology is watching a low that could become a tropical cyclone in the Gulf of Carpentaria from Sunday 3 January. North Queensland could see heavy rain, flooding and strong winds from about Monday. The coast north of Cairns also flooded on Monday 28 December, so check roads, ferries and tours before you travel.",
+      link: ["See the cyclone outlook and warnings", "https://www.bom.gov.au/qld/warnings/"],
       places: ["daintree", "cairns", "kuranda"],
     },
   ],
