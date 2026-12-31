@@ -16,7 +16,7 @@
     return node;
   };
 
-  // ---- The day they're going. Dates are ISO text, and the first choice after 5 pm is tomorrow.
+  // ---- The day they're going. Dates are ISO text. Until they pick one, the page is a guide to any summer day.
   const DAYS = 7;
   const now = new Date();
   const dates = Array.from({ length: DAYS }, (_, i) => {
@@ -26,25 +26,40 @@
     const short = day.toLocaleDateString("en-AU", { weekday: "short", day: "numeric", month: "short" }).replace(",", "");
     return { iso, long, short, label: ["Today", "Tomorrow"][i] ?? short };
   });
-  let day = dates[now.getHours() >= 17 ? 1 : 0];
+  const ANY_DAY = { iso: "", long: "any summer day", short: "Summer holidays", label: "Any day" };
+  let day = ANY_DAY;
 
-  // ---- Lifesavers on that day, from Beachsafe's week. `null` means the week we have doesn't reach that day.
+  // ---- Lifesavers. The exact hours cover one week, and any other day falls back on the usual summer pattern.
   const { PATROLS } = window;
-  const hoursOn = (b) => (PATROLS && day.iso >= PATROLS.from && day.iso <= PATROLS.to ? PATROLS.beaches[b.id]?.[day.iso] ?? [] : null);
-  const inSeason = () => { const m = Number(day.iso.slice(5, 7)); return m >= 11 || m <= 4; }; // the shortest season we rely on
-  const patrolled = (b) => { const hours = hoursOn(b); return hours ? hours.length > 0 : Boolean(b.patrol) && inSeason(); };
+  const hoursOn = (b) => (PATROLS && day.iso && day.iso >= PATROLS.from && day.iso <= PATROLS.to ? PATROLS.beaches[b.id]?.[day.iso] ?? [] : null);
+  const monthDay = () => day.iso.slice(5);
+  const inSeason = () => day === ANY_DAY || monthDay() >= "11-01" || monthDay() <= "04-30"; // the shortest season we rely on
+  const inHolidays = () => day === ANY_DAY || monthDay() >= "12-20" || monthDay() <= "01-26"; // when the usual hours were checked
+  const isWeekend = () => ["01-01", "01-26", "12-25", "12-26"].includes(monthDay()) || [0, 6].includes(new Date(`${day.iso}T12:00`).getDay());
+  function patrolled(b) {
+    const hours = hoursOn(b);
+    if (hours) return hours.length > 0;
+    if (!b.usual || !inSeason()) return false;
+    return b.usual[0] === "daily" || (b.usual[0] === "weekends" && day !== ANY_DAY && isWeekend());
+  }
   const clock = (time) => { const [h, m] = time.split(":").map(Number); return `${h % 12 || 12}${m ? `.${String(m).padStart(2, "0")}` : ""} ${h < 12 ? "am" : "pm"}`; };
+  const span = ([from, to]) => `${clock(from)} to ${clock(to)}`;
   function patrolText(b) {
     const hours = hoursOn(b);
-    if (hours?.length) return `Patrolled ${hours.map(([from, to]) => `${clock(from)} to ${clock(to)}`).join(" and ")}`;
-    if (!hours && b.patrol) return inSeason() ? "Usually patrolled in summer, check the hours" : "Patrols may have stopped for the season, check Beachsafe";
+    if (hours?.length) return `Patrolled ${hours.map(span).join(" and ")}`;
+    if (!hours && b.usual) {
+      const [when, ...times] = b.usual;
+      if (!inSeason()) return "Patrols may have stopped for the season, check Beachsafe";
+      if (when === "some") return `Patrolled some days, ${span(times)}`;
+      if (when === "weekends") return `Usually patrolled on weekends and public holidays only, ${span(times)}`;
+      return inHolidays() ? `Usually patrolled every day, ${span(times)}` : `Patrolled ${span(times)} in the summer holidays, maybe less now`;
+    }
     return b.patrolUnsure ? "Patrol not confirmed, check Beachsafe" : "No patrol listed";
   }
 
   // ---- What people want. `score` puts the best first, and `why` says so on the card.
   // Beachsafe's rating is about waves and rips, so stingers, crocodiles and other currents count on top of it.
-  const month = new Date().getMonth() + 1;
-  const stingersNow = (b) => b.stingers && (month >= 11 || month <= 5);
+  const stingersNow = (b) => b.stingers && (day === ANY_DAY || monthDay() >= "11-01" || monthDay() <= "05-31");
   const safety = (b) => (b.noSwim ? 0 : Math.max(0, 10 - (b.hazard ?? 6) - (stingersNow(b) ? 4 : 0) - (b.strong ? 4 : 0)));
   // A 4.8 from five people shouldn't beat a 4.7 from two thousand, so small counts lean towards the usual 4.4.
   const wellLiked = (b) => (b.reviews ? (b.reviews.score * b.reviews.count + 4.4 * 100) / (b.reviews.count + 100) : 4.4);
@@ -82,12 +97,12 @@
   const read = (key) => { try { return JSON.parse(localStorage.getItem(key)); } catch { return null; } };
   const write = (key, value) => { try { localStorage.setItem(key, JSON.stringify(value)); } catch { /* private browsing */ } };
   let start = towns.find((t) => t.id === (read(START_KEY) ?? read("places-ill-go:start")?.id)) ?? towns[0];
-  function km(b) {
+  function km(b, from = start) {
     const rad = Math.PI / 180;
-    const h = Math.sin((b.lat - start.lat) * rad / 2) ** 2 + Math.cos(b.lat * rad) * Math.cos(start.lat * rad) * Math.sin((b.lon - start.lon) * rad / 2) ** 2;
+    const h = Math.sin((b.lat - from.lat) * rad / 2) ** 2 + Math.cos(b.lat * rad) * Math.cos(from.lat * rad) * Math.sin((b.lon - from.lon) * rad / 2) ** 2;
     return 12742 * Math.asin(Math.sqrt(h));
   }
-  const kmText = (b) => { const d = km(b); return `${(d < 20 ? Math.max(1, Math.round(d)) : d < 100 ? Math.round(d / 5) * 5 : Math.round(d / 10) * 10).toLocaleString("en-AU")} km away`; };
+  const kmText = (b, from) => { const d = km(b, from); return `${(d < 20 ? Math.max(1, Math.round(d)) : d < 100 ? Math.round(d / 5) * 5 : Math.round(d / 10) * 10).toLocaleString("en-AU")} km away`; };
 
   // ---- Waves and weather, one request each for every beach, kept for an hour
   let live = null;
@@ -167,13 +182,13 @@
         scores(b)));
   }
   function table(list) {
-    const head = el("tr", {}, ...["Beach", "Surf", "Family", "Hazard", "Food", "Sand", "Reviews", `Patrol, ${day.short}`, "Weather", "Distance"].map((t) => el("th", { scope: "col", textContent: t })));
+    const head = el("tr", {}, ...["Beach", "Surf", "Family", "Hazard", "Food", "Sand", "Reviews", `Patrol, ${day.short}`, day !== ANY_DAY && "Weather", "Distance"].filter(Boolean).map((t) => el("th", { scope: "col", textContent: t })));
     const rows = list.map((b) => el("tr", {},
       el("th", { scope: "row" }, el("button", { type: "button", textContent: b.name, onclick: () => show(b.id) })),
       el("td", {}, dots(b.surf[0])), el("td", {}, dots(b.family[0])), el("td", {}, hazardBadge(b)), el("td", {}, dots(b.food[0])), el("td", {}, dots(b.sand[0])),
       el("td", { textContent: b.reviews ? `${b.reviews.score} (${b.reviews.count.toLocaleString("en-AU")})` : "Not found" }),
       el("td", { textContent: b.noSwim ? "Don't swim" : patrolText(b).replace("Patrolled ", "") }),
-      el("td", { textContent: liveText(b) || "Not loaded" }),
+      day !== ANY_DAY && el("td", { textContent: liveText(b) || "Not loaded" }),
       el("td", { textContent: kmText(b).replace(" away", "") })));
     return el("table", {}, el("thead", {}, head), el("tbody", {}, ...rows));
   }
@@ -220,13 +235,23 @@
   }
 
   // ---- One beach
+  // Somewhere else to go when this one is full or rough.
+  function nearby(b) {
+    const others = BEACHES.list.filter((o) => o !== b && !o.noSwim && km(o, b) <= 100).sort((x, y) => km(x, b) - km(y, b)).slice(0, 3);
+    return others.length > 0 && el("div", { className: "nearby" }, el("h3", { textContent: "If it's too busy or rough" }),
+      el("ul", {}, ...others.map((o) => el("li", {},
+        el("button", { type: "button", textContent: o.name, onclick: () => show(o.id) }),
+        el("span", { textContent: `${kmText(o, b)}. Family ${o.family[0]} of 5${o.hazard == null ? "" : `, hazard ${o.hazard}/10`}. ${patrolText(o)}.` })))));
+  }
   function page(b) {
     const facts = el("dl", { className: "beach-facts" });
     const fact = (label, badge, text, ...more) => facts.append(el("div", {}, el("dt", {}, el("span", { textContent: label }), badge), el("dd", {}, text, ...more)));
     const link = (text, href) => el("a", { textContent: text, href });
     fact("Rips and hazards", hazardBadge(b), `${b.rips} `, link("Check Beachsafe for today", b.beachsafe));
-    const usual = b.patrol ? ` The usual summer pattern: ${b.patrol}` : b.patrolNote ? ` ${b.patrolNote}` : " With no flags, there's nobody to help if you get into trouble.";
-    fact("Lifesavers", null, `${day.long}: ${patrolText(b)}.${usual} `, link("Check Beachsafe before you go", b.beachsafe));
+    const says = `${day === ANY_DAY ? "" : `${day.long}: `}${patrolText(b)}. `;
+    const more = b.patrol ? `In the summer holidays: ${b.patrol}` : b.patrolNote ?? "With no flags, there's nobody to help if you get into trouble.";
+    // For any summer day, the pattern in full already says what patrolText would.
+    fact("Lifesavers", null, day === ANY_DAY && b.patrol ? `${more} ` : `${says}${more} `, link("Check Beachsafe before you go", b.beachsafe));
     fact("Family", dots(b.family[0]), b.family[1]);
     fact("Surf", dots(b.surf[0]), b.surf[1]);
     fact("Food", dots(b.food[0]), b.food[1]);
@@ -246,11 +271,12 @@
         stingersNow(b) && el("p", { className: "heads-up", textContent: b.stingers }),
         b.know && !(b.until && new Date() > new Date(`${b.until}T23:59`)) && el("p", { className: "heads-up", textContent: b.know }),
         facts,
+        nearby(b),
         el("p", { className: "actions" },
           el("a", { className: "button primary", textContent: "Get directions", href: `https://www.google.com/maps/dir/?api=1&destination=${b.lat},${b.lon}` }),
           b.guide && link("Plan a day around it", `./${b.state === "vic" ? "" : `?state=${b.state}`}#${b.guide}`),
           ...(b.links ?? []).map(([text, href]) => link(text, href))),
-        photo && el("p", { className: "credit" }, "Photo: ", link(photo.credit, photo.source), ", ", link(photo.licence, photo.licenceUrl), photo.cropped ? ", cropped" : "")),
+        photo && el("p", { className: "credit" }, `${photo.alt}. Photo: `, link(photo.credit, photo.source), ", ", link(photo.licence, photo.licenceUrl), photo.cropped ? ", cropped" : "")),
     ];
   }
   function show(id) { if (location.hash !== `#${id}`) location.hash = id; else follow(); }
@@ -270,18 +296,28 @@
     if (opened) history.back(); else history.replaceState(null, "", location.pathname + location.search);
   }
 
-  async function showLive() {
+  // The forecast loads the first time they pick a day.
+  let missing = "", loading = false;
+  function liveLine() {
     const line = $("live-line");
-    line.textContent = "Loading the weather and waves.";
-    let missing = "The weather and wave forecast";
-    try {
-      const result = await loadLive();
-      ({ missing } = result);
-      live = result.byBeach;
-      render();
-    } catch { /* the page works without it */ }
-    if (!missing) line.textContent = "Waves, wind and temperature are a computer forecast. Check Beachsafe before you swim.";
-    else line.replaceChildren(`${missing} didn't load, so the order leaves it out. `, el("button", { type: "button", textContent: "Try again", onclick: showLive }));
+    if (day === ANY_DAY) line.textContent = "Pick a day in the next week to add the weather and waves.";
+    else if (loading) line.textContent = "Loading the weather and waves.";
+    else if (missing) line.replaceChildren(`${missing} didn't load, so the order leaves it out. `, el("button", { type: "button", textContent: "Try again", onclick: () => { missing = ""; live = null; showLive(); } }));
+    else line.textContent = "Waves, wind and temperature are a computer forecast. Check Beachsafe before you swim.";
+  }
+  async function showLive() {
+    if (day !== ANY_DAY && !live && !missing && !loading) {
+      loading = true;
+      liveLine();
+      try {
+        const result = await loadLive();
+        live = result.byBeach;
+        missing = result.missing;
+        render();
+      } catch { missing = "The weather and wave forecast"; /* the page works without it */ }
+      loading = false;
+    }
+    liveLine();
   }
 
   // ---- Set up
@@ -293,9 +329,9 @@
       input.addEventListener("change", () => { choice.need = id; choice.all = false; render(); });
       $("needs").append(el("label", {}, input, need.label));
     }
-    $("day").append(...dates.map((d) => el("option", { value: d.iso, textContent: d.label })));
+    $("day").append(...[ANY_DAY, ...dates].map((d) => el("option", { value: d.iso, textContent: d.label })));
     $("day").value = day.iso;
-    $("day").addEventListener("change", (e) => { day = dates.find((d) => d.iso === e.target.value); render(); });
+    $("day").addEventListener("change", (e) => { day = dates.find((d) => d.iso === e.target.value) ?? ANY_DAY; render(); showLive(); });
     for (const state of Object.keys(START_TOWNS)) if (STATES[state]) {
       $("start").append(Object.assign(el("optgroup", {}, ...START_TOWNS[state].map((t) => el("option", { value: t.id, textContent: t.name }))), { label: STATES[state] }));
     }

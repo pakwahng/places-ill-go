@@ -1,5 +1,6 @@
 // Copies each beach's patrol hours from its Beachsafe page into data/patrols.js.
 // Beachsafe shows Monday to Sunday of the current week, so run it early in the week: node tools/update-patrols.mjs
+// This is optional. Without it, the page uses the usual pattern in data/beaches.js.
 // Needs curl, because Beachsafe sends its full page to curl and an empty app page to Node.
 import { execFile } from "node:child_process";
 import { readFile, writeFile } from "node:fs/promises";
