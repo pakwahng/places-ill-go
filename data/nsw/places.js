@@ -1700,7 +1700,7 @@ window.SITE = {
       parking: "Free.",
       dogs: "Not allowed in Kinchega. Fine on a lead in Menindee.",
       wetDay: "Don't go. The park's dirt roads close when it rains.",
-      headsUp: "Kinchega National Park was listed as closed when we last checked, in October 2026. Check NSW National Parks before you leave.",
+      headsUp: "No campfires or solid fuel barbecues in Kinchega National Park until 31 March 2027. The park can also close for rain, fire danger or pest control, so check NSW National Parks before you leave.",
       offSeason: { months: [12, 1, 2], why: "It can pass 45 degrees." },
       walks: [
         ["Kinchega Woolshed", "A short, easy walk around the shed and yards."],

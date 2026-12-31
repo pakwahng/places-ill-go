@@ -1465,6 +1465,92 @@
     document.getElementById("events").hidden = false;
   }
 
+  /* ---------- Long weekends and school holidays ---------- */
+
+  const FIRST_BREAKS = 3;
+  const WEEKEND_DRIVE = 300; // minutes, for a long weekend
+  const BREAK_PLACES = 3;
+
+  function drawBreaks() {
+    if (ABROAD) return;
+    const byId = (id) => document.getElementById(id);
+    const { longWeekends, school, checked: breaksChecked } = window.BREAKS;
+    const select = byId("breaks-state"), list = byId("breaks-list"), all = byId("breaks-all");
+    select.append(...Object.keys(school).map((id) => el("option", { value: id, textContent: window.STATES[id].name })));
+    select.value = START.state;
+    const daysIn = (from, until) => Math.round((Date.parse(until) - Date.parse(from)) / 864e5) + 1;
+    const monthOf = (date) => Number(date.slice(5, 7));
+
+    // For a long weekend: places good that month within a drive of the start, the ones worth a night first.
+    // The same few would win every time, so ones already suggested wait their turn.
+    function nearby(month, used, occasion) {
+      const good = new Map([...(months?.[month] ?? []), ...trips.flatMap((t) => (t.good ?? []).filter(([when]) => when.includes(month)).map(([, text]) => [t.id, text]))]
+        .filter(([, text]) => ["Easter", "Anzac Day"].every((day) => day === occasion || !text.includes(day))));
+      const inReach = [
+        ...trips.filter((t) => !t.flyTo && t.fromStart <= WEEKEND_DRIVE && !t.offSeason?.months.includes(month)),
+        ...START.over.filter((p) => p.minutes <= WEEKEND_DRIVE).map((p) => ({ ...p, fromStart: p.minutes, isAway: p.minutes > DAY_TRIP_LIMIT, isOver: true })),
+      ];
+      const score = (t) => 4 * good.has(t.id) + 6 * t.isAway + popular.includes(t.id) - 7 * used.has(t.id);
+      return inReach.sort((a, b) => score(b) - score(a) || a.fromStart - b.fromStart).slice(0, BREAK_PLACES)
+        .map((t) => t.isOver
+          ? { state: t.state, id: t.id, name: t.name, small: `${formatDrive(t.minutes)} drive`, text: `${t.area}, ${window.STATES[t.state].name}.` }
+          : { state: STATE.id, id: t.id, name: t.name, small: driveWords(t), text: good.get(t.id) ?? t.summary });
+    }
+    // For school holidays there's time to go further.
+    const further = (month) => window.BEST_MONTHS[month].slice(0, BREAK_PLACES)
+      .map(([state, id, name, text]) => ({ state, id, name, small: window.STATES[state].name, text }));
+
+    function row(item, used) {
+      const places = item.isSchool ? further(item.month) : nearby(item.month, used, item.name);
+      places.forEach(({ id }) => used.add(id));
+      const link = ({ state, id, name, small }) => {
+        const open = el(state === STATE.id ? "button" : "a", { textContent: `${name}, ${small}`, ...(state === STATE.id ? { type: "button" } : { href: `./?${state === "vic" ? "" : `state=${state}&`}${START.over.some((p) => p.id === id) ? `start=${START.id}` : ""}#${id}` }) });
+        if (state === STATE.id) open.addEventListener("click", () => openPlace(id));
+        return open;
+      };
+      const useDates = el("button", { type: "button", textContent: "Plan a trip for these dates" });
+      const leave = item.from < localToday() ? localToday() : item.from;
+      useDates.addEventListener("click", () => {
+        savePlan({ date: leave });
+        goTo("planner");
+        if (!plan.stops.length) toast(`Your trip leaves ${eventDates({ from: leave })}. Pick a ready-made trip, or add places.`);
+      });
+      return el("li", {}, el("p", { className: "event-dates", textContent: eventDates(item) }),
+        el("div", {}, el("strong", { textContent: item.name }), el("p", { className: "event-where", textContent: item.size }),
+          ...(item.note ? [el("p", { textContent: item.note })] : []),
+          el("ul", { className: "break-places" }, ...places.map((place) => el("li", {}, link(place), el("span", { textContent: place.text })))),
+          el("p", { className: "event-links" }, useDates)));
+    }
+
+    let open = false;
+    const draw = () => {
+      const state = select.value, today = localToday();
+      const items = [
+        ...longWeekends.filter((b) => b.states.includes(state)).map((b) => ({ ...b, name: b.name[state] ?? b.name, size: `${daysIn(b.from, b.until)} days${b.bridge ? ", with one day of leave" : " off"}`, month: monthOf(b.from) })),
+        ...school[state].map(([season, from, until]) => {
+          // Suggest for the month that most of what's left falls in.
+          const left = from < today ? today : from;
+          const middle = new Date((Date.parse(left) + Date.parse(until)) / 2).toISOString();
+          return { name: `${season} school holidays`, from, until, size: `${daysIn(left, until)} days${from < today ? " left" : ""}`, month: monthOf(middle), isSchool: true };
+        }),
+      ].filter((b) => b.until >= today).sort((a, b) => a.from.localeCompare(b.from) || a.until.localeCompare(b.until));
+      const used = new Set();
+      list.replaceChildren(el("ul", {}, ...(open ? items : items.slice(0, FIRST_BREAKS)).map((b) => row(b, used))));
+      all.textContent = open ? "Show fewer" : `Show all ${items.length} until the end of 2027`;
+      all.setAttribute("aria-expanded", open);
+      all.hidden = items.length <= FIRST_BREAKS;
+      byId("breaks-note").textContent = `${state === "vic" ? "Victoria also gets the Friday before the AFL Grand Final, once its date is set. " : ""}School dates are for government schools, so check with yours before you book. Checked ${breaksChecked}. Weekend ideas are within five hours of ${START.name}.`;
+    };
+    select.addEventListener("change", draw);
+    all.addEventListener("click", () => {
+      open = !open;
+      draw();
+      if (!open) byId("breaks").scrollIntoView();
+    });
+    draw();
+    byId("breaks").hidden = false;
+  }
+
   /* ---------- One page to print ---------- */
 
   // The page is drawn just before printing, from the open guide or the trip plan, so Ctrl+P works as well as the buttons.
@@ -2430,6 +2516,7 @@
   document.getElementById("notices").append(...currentNotices().map(foldedNotice));
   drawSeason();
   drawEvents();
+  drawBreaks();
   drawRegions();
   setUpWhereTo();
   setUpFilters();

@@ -69,7 +69,7 @@ window.SITE = {
     ],
     3: [
       ["mallacoota", "Warm water, and miles of empty beach."],
-      ["lorne", "The water is still warm, and the crowds have gone."],
+      ["lorne", "The water is at its warmest, and the summer rush is over."],
       ["port-fairy", "The folk festival fills the town."],
       ["wilsons-promontory", "Settled weather for the big walks and beaches."],
       ["point-hicks", "Warm water, few people and a long walk to the lighthouse."],
