@@ -1,0 +1,158 @@
+<!DOCTYPE html>
+<html lang="en-AU">
+<head>
+<meta charset="utf-8">
+<title>Bushwalks | Places I'll Go</title>
+<meta name="description" content="Bushwalks across Australia compared by distance, time, difficulty and season, with how far each one is from where you start.">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="icon" href="assets/icon.svg" type="image/svg+xml">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="apple-touch-icon" href="assets/icon-192.png">
+<meta name="theme-color" content="#0d1b2a">
+<link rel="stylesheet" href="assets/leaflet/leaflet.css">
+<link rel="stylesheet" href="assets/style.css">
+<link rel="stylesheet" href="assets/beaches.css">
+<link rel="stylesheet" href="assets/walks.css">
+</head>
+<body class="beaches walks">
+<a class="skip" href="#list">Skip to the walks</a>
+
+<nav class="beach-bar" aria-label="Guide">
+  <a href="./">Places I'll Go</a>
+  <a href="#find">Find a walk</a>
+  <a href="#map-part">Map</a>
+  <a href="#safety">Safety</a>
+</nav>
+
+<header class="beach-cover">
+  <img src="photos/warrumbungle-2.jpg" alt="" fetchpriority="high">
+  <div class="wrap">
+    <h1>Bushwalks</h1>
+    <p><span data-count></span> walks across Australia, from an easy hour to a week on the track.</p>
+  </div>
+</header>
+
+<main>
+  <section class="wrap finder" id="find" aria-labelledby="find-title">
+    <h2 id="find-title">What do you want to see?</h2>
+    <fieldset class="chips" id="needs"><legend class="visually-hidden">What do you want to see?</legend></fieldset>
+    <div class="finder-row">
+      <label>Starting from <select id="start"></select></label>
+      <label>How far away? <select id="far">
+        <option value="">Anywhere</option>
+        <option value="60">Close by, 60 km</option>
+        <option value="150">A day trip, 150 km</option>
+        <option value="400">A weekend, 400 km</option>
+      </select></label>
+      <label>How long a walk? <select id="long">
+        <option value="">Any length</option>
+        <option value="0-5">Up to 5 km</option>
+        <option value="5-10">5 to 10 km</option>
+        <option value="10-30">Over 10 km, in a day</option>
+        <option value="overnight">Overnight or longer</option>
+      </select></label>
+      <label>How hard? <select id="hard">
+        <option value="">Any grade</option>
+        <option value="2">Easy only</option>
+        <option value="3">Up to moderate</option>
+        <option value="4">Up to hard</option>
+      </select></label>
+      <button type="button" id="locate">Use my location</button>
+    </div>
+    <details class="more-choices">
+      <summary>More choices</summary>
+      <div class="finder-row">
+        <label>State <select id="state"><option value="">All of Australia</option></select></label>
+        <label>Order <select id="order"><option value="near">Nearest first</option><option value="known">Best known first</option><option value="short">Shortest first</option></select></label>
+        <label class="tick"><input type="checkbox" id="now"> Only walks in season and open now</label>
+      </div>
+    </details>
+    <p id="result-line" role="status"></p>
+  </section>
+
+  <section class="wrap" aria-label="Walks">
+    <ol class="beach-list" id="list"></ol>
+    <button type="button" id="more" hidden></button>
+    <p class="empty" id="none" hidden>No walk fits all of that. <button type="button" id="reset">Clear the choices</button></p>
+  </section>
+
+  <section class="wrap" id="map-part" aria-labelledby="map-title">
+    <h2 id="map-title">On the map</h2>
+    <p class="intro">The number is the walk's place in your list. Tap one for its details. Pins are approximate, so use Get directions to find the start.</p>
+    <div class="map map-local" id="beach-map"></div>
+  </section>
+
+  <section class="rips" id="safety" aria-labelledby="safety-title">
+    <div class="wrap">
+      <h2 id="safety-title">Before you walk</h2>
+      <div class="rips-parts">
+        <div>
+          <h3>The day before</h3>
+          <ul>
+            <li>Check the park's page for closed tracks and roads.</li>
+            <li>Check the fire danger. Stay out of the bush when it's Extreme or Catastrophic.</li>
+            <li>Check the forecast for the mountain or coast, not just the town.</li>
+            <li>Tell someone where you're going and when you'll be back.</li>
+          </ul>
+        </div>
+        <div>
+          <h3>In your bag</h3>
+          <ul>
+            <li>Water: about 1 litre an hour each in the heat.</li>
+            <li>A hat, sunscreen, food and a warm, waterproof layer.</li>
+            <li>A map saved on your phone. Many tracks have no reception.</li>
+            <li>A first aid kit with a wide bandage for snake bites.</li>
+            <li>A personal locator beacon for remote walks. Some parks lend or hire them.</li>
+          </ul>
+        </div>
+        <div>
+          <h3>If something goes wrong</h3>
+          <ul>
+            <li>Call Triple Zero (000), or 112 from a mobile.</li>
+            <li>The free Emergency Plus app shows your exact location to read out.</li>
+            <li>For a snake bite, stay still, bandage the whole limb firmly and call 000.</li>
+            <li>If you're lost, stop and stay where you are.</li>
+          </ul>
+        </div>
+      </div>
+      <p>Alerts and closures:
+        <a href="https://www.nationalparks.nsw.gov.au/alerts/map">NSW</a>,
+        <a href="https://www.parks.vic.gov.au/coc-listing">Victoria</a>,
+        <a href="https://parks.qld.gov.au/park-alerts">Queensland</a>,
+        <a href="https://www.parks.sa.gov.au/know-before-you-go/closures-and-alerts">South Australia</a>,
+        <a href="https://alerts.dbca.wa.gov.au/">Western Australia</a>,
+        <a href="https://parks.tas.gov.au/explore-our-parks/know-before-you-go/alerts">Tasmania</a>,
+        <a href="https://nt.gov.au/leisure/parks-reserves/check-park-open-darwin">Northern Territory</a>,
+        <a href="https://www.parks.act.gov.au/before-you-go/alerts">ACT</a>.</p>
+    </div>
+  </section>
+
+  <section class="wrap how" id="how" aria-labelledby="how-title">
+    <h2 id="how-title">What the grades mean</h2>
+    <p><strong>Grades 1 and 2</strong> are easy, on a smooth or gentle track. <strong>Grade 3</strong> is moderate, with some hills, steps and rough ground. <strong>Grade 4</strong> is hard, with long or steep parts and rough track. <strong>Grade 5</strong> is very hard, for experienced walkers who can find their own way.</p>
+    <p>A grade with a number comes from the park or trail's own page. Where there's only a word, such as "Moderate", it's this guide's estimate from the length and the climb.</p>
+    <p>Distances are for the whole walk, there and back, unless it says one way. Kilometres from your start are in a straight line. The road is longer.</p>
+  </section>
+</main>
+
+<dialog id="beach" aria-labelledby="walk-name">
+  <div class="beach-top"><button type="button" id="walk-close">Back</button><button type="button" id="walk-share">Share</button></div>
+  <article id="beach-page"></article>
+</dialog>
+
+<footer>
+  <div class="wrap">
+    <p>Checked 31 December 2026, some from saved copies of park pages. Tracks close at short notice, so check the park's page before you go.</p>
+    <p>Photos come from Wikimedia Commons and are resized. Each one is credited in the walk's details. Street map by <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> contributors.</p>
+    <p><a href="./">All the places</a>, or <a href="beaches.html">summer beaches</a></p>
+  </div>
+</footer>
+
+<noscript><p class="wrap">The walks on this page need JavaScript turned on.</p></noscript>
+<script src="data/start-towns.js"></script>
+<script src="data/walks.js"></script>
+<script src="assets/leaflet/leaflet.js"></script>
+<script src="assets/australia.js"></script>
+<script src="assets/walks.js"></script>
+</body>
+</html>
