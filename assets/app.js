@@ -291,6 +291,7 @@
   function viewOf(id) {
     const node = document.getElementById(id);
     if (id.startsWith("region-") && !node) return "places";
+    if (id.startsWith("break-") && !node) return "ideas";
     for (const [name, parts] of [["map", "#map-tools"], ["trip", "#planner"], ["start", "#where-to"], ["places", "#chooser, .split"], ["overseas", "#overseas"]]) if (node?.closest(parts)) return onThisScreen(name);
     return "ideas";
   }
@@ -524,7 +525,8 @@
   const readerPage = document.getElementById("reader-page");
   const places = new Map([...dayTrips, ...overseas].map((p) => [p.id, p]));
   const regionPages = new Map(Object.entries(regions).map(([id, region]) => [`region-${id}`, { id, ...region }]));
-  const hasPage = (id) => places.has(id) || regionPages.has(id);
+  const getaways = new Map(ABROAD ? [] : window.GETAWAYS.map((g) => [`break-${g.id}`, g]));
+  const hasPage = (id) => places.has(id) || regionPages.has(id) || getaways.has(id);
   let reading = null; // the address of the open page
 
   // Every open guide is a step in the browser's history, so the phone's back button closes it
@@ -542,7 +544,7 @@
     if (places.has(next) && !detailsLoaded) return loadDetails().then(showGuide);
     reading = next;
     highlight(reading);
-    const place = places.get(reading) ?? regionPages.get(reading);
+    const place = places.get(reading) ?? regionPages.get(reading) ?? getaways.get(reading);
     if (!place) {
       reader.close();
       readerPage.replaceChildren();
@@ -550,10 +552,10 @@
       return;
     }
     guideTargets = [];
-    readerPage.replaceChildren(...(regionPages.has(reading) ? regionPage(place) : guide(place)));
+    readerPage.replaceChildren(...(places.has(reading) ? guide(place) : regionPages.has(reading) ? regionPage(place) : getawayPage(place)));
     document.getElementById("reader-save").replaceChildren(...(place.number ? [saveButton(place)] : []));
     document.getElementById("reader-place").textContent = place.name;
-    document.getElementById("reader-share").hidden = regionPages.has(reading); // a region has its own button
+    document.getElementById("reader-share").hidden = !places.has(reading); // regions and breaks have their own button
     document.title = `${place.name} | ${SITE_TITLE}`;
     drawButtons();
     drawWeatherLines();
@@ -1276,6 +1278,88 @@
       choice.hidden = document.getElementById("getting-there-note").hidden = false;
     }
     if (!STATE.isFront) document.getElementById("features").after(section); // someone on a state's page has already chosen it
+  }
+
+  /* ---------- Weekends and short breaks ---------- */
+
+  const CITY_NAMES = { vic: "Melbourne", nsw: "Sydney" };
+  const HOW = { car: "By car", train: "By train", plane: "By plane" };
+  const GETAWAYS_SHOWN = 4;
+
+  function drawGetaways() {
+    const section = document.getElementById("getaways");
+    if (!STATE.isFront) return section.remove();
+    document.getElementById("getaways-title").textContent = `Weekends and short breaks from ${CITY_NAMES[STATE.id]}`;
+    const list = document.getElementById("getaways-list"), all = document.getElementById("getaways-all");
+    const first = window.GETAWAYS_FIRST[STATE.id], rank = ({ id }) => first.includes(id) ? first.indexOf(id) : first.length;
+    const mine = window.GETAWAYS.filter((g) => g.from[STATE.id]).sort((a, b) => rank(a) - rank(b));
+    const card = (g) => {
+      const link = el("a", { href: `#break-${g.id}` },
+        el("img", { className: "photo", src: `photos/medium/${g.cover}.jpg`, srcset: `photos/small/${g.cover}.jpg 480w, photos/medium/${g.cover}.jpg 800w`, sizes: "(max-width: 560px) 46vw, 300px", alt: "", loading: "lazy", decoding: "async" }),
+        el("strong", { textContent: g.name }), el("span", { className: "nights", textContent: `${plural(g.nights, "night")}, ${HOW[g.from[STATE.id][0]].toLowerCase()}` }), el("span", { textContent: g.why }));
+      link.addEventListener("click", (e) => {
+        if (e.ctrlKey || e.metaKey || e.shiftKey) return;
+        e.preventDefault();
+        openPlace(`break-${g.id}`);
+      });
+      return el("li", {}, link);
+    };
+    let shown = mine;
+    const show = (how, everything) => {
+      shown = mine.filter((g) => !how || g.from[STATE.id][0] === how);
+      list.replaceChildren(...(everything ? shown : shown.slice(0, GETAWAYS_SHOWN)).map(card));
+      all.textContent = `Show all ${shown.length}`;
+      all.hidden = everything || shown.length <= GETAWAYS_SHOWN;
+    };
+    let how = "";
+    document.getElementById("getaways-how").append(...[["", "Any way"], ...Object.entries(HOW)].map(([value, name]) => {
+      const input = el("input", { type: "radio", name: "getaways-how", value, checked: !value });
+      input.addEventListener("change", () => show(how = value));
+      return el("label", {}, input, name);
+    }));
+    all.addEventListener("click", () => {
+      show(how, true);
+      list.children[GETAWAYS_SHOWN].firstChild.focus({ preventScroll: true });
+    });
+    show("");
+    section.hidden = false;
+  }
+
+  function getawayPage({ id, name, nights, state, cover, from, why, best, days, book, stops, start, guides, photo }) {
+    const fact = (term, text) => el("div", {}, el("dt", { textContent: term }), el("dd", { textContent: text }));
+    const told = el("p", { role: "status" });
+    const share = el("button", { type: "button", textContent: "Share this break" });
+    share.addEventListener("click", () => sendOut(name, `${plural(nights, "night")}. ${why}`, `${PAGE_URL}#break-${id}`, (text) => { told.textContent = text; }, "Link copied. Paste it into a message."));
+    // Plans from the town someone picked, if it's in the same state.
+    const leaveFrom = start ?? (state === STATE.id ? START.id : { vic: "melbourne-east", nsw: "sydney" }[state]);
+    const plan = stops && el("a", { className: "button primary", textContent: "Open in the trip planner", href: `${pageOf(state)}&plan=${PLANNER.encode(stops.map(([stop, stay, stayNights = 0]) => ({ id: stop, stay, nights: stayNights })))}&leave=540&start=${leaveFrom}` });
+    const cities = Object.keys(from).sort((a, b) => (b === STATE.id) - (a === STATE.id));
+    return [
+      el("header", { className: "reader-cover" }, coverPhoto({ id: cover, photo }),
+        el("div", { className: "wrap" }, el("h2", { id: "reader-title", tabIndex: -1, textContent: name }), paragraph("", why))),
+      el("div", { className: "wrap region-page" },
+        el("dl", { className: "glance" }, fact("How long", plural(nights, "night")), fact("Getting there", HOW[from[cities[0]][0]]), fact("Best time", best)),
+        el("p", { className: "reader-actions" }, ...(plan ? [plan] : []), share), told,
+        heading("Getting there"),
+        ...cities.map((city) => el("p", { className: "getaway-words" }, el("strong", { textContent: `From ${CITY_NAMES[city]}: ` }), from[city][1])),
+        heading("Day by day"),
+        el("ol", { className: "getaway-days" }, ...days.map(([title, text], i) => el("li", {}, el("span", { textContent: `Day ${i + 1}` }), el("div", {}, el("h4", { textContent: title }), paragraph("", text))))),
+        heading("Before you go"),
+        el("ul", { className: "getaway-words" }, ...book.map((textContent) => el("li", { textContent }))),
+        heading("Full guides"),
+        el("ul", { className: "getaway-links" }, ...guides.map(([where, place, textContent]) => {
+          const here = where === STATE.id;
+          const link = el("a", { className: "button", textContent, href: here ? `#${place}` : `${pageOf(where)}#${place}` });
+          if (here) link.addEventListener("click", (e) => {
+            if (e.ctrlKey || e.metaKey || e.shiftKey) return;
+            e.preventDefault();
+            openPlace(place);
+          });
+          return el("li", {}, link);
+        })),
+        paragraph("events-note", `Prices, hours and routes were checked up to ${window.GETAWAYS_CHECKED}. Travel times are estimates.`),
+        creditLine(photo)),
+    ];
   }
 
   function drawFeatures() {
@@ -2536,6 +2620,7 @@
   setUpScreens();
   drawFeatures();
   drawBigNames();
+  drawGetaways();
   drawPractical();
   document.getElementById("notices").append(...currentNotices().map(foldedNotice));
   drawSeason();

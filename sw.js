@@ -7,7 +7,7 @@ importScripts("data/places.js"); // lists the photos, and a change to it makes b
 const PAGES = "places-ill-go:pages";
 const PHOTOS = "places-ill-go:photos-1"; // raise the number after replacing a photo that keeps its file name
 const SLOW = 4000;
-const SHELL = ["./", "manifest.webmanifest", "data/places.js", "data/states.js", "data/stories.js", "data/drives.js", "data/starts.js", "data/start-towns.js", "data/events.js", "data/breaks.js", "data/popular.js", "data/best-months.js", "data/season-photos.js", "data/search.js", "assets/start.js", "assets/app.js", "assets/planner.js", "assets/weather.js", "assets/scenes.js", "assets/geo.js", "assets/world.js", "assets/australia.js", "data/toilets.js",
+const SHELL = ["./", "manifest.webmanifest", "data/places.js", "data/states.js", "data/stories.js", "data/drives.js", "data/starts.js", "data/start-towns.js", "data/events.js", "data/breaks.js", "data/popular.js", "data/getaways.js", "data/best-months.js", "data/season-photos.js", "data/search.js", "assets/start.js", "assets/app.js", "assets/planner.js", "assets/weather.js", "assets/scenes.js", "assets/geo.js", "assets/world.js", "assets/australia.js", "data/toilets.js",
   "assets/d3-geo.js", "assets/style.css", "assets/icon.svg", "assets/icon-192.png", "assets/leaflet/leaflet.js", "assets/leaflet/leaflet.css",
   "assets/fonts/inter-latin-400-normal.woff2", "assets/fonts/inter-latin-600-normal.woff2", "assets/fonts/playfair-display-latin-400-normal.woff2",
   "beaches.html", "data/beaches.js", "data/patrols.js", "assets/beaches.css", "assets/beaches.js"];
