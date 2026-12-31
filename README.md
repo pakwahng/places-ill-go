@@ -83,7 +83,7 @@ These are saved in the visitor's own browser, like hearts. They aren't part of s
 `beaches.html` compares popular beaches. Its data is in `data/beaches.js`, and the notes at the top of that file explain each field. `assets/beaches.js` ranks them.
 
 - Hazard ratings, rips and patrols come from each beach's page on [Beachsafe](https://beachsafe.org.au/). Leave `hazard` or `patrol` as `null` when it gives none, and never guess.
-- Patrol hours for each day are in `data/patrols.js`. Beachsafe gives one week at a time, Monday to Sunday, so run `node tools/update-patrols.mjs` each week. Without it, the page falls back to the usual summer pattern and says so.
+- The page is a guide and needs no weekly upkeep. `usual` in `data/beaches.js` holds each beach's summer holiday patrol pattern, which shows on every day without exact hours. Exact hours for one week are in `data/patrols.js`. Running `node tools/update-patrols.mjs` refreshes them, but that's optional.
 - Set `noSwim` where people shouldn't swim, `stingers` in the tropics and `strong` for currents the rating leaves out. All three mark a beach down.
 - Copy review scores with their count, source and date.
 - Each beach needs `photos/beaches/medium/<id>.jpg` (800 px), and `photos/beaches/<id>.jpg` (1200 px) unless `photo.use` names one already in `photos/`.
