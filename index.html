@@ -116,11 +116,18 @@
       <p class="credit" id="season-credits"></p>
       <section class="events" id="events" aria-labelledby="events-title" hidden>
         <h3 id="events-title"></h3>
-        <div id="events-list"></div>
+        <div id="events-list" class="dated"></div>
         <button type="button" id="events-all" aria-expanded="false"></button>
         <p class="events-note">Fireworks and outdoor events can change with the weather or fire danger, so check the link on the day. Distances are in a straight line.</p>
       </section>
     </div>
+    <section class="wrap breaks" id="breaks" aria-labelledby="breaks-title" data-australia hidden>
+      <h2><label for="breaks-state" id="breaks-title">Next time off in</label> <select id="breaks-state"></select></h2>
+      <p>Long weekends and school holidays, with somewhere good to go in each.</p>
+      <div id="breaks-list" class="dated"></div>
+      <button type="button" id="breaks-all" aria-expanded="false"></button>
+      <p class="events-note" id="breaks-note"></p>
+    </section>
     <div class="wrap features" id="features">
       <div class="section-top">
         <h2 data-australia>Worth the drive</h2>
@@ -287,6 +294,7 @@
 <script src="data/start-towns.js"></script>
 <script src="assets/start.js"></script>
 <script src="data/events.js"></script>
+<script src="data/breaks.js"></script>
 <script src="data/popular.js"></script>
 <script src="data/best-months.js"></script>
 <script src="data/season-photos.js"></script>
