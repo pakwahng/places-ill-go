@@ -98,7 +98,7 @@ These are saved in the visitor's own browser, like hearts. They aren't part of s
 - Take distance, time, grade and closures from the park's own page. Mark `ours` when the park gives no grade.
 - A dated closure goes in `closedUntil`, and drops off by itself. Recheck closures at least each season.
 - `WALK_LINKS` in `data/popular.js` links guides to their walks. Keep it matching each walk's `guide`.
-- `photo.use` names a file in both `photos/` and `photos/medium/`. A walk without a photo shows its park's name instead.
+- `photo.use` names a file in both `photos/` and `photos/medium/`. New ones go in `photos/walks/`. A walk without a photo shows its park's name instead.
 
 ## Without reception
 
