@@ -131,8 +131,10 @@
 
   const facts = (b) => [b.size, b.built && `built ${b.built}`].filter(Boolean).join(", ");
   const upper = (text) => text && text[0].toUpperCase() + text.slice(1);
+  // A made-up picture must never pass for a photo, so the label sits on it.
+  const badge = (b, img) => b.photo.render ? el("div", { className: "rendered" }, img, el("span", { textContent: "Rendered picture, not a photo" })) : img;
   function picture(b) {
-    if (b.photo) return el("img", { className: "photo", src: `photos/medium/big/${b.id}.jpg`, alt: b.photo.alt, loading: "lazy" });
+    if (b.photo) return badge(b, el("img", { className: "photo", src: `photos/medium/big/${b.id}.jpg`, alt: b.photo.alt, loading: "lazy" }));
     const [, first, rest] = /^(?:(Big|Giant) )?(.*)$/.exec(b.name);
     return el("div", { className: `big-word is-${b.kind}`, ariaHidden: "true" }, first && el("span", { textContent: first }), rest);
   }
@@ -238,8 +240,9 @@
       el("p", { className: "actions" }, el("a", { className: "button primary", textContent: "Get directions", href: `https://www.google.com/maps/dir/?api=1&destination=${encodeURIComponent(spot(b))}` }), tripButton(b), seenButton(b)),
       b.near && el("p", { className: "beach-where", textContent: "The pin on our map is approximate." }),
       nearby(b),
-      photo && el("p", { className: "credit" }, `${photo.alt}. Photo: `, link(photo.credit, photo.source), ", ", photo.licenceUrl ? link(photo.licence, photo.licenceUrl) : photo.licence, photo.cropped && ", cropped"));
-    return [photo ? el("img", { src: `photos/big/${b.id}.jpg`, alt: photo.alt }) : el("div", { className: "no-photo" }), body];
+      photo?.render && el("p", { className: "credit" }, "Rendered picture, not a photo. We made it from a description because we found no photo free to use, so the real one may look different."),
+      photo && !photo.render && el("p", { className: "credit" }, `${photo.alt}. Photo: `, link(photo.credit, photo.source), ", ", photo.licenceUrl ? link(photo.licence, photo.licenceUrl) : photo.licence, photo.cropped && ", cropped"));
+    return [photo ? badge(b, el("img", { src: `photos/big/${b.id}.jpg`, alt: photo.alt })) : el("div", { className: "no-photo" }), body];
   }
   const current = () => byId.get(location.hash.slice(1));
   function show(id) { if (location.hash !== `#${id}`) location.hash = id; else follow(); }
