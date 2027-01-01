@@ -813,4 +813,202 @@ window.STORIES = {
     ],
     skip: "Hunting for a park at 4 pm on a 38 degree day.",
   },
+  "perth-zoo": {
+    intro: [
+      "The ferry takes ten minutes and costs about as much as a bus. You get off, walk up a street of cafes, and there's the zoo, in gardens that have been growing since 1898.",
+      "Its real work is breeding animals that are almost gone, such as numbats, which you're unlikely to see anywhere else.",
+    ],
+    stops: [
+      ["The Australian Bushwalk", "Look for the numbats. They're awake in the day."],
+      ["The African Savannah", "Lions, rhinos and giraffes."],
+      ["The main lawn", "Palms, shade and the best spot for lunch."],
+      ["Mends Street jetty", "City towers across the water, best at dusk."],
+    ],
+    best: "Nine o'clock, straight to the numbats.",
+    tips: [
+      "Ferries leave Elizabeth Quay about every 15 minutes for most of the year.",
+      "Bring water bottles. There are taps to fill them.",
+      "Stay for the view from the foreshore when the lights come on.",
+    ],
+    skip: "Driving, on a weekend.",
+  },
+  "lesmurdie-falls": {
+    intro: [
+      "Perth is flat until it suddenly isn't. The brook reaches the edge of the Darling Scarp and drops about 50 metres, with the towers of the city small and blue in the distance.",
+      "You can be back in town for lunch, or stay up here, where there are orchards, cider and a thousand kilometre walking track.",
+    ],
+    stops: [
+      ["The top lookout", "A few minutes from the car."],
+      ["The foot of the falls", "Cooler, and quieter."],
+      ["The Zig Zag", "An old railway that switched back and forth down the hill. It's a one-way drive now."],
+      ["Kalamunda", "The Bibbulmun Track starts here and ends in Albany."],
+      ["Bickley Valley", "Small wineries and cider makers, mostly open on weekends."],
+    ],
+    best: "A clear morning in August.",
+    tips: [
+      "The Zig Zag is open to cars from 11 am to 8:30 pm.",
+      "Granite is very slippery near the water.",
+      "Look for orchids beside the trail in September.",
+    ],
+    skip: "A special trip in January. There's no waterfall then.",
+  },
+  dwellingup: {
+    intro: [
+      "In January 1961 a bushfire burned almost the whole town. Nobody died, though hardly a building was left, and the people who stayed rebuilt it in the trees.",
+      "Now it's where Perth goes to get wet, get muddy or do nothing by the Murray River.",
+    ],
+    stops: [
+      ["Island Pool", "Step down to a wide, calm bend."],
+      ["Scarp Pool", "A good spot for a canoe."],
+      ["The trails centre", "Maps, coffee, and the history of the forest."],
+      ["The old railway", "Heritage trains run into the forest on some days. Check before you go."],
+      ["The main street", "Bikes outside, pies inside."],
+    ],
+    best: "A warm weekday in November.",
+    tips: [
+      "Hire a canoe in town and get picked up downstream.",
+      "Water levels drop by late summer. Never dive in.",
+      "Campsites fill early for long weekends. Book ahead.",
+    ],
+    skip: "Easter without a booking.",
+  },
+  "stirling-range": {
+    intro: [
+      "For hours the land is flat and planted with wheat. Then a row of blue peaks stands up out of it. Bluff Knoll is 1,098 metres, and its Noongar name, Bular Mial, is often given as many eyes.",
+      "It makes its own weather. It's one of the only places in the state where snow falls, now and then, for about an hour.",
+    ],
+    stops: [
+      ["Bluff Knoll", "Steps nearly all the way, then a view to the sea."],
+      ["The car park lookout", "The view without the climb."],
+      ["Stirling Range Drive", "A gravel road through the middle, past lookouts and orchids. Check its condition first."],
+      ["The Porongurups", "Older, rounder and greener, half an hour south."],
+    ],
+    best: "Starting by eight on a still spring morning.",
+    tips: [
+      "Take a jacket even if it's hot in the car park.",
+      "The edge at the top is a real cliff with no rail.",
+      "Flowers are for looking at. Many grow nowhere else.",
+    ],
+    skip: "Climbing when the top is in cloud. You'll see the inside of it.",
+  },
+  "jurien-bay": {
+    intro: [
+      "Australian sea lions are rare, curious and fond of showing off. Boats go out to the islands, you slide in, and they come to look at you.",
+      "A short drive inland, Lesueur has more than 900 kinds of plants, about a tenth of all those in the state. In spring it looks as if somebody has been careless with paint.",
+    ],
+    stops: [
+      ["Sea lion tours", "About two and a half hours. You can also watch from the boat."],
+      ["The jetty", "Snorkel underneath, or eat an ice cream on top."],
+      ["Lesueur Scenic Drive", "An 18.5 km one-way loop, sealed."],
+      ["Sandy Cape", "Dunes and a sheltered bay, north of town. Check the track."],
+      ["The Pinnacles", "40 minutes south. Save them for sunset."],
+    ],
+    best: "A still morning on the water, and the drive after lunch.",
+    tips: [
+      "The sea breeze comes up by midday. Book the first boat.",
+      "Let the sea lions come to you. Never touch.",
+      "Stay the night and do the Pinnacles at sunset.",
+    ],
+    skip: "The swim on a windy day. Ask the operator to move you.",
+  },
+  bridgetown: {
+    intro: [
+      "Most of Western Australia has no autumn. These three towns do. Settlers planted oaks, maples and walnuts, the hills are steep enough to be cold at night, and for a few weeks the whole valley changes colour.",
+      "The rest of the year it's apples, cheese, second-hand books and river swimming.",
+    ],
+    stops: [
+      ["Bridgetown", "A hilly main street with shops that are worth the stop."],
+      ["Golden Valley Tree Park", "Sixty hectares of trees from around the world, grouped by where they're from."],
+      ["Balingup", "Small, and serious about cheese, scarecrows and soap."],
+      ["Nannup", "Timber cottages, and a flower festival in August."],
+      ["The road between them", "Follow the river from Balingup to Nannup. It's one of the prettiest drives in the south."],
+    ],
+    best: "The first week of May.",
+    tips: [
+      "Take the river road slowly. It bends the whole way, and kangaroos like it too.",
+      "Many shops close early in the week.",
+      "It's an easy stop on the way to Pemberton.",
+    ],
+    skip: "Rushing through on the highway to Albany.",
+  },
+  collie: {
+    intro: [
+      "In 2021 an artist hung off the wall of Wellington Dam for months and painted 8,000 square metres of it. Six quiet scenes of local people by the water, taken from old photographs. It's called Reflections, and it's thought to be the largest dam mural in the world.",
+      "Collie dug the state's coal for a century and is working out what comes next. The forest around it is a good answer.",
+    ],
+    stops: [
+      ["The mural", "From the lookout, then closer from the wall."],
+      ["Honeymoon Pool", "Tea-coloured water under peppermint trees."],
+      ["The Rapids", "Smooth rocks to lie on when the river is low."],
+      ["Potters Gorge", "Camping and a swim in the dam itself."],
+      ["Collie", "More murals, and the coal mining museum."],
+    ],
+    best: "Morning light on the wall, then a swim.",
+    tips: [
+      "Bridge works near the dam may change the way in. Check with the Water Corporation.",
+      "The water is dark. Go in feet first and never jump.",
+      "Bright blue Black Diamond Lake is an old mine pit outside town. Check the latest advice before you swim.",
+    ],
+    skip: "Coming only for the mural. Bring your bathers.",
+  },
+  "bremer-bay": {
+    intro: [
+      "Every summer more than a hundred orcas gather over a canyon at the edge of the continental shelf. Nobody was sure why they came, and for a long time hardly anybody knew they did.",
+      "On land there's a small town, an estuary and beaches you'd queue for anywhere else.",
+    ],
+    stops: [
+      ["The canyon", "About an hour out by boat, where the sea floor drops away."],
+      ["Blossoms Beach", "White sand between granite."],
+      ["Little Boat Harbour", "Sheltered, and good for children."],
+      ["Wellstead Estuary", "Kayaks and black swans."],
+      ["Fitzgerald River National Park", "Bright flowers and royal hakea, mostly from August to October."],
+    ],
+    best: "February, with two days up your sleeve.",
+    tips: [
+      "Take seasickness tablets before the boat, not on it.",
+      "The minimum age on the orca boat is 10.",
+      "Fill up in Jerramungup, and don't drive at dusk.",
+    ],
+    skip: "Driving down for one night. It's too far, and the wind may say no.",
+  },
+  "gibb-river": {
+    intro: [
+      "The Gibb was cut through the Kimberley to move cattle. It's about 660 km from Derby to Kununurra, most of it gravel, and every hour or so there's a gorge with a pool in it.",
+      "You can have a taste without the whole thing. The turn-off to El Questro and Emma Gorge is an hour or so from Kununurra, and the road there is sealed to Emma Gorge.",
+    ],
+    stops: [
+      ["Emma Gorge", "Lie back in the water and look up."],
+      ["Zebedee Springs", "Warm water under ancient palms. It closes at noon."],
+      ["The Pentecost River", "The famous crossing, with the Cockburn Range behind. There are crocodiles, so don't walk it."],
+      ["Bell Gorge and Manning Gorge", "The favourites further west, for people driving the whole road."],
+      ["Windjana Gorge and Tunnel Creek", "Freshwater crocodiles, and a walk through a cave with a torch."],
+    ],
+    best: "June, with at least a week for the whole road.",
+    tips: [
+      "The full road needs a proper four-wheel drive, two spare tyres and food.",
+      "Check road conditions with Main Roads the day before.",
+      "Fuel is scarce and dear. Carry extra.",
+    ],
+    skip: "Taking a hire car on the gravel, unless the contract says you can.",
+  },
+  "derby-kimberley": {
+    intro: [
+      "Twice a day the sea tries to get through two narrow gaps in a range, and can't do it fast enough. The water piles up on one side and pours through, sideways. David Attenborough called it one of the greatest wonders of the natural world.",
+      "Derby is the nearest town. Its own tides rise and fall by more than eleven metres, so the jetty stands on very long legs.",
+    ],
+    stops: [
+      ["The Horizontal Falls", "Land on the water by seaplane and take a fast boat to the gaps."],
+      ["Derby Jetty", "Come twice, at high and at low."],
+      ["The Prison Tree", "A huge old boab with a painful story. Please stay outside the fence."],
+      ["The old gaol", "The oldest building in town, and a hard one to stand in."],
+      ["The start of the Gibb", "The long road to Kununurra begins here."],
+    ],
+    best: "A big tide for the falls, and sunset for the jetty.",
+    tips: [
+      "Ask about tide dates when you book. The falls are weak on neap tides.",
+      "Out of respect for the Dambeemangarddee people, boats go through the wide gap and only look at the narrow one.",
+      "Crocodiles live here. Don't go down to the water.",
+    ],
+    skip: "The mudflats, which swallow cars.",
+  },
 };

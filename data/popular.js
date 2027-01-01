@@ -3,9 +3,9 @@
 window.POPULAR = {
   vic: ["twelve-apostles", "southbank", "phillip-island", "yarra-glen", "healesville", "wilsons-promontory", "mornington", "daylesford", "city-laneways", "st-kilda", "grampians", "sorrento", "olinda", "melbourne-zoo", "lorne", "ballarat", "bright", "echuca", "mount-buller", "hanging-rock", "hot-springs"],
   nsw: ["sydney-harbour", "bondi-coogee", "blue-mountains", "byron-bay", "hunter-valley", "taronga", "jervis-bay", "port-stephens", "thredbo", "spit-to-manly", "lord-howe", "the-rocks", "coffs-harbour", "kiama", "darling-harbour", "blackheath", "wollongong"],
-  qld: ["outer-reef", "gold-coast", "whitsundays", "noosa", "cairns", "port-douglas", "kgari", "daintree", "brisbane", "australia-zoo", "hamilton-island", "kuranda", "magnetic-island", "mooloolaba"],
+  qld: ["outer-reef", "gold-coast", "whitsundays", "noosa", "cairns", "port-douglas", "kgari", "daintree", "brisbane", "australia-zoo", "hamilton-island", "kuranda", "magnetic-island", "mooloolaba", "lone-pine", "currumbin"],
   sa: ["barossa", "adelaide", "kangaroo-island", "mclaren-vale", "flinders-ranges", "adelaide-hills", "coober-pedy", "victor-harbor", "port-lincoln", "mount-gambier"],
-  wa: ["margaret-river", "rottnest", "ningaloo", "broome", "fremantle", "kings-park", "karijini", "esperance", "cottesloe", "pinnacles", "swan-valley", "shark-bay"],
+  wa: ["margaret-river", "rottnest", "ningaloo", "broome", "fremantle", "kings-park", "karijini", "esperance", "cottesloe", "pinnacles", "swan-valley", "shark-bay", "perth-zoo", "stirling-range"],
   tas: ["cradle-mountain", "hobart", "freycinet", "port-arthur", "bay-of-fires", "bruny-island", "launceston", "strahan", "kunanyi", "maria-island"],
   nt: ["uluru", "kakadu", "kings-canyon", "litchfield", "darwin", "nitmiluk", "alice-springs", "kata-tjuta"],
   bali: ["ubud", "seminyak", "uluwatu", "canggu", "nusa-penida", "sanur", "nusa-dua", "tanah-lot", "kuta"],
@@ -380,6 +380,20 @@ window.BIG_LINKS = {
 
 // Other names people search for, by place: older names, nicknames and famous spots the guide files under something else.
 window.ALSO_KNOWN = {
+  "lone-pine": "Koala sanctuary Brisbane",
+  "scenic-rim": "Main Range, Boonah and Lake Moogerah",
+  "mount-glorious": "D'Aguilar National Park",
+  "gympie": "Steam train",
+  "maryborough-qld": "Mary Poppins",
+  "lesmurdie-falls": "Zig Zag and the Perth Hills",
+  "dwellingup": "Island Pool",
+  "stirling-range": "Bluff Knoll",
+  "jurien-bay": "Sea lions",
+  "bridgetown": "Balingup and Nannup",
+  "collie": "Wellington National Park",
+  "bremer-bay": "Killer whales",
+  "gibb-river": "El Questro",
+  "derby-kimberley": "Horizontal Falls",
   "uluru": "Ayers Rock",
   "coffs-harbour": "Big Banana",
   "kata-tjuta": "The Olgas",

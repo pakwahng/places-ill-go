@@ -946,4 +946,200 @@ window.STORIES = {
     ],
     skip: "It if you want shops and nightlife.",
   },
+  "lone-pine": {
+    intro: [
+      "Koalas sleep for about twenty hours a day, so most places show you a grey cushion in a tree. Here there are so many that one of them is always doing something.",
+      "It opened in 1927 with two koalas called Jack and Jill, and it's the oldest koala sanctuary in the world.",
+    ],
+    stops: [
+      ["Koalas", "Look for the ones being fed fresh leaves."],
+      ["The kangaroo field", "Walk in among them and sit down."],
+      ["Platypus", "Dim light and quick swimmers. Give your eyes a minute."],
+      ["Birds of prey", "Check the time of the show when you arrive."],
+      ["The river", "There's a landing where the boat from the city ties up."],
+    ],
+    best: "Nine o'clock on a weekday.",
+    tips: [
+      "Buses 430 and 445 run from the city.",
+      "A river cruise from South Bank takes 75 minutes. Book it first.",
+      "Extra time with a koala costs more, and rules have changed over the years. Check before you promise a child a cuddle.",
+    ],
+    skip: "Driving on to Australia Zoo the same day. Pick one.",
+  },
+  currumbin: {
+    intro: [
+      "At eight in the morning and four in the afternoon, a cloud of wild rainbow lorikeets arrives for a feed. They stand on your arms, your plate and your head, and they're very loud about it.",
+      "A flower grower started feeding them in 1947 to save his garden. The sanctuary grew around that, and it's run by the National Trust.",
+    ],
+    stops: [
+      ["Lorikeet feeding", "8 am and 4 pm, free, with no ticket needed."],
+      ["The sanctuary", "Koalas, a small train and one of the country's busiest wildlife hospitals."],
+      ["Currumbin Creek", "Shallow, sheltered water where the creek meets the sea."],
+      ["Snapper Rocks", "Surfers on one of the best known waves in the world."],
+      ["Point Danger", "One foot in Queensland and one in New South Wales."],
+    ],
+    best: "The morning feeding, then a swim.",
+    tips: [
+      "Buses stop at the sanctuary gate.",
+      "In summer New South Wales is an hour ahead, so check your phone near the border.",
+      "Wear a hat for the lorikeets. You'll see why.",
+    ],
+    skip: "Surfing Snapper Rocks if you're learning. Greenmount is kinder.",
+  },
+  "bribie-island": {
+    intro: [
+      "You drive over a bridge and the day slows down. On the western side pelicans stand about in calm water. Five minutes away, on the eastern side, there's surf.",
+      "It's the easiest island near Brisbane, because you don't need a boat. The north is national park.",
+    ],
+    stops: [
+      ["Woorim", "Patrolled surf, and lawns under the trees."],
+      ["Bongaree", "The quiet side. Good for small children and for sunset."],
+      ["Buckley's Hole", "A lagoon with a bird hide."],
+      ["The bushwalks", "Look up for birds and down for goannas."],
+    ],
+    best: "A weekday, with a swim at Woorim and dinner at Bongaree.",
+    tips: [
+      "The sun sets over the water on the Bongaree side, with the Glass House Mountains behind.",
+      "Turtles nest on the ocean beach from November to March. Keep lights off at night.",
+      "Traffic over the bridge is slow on sunny Sundays.",
+    ],
+    skip: "Taking a two-wheel drive onto the sand.",
+  },
+  "scenic-rim": {
+    intro: [
+      "Look south-west from Brisbane on a clear day and there's a jagged line on the horizon. This is it. The peaks are what's left of volcanoes more than twenty million years old.",
+      "The farms underneath grow carrots, lavender and very good beef, and the towns know how to feed you.",
+    ],
+    stops: [
+      ["Cunninghams Gap", "The road goes over the range between two peaks."],
+      ["Mount Cordeaux", "The best half day walk. It starts in rainforest."],
+      ["Lake Moogerah", "Still water with mountains on three sides. Take a picnic."],
+      ["Mount French", "A small effort for a big cliff."],
+      ["Boonah", "Coffee, a bakery and a friendly main street."],
+    ],
+    best: "A clear Saturday in July.",
+    tips: [
+      "Cliff edges have no rails on most tracks.",
+      "Trucks use the highway all day. Allow extra time behind them.",
+      "Tick and leech season is the warm, wet part of the year.",
+    ],
+    skip: "Mount Barney, unless you climb mountains often.",
+  },
+  "mount-glorious": {
+    intro: [
+      "The road climbs out of The Gap in tight bends, the temperature drops, and the birds get louder. In under an hour you're among strangler figs as wide as a car.",
+      "Brisbane people come up here for breakfast on a hot morning. Follow them.",
+    ],
+    stops: [
+      ["Jollys Lookout", "The city, the bay and the islands on a clear day."],
+      ["Mount Nebo", "A village with a cafe or two."],
+      ["Maiala", "Lawn, tables and the start of the best walks."],
+      ["Greenes Falls", "Worth it after rain."],
+      ["Walkabout Creek", "The park's visitor centre, on the way home at The Gap."],
+    ],
+    best: "Early on a weekday.",
+    tips: [
+      "Motorbikes and bikes love this road too. Take the bends slowly.",
+      "Phone reception drops out.",
+      "Stay on the track. Stinging trees grow beside it, and they hurt for weeks.",
+    ],
+    skip: "Sunday lunch without a booking.",
+  },
+  gympie: {
+    intro: [
+      "Gold turned up here in 1867 when Queensland was nearly broke, and a town grew around the diggings almost at once. The streets still wander the way the miners did.",
+      "The Rattler pulls out at ten behind a Queensland steam engine, crosses the river and rocks along to Amamoor.",
+    ],
+    stops: [
+      ["The old station", "Get there early to see the engine come in."],
+      ["Amamoor", "The engine turns on a turntable, and everyone comes to watch."],
+      ["Mary Street", "Banks built on gold."],
+      ["The Gold Mining Museum", "Pumps and sheds on the site of a mine. Check its opening days."],
+    ],
+    best: "A Saturday run, then lunch in Mary Street.",
+    tips: [
+      "Book ahead for school holidays.",
+      "Sit on either side on the way out and swap coming back.",
+      "Smoke and soot are part of it. Don't wear white.",
+    ],
+    skip: "Arriving at ten on the dot. That's when it leaves.",
+  },
+  "maryborough-qld": {
+    intro: [
+      "P.L. Travers was born in 1899 in a room above a bank here, and the bank is now a small, clever museum of storytelling. Outside, even the pedestrian lights show Mary Poppins with her umbrella.",
+      "The town was once a main port for immigrants, and the houses they built, wide and wooden and up on stilts, are some of the best in the state.",
+    ],
+    stops: [
+      ["The Story Bank", "Made for children, and adults stay longer."],
+      ["The Thursday market", "Stalls, the Town Crier, and a cannon."],
+      ["Queens Park", "Banyan trees and a walk of remembrance that follows the First World War."],
+      ["Brennan and Geraghty's Store", "A grocer's that closed in 1972 with everything still on the shelves."],
+      ["Portside", "Warehouses, and the old customs house."],
+    ],
+    best: "A Thursday morning.",
+    tips: [
+      "Hervey Bay is about 35 minutes on, so combine the two.",
+      "The Story Bank is closed on Mondays and shuts early on weekends.",
+      "Parking is easy. Walk from the Town Hall.",
+    ],
+    skip: "Sunday afternoon, when it's asleep.",
+  },
+  eumundi: {
+    intro: [
+      "The rule is that stallholders make, bake, grow or sew what they sell. It started in 1979 with a handful of stalls, and now it takes over the whole village twice a week.",
+      "Half an hour away, Mount Coolum is a single lump of volcanic rock beside the sea. It isn't high, but it's very steep.",
+    ],
+    stops: [
+      ["The Original Eumundi Markets", "Wednesday and Saturday mornings, under the figs."],
+      ["The main street", "Old pubs, galleries and a good bookshop."],
+      ["Mount Coolum", "A hard half hour up, and the whole coast at the top."],
+      ["Coolum Beach", "Patrolled, with a boardwalk over little bays."],
+    ],
+    best: "A Wednesday, which is gentler than Saturday.",
+    tips: [
+      "Take cash as well as a card.",
+      "Carry water up Mount Coolum. There's none on the track.",
+      "Noosa is 20 minutes from Eumundi.",
+    ],
+    skip: "Friday, if you came for the full market. Only part of it opens.",
+  },
+  "queen-mary-falls": {
+    intro: [
+      "Spring Creek runs quietly across the paddocks, reaches the edge of an old lava flow and falls off it. This is one of the first drops on a journey that ends at the mouth of the Murray, in South Australia.",
+      "Brush-tailed rock-wallabies live on the cliffs. They're rare, and good at staying still.",
+    ],
+    stops: [
+      ["The top lookout", "Flat, and done in ten minutes."],
+      ["The bottom", "Spray, ferns and a cool breeze."],
+      ["Daggs Falls and Browns Falls", "Two smaller ones on the road from Killarney. Daggs has a viewing platform by the road."],
+      ["Carrs Lookout", "The view down the Head Valley, a few minutes further on."],
+    ],
+    best: "A morning two days after rain.",
+    tips: [
+      "The road past Carrs Lookout towards Boonah is steep, narrow and partly unsealed. Most visitors come through Warwick.",
+      "King parrots will share your lunch if you let them. Please don't.",
+      "Warwick is 45 minutes away for a proper meal and a bed.",
+    ],
+    skip: "The circuit in heavy rain, when rocks fall and the gates close.",
+  },
+  cooktown: {
+    intro: [
+      "In June 1770 the Endeavour limped into this river with a hole from the reef. The crew stayed seven weeks, and the Guugu Yimithirr people told them a word that became kangaroo.",
+      "There was a quarrel over turtles, and then an old man came forward with a broken spear and made peace. People here call it the first recorded reconciliation.",
+    ],
+    stops: [
+      ["Cooktown Museum", "An old convent with the Endeavour's anchor and a cannon inside."],
+      ["Grassy Hill", "Cook climbed it to look for a way out through the reef."],
+      ["The botanic gardens", "Among the oldest in Queensland, founded in 1878."],
+      ["Black Mountain", "A hill of huge black boulders on the road in. Look from the car park."],
+      ["The Lions Den", "A corrugated iron pub at Helenvale, half an hour south."],
+    ],
+    best: "Sunset on Grassy Hill.",
+    tips: [
+      "The inland road from Cairns is sealed all the way. The coast road through the Daintree needs a four-wheel drive.",
+      "Cattle and kangaroos wander onto the road. Drive in daylight.",
+      "The wind blows hard from May to August. Hold your hat.",
+    ],
+    skip: "Swimming anywhere near the river.",
+  },
 };
