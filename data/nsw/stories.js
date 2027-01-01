@@ -1391,4 +1391,484 @@ window.STORIES = {
     ],
     skip: "The Wollumbin summit. The Bundjalung people have asked visitors not to climb.",
   },
+  ballina: {
+    intro: [
+      "Most people land at Ballina airport and turn left for Byron. Turn right and there's a river town where pelicans wait for the fishing boats and parking is easy.",
+      "Lennox Head is ten minutes north, with a headland, a surf village and a lake the colour of tea.",
+    ],
+    stops: [
+      ["Lake Ainsworth", "Still, dark water stained by tea trees, a few steps from the surf. Good for small children."],
+      ["Pat Morton Lookout", "Look for whales in winter and surfers all year."],
+      ["The Big Prawn", "Twenty-seven metres long, and worth a silly photo."],
+      ["Shaws Bay", "A sheltered lagoon for a swim near the river mouth."],
+      ["The maritime museum", "It holds a balsa raft that crossed the Pacific from Ecuador in 1973."],
+    ],
+    best: "An early swim at Lake Ainsworth, then breakfast in Lennox Head.",
+    tips: [
+      "Buses run between Ballina, Lennox Head and Byron Bay.",
+      "Shelly Beach has a cafe right above the sand.",
+      "In summer New South Wales is an hour ahead of Queensland.",
+    ],
+    skip: "Driving to Byron in the middle of a holiday weekend.",
+  },
+  bellingen: {
+    intro: [
+      "Bellingen grew rich on red cedar, then slowed down and kept its buildings. Musicians and makers moved in during the 1970s, and it still feels like their town.",
+      "Up the valley is a stretch of farmland called the Promised Land, where the Never Never River runs cold over smooth stones.",
+    ],
+    stops: [
+      ["Hyde Street", "The Hammond and Wheatley Emporium, built in 1900, is the one to step inside."],
+      ["The Never Never River", "Swim where the locals do, and take your rubbish home."],
+      ["Bat Island", "Go at dusk to see the flying foxes leave."],
+      ["Urunga", "A new boardwalk reaches out over the sand where two rivers meet the sea."],
+      ["Dorrigo", "Up the mountain for waterfalls, half an hour away."],
+    ],
+    best: "A Saturday morning in town, then a swim up the valley.",
+    tips: [
+      "Roads in the Promised Land are narrow and partly gravel. Go slowly.",
+      "The river rises fast after rain in the hills. Stay out if it's brown.",
+      "Flying foxes can carry disease. Never touch one.",
+    ],
+    skip: "The swimming holes on a hot Sunday in January. Go on a weekday.",
+  },
+  "nambucca-heads": {
+    intro: [
+      "The breakwater at Nambucca is an art gallery that anyone can join. Families have painted the rocks for decades with names, dates and jokes.",
+      "Climb to one of the lookouts and you see why they keep coming back. The river spreads out over pale sand before it reaches the surf.",
+    ],
+    stops: [
+      ["The V-Wall", "Read the rocks. Some families add to theirs every year."],
+      ["Captain Cook Lookout", "The big view over the river mouth and the beaches."],
+      ["Shelly Beach", "Sheltered, with rock pools at low tide."],
+      ["Scotts Head", "A curved bay with gentle waves for learning to surf."],
+      ["Bowraville", "A small town inland with a folk museum and a theatre from the 1940s."],
+    ],
+    best: "Low tide on a sunny morning, when the sandbars glow.",
+    tips: [
+      "Bring paint pens only if there's a bare rock. Don't paint over someone's.",
+      "Yarrahapinni lookout is a forest drive south, with a view to Smoky Cape.",
+      "The highway bypasses town now, so follow the signs in.",
+    ],
+    skip: "Swimming at the bar, where the river meets the sea.",
+  },
+  forster: {
+    intro: [
+      "Forster and Tuncurry sit either side of a narrow channel, joined by a long low bridge. On the running tide the water goes the colour of a swimming pool.",
+      "Three lakes stretch away to the south, with surf on one side of the road and still water on the other.",
+    ],
+    stops: [
+      ["Main Beach and the ocean baths", "Patrolled surf, and a big rock pool beside it."],
+      ["The channel", "Stand on the breakwall and watch for dolphins."],
+      ["Cape Hawke Lookout", "A tower above the trees, with lakes and ocean all around."],
+      ["One Mile Beach", "A surf beach with a huge dune at the southern end."],
+      ["Booti Booti National Park", "Elizabeth Beach is sheltered and faces north."],
+    ],
+    best: "A swim at Main Beach, oysters for lunch, then Cape Hawke late in the day.",
+    tips: [
+      "A flat-bottomed boat on Wallis Lake suits beginners. Stay out of the channel.",
+      "Green Point and Coomba are quiet spots on the lake.",
+      "Take The Lakes Way instead of the highway one way.",
+    ],
+    skip: "The bridge between ten and noon in the January holidays.",
+  },
+  "lake-macquarie": {
+    intro: [
+      "At low tide the cliffs at Caves Beach open into a row of sandstone rooms. You can walk from one to another and look out at the surf through the arches.",
+      "The lake behind is one of the biggest saltwater lakes in the country, with quiet bays, jetties and sailing clubs all the way around.",
+    ],
+    stops: [
+      ["The sea caves", "At the southern end of the beach. Go an hour either side of low tide."],
+      ["Catherine Hill Bay", "A mining village with cottages from the 1800s and the ruin of a coal jetty."],
+      ["Warners Bay", "The easiest place on the lake for a walk and lunch."],
+      ["Fernleigh Track", "Hire or bring a bike. The gradient is gentle."],
+      ["Swansea Channel", "Pelicans, fishing and fast clear water."],
+    ],
+    best: "Low tide early in the day, then lunch by the lake.",
+    tips: [
+      "Search for the Swansea tide time before you leave home.",
+      "Shoes help on the rocks inside the caves.",
+      "Wallarah National Park joins Catherine Hill Bay and Caves Beach with a coastal track.",
+    ],
+    skip: "The caves on a rising tide or a big swell. You can be trapped.",
+  },
+  "kanangra-walls": {
+    intro: [
+      "The Blue Mountains lookouts have railings, cafes and crowds. Kanangra has a gravel road, a rock edge and silence.",
+      "The walls drop into a gorge of blue ridges, one behind another, with Mount Cloudmaker on the far side.",
+    ],
+    stops: [
+      ["The first lookout", "The view most people come for, across to the walls themselves."],
+      ["The second lookout", "Look down on the steps of Kanangra Falls."],
+      ["The plateau", "Walk out a little way and sit well back from the edge."],
+      ["Boyd River", "A quiet camping area on the way in."],
+      ["Oberon", "The last town, with fuel, lunch and big cool-climate gardens nearby."],
+    ],
+    best: "Late afternoon, when the sun lights the walls.",
+    tips: [
+      "Fill up in Oberon. There's no fuel, water or phone signal after that.",
+      "The park road is gravel but fine for an ordinary car in dry weather.",
+      "Watch for wombats and kangaroos from late afternoon.",
+    ],
+    skip: "Racing out and back from Sydney in one day. It's long, and the drive home is dark.",
+  },
+  goulburn: {
+    intro: [
+      "Goulburn was made a city in 1863, the first one inland. Wool paid for the courthouse, the cathedral and the railway workshops, and they're all still standing.",
+      "Everyone stops for the sheep. Give the town another two hours.",
+    ],
+    stops: [
+      ["The Big Merino", "His name is Rambo. There's a wool shop underneath."],
+      ["St Saviour's Cathedral", "Sandstone outside, carved stone and bright glass inside."],
+      ["The Goulburn Courthouse", "A copper dome that would suit a capital."],
+      ["Rocky Hill", "A war memorial with a wide view and a modern museum beside it."],
+      ["The Waterworks", "An 1880s pump house with a working steam engine beside the river."],
+    ],
+    best: "A Saturday, when the museums and the cathedral are most likely to be open.",
+    tips: [
+      "The visitor centre on Sloane Street has a what's open list for the day.",
+      "Trains run here from Sydney.",
+      "It's often five degrees colder than Sydney. Bring a jacket.",
+    ],
+    skip: "The motorway food stops. Town is five minutes off the road.",
+  },
+  young: {
+    intro: [
+      "Young grows more cherries than anywhere else in the country. In the first week of December the town shuts a street, crowns a cherry queen and holds a pip spitting contest.",
+      "Before the orchards it was a goldfield called Lambing Flat. In 1861 mobs drove Chinese miners off their claims here, and the gardens by the old dam were built to remember them.",
+    ],
+    stops: [
+      ["The orchards", "Farm gates open along the roads in and out of town."],
+      ["Chinese Tribute Gardens", "Built beside a dam that Chinese miners are said to have dug."],
+      ["Lambing Flat Folk Museum", "It keeps the banner carried in the riots."],
+      ["Hilltops wineries", "High, cool country, good for shiraz and riesling."],
+      ["Murringo and Harden", "Small old towns for a slow drive home."],
+    ],
+    best: "A weekday morning in early December.",
+    tips: [
+      "The season depends on rain and can end early. Follow the orchards online.",
+      "Bring cash and a cool box.",
+      "Blossom lasts about two weeks, and the date moves each year.",
+    ],
+    skip: "Turning up after Christmas and expecting trees full of fruit.",
+  },
+  jindabyne: {
+    intro: [
+      "The first Jindabyne is under the lake. The town was moved up the hill in the 1960s when the Snowy scheme dammed the river, and in dry years people still go looking for the old church steps.",
+      "In winter it's where everyone sleeps and hires skis. In summer you get the same mountains with room to park.",
+    ],
+    stops: [
+      ["Banjo Paterson Park", "Sunset on the grass, near the statue of the explorer Strzelecki."],
+      ["Charlotte Pass", "Drive to the end of the road for the best easy view of the high peaks."],
+      ["Perisher", "Four linked villages and the biggest ski area in the country."],
+      ["Thredbo Valley Track", "A riverside trail for walkers and mountain bikes."],
+      ["Wollondibby", "Trout, schnapps and a distillery a few minutes from town."],
+    ],
+    best: "January, with a walk in the morning and the lake in the afternoon.",
+    tips: [
+      "In winter, two-wheel drives must carry chains in the national park.",
+      "The Skitube train from Bullocks Flat avoids the worst of the road in snow season.",
+      "Weather turns quickly above the trees. Take a warm layer, even in summer.",
+    ],
+    skip: "Driving up from Sydney late on a Friday in July.",
+  },
+  "wee-jasper": {
+    intro: [
+      "The road from Yass climbs, twists and drops into a valley that the phone network missed. There's a river, a few houses and white limestone showing through the grass.",
+      "Under it is Careys Cave, seven chambers of pale formations that you see on a small guided tour.",
+    ],
+    stops: [
+      ["Careys Cave", "Guided tours only. Look up the days before you leave."],
+      ["The Goodradigbee River", "Cold, clear and good for a paddle or a quiet swim."],
+      ["Burrinjuck Dam", "A long arm of blue water below steep hills."],
+      ["Cooma Cottage", "The 1830s home of the explorer Hamilton Hume, just outside Yass."],
+      ["Yass main street", "Verandahs, antiques and lunch."],
+    ],
+    best: "A spring weekend, with a picnic by the river.",
+    tips: [
+      "The road from Yass is sealed but narrow and winding. Allow an hour.",
+      "Fossils of ancient fish come from these rocks. Look, but leave them there.",
+      "Download your map first.",
+    ],
+    skip: "The unsealed back road to Canberra after rain.",
+  },
+  bermagui: {
+    intro: [
+      "The Blue Pool is cut into the rocks at the foot of a cliff. You walk down the steps, slide in, and the ocean breaks on the other side of the wall.",
+      "South of here the road runs through forest, over timber bridges and past lagoons to Tathra, where the last steamer wharf on this coast still stands.",
+    ],
+    stops: [
+      ["The Blue Pool", "Free and open to the sea. Waves wash over in a swell."],
+      ["Camel Rock", "Some of the oldest rock on the coast, a few minutes north."],
+      ["The coast drive", "About 45 minutes between the two towns, with beaches down short side roads."],
+      ["Tathra Wharf", "Built in the 1860s and rebuilt by people who wouldn't let it go."],
+      ["Mimosa Rocks", "Quiet beaches with forest right behind the sand."],
+    ],
+    best: "The Blue Pool early, before the sun and the crowd reach it.",
+    tips: [
+      "Side roads in Mimosa Rocks are gravel.",
+      "Book ahead for dinner in Bermagui in January.",
+      "Bega is 20 minutes from Tathra for the cheese centre.",
+    ],
+    skip: "Swimming in the Blue Pool when waves are breaking over the wall.",
+  },
+  "mount-kaputar": {
+    intro: [
+      "Drive across flat cotton country and a row of sharp peaks stands up out of nowhere. They're what's left of a volcano that went quiet about 17 million years ago.",
+      "At the top there are snow gums, cold nights and a bright pink slug as long as your hand.",
+    ],
+    stops: [
+      ["Sawn Rocks", "Lava that cooled into straight, six-sided pipes. It's half an hour north of Narrabri."],
+      ["The summit", "The road goes almost all the way to 1,489 metres."],
+      ["Doug Sky Lookout", "A short walk to cliffs and a wide drop."],
+      ["The pink slugs", "Look on wet tree trunks at night after rain."],
+      ["The Australia Telescope", "Six big dishes outside Narrabri, with a visitor centre."],
+    ],
+    best: "A winter afternoon on the summit, then the telescope the next morning.",
+    tips: [
+      "Kaputar Road is narrow, steep and partly unsealed. Not for caravans.",
+      "It can be ten degrees colder at the top.",
+      "Sawn Rocks and the summit are on different roads. Allow a day for both.",
+    ],
+    skip: "Sawn Rocks at midday. The morning light is better.",
+  },
+  penrith: {
+    intro: [
+      "The Nepean slides past Penrith wide and slow, then disappears between sandstone walls. Most of Sydney has driven over it and never stopped.",
+      "Start with the river loop. If it's hot, finish at the beach on the old quarry lake, which locals call Pondi.",
+    ],
+    stops: [
+      ["Yandhai Nepean Crossing", "A long footbridge with the mountains at the end of it."],
+      ["Tench Reserve", "Paddle craft, playgrounds and breakfast."],
+      ["The Rock Lookout", "The best view of the gorge, at Mulgoa."],
+      ["Penrith Beach", "Sand, flags and lifeguards on a deep blue lake. Arrive by car only."],
+      ["Museum of Fire", "Dozens of fire engines, and children can climb on some of them."],
+    ],
+    best: "Ride the river at seven, breakfast at nine.",
+    tips: [
+      "Trains stop at Penrith, 20 minutes' walk from the river.",
+      "The lake drops off quickly. Stay between the flags.",
+      "It's often ten degrees hotter than the coast in summer.",
+    ],
+    skip: "The Rock Lookout on a hot afternoon. There's little shade.",
+  },
+  tenterfield: {
+    intro: [
+      "Bald Rock is 750 metres long and 200 high, one smooth hump of granite on the Queensland border. You walk straight up the front of it.",
+      "In 1889 Sir Henry Parkes stood up in Tenterfield's School of Arts and said the colonies should become one country. The hall is still there, with a theatre inside.",
+    ],
+    stops: [
+      ["Bald Rock", "Follow the white dots up, and take the Bungoona track down."],
+      ["Boonoo Boonoo", "Say it bunna b'noo. Pools above the falls, and a lookout below."],
+      ["The School of Arts", "A small museum about Parkes and his speech."],
+      ["Tenterfield Saddler", "The bluestone shop from Peter Allen's song about his grandfather."],
+      ["The railway museum", "A pretty station where the trains stopped in 1988."],
+    ],
+    best: "Up the rock by nine, back in town for lunch.",
+    tips: [
+      "Take your own water. There's none at the rock.",
+      "Queensland doesn't use daylight saving, so clocks differ across the border in summer.",
+      "Girraween National Park is just over the border, with more granite.",
+    ],
+    skip: "Going up the bare face if it's wet. It's as slippery as it looks.",
+  },
+  inverell: {
+    intro: [
+      "The hills around Inverell are full of sapphires. Most are small and some are very good, and a bucket of gravel, a sieve and some patience is all it takes to look.",
+      "The town calls itself the Sapphire City and does it with a straight face. It also has one of the best country courthouses in the state.",
+    ],
+    stops: [
+      ["Fossicking", "Buy a bucket of wash and learn what you're looking for."],
+      ["Pioneer Village", "Cottages, a hall and a school moved here from around the district."],
+      ["Copeton Waters", "Boating, fishing for cod and very relaxed kangaroos."],
+      ["National Transport Museum", "More than 200 old cars and trucks."],
+      ["Myall Creek", "A memorial to the Aboriginal people killed in 1838, and to the trial that followed. 40 minutes west."],
+    ],
+    best: "A cool, sunny morning on your knees with a sieve.",
+    tips: [
+      "Sapphires look like dark glass until you hold them to the sun.",
+      "Ask at the visitor centre which fossicking parks are open.",
+      "Green Valley Farm near Tingha suits small children.",
+    ],
+    skip: "Copeton in a dry year without checking the water level first.",
+  },
+  "white-cliffs": {
+    intro: [
+      "There are about 50,000 old diggings here, each with a ring of white rock around the top. From the air it looks like the town has been shelled.",
+      "Miners worked out that it was cooler in the holes than out of them. Some of the homes now have galleries, kitchens and skylights, and it stays about 22 degrees all year.",
+    ],
+    stops: [
+      ["Underground homes", "Some owners open their doors. Look for the signs."],
+      ["An opal mine tour", "See a seam in the wall where somebody left it."],
+      ["Opal galleries", "Ask to see a pineapple, an opal found only here."],
+      ["The solar station", "Fourteen dishes from 1981, among the first in the world."],
+      ["Sunset on the diggings", "The white mounds turn pink."],
+    ],
+    best: "Sunset from above the diggings, then a bed underground.",
+    tips: [
+      "Fill up in Wilcannia or Broken Hill.",
+      "Book the underground motel before you leave home, and check its season.",
+      "Carry water. Kangaroos and emus are on the road at dusk.",
+    ],
+    skip: "Walking backwards to take a photo. The shafts are real.",
+  },
+  bourke: {
+    intro: [
+      "Back o' Bourke means the middle of nowhere, and people drive a long way to say they've been past it.",
+      "It was once one of the busiest inland ports in the world. Paddle steamers took wool down the Darling from a wharf three storeys high, built that way because the river could rise ten metres.",
+    ],
+    stops: [
+      ["Back O' Bourke Exhibition Centre", "The history of the river country, well told."],
+      ["The wharf and the river", "A copy of the old wharf, and a paddle boat when the water allows."],
+      ["Gundabooka", "A red range that rises out of flat scrub, an hour south."],
+      ["The cemetery", "Afghan cameleers, and the eye doctor Fred Hollows, who asked to be buried here."],
+      ["Mount Oxley", "A flat-topped hill with views on all sides. Ask in town about the key."],
+    ],
+    best: "Gundabooka at first light, when the cliffs are red.",
+    tips: [
+      "Fill up at every town.",
+      "Keep to the sealed highways after dark, or better, don't drive.",
+      "Phone signal stops soon after you leave town.",
+    ],
+    skip: "Coming in January for the photo of the sign.",
+  },
+  "glow-worm-tunnel": {
+    intro: [
+      "The tunnel was cut in 1907 to carry oil shale out of the Wolgan Valley. The railway lasted 25 years. Then the glow worms moved in.",
+      "They're the larvae of a small fly, and each one fishes with sticky threads and a blue light. Stand still for five minutes and there are hundreds.",
+    ],
+    stops: [
+      ["The tunnel", "387 metres long, with a bend in the middle where it's truly dark."],
+      ["The rock arch at the entrance", "Ferns, cliffs and a creek running out."],
+      ["The pagodas", "Stacked sandstone shapes along the road and the track."],
+      ["Newnes", "The ruins of the oil works, reached by a different road."],
+      ["Zig Zag Railway", "The steam line at Clarence, near the turn-off."],
+    ],
+    best: "A weekday, arriving at the tunnel before ten.",
+    tips: [
+      "Bring a torch each. Point it at the floor, not the walls.",
+      "Whisper. Noise and light make the glow worms switch off.",
+      "The last 23 km or so is gravel and rough in places. Take it slowly.",
+    ],
+    skip: "Sundays in school holidays, when the dark part is full of phones.",
+  },
+  grafton: {
+    intro: [
+      "A seed merchant began planting jacarandas in Grafton's streets in the 1870s. There are more than a thousand now, and when they drop their flowers the roads turn purple too.",
+      "The festival has run since 1935, and it's the oldest of its kind in the country. Shop windows, dogs and hair all join in.",
+    ],
+    stops: [
+      ["See Park", "The biggest trees, lit at night during the festival."],
+      ["Pound Street", "The tunnel of purple in all the photos."],
+      ["Christ Church Cathedral", "Brick, tall and framed by jacarandas."],
+      ["Susan Island", "Rainforest and a huge flying fox camp in the middle of the river."],
+      ["Maclean", "A town with tartan power poles, half an hour downstream."],
+    ],
+    best: "Sunrise on Pound Street, before the cars.",
+    tips: [
+      "Stand on the footpath, not the road, for photos.",
+      "Book a bed months ahead, or stay in Yamba.",
+      "The bridge has a strange double bend, with trains underneath.",
+    ],
+    skip: "Visiting in September and hoping they're early.",
+  },
+  laurieton: {
+    intro: [
+      "Diamond Head has quartz crystals in its cliffs, and from a ship they're said to flash in the sun. On land there's a campground where kangaroos treat the tents as scenery.",
+      "The writer Kylie Tennant lived here and wrote about the local bushman who built her hut. The hut is still here.",
+    ],
+    stops: [
+      ["Diamond Head", "The loop passes cliffs, heath and two beaches."],
+      ["Kylies Hut", "A small timber writer's hut, rebuilt after the 2019 fires."],
+      ["North Brother Mountain", "Drive to the top of Dooragan National Park for the view of lakes, rivers and ocean."],
+      ["Dunbogan and Camden Head", "A pilot station, a breakwall and dolphins."],
+      ["Crowdy Head", "A tiny lighthouse above a fishing harbour."],
+    ],
+    best: "The headland loop early, then North Brother at sunset.",
+    tips: [
+      "Part of the road into Crowdy Bay is gravel.",
+      "Take water. There's none for drinking in the park.",
+      "Hang gliders launch from North Brother when the wind is right.",
+    ],
+    skip: "Feeding the kangaroos. They know how to ask.",
+  },
+  "ellenborough-falls": {
+    intro: [
+      "The Ellenborough River runs quietly through farmland, then drops about 160 metres in one go. You hear it from the car park.",
+      "The steps to the bottom are hard work. Down there the spray soaks you and the cliff goes up forever.",
+    ],
+    stops: [
+      ["The first lookout", "Two minutes from the car."],
+      ["The Knoll", "The best photo, from straight across."],
+      ["The base", "Allow an hour and a half return, with rests."],
+      ["Wingham Brush", "Giant fig trees with buttress roots, beside the Manning River."],
+      ["Comboyne", "A small farming village on the plateau, good for a drive."],
+    ],
+    best: "Mid-morning, when the sun gets into the gorge.",
+    tips: [
+      "Roads in from Wingham and Comboyne include winding gravel. Allow an hour each way.",
+      "Wear proper shoes for the steps. They can be slick.",
+      "There's almost no phone signal at the falls.",
+    ],
+    skip: "Following a map app's shortcut through the forest roads.",
+  },
+  balmoral: {
+    intro: [
+      "Balmoral faces the gap between the Heads but never gets the surf. There are fig trees, a little island joined by a stone bridge, and a netted pool for swimming.",
+      "Walk around from the zoo ferry and you come to Bradleys Head, where the bridge and the Opera House line up across the water.",
+    ],
+    stops: [
+      ["Balmoral Beach", "Gentle enough for small children."],
+      ["Rocky Point Island", "Cross the bridge and have your picnic there."],
+      ["Bradleys Head", "The mast of HMAS Sydney, and the view."],
+      ["Chowder Bay", "A wharf, a cafe and good snorkelling around the piles."],
+      ["Georges Head", "Artists' studios in old army buildings."],
+    ],
+    best: "Ferry to the zoo wharf, walk to Chowder Bay, and a swim at Balmoral.",
+    tips: [
+      "Ferries to Taronga Zoo leave from Circular Quay.",
+      "The track has steps in places. Wear proper shoes.",
+      "Weekends in January are busy by nine.",
+    ],
+    skip: "Driving there on a hot Sunday.",
+  },
+  "centennial-park": {
+    intro: [
+      "On 1 January 1901 the colonies became a country in this park, in front of a crowd of 60,000. A small stone pavilion marks the spot.",
+      "These days it belongs to runners, horse riders, pelicans and birthday parties. Oxford Street's shops and terraces are ten minutes' walk away.",
+    ],
+    stops: [
+      ["The ponds", "Black swans, turtles and eels."],
+      ["Federation Pavilion", "The foundation stone of the nation is inside."],
+      ["Ian Potter Children's Wild Play Garden", "Water, tunnels and bamboo. Free, and closed for part of each week."],
+      ["Paddington Markets", "Saturdays since 1973, full of young designers."],
+      ["Five Ways", "Iron lace, a pub and good cake."],
+    ],
+    best: "Saturday morning, with a lap of the park and then the market.",
+    tips: [
+      "Bikes and pedal cars can be hired in the park.",
+      "Cars are kept out of parts of the park on some days.",
+      "Gates close to cars around sunset.",
+    ],
+    skip: "Parking in Paddington on a Saturday.",
+  },
+  tumbarumba: {
+    intro: [
+      "This was the first rail trail on public land in New South Wales. It opened in April 2020, a few months after the fires went through, and it brought people back.",
+      "You ride through cuttings and farmland and over old timber bridges, and there's chardonnay at the end.",
+    ],
+    stops: [
+      ["The rail trail", "Start in Tumbarumba. The Mannus Creek bridge is the prettiest stop."],
+      ["Paddys River Falls", "The creek jumps off a ledge in the forest, with room to stand behind the water."],
+      ["Courabyra and other cellar doors", "Chardonnay and sparkling from high vineyards."],
+      ["Batlow", "Orchards, a cider house and a cannery town's main street."],
+      ["Sugar Pine Walk", "The famous tall pines near Batlow burned in 2020. New ones have been planted."],
+    ],
+    best: "An autumn weekend, with the trail in the morning and a cellar door after.",
+    tips: [
+      "Hire a bike in Tumbarumba and book it for weekends.",
+      "Roads are winding and log trucks use them.",
+      "Nights are cold, even in April.",
+    ],
+    skip: "Trying to add Thredbo on the same day. The mountain road is slow, and closes in winter.",
+  },
 };

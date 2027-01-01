@@ -144,4 +144,64 @@ window.STORIES = {
     tips: ["Smaller cellar doors open only from Friday to Sunday.", "Pick a driver, or a tour.", "Two tastings before lunch is plenty."],
     skip: "Monday to Wednesday, when much of it is closed.",
   },
+  "gold-creek": {
+    intro: [
+      "If you have children with you in Canberra, this is the day they'll talk about. One side of the road is a village where the churches come up to your knee. The other side roars.",
+      "Cockington Green has been built by one family since the 1970s. Look closely, because something funny is happening in most of the scenes.",
+    ],
+    stops: [
+      ["Cockington Green Gardens", "Miniature English villages, and buildings from around the world."],
+      ["The miniature train", "A ride around the gardens."],
+      ["National Dinosaur Museum", "Real fossils inside, and big noisy models outside."],
+      ["Gold Creek Station shops", "Old buildings with craft, sweets and coffee."],
+      ["The reptile zoo", "Snakes and lizards, a few doors along. Check its hours."],
+    ],
+    best: "Gardens first, museum after lunch.",
+    tips: [
+      "Cockington Green is open from 9:30 am, and lets the last people in at 3:30 pm.",
+      "The dinosaur museum is open 10 am to 5 pm every day.",
+      "Ask about a joint ticket before you pay twice.",
+    ],
+    skip: "Trying to fit in the big national museums on the same day.",
+  },
+  "national-zoo": {
+    intro: [
+      "It's the only place in the country that puts a zoo and an aquarium together. It began as a small fish display by the dam and grew up the hill.",
+      "It's known for getting you close. You can feed a giraffe or meet a cheetah if you book, and it costs a good deal more than a walk around.",
+    ],
+    stops: [
+      ["The big cats", "Lions, tigers, cheetahs and snow leopards."],
+      ["The bears", "Sun bears and brown bears, often busiest in the morning."],
+      ["The aquarium", "Reef fish and sharks in a tunnel."],
+      ["The open range section", "Giraffes, zebras and rhinos across a wide hillside."],
+      ["Scrivener Dam", "The lake ends here. There's a cycle path to the city."],
+    ],
+    best: "Be there when it opens at 9:30 am.",
+    tips: [
+      "Book encounters weeks ahead, especially in school holidays.",
+      "Bring hats. There's not much shade on the hill.",
+      "The Arboretum is five minutes away, with the best playground in the city.",
+    ],
+    skip: "Leaving the open range until last. It's the longest walk.",
+  },
+  bungendore: {
+    intro: [
+      "Lake George can be 25 kilometres long. Some years it's a sheet of water with waves, and some years it's a paddock with sheep on it. People have been arguing about why for two hundred years.",
+      "The Ngunnawal name is Weereewa. Bungendore sits at the southern end, with old inns, good coffee and a gallery of Australian timber that's worth the drive alone.",
+    ],
+    stops: [
+      ["Bungendore Wood Works Gallery", "Furniture and bowls by the country's best makers."],
+      ["The green", "Cottages, a craft shop and a bakery."],
+      ["Weereewa Lookout", "On the Federal Highway, with the whole lake and the wind turbines."],
+      ["Lerida Estate and the lake wineries", "Pinot noir and shiraz on the western shore."],
+      ["Captains Flat", "An old mining town in the hills, half an hour south."],
+    ],
+    best: "Saturday lunch in the village, then the lookout late in the day.",
+    tips: [
+      "The lake has been falling since it filled in 2022, so don't expect it full.",
+      "The lookout is about 30 minutes north of Canberra, with easy access from the car.",
+      "Trains between Sydney and Canberra stop here.",
+    ],
+    skip: "Walking out on the lake bed. The mud under the crust is deep.",
+  },
 };

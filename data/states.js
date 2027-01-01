@@ -16,7 +16,7 @@ window.STATES = {
     hotline: "VicEmergency hotline 1800 226 226.", fireDistrict: "Central",
   },
   nsw: {
-    name: "New South Wales", short: "NSW", count: 73, at: [-32.4, 146.6], timeZone: "Australia/Sydney", capital: { name: "Sydney", lat: -33.868, lon: 151.209 },
+    name: "New South Wales", short: "NSW", count: 97, at: [-32.4, 146.6], timeZone: "Australia/Sydney", capital: { name: "Sydney", lat: -33.868, lon: 151.209 },
     line: "Day trips and weekends around Sydney, and the best known trips around Australia, measured from where you start.",
     covers: ["sydney-harbour", "blue-mountains", "jervis-bay", "byron-bay"],
     checks: [["fire bans and danger ratings", "https://www.rfs.nsw.gov.au/fire-information/fdr-and-tobans"], ["park closures", "https://www.nationalparks.nsw.gov.au/alerts/map"], ["Hazards Near Me", "https://www.nsw.gov.au/emergency/hazards-near-me-app"]],
@@ -58,7 +58,7 @@ window.STATES = {
     hotline: "NT SES 132 500.",
   },
   act: {
-    name: "Australian Capital Territory", short: "ACT", count: 8, at: [-36.2, 150.9], timeZone: "Australia/Sydney", capital: { name: "Canberra", lat: -35.293, lon: 149.127 },
+    name: "Australian Capital Territory", short: "ACT", count: 11, at: [-36.2, 150.9], timeZone: "Australia/Sydney", capital: { name: "Canberra", lat: -35.293, lon: 149.127 },
     line: "National collections around the lake, wild animals and mountain walks, all within an hour of the middle of Canberra.",
     covers: ["lake-burley-griffin", "arboretum", "tidbinbilla"],
     checks: [["fire bans and emergencies", "https://esa.act.gov.au/"], ["park closures", "https://www.parks.act.gov.au/"], ["ACT fire ban rules", "https://www.environment.act.gov.au/ACT-parks-conservation/bushfire-management/total-fire-ban"]],
