@@ -23,7 +23,7 @@ window.STATES = {
     hotline: "NSW RFS bush fire line 1800 679 737.",
   },
   qld: {
-    name: "Queensland", short: "Qld", count: 51, at: [-23.2, 144.6], timeZone: "Australia/Brisbane", capital: { name: "Brisbane", lat: -27.47, lon: 153.025 },
+    name: "Queensland", short: "Qld", count: 61, at: [-23.2, 144.6], timeZone: "Australia/Brisbane", capital: { name: "Brisbane", lat: -27.47, lon: 153.025 },
     line: "Day trips and weekends around Brisbane, then the reef, and the best known trips around Australia, measured from where you start.",
     covers: ["whitsundays", "noosa", "daintree"],
     checks: [["fire warnings", "https://www.fire.qld.gov.au/Current-Incidents"], ["park closures", "https://parks.qld.gov.au/park-alerts"], ["weather warnings", "https://www.bom.gov.au/qld/warnings/"]],
@@ -37,7 +37,7 @@ window.STATES = {
     hotline: "CFS bushfire information 1800 362 361.",
   },
   wa: {
-    name: "Western Australia", short: "WA", count: 44, at: [-25.6, 121.6], timeZone: "Australia/Perth", capital: { name: "Perth", lat: -31.953, lon: 115.857 },
+    name: "Western Australia", short: "WA", count: 54, at: [-25.6, 121.6], timeZone: "Australia/Perth", capital: { name: "Perth", lat: -31.953, lon: 115.857 },
     line: "Day trips and weekends around Perth, the long way north, and the best known trips around Australia, measured from where you start.",
     covers: ["esperance", "karijini", "broome"],
     checks: [["Emergency WA fire bans and warnings", "https://www.emergency.wa.gov.au/"], ["park closures", "https://alerts.dbca.wa.gov.au/"], ["main roads", "https://travelmap.mainroads.wa.gov.au/"]],
