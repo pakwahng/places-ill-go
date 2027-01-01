@@ -490,4 +490,244 @@ window.STORIES = {
     tips: ["The garden is usually open from 7:30 am until sunset or so.", "Fill up here before going north or west."],
     skip: "Summer afternoons.",
   },
+  glenelg: {
+    intro: [
+      "Adelaide people call it the Bay. The tram has been rolling down here since 1929, and ends ten steps from the sand.",
+      "South Australia began here too. The colony was proclaimed under a bent old gum tree in 1836, and a piece of the tree is still standing a few streets back.",
+    ],
+    stops: [
+      ["Moseley Square", "The town hall clock, buskers and the end of the line."],
+      ["The jetty", "Fishing rods, children jumping when they shouldn't, and a big sunset."],
+      ["The Old Gum Tree", "Proclamation Day is held here every 28 December."],
+      ["Bay Discovery Centre", "Small, free and good on shipwrecks and sideshows."],
+      ["Dolphin boats", "Swim with wild dolphins, or just watch from the deck."],
+    ],
+    best: "Late afternoon, with dinner after the sun goes.",
+    tips: [
+      "The tram takes about half an hour from the city.",
+      "Henley Beach, up the coast, is quieter and just as pretty.",
+      "If the water is foamy or a strange colour, stay out. South Australia has had an algal bloom since 2025, though most beaches are clear.",
+    ],
+    skip: "Driving down on a hot Saturday and looking for a park.",
+  },
+  cleland: {
+    intro: [
+      "There aren't any cages for the kangaroos. They lie about on the lawn, you buy a bag of food, and they come over and hold your hand still while they eat.",
+      "Up the road the white obelisk on Mount Lofty stands 727 metres above the sea, and you can see from the city to Kangaroo Island on a very clear day.",
+    ],
+    stops: [
+      ["The kangaroo and wallaby lawns", "Go early while they're hungry."],
+      ["The koalas", "Look for free, or pay extra to get closer."],
+      ["Dingoes, devils and reptiles", "Check the board for keeper talks."],
+      ["Mount Lofty Summit", "Sunset, when the lights come on below."],
+      ["Mount Lofty Botanic Garden", "Free, and glorious in late April."],
+    ],
+    best: "Animals at opening time, lunch, then the botanic garden.",
+    tips: [
+      "Koala holds are limited and stop on hot days. Book before you go.",
+      "A bus runs from the city to the summit and the park.",
+      "It closes on days of very high fire danger.",
+    ],
+    skip: "The steep walk from Waterfall Gully on a hot day.",
+  },
+  "hallett-cove": {
+    intro: [
+      "The Sugarloaf looks like something from the outback that took a wrong turn. It's white sand with a cap of red clay, standing over a blue gulf, ten minutes' walk from a railway station.",
+      "Look at the cliff tops as well. Ice scraped these grooves 280 million years ago, when Australia was joined to Antarctica.",
+    ],
+    stops: [
+      ["The Sugarloaf", "Stay on the boardwalk. It's fragile."],
+      ["The glacial pavement", "Smooth rock with long scratches, at the top of the cliff."],
+      ["The Amphitheatre", "Badlands in miniature."],
+      ["The suspension bridges", "New steel bridges over two gullies on the walkway."],
+      ["The beach", "Rocky, and good for a wander at low tide."],
+    ],
+    best: "An hour before sunset.",
+    tips: [
+      "Trains on the Seaford line stop at Hallett Cove Beach.",
+      "There are many steps on the coast path.",
+      "Port Willunga and the wineries are half an hour south.",
+    ],
+    skip: "Climbing on the Sugarloaf.",
+  },
+  goolwa: {
+    intro: [
+      "The Murray travels 2,500 kilometres and then has to squeeze out through a gap in the sand. Dredges often work to keep it open.",
+      "Goolwa grew rich when riverboats met the first public railway in the country here. Steam still leaves from the same wharf, and runs along the sea to Victor Harbor.",
+    ],
+    stops: [
+      ["The Cockle Train", "Half an hour along the cliffs to Victor Harbor."],
+      ["PS Oscar W", "A wood-fired paddle steamer from 1908. Ask about sailing days."],
+      ["The Murray Mouth lookout", "At the far end of Hindmarsh Island."],
+      ["Goolwa Beach", "Twist your heels in the sand and find pipis. Know the size and bag limits."],
+      ["The barrages", "Seals wait here for the fish."],
+    ],
+    best: "The train one way and lunch in Victor Harbor.",
+    tips: [
+      "In January 2027 the train runs every day until the 27th, then on weekends at the end of the month.",
+      "Coorong cruises leave from the wharf.",
+      "The surf at Goolwa Beach is rough. Swim at Horseshoe Bay in Port Elliot.",
+    ],
+    skip: "Swimming at Goolwa Beach away from the flags.",
+  },
+  strathalbyn: {
+    intro: [
+      "Scottish settlers chose this bend in the river in 1839 and built a church tower to match. The gardens around it are still the centre of town.",
+      "Ten minutes on, the Bremer River floods the vineyards at Langhorne Creek every winter. Some of the cabernet vines are the oldest in the world.",
+    ],
+    stops: [
+      ["St Andrew's Church", "The tower shows in every photo of the town."],
+      ["High Street", "Antiques, a bookshop and a good bakery."],
+      ["Langhorne Creek wineries", "Friendly, less busy than McLaren Vale, and good value."],
+      ["The frosted red gums", "Hundreds of years old, standing in the vines."],
+      ["Milang", "A jetty and a tiny railway museum on Lake Alexandrina."],
+    ],
+    best: "A winter Saturday with a fire and a glass of red.",
+    tips: [
+      "Most cellar doors open from Thursday to Monday.",
+      "Steam trains stop here on some Sundays.",
+      "It's an easy loop with Hahndorf or Goolwa.",
+    ],
+    skip: "Arriving on a Tuesday. Much of High Street rests.",
+  },
+  moonta: {
+    intro: [
+      "A shepherd found green stones at a wombat hole here in 1861. Within ten years thousands of Cornish miners had arrived, and built cottages, chapels and a habit of eating pasties that hasn't gone away.",
+      "Moonta, Kadina and Wallaroo make a triangle with the sea on one side. In the 1870s Moonta was the biggest town in the colony after Adelaide.",
+    ],
+    stops: [
+      ["Moonta Mines Railway", "50 minutes around the workings on a little train."],
+      ["The museum", "In the old school, with slates and canes."],
+      ["The sweet shop", "Jars to the ceiling, in the former post office."],
+      ["Moonta Bay", "A jetty with a netted swimming area."],
+      ["Wallaroo", "Blue crabs off the jetty and a big old smelter chimney."],
+    ],
+    best: "Train in the morning, pasty at noon, beach after.",
+    tips: [
+      "The train doesn't run when the forecast is 37 or more, or on a total fire ban.",
+      "Volunteers run most of it, so check the days.",
+      "The Cornish festival is in May, in odd years. Check the 2027 dates.",
+    ],
+    skip: "Trying to see the mines at two o'clock in January.",
+  },
+  arkaroola: {
+    intro: [
+      "The geologist Reg Sprigg bought this worn-out sheep station in 1968, took the goats off, and turned it into a sanctuary. His family still runs it.",
+      "The Ridgetop Track goes up and down granite peaks that look too steep to walk, let alone drive. At the end is Sillers Lookout, where the mountains stop and the desert runs out flat to the horizon.",
+    ],
+    stops: [
+      ["The Ridgetop Tour", "Four and a half hours with your own hands on the rail and cake at the top."],
+      ["The observatories", "Some of the clearest skies in the country."],
+      ["Yellow-footed rock-wallabies", "Dawn and dusk, near the waterholes."],
+      ["Paralana Hot Springs", "Look, don't swim. The water is slightly radioactive."],
+      ["Echo Camp and Nooldoonooldoona", "Waterholes with names worth saying."],
+    ],
+    best: "Three nights in July or August.",
+    tips: [
+      "The last 130 km or so from Copley is unsealed. It's fine for most cars when it's dry.",
+      "Book the Ridgetop Tour before you leave home.",
+      "Ikara-Flinders Ranges is on the way, so allow a week for both.",
+    ],
+    skip: "Coming in summer, or for one night.",
+  },
+  "kati-thanda": {
+    intro: [
+      "In 2026 floods from Queensland gave the lake its biggest fill since 1974. Most years it's salt, pink and white, and silent enough to hear your own blood.",
+      "The Arabana people ask visitors not to walk or drive on the surface. From the air you see far more anyway. Go up early, when the light is low.",
+    ],
+    stops: [
+      ["A scenic flight", "From Marree, William Creek or Coober Pedy. Ask for the Marree Man as well."],
+      ["Marree", "Old Ghan engines rusting beside the platform, and a mosque made by cameleers."],
+      ["William Creek", "About ten people, one pub and a busy airstrip."],
+      ["The Bubbler and Blanche Cup", "Springs that have run for thousands of years."],
+      ["Farina", "A ruined town with an underground bakery that opens for some weeks each winter."],
+    ],
+    best: "A dawn flight, then the springs.",
+    tips: [
+      "Ask the pilots how much water is left before you book. It dries from the edges in spring.",
+      "Carry fuel, food and water for an extra day.",
+      "The track suits a high car. Two spares are wise.",
+    ],
+    skip: "Driving onto the salt. Cars sink, and it's disrespectful.",
+  },
+  whyalla: {
+    intro: [
+      "HMAS Whyalla was the first ship built here, in 1941. She's now parked beside the highway on dry land, and a guide takes you through the engine room and the tiny bunks.",
+      "North of town, every winter, giant Australian cuttlefish come to the rocks at Point Lowly to breed, flashing colours like neon signs. Nowhere else has anything like it.",
+    ],
+    stops: [
+      ["HMAS Whyalla", "Guided tours run daily. Wear closed shoes."],
+      ["The circular jetty", "Dolphins sometimes swim through the middle."],
+      ["Point Lowly", "A white lighthouse, and the cuttlefish coast beside it."],
+      ["Whyalla Conservation Park", "Wild Dog Hill at sunset, red rock and big sky."],
+      ["The Ada Ryan Gardens", "Shade by the beach for lunch."],
+    ],
+    best: "A winter's day, with the ship in the morning and the lighthouse after.",
+    tips: [
+      "The museum is open from 10 am to 4 pm.",
+      "The water is about 12 degrees in June. Hire a thick wetsuit.",
+      "It's a good halfway stop to Port Lincoln.",
+    ],
+    skip: "Driving up just for cuttlefish without ringing first.",
+  },
+  beachport: {
+    intro: [
+      "Robe has the cafes and the crowds. Beachport, half an hour south, has a longer jetty and more parking.",
+      "The Pool of Siloam sits behind the dunes and is several times saltier than the sea. You don't swim in it so much as sit on it.",
+    ],
+    stops: [
+      ["The jetty", "The second longest in the state."],
+      ["Pool of Siloam", "Float with a newspaper, if anyone still has one."],
+      ["Bowman Scenic Drive", "Lookouts over reefs and small, wild beaches."],
+      ["Woakwine Cutting", "A huge trench one farmer and his helper dug with a bulldozer."],
+      ["Canunda National Park", "Dunes and sea cliffs near Southend."],
+    ],
+    best: "A still evening, with a fishing rod.",
+    tips: [
+      "Rinse off after the pool. Salt dries hard.",
+      "Crayfish season usually runs from October to May.",
+      "Salmon Hole has strong currents, so fish it rather than swim.",
+    ],
+    skip: "The pool if you've just shaved your legs.",
+  },
+  elliston: {
+    intro: [
+      "The Eyre Highway traffic misses this coast. That leaves the cliffs, the jetty and a lot of sky for about 300 locals and you.",
+      "At Talia, 40 minutes north, the sea has hollowed out a cave the size of a shearing shed in dark granite, under a ceiling of honeycomb limestone.",
+    ],
+    stops: [
+      ["The clifftop drive", "Giant heads, thongs and other sculptures beside the sea."],
+      ["The Woolshed", "Go at low tide, and never turn your back on the swell."],
+      ["The Tub", "A big round crater joined to the sea by a tunnel."],
+      ["Waterloo Bay", "Calm inside, and some of the heaviest waves in the state outside."],
+      ["Locks Well", "283 steps down to a famous salmon beach."],
+    ],
+    best: "An afternoon on the cliffs, then a cray for dinner.",
+    tips: [
+      "A memorial on the cliffs tells of the 1849 killing of Wirangu people here. Stop and read it.",
+      "It sits halfway between Port Lincoln and Streaky Bay.",
+      "Fuel up at each town.",
+    ],
+    skip: "The caves in big seas.",
+  },
+  "gawler-ranges": {
+    intro: [
+      "A volcano blew up here 1.5 billion years ago, and the lava cooled so slowly that it cracked into tall, square pillars. You can walk right up and put your hand on them.",
+      "It's only half a day from Port Lincoln or Port Augusta, yet it feels much further. Wombats, emus and yellow-footed rock-wallabies far outnumber cars.",
+    ],
+    stops: [
+      ["The Organ Pipes", "Late light turns them orange."],
+      ["Paney Homestead", "Old station buildings and a good campground nearby."],
+      ["Conical Hill", "A drive up for sunset over ancient dunes."],
+      ["Lake Gairdner", "160 km of white salt, with red hills around it. Reached on the northern side."],
+      ["Pildappa Rock", "A wave of pink granite near Minnipa, without the crowds of the west."],
+    ],
+    best: "Two nights in September.",
+    tips: [
+      "A four-wheel drive is best. High two-wheel drives manage much of it in the dry.",
+      "Pay entry and camping online before you lose signal.",
+      "Carry two days' extra water.",
+    ],
+    skip: "The ranges between December and March.",
+  },
 };
