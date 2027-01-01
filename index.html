@@ -19,8 +19,11 @@
 <header class="cover" id="cover">
   <img alt="" id="cover-photo" fetchpriority="high">
   <script>
-    // Someone who has said they live near Sydney lands on that page. Links to a place, plan or state are left alone.
-    try { if (!location.search && !location.hash && localStorage.getItem("places-ill-go:home") === "nsw") location.replace("./?state=nsw"); } catch { /* private browsing */ }
+    // Someone who has said they live near Sydney, Brisbane or Perth lands on that page. Links to a place, plan or state are left alone.
+    try {
+      const home = localStorage.getItem("places-ill-go:home");
+      if (!location.search && !location.hash && ["nsw", "qld", "wa"].includes(home)) location.replace(`./?state=${home}`);
+    } catch { /* private browsing */ }
   </script>
   <script src="data/states.js"></script>
   <script>
@@ -45,6 +48,8 @@
       <span id="home-city-title"><span class="wide">I live near</span><span class="narrow">Near</span></span>
       <button type="button" data-home="vic">Melbourne</button>
       <button type="button" data-home="nsw">Sydney</button>
+      <button type="button" data-home="qld">Brisbane</button>
+      <button type="button" data-home="wa">Perth</button>
       <a href="#where-to">Elsewhere</a>
     </div>
     <form class="cover-search" id="cover-search" role="search">

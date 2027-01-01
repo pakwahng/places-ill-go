@@ -191,7 +191,8 @@
         ...(place.photo ? [coverPhoto(place)] : []),
         el("div", { className: "wrap" },
           el("h2", { id: "reader-title", tabIndex: -1, textContent: place.name }),
-          paragraph("", `${number ? `Trip ${number}. ` : ""}${place.area}`))),
+          paragraph("", `${number ? `Trip ${number}. ` : ""}${place.area}`),
+          ...(place.photo?.rendered ? [el("span", { className: "rendered", textContent: RENDERED })] : []))),
       el("div", { className: "wrap" }, ...currentNotices().filter((n) => n.places?.includes(place.id)).map(noticeBox), ...glance, actions,
         el("div", { className: "reader-columns" }, main, el("aside", {}, heading("The practical part"), facts, printButton(() => print()),
           ...(place.photo ? [creditLine(place.photo)] : []))),
@@ -448,7 +449,11 @@
       const city = button.dataset.home, here = city === STATE.id;
       button.setAttribute("aria-pressed", here);
       button.addEventListener("click", () => {
-        try { localStorage.setItem("places-ill-go:home", city); } catch { /* private browsing: it just isn't remembered */ }
+        try {
+          // A new home city is where the beaches, bushwalks and Big Things pages start from too.
+          if (localStorage.getItem("places-ill-go:home") !== city) localStorage.removeItem("places-ill-go:beach-start");
+          localStorage.setItem("places-ill-go:home", city);
+        } catch { /* private browsing: it just isn't remembered */ }
         if (here) toast(`This page starts from ${START.name}, and will open here next time.`);
         else location.href = pageOf(city);
       });
@@ -635,7 +640,11 @@
     return [img];
   }
 
-  function creditLine({ credit, licence, licenceUrl, source, cropped }, label = "Main photo") {
+  // `rendered` is set on a picture made on a computer, for a place with no photo we're free to use. Every one says so.
+  const RENDERED = "Rendered picture, not a photo";
+
+  function creditLine({ credit, licence, licenceUrl, source, cropped, rendered }, label = "Main photo") {
+    if (rendered) return el("p", { className: "credit", textContent: `${RENDERED}. We found no photo of this place that's free to use, so the real one may look different.` });
     return el("p", { className: "credit" }, `${label}: `, el("a", { href: source, textContent: credit }), ", ",
       el("a", { href: licenceUrl, textContent: licence }), cropped ? ", cropped" : "");
   }
@@ -1268,6 +1277,7 @@
   // A photo with a name under it that opens the guide.
   function photoButton(trip, note, ...more) {
     const open = el("button", { type: "button", className: "photo-button" }, ...picture(trip, "photo", "(max-width: 560px) 80vw, 420px"),
+      ...(trip.photo?.rendered ? [el("span", { className: "rendered", textContent: RENDERED })] : []),
       el("strong", { textContent: numbered(trip) }), el("span", { textContent: note }), ...more);
     open.addEventListener("click", () => openPlace(trip.id));
     return open;
@@ -1306,7 +1316,7 @@
     if (STATE.isFront) {
       const choice = document.getElementById("getting-there");
       const show = (city) => window.BIG_NAMES.forEach(({ getThere }, i) => { items[i].querySelector(".getting").textContent = getThere[city]; });
-      choice.append(...[["vic", "Melbourne"], ["nsw", "Sydney"]].map(([city, name]) => {
+      choice.append(...Object.entries(window.HOME_CITIES).map(([city, { name }]) => {
         const input = el("input", { type: "radio", name: "getting-there", checked: city === STATE.id });
         input.addEventListener("change", () => show(city));
         return el("label", {}, input, name);
@@ -1319,14 +1329,13 @@
 
   /* ---------- Weekends and short breaks ---------- */
 
-  const CITY_NAMES = { vic: "Melbourne", nsw: "Sydney" };
-  const HOW = { car: "By car", train: "By train", plane: "By plane" };
+  const HOW = { car: "By car", train: "By train", boat: "By boat", plane: "By plane" };
   const GETAWAYS_SHOWN = 4;
 
   function drawGetaways() {
     const section = document.getElementById("getaways");
     if (!STATE.isFront) return section.remove();
-    document.getElementById("getaways-title").textContent = `Weekends and short breaks from ${CITY_NAMES[STATE.id]}`;
+    document.getElementById("getaways-title").textContent = `Weekends and short breaks from ${window.HOME_CITIES[STATE.id].name}`;
     const list = document.getElementById("getaways-list"), all = document.getElementById("getaways-all");
     const first = window.GETAWAYS_FIRST[STATE.id], rank = ({ id }) => first.includes(id) ? first.indexOf(id) : first.length;
     const mine = window.GETAWAYS.filter((g) => g.from[STATE.id]).sort((a, b) => rank(a) - rank(b));
@@ -1349,7 +1358,7 @@
       all.hidden = everything || shown.length <= GETAWAYS_SHOWN;
     };
     let how = "";
-    document.getElementById("getaways-how").append(...[["", "Any way"], ...Object.entries(HOW)].map(([value, name]) => {
+    document.getElementById("getaways-how").append(...[["", "Any way"], ...Object.entries(HOW).filter(([way]) => mine.some((g) => g.from[STATE.id][0] === way))].map(([value, name]) => {
       const input = el("input", { type: "radio", name: "getaways-how", value, checked: !value });
       input.addEventListener("change", () => show(how = value));
       return el("label", {}, input, name);
@@ -1368,7 +1377,7 @@
     const share = el("button", { type: "button", textContent: "Share this break" });
     share.addEventListener("click", () => sendOut(name, `${plural(nights, "night")}. ${why}`, `${PAGE_URL}#break-${id}`, (text) => { told.textContent = text; }, "Link copied. Paste it into a message."));
     // Plans from the town someone picked, if it's in the same state.
-    const leaveFrom = start ?? (state === STATE.id ? START.id : { vic: "melbourne-east", nsw: "sydney" }[state]);
+    const leaveFrom = start ?? (state === STATE.id ? START.id : window.HOME_CITIES[state]?.start);
     const plan = stops && el("a", { className: "button primary", textContent: "Open in the trip planner", href: `${pageOf(state)}&plan=${PLANNER.encode(stops.map(([stop, stay, stayNights = 0]) => ({ id: stop, stay, nights: stayNights })))}&leave=540&start=${leaveFrom}&break=${id}` });
     const cities = Object.keys(from).sort((a, b) => (b === STATE.id) - (a === STATE.id));
     return [
@@ -1378,7 +1387,7 @@
         el("dl", { className: "glance" }, fact("How long", plural(nights, "night")), fact("Getting there", HOW[from[cities[0]][0]]), fact("Best time", best)),
         el("p", { className: "reader-actions" }, ...(plan ? [plan] : []), share), told,
         heading("Getting there"),
-        ...cities.map((city) => el("p", { className: "getaway-words" }, el("strong", { textContent: `From ${CITY_NAMES[city]}: ` }), from[city][1])),
+        ...cities.map((city) => el("p", { className: "getaway-words" }, el("strong", { textContent: `From ${window.HOME_CITIES[city].name}: ` }), from[city][1])),
         heading("Day by day"),
         el("ol", { className: "getaway-days" }, ...days.map(([title, text], i) => el("li", {}, el("span", { textContent: `Day ${i + 1}` }), el("div", {}, el("h4", { textContent: title }), paragraph("", text))))),
         heading("Before you go"),

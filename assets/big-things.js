@@ -25,7 +25,7 @@
 
   // ---- Where they start
   const towns = Object.entries(START_TOWNS).filter(([state]) => STATES[state]).flatMap(([state, list]) => list.map((t) => ({ ...t, state })));
-  let start = towns.find((t) => t.id === (read(START_KEY) ?? read("places-ill-go:start")?.id)) ?? towns[0];
+  let start = towns.find((t) => t.id === (read(START_KEY) ?? window.homeStart()));
   function km(b, from = start) {
     const rad = Math.PI / 180;
     const h = Math.sin((b.lat - from.lat) * rad / 2) ** 2 + Math.cos(b.lat * rad) * Math.cos(from.lat * rad) * Math.sin((b.lon - from.lon) * rad / 2) ** 2;

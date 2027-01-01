@@ -1,17 +1,18 @@
-// Weekends and short breaks from Melbourne (vic) and Sydney (nsw), shown on those two front pages, best known first.
-// from: how to get there from each city, as [car, train or plane, words]. A city with no entry doesn't see the break in its list.
+// Weekends and short breaks from Melbourne (vic), Sydney (nsw), Brisbane (qld) and Perth (wa), shown on those four front pages, best known first.
+// from: how to get there from each city, as [car, train, boat or plane, words]. A city with no entry doesn't see the break in its list.
 // days: one more than nights. stops: [place, minutes, nights after it] in the state's trip planner, with start as the town to plan from.
 // cover: the place whose main photo is used. Its credit is repeated in photo, because the page may belong to another state.
-window.GETAWAYS_CHECKED = "31 December 2026";
+window.GETAWAYS_CHECKED = "1 January 2027";
 // The four shown first in each city.
-window.GETAWAYS_FIRST = { vic: ["great-ocean-road", "hobart", "high-country", "sydney"], nsw: ["blue-mountains-by-train", "hunter-and-newcastle", "jervis-bay", "melbourne"] };
+window.GETAWAYS_FIRST = { vic: ["great-ocean-road", "hobart", "high-country", "sydney"], nsw: ["blue-mountains-by-train", "hunter-and-newcastle", "jervis-bay", "melbourne"],
+  qld: ["noosa", "byron-bay", "kgari-and-hervey-bay", "granite-belt"], wa: ["margaret-river", "rottnest", "pinnacles-and-kalbarri", "albany-and-denmark"] };
 window.GETAWAYS = [
   { id: "great-ocean-road",
     name: "Great Ocean Road",
     nights: 2,
     state: "vic",
     cover: "twelve-apostles",
-    from: {"vic":["car","Leave from the Torquay end and come home inland through Colac, which takes about 3 hours."],"nsw":["plane","Fly to Melbourne, about 1 hr 30 min, and hire a car at the airport."]},
+    from: {"vic": ["car", "Leave from the Torquay end and come home inland through Colac, which takes about 3 hours."], "nsw": ["plane", "Fly to Melbourne, about 1 hr 30 min, and hire a car at the airport."], "qld": ["plane", "Fly to Melbourne, about 2 hr 25 min, and hire a car at the airport."], "wa": ["plane", "Fly to Melbourne, about 3 hr 35 min, and hire a car at the airport."]},
     why: "Surf towns, rainforest and the Twelve Apostles, slowly enough to stop.",
     best: "February to April, once the holiday traffic has gone. Winter is wild and quiet.",
     days: [
@@ -31,7 +32,7 @@ window.GETAWAYS = [
     nights: 2,
     state: "nsw",
     cover: "blue-mountains",
-    from: {"nsw":["train","About 2 hours from Central to Katoomba, roughly every hour. Opal caps an adult at $9.65 a day from Friday to Sunday."],"vic":["plane","Fly to Sydney, about 1 hr 30 min, then take the train from Central, about 2 hours."]},
+    from: {"nsw": ["train", "About 2 hours from Central to Katoomba, roughly every hour. Opal caps an adult at $9.65 a day from Friday to Sunday."], "vic": ["plane", "Fly to Sydney, about 1 hr 30 min, then take the train from Central, about 2 hours."], "qld": ["plane", "Fly to Sydney, about 1 hr 30 min, then take the train from Central, about 2 hours."]},
     why: "Cliffs, waterfalls and scones, with a station in every village.",
     best: "April and May, and September to November.",
     days: [
@@ -49,7 +50,7 @@ window.GETAWAYS = [
     nights: 3,
     state: "tas",
     cover: "hobart",
-    from: {"vic":["plane","Fly direct, about 1 hr 15 min."],"nsw":["plane","Fly direct, about 1 hr 55 min."]},
+    from: {"vic": ["plane", "Fly direct, about 1 hr 15 min."], "nsw": ["plane", "Fly direct, about 1 hr 55 min."], "qld": ["plane", "Fly direct, about 2 hr 45 min."], "wa": ["plane", "Fly direct, about 4 hours."]},
     why: "Mona, a Saturday market and convict ruins above the sea.",
     best: "December to March. June is dark, cold and fun, with the winter festival.",
     days: [
@@ -70,7 +71,7 @@ window.GETAWAYS = [
     nights: 5,
     state: "qld",
     cover: "outer-reef",
-    from: {"vic":["plane","Fly direct to Cairns, about 3 hr 30 min."],"nsw":["plane","Fly direct to Cairns, about 3 hours."]},
+    from: {"vic": ["plane", "Fly direct to Cairns, about 3 hr 30 min."], "nsw": ["plane", "Fly direct to Cairns, about 3 hours."], "qld": ["plane", "Fly direct to Cairns, about 2 hr 20 min."], "wa": ["plane", "Fly direct to Cairns, about 4 hr 20 min, on some days. Otherwise change in Brisbane."]},
     why: "Two World Heritage places that meet at the water's edge.",
     best: "May to October, which is dry and has no stingers. From November to May it's hot, wet and cheaper.",
     days: [
@@ -85,7 +86,7 @@ window.GETAWAYS = [
       "The reef boat, for early in the trip, so you can move it if the wind comes up."
     ],
     start: "cairns-city",
-    stops: [["cairns",300,1],["kuranda",360,1],["port-douglas",240,1],["outer-reef",480,1],["daintree",420,1]],
+    stops: [["cairns",180,1],["kuranda",360,1],["port-douglas",240,1],["outer-reef",480,1],["daintree",300,1]],
     guides: [["qld","cairns","Cairns and the reef"],["qld","kuranda","Kuranda"],["qld","port-douglas","Port Douglas"],["qld","outer-reef","Great Barrier Reef day trip"],["qld","daintree","Daintree and Cape Tribulation"]],
     photo: {"alt":"Pink and cream corals on the outer reef","credit":"Gökhan Tolun","licence":"CC BY-SA 4.0","licenceUrl":"https://creativecommons.org/licenses/by-sa/4.0/","source":"https://commons.wikimedia.org/wiki/File:Great_Barrier_Reef_Corals.jpg"} },
   { id: "hunter-and-newcastle",
@@ -93,7 +94,7 @@ window.GETAWAYS = [
     nights: 2,
     state: "nsw",
     cover: "hunter-valley",
-    from: {"nsw":["car","About 2 hours by the motorway, or a bit longer through Wollombi."],"vic":["plane","Fly to Newcastle, about 1 hr 35 min, then drive about 50 minutes."]},
+    from: {"nsw": ["car", "About 2 hours by the motorway, or a bit longer through Wollombi."], "vic": ["plane", "Fly to Newcastle, about 1 hr 35 min, then drive about 50 minutes."], "qld": ["plane", "Fly to Newcastle, about 1 hr 15 min, then drive about 50 minutes."]},
     why: "Vineyards on Saturday, ocean baths on Sunday.",
     best: "March to May, and September to November. The middle of summer is hot.",
     days: [
@@ -123,7 +124,7 @@ window.GETAWAYS = [
     book: [
       "Tidal River, months ahead for summer and long weekends. Foster and Yanakie are the fallback."
     ],
-    stops: [["waratah-bay",120],["wilsons-promontory",420,2]],
+    stops: [["waratah-bay",120],["wilsons-promontory",240,2]],
     guides: [["vic","waratah-bay","Fish Creek and Cape Liptrap"],["vic","wilsons-promontory","Wilsons Promontory"]],
     photo: {"alt":"Norman Beach and Tidal River from the top of Mount Oberon","credit":"Emanuele.ancona","licence":"CC BY-SA 4.0","licenceUrl":"https://creativecommons.org/licenses/by-sa/4.0/","source":"https://commons.wikimedia.org/wiki/File:Norman_Beach%2C_Tidal_River%2C_and_squeaky_beach_from_Mt_Oberon_summit.jpg"} },
   { id: "jervis-bay",
@@ -142,7 +143,7 @@ window.GETAWAYS = [
     book: [
       "Beds from December to January, early. Booderee costs $20 a day for a car."
     ],
-    stops: [["wollongong",60],["kiama",90],["jervis-bay",480,2]],
+    stops: [["wollongong",60],["kiama",90],["jervis-bay",240,2]],
     guides: [["nsw","wollongong","Wollongong and Nan Tien Temple"],["nsw","kiama","Kiama and the Illawarra"],["nsw","jervis-bay","Jervis Bay"]],
     photo: {"alt":"White sand and clear water at Hyams Beach","credit":"Nick-D","licence":"CC BY-SA 4.0","licenceUrl":"https://creativecommons.org/licenses/by-sa/4.0/","source":"https://commons.wikimedia.org/wiki/File:Hyams_Beach_December_2026.jpg"} },
   { id: "uluru",
@@ -150,7 +151,7 @@ window.GETAWAYS = [
     nights: 3,
     state: "nt",
     cover: "uluru",
-    from: {"vic":["plane","Fly direct to Ayers Rock Airport, about 3 hours, on some days. Otherwise change in Sydney."],"nsw":["plane","Fly direct to Ayers Rock Airport, about 3 hr 30 min."]},
+    from: {"vic": ["plane", "Fly direct to Ayers Rock Airport, about 3 hours, on some days. Otherwise change in Sydney."], "nsw": ["plane", "Fly direct to Ayers Rock Airport, about 3 hr 30 min."], "qld": ["plane", "Fly to Ayers Rock Airport with a change, usually in Sydney. Allow most of a day each way."], "wa": ["plane", "Fly to Ayers Rock Airport with a change in Melbourne or Sydney. Allow a full day each way."]},
     why: "Sunrise, the base walk and more stars than you've ever seen.",
     best: "May to September. In summer it's often close to 40 degrees, and walks shut by late morning.",
     days: [
@@ -171,7 +172,7 @@ window.GETAWAYS = [
     nights: 3,
     state: "vic",
     cover: "city-laneways",
-    from: {"nsw":["plane","Fly about 1 hr 30 min, then take the airport bus to the city. You only need a car for the last day."]},
+    from: {"nsw": ["plane", "Fly about 1 hr 30 min, then take the airport bus to the city. You only need a car for the last day."], "qld": ["plane", "Fly about 2 hr 25 min, then take the airport bus to the city. You only need a car for the last day."], "wa": ["plane", "Fly about 3 hr 35 min, then take the airport bus to the city. You only need a car for the last day."]},
     why: "Laneways, big sport, good coffee and a day in the wine country.",
     best: "March to May, and October and November. Bring a layer in any month.",
     days: [
@@ -192,7 +193,7 @@ window.GETAWAYS = [
     nights: 3,
     state: "nsw",
     cover: "sydney-harbour",
-    from: {"vic":["plane","Fly about 1 hr 30 min, then take the train to the city. You don't need a car."]},
+    from: {"vic": ["plane", "Fly about 1 hr 30 min, then take the train to the city. You don't need a car."], "qld": ["plane", "Fly about 1 hr 30 min, then take the train to the city. You don't need a car."], "wa": ["plane", "Fly about 4 hr 15 min, then take the train to the city. You don't need a car."]},
     why: "The harbour, the ocean and the mountains, all by public transport.",
     best: "March to May, and September to November.",
     days: [
@@ -233,7 +234,7 @@ window.GETAWAYS = [
     nights: 4,
     state: "qld",
     cover: "whitsundays",
-    from: {"vic":["plane","Fly direct to Proserpine, about 3 hours, or Hamilton Island when flights are running."],"nsw":["plane","Fly direct to Proserpine, about 2 hr 30 min, or Hamilton Island, about 2 hr 30 min."]},
+    from: {"vic": ["plane", "Fly direct to Proserpine, about 3 hours, or Hamilton Island when flights are running."], "nsw": ["plane", "Fly direct to Proserpine, about 2 hr 30 min, or Hamilton Island, about 2 hr 30 min."], "qld": ["plane", "Fly direct to Proserpine, about 1 hr 40 min, or Hamilton Island, about 1 hr 45 min."], "wa": ["plane", "Fly to Proserpine or Hamilton Island with a change in Brisbane. Allow a full day each way."]},
     why: "Whitehaven Beach, and a boat to get you there.",
     best: "June to October. The sea has stingers from about November to May, so wear a suit.",
     days: [
@@ -255,7 +256,7 @@ window.GETAWAYS = [
     nights: 2,
     state: "act",
     cover: "war-memorial",
-    from: {"nsw":["car","About 3 hours on the motorway, or about 4 hr 30 min by train, three times a day."],"vic":["plane","Fly direct, about 1 hr 10 min. Everything is close to the airport."]},
+    from: {"nsw": ["car", "About 3 hours on the motorway, or about 4 hr 30 min by train, three times a day."], "vic": ["plane", "Fly direct, about 1 hr 10 min. Everything is close to the airport."], "qld": ["plane", "Fly direct, about 1 hr 45 min. Everything is close to the airport."], "wa": ["plane", "Fly direct, about 3 hr 50 min, on some days. Everything is close to the airport."]},
     why: "Big museums, most of them free, and bush at the edge of town.",
     best: "March to May, and September for the flowers.",
     days: [
@@ -275,7 +276,7 @@ window.GETAWAYS = [
     nights: 3,
     state: "tas",
     cover: "cradle-mountain",
-    from: {"vic":["plane","Fly direct to Launceston, about 1 hr 10 min. Hire a car."],"nsw":["plane","Fly direct to Launceston, about 1 hr 45 min. Hire a car."]},
+    from: {"vic": ["plane", "Fly direct to Launceston, about 1 hr 10 min. Hire a car."], "nsw": ["plane", "Fly direct to Launceston, about 1 hr 45 min. Hire a car."], "qld": ["plane", "Fly direct to Launceston, about 2 hr 35 min. Hire a car."], "wa": ["plane", "Fly to Launceston with a change in Melbourne. Hire a car."]},
     why: "Wombats and a mirror lake, then cool-climate wine.",
     best: "December to April. Late April has the golden beech.",
     days: [
@@ -296,7 +297,7 @@ window.GETAWAYS = [
     nights: 3,
     state: "nsw",
     cover: "byron-bay",
-    from: {"vic":["plane","Fly to Ballina or the Gold Coast, about 2 hr 10 min. Hire a car."],"nsw":["plane","Fly to Ballina, about 1 hr 20 min. Hire a car, or drive about 8 hours with a stop overnight."]},
+    from: {"vic": ["plane", "Fly to Ballina or the Gold Coast, about 2 hr 10 min. Hire a car."], "nsw": ["plane", "Fly to Ballina, about 1 hr 20 min. Hire a car, or drive about 8 hours with a stop overnight."], "qld": ["car", "About 2 hours on the motorway. Allow longer on Friday afternoons."], "wa": ["plane", "Fly to Brisbane, about 4 hr 35 min, then drive about 2 hours."]},
     why: "A lighthouse walk, warm water and lunch in the hills.",
     best: "March to May for warm sea and smaller crowds, and June to October for whales.",
     days: [
@@ -356,7 +357,7 @@ window.GETAWAYS = [
     nights: 6,
     state: "wa",
     cover: "rottnest",
-    from: {"vic":["plane","Fly to Perth, about 4 hours."],"nsw":["plane","Fly to Perth, about 5 hours."]},
+    from: {"vic": ["plane", "Fly to Perth, about 4 hours."], "nsw": ["plane", "Fly to Perth, about 5 hours."], "qld": ["plane", "Fly to Perth, about 5 hr 20 min."]},
     why: "Quokkas, wine and beaches worth crossing the country for.",
     best: "October to April for beaches, and September for wildflowers.",
     days: [
@@ -380,7 +381,7 @@ window.GETAWAYS = [
     nights: 3,
     state: "qld",
     cover: "gold-coast",
-    from: {"vic":["plane","Fly direct, about 2 hr 10 min."],"nsw":["plane","Fly direct, about 1 hr 20 min."]},
+    from: {"vic": ["plane", "Fly direct, about 2 hr 10 min."], "nsw": ["plane", "Fly direct, about 1 hr 20 min."], "qld": ["car", "About 1 hr 10 min on the motorway. The train and tram go too."], "wa": ["plane", "Fly to Brisbane, about 4 hr 35 min, then drive about 1 hr 10 min. Some direct flights run in December and January."]},
     why: "A theme park day for the kids, and old rainforest an hour inland.",
     best: "April to October, with warm days and less rain.",
     days: [
@@ -401,7 +402,7 @@ window.GETAWAYS = [
     nights: 4,
     state: "qld",
     cover: "noosa",
-    from: {"vic":["plane","Fly to the Sunshine Coast, about 2 hr 20 min, then drive about 30 minutes."],"nsw":["plane","Fly to the Sunshine Coast, about 1 hr 35 min, then drive about 30 minutes."]},
+    from: {"vic": ["plane", "Fly to the Sunshine Coast, about 2 hr 20 min, then drive about 30 minutes."], "nsw": ["plane", "Fly to the Sunshine Coast, about 1 hr 35 min, then drive about 30 minutes."], "qld": ["car", "About 2 hours on the motorway."], "wa": ["plane", "Fly to Brisbane, about 4 hr 35 min, then drive about 2 hours."]},
     why: "A gentle beach, a national park and nowhere you have to be.",
     best: "April to October. January is hot, wet and busy.",
     days: [
@@ -461,7 +462,7 @@ window.GETAWAYS = [
     nights: 3,
     state: "sa",
     cover: "barossa",
-    from: {"vic":["plane","Fly about 1 hr 20 min. Hire a car for the Barossa."],"nsw":["plane","Fly about 2 hours. Hire a car for the Barossa."]},
+    from: {"vic": ["plane", "Fly about 1 hr 20 min. Hire a car for the Barossa."], "nsw": ["plane", "Fly about 2 hours. Hire a car for the Barossa."], "qld": ["plane", "Fly about 2 hr 40 min. Hire a car for the Barossa."], "wa": ["plane", "Fly about 2 hr 50 min. Hire a car for the Barossa."]},
     why: "One of the best food markets in the country, an hour from old vines.",
     best: "March and April, and September to November.",
     days: [
@@ -474,7 +475,7 @@ window.GETAWAYS = [
       "The Central Market is closed on Sundays and Mondays. Avoid mid-February to mid-March unless you want the festivals, when rooms cost more."
     ],
     start: "adelaide-city",
-    stops: [["adelaide",300,1],["adelaide-hills",150],["barossa",420,2]],
+    stops: [["adelaide",180,1],["adelaide-hills",120],["barossa",300,2]],
     guides: [["sa","adelaide","Adelaide and Glenelg"],["sa","adelaide-hills","Adelaide Hills and Hahndorf"],["sa","barossa","Barossa Valley"]],
     photo: {"alt":"Rows of vines at Seppeltsfield","credit":"Yu Chu Chin","licence":"CC BY-SA 4.0","licenceUrl":"https://creativecommons.org/licenses/by-sa/4.0/","source":"https://commons.wikimedia.org/wiki/File:Seppeltsfield%2C_Adelaide_on_28_September_2025_-_03.jpg"} },
   { id: "kangaroo-island",
@@ -482,7 +483,7 @@ window.GETAWAYS = [
     nights: 4,
     state: "sa",
     cover: "kangaroo-island",
-    from: {"vic":["plane","Fly to Adelaide, about 1 hr 20 min, and drive about 1 hr 45 min to the ferry."],"nsw":["plane","Fly to Adelaide, about 2 hours, and drive about 1 hr 45 min to the ferry."]},
+    from: {"vic": ["plane", "Fly to Adelaide, about 1 hr 20 min, and drive about 1 hr 45 min to the ferry."], "nsw": ["plane", "Fly to Adelaide, about 2 hours, and drive about 1 hr 45 min to the ferry."], "qld": ["plane", "Fly to Adelaide, about 2 hr 40 min, and drive about 1 hr 45 min to the ferry."], "wa": ["plane", "Fly to Adelaide, about 2 hr 50 min, and drive about 1 hr 45 min to the ferry."]},
     why: "Sea lions on the sand, strange orange rocks and hardly any traffic.",
     best: "October to April.",
     days: [
@@ -496,7 +497,7 @@ window.GETAWAYS = [
       "The ferry, from about $49 for an adult and $99 for a car each way. Check that your hire car is allowed on it."
     ],
     start: "adelaide-city",
-    stops: [["mclaren-vale",240,1],["kangaroo-island",480,3]],
+    stops: [["mclaren-vale",150,1],["kangaroo-island",300,3]],
     guides: [["sa","mclaren-vale","McLaren Vale and Port Willunga"],["sa","kangaroo-island","Kangaroo Island"]],
     photo: {"alt":"The Remarkable Rocks, carved by wind and salt","credit":"GrahamWitt","licence":"CC BY-SA 4.0","licenceUrl":"https://creativecommons.org/licenses/by-sa/4.0/","source":"https://commons.wikimedia.org/wiki/File:Remarkable_Rocks_by_Graham.jpg"} },
   { id: "penguins-and-dinosaurs",
@@ -504,7 +505,7 @@ window.GETAWAYS = [
     nights: 2,
     state: "vic",
     cover: "phillip-island",
-    from: {"vic":["car","About 2 hours to Phillip Island."],"nsw":["plane","Fly to Melbourne, about 1 hr 30 min, then drive about 2 hr 15 min from the airport."]},
+    from: {"vic": ["car", "About 2 hours to Phillip Island."], "nsw": ["plane", "Fly to Melbourne, about 1 hr 30 min, then drive about 2 hr 15 min from the airport."], "qld": ["plane", "Fly to Melbourne, about 2 hr 25 min, then drive about 2 hr 15 min from the airport."]},
     why: "The easiest weekend for kids: penguins, koalas, rock pools and fossils.",
     best: "All year. Penguins come in every night, later in summer and earlier in winter.",
     days: [
@@ -534,7 +535,7 @@ window.GETAWAYS = [
     book: [
       "Dinner in Orange and lunch in Millthorpe. Tonic there opens Thursday to Sunday."
     ],
-    stops: [["blue-mountains",90],["orange",420,2]],
+    stops: [["blue-mountains",90],["orange",180,2]],
     guides: [["nsw","blue-mountains","Blue Mountains"],["nsw","orange","Orange and Mount Canobolas"]],
     photo: {"alt":"Red autumn trees along Byng Street in Orange","credit":"Puzzlement","licence":"CC BY-SA 4.0","licenceUrl":"https://creativecommons.org/licenses/by-sa/4.0/","source":"https://commons.wikimedia.org/wiki/File:Autumn_trees_in_Byng_St%2C_Orange_NSW.jpg"} },
   { id: "grampians",
@@ -574,7 +575,7 @@ window.GETAWAYS = [
       "The chairlift stops for wind and lightning, so keep a spare day for the walk."
     ],
     start: "sydney",
-    stops: [["thredbo",420,3]],
+    stops: [["thredbo",180,3]],
     guides: [["nsw","thredbo","Thredbo and Mount Kosciuszko"]],
     photo: {"alt":"A blue lake among green alpine hills below Mount Kosciuszko","credit":"Robert van Aalst","licence":"CC BY-SA 4.0","licenceUrl":"https://creativecommons.org/licenses/by-sa/4.0/","source":"https://commons.wikimedia.org/wiki/File:A_northeasterly_view_from_Mount_Kosciuszko.jpg"} },
   { id: "lakes-and-caves",
@@ -683,4 +684,340 @@ window.GETAWAYS = [
     ],
     guides: [["vic","castlemaine-maldon","Castlemaine and Maldon"]],
     photo: {"alt":"A steam locomotive at Maldon on the Victorian Goldfields Railway","credit":"nzsteam","licence":"CC BY 2.0","licenceUrl":"https://creativecommons.org/licenses/by/2.0/","source":"https://commons.wikimedia.org/wiki/File:Loco_K190_1_Maldon_2014-05-07.jpg"} },
+  { id: "granite-belt",
+    name: "Granite Belt wine weekend",
+    nights: 2,
+    state: "qld",
+    cover: "stanthorpe",
+    from: {"qld": ["car", "About 3 hours to Stanthorpe, over Cunninghams Gap."]},
+    why: "Cellar doors, log fires and bare granite domes, in Queensland's coldest corner.",
+    best: "May to October. Frosty mornings in July are the best of it.",
+    days: [
+      ["Pie, wine, fire", "Stop at Suttons for apple pie, and share it, because the slices are huge. Call at a cellar door around Glen Aplin, then light the fire."],
+      ["Girraween", "Climb the Pyramid early, 3.6 km return with a very steep bare rock at the end. If that's too much, the Granite Arch loop is 1.6 km and easy. Have a long winery lunch at Ballandean."],
+      ["A farm stall, then home", "Buy fruit from a roadside stall and take the drive home slowly."]
+    ],
+    book: [
+      "A cottage with a fire, well ahead for winter weekends. Stay off the domes in the rain."
+    ],
+    stops: [["stanthorpe", 420, 2]],
+    guides: [["qld", "stanthorpe", "Stanthorpe and Girraween"]],
+    photo: {"alt":"Walkers climbing the bare granite of The Pyramid at Girraween","credit":"Patncath","licence":"CC BY-SA 4.0","licenceUrl":"https://creativecommons.org/licenses/by-sa/4.0/","source":"https://commons.wikimedia.org/wiki/File:Giraween_National_Park_-_The_Pyramids.jpg"} },
+  { id: "straddie",
+    name: "Straddie by train and ferry",
+    nights: 2,
+    state: "qld",
+    cover: "minjerribah",
+    from: {"qld": ["train", "Train to Cleveland, a bus to the ferry, then the island bus from Dunwich to Point Lookout. Allow about 2 hours to the island."]},
+    why: "Gorges, turtles and very long beaches, and you can leave the car at home.",
+    best: "June to October for whales. Any time for a swim.",
+    days: [
+      ["Point Lookout", "Swim at Cylinder Beach, the calmest of the patrolled ones. Walk the North Gorge boardwalk at dusk, 1.2 km, when the kangaroos are out."],
+      ["The lakes and Main Beach", "Swim in the warm, tea-coloured water of Brown Lake. Walk to Karboora, or Blue Lake, but don't swim there, because it's sacred."],
+      ["One more swim", "Walk the gorge again early and look for turtles and rays. Catch an afternoon boat."]
+    ],
+    book: [
+      "A room at Point Lookout. The walk-on ferry is $23 return for an adult."
+    ],
+    stops: [["minjerribah", 420, 2]],
+    guides: [["qld", "minjerribah", "Minjerribah / North Stradbroke Island"]],
+    photo: {"alt":"Pandanus and blue water beside the North Gorge Walk","credit":"Tanya Dedyukhina","licence":"CC BY 3.0","licenceUrl":"https://creativecommons.org/licenses/by/3.0/","source":"https://commons.wikimedia.org/wiki/File:Gorge_walk_-_panoramio.jpg"} },
+  { id: "kgari-and-hervey-bay",
+    name: "K'gari and Hervey Bay",
+    nights: 4,
+    state: "qld",
+    cover: "kgari",
+    from: {"qld": ["car", "About 3 hr 35 min to Hervey Bay. The barge to the island leaves from River Heads, close by."], "vic": ["plane", "Fly to Brisbane and drive about 3 hr 35 min, or change planes there for Hervey Bay."], "nsw": ["plane", "Fly to Brisbane, about 1 hr 30 min, and drive about 3 hr 35 min, or change planes there for Hervey Bay."]},
+    why: "Lakes, rainforest and a beach for a highway, on the biggest sand island in the world.",
+    best: "Late July to October, when the whales are in the bay. April to October is dry.",
+    days: [
+      ["Hervey Bay", "Swim near high tide, then walk to the end of Urangan Pier for sunset."],
+      ["Whales or the gardens", "Take a half day whale cruise in season. Otherwise, see the botanic gardens and walk the Esplanade."],
+      ["Across to the island", "Take the barge from River Heads. Swim at Lake McKenzie after 3 pm, when the tours have gone."],
+      ["The eastern beach", "See Eli Creek, the Maheno wreck and Indian Head, and swim at Champagne Pools."],
+      ["Central Station, then home", "Walk beside Wanggoolba Creek early, catch the barge back and start the drive home."]
+    ],
+    book: [
+      "A guided tour, unless you've driven on sand before. You need a real four-wheel drive, a $61.80 permit and the barge.",
+      "Keep children close and never feed the dingoes."
+    ],
+    start: "brisbane-city",
+    stops: [["hervey-bay", 240, 2], ["kgari", 480, 2]],
+    guides: [["qld", "kgari", "K'gari"], ["qld", "hervey-bay", "Hervey Bay"]],
+    photo: {"alt":"Lake McKenzie's white rim and blue water from the air","credit":"Hagai Agmon-Snir","licence":"CC BY-SA 4.0","licenceUrl":"https://creativecommons.org/licenses/by-sa/4.0/","source":"https://commons.wikimedia.org/wiki/File:LakeMcKenzieNov112024.jpg"} },
+  { id: "rainforest-rim",
+    name: "Springbrook and Lamington",
+    nights: 2,
+    state: "qld",
+    cover: "lamington",
+    from: {"qld": ["car", "About 2 hours to Lamington, the last part narrow and winding. Drive it in daylight."], "nsw": ["plane", "Fly to the Gold Coast, about 1 hr 20 min, then drive about 1 hr 30 min."], "vic": ["plane", "Fly to the Gold Coast, about 2 hr 10 min, then drive about 1 hr 30 min."]},
+    why: "Ancient rainforest on the edge of an old volcano, with parrots at breakfast.",
+    best: "April to October. Nights are cold and clear.",
+    days: [
+      ["Up to the trees", "Have lunch in Canungra. Cross the tree top walk, then see the sunset from Python Rock, 3.1 km return."],
+      ["Morans Falls", "Get up for the birds. Walk to Morans Falls, 4.4 km return and steep on the way back. Spend the afternoon on a shorter track, or doing nothing."],
+      ["Springbrook", "Drive around to Best of All Lookout, a 600 metre walk past Antarctic beech trees, and the western lookout at Purling Brook Falls."]
+    ],
+    book: [
+      "Check the Queensland park alerts first. Storm damage has closed parts of some tracks."
+    ],
+    stops: [["lamington", 420, 2], ["springbrook", 180]],
+    guides: [["qld", "lamington", "Lamington and O'Reilly's"], ["qld", "springbrook", "Springbrook"]],
+    photo: {"alt":"Elabana Falls spilling over mossy ledges","credit":"Alandean88","licence":"CC BY-SA 4.0","licenceUrl":"https://creativecommons.org/licenses/by-sa/4.0/","source":"https://commons.wikimedia.org/wiki/File:Elebana_Falls%2C_Lamington_National_Park.jpg"} },
+  { id: "montville-and-the-sea",
+    name: "Montville, Maleny and the sea",
+    nights: 2,
+    state: "qld",
+    cover: "glass-house-mountains",
+    from: {"qld": ["car", "About 1 hr 15 min to the Glass House Mountains."]},
+    why: "Volcanic peaks, a waterfall and a ridge-top village, then prawns at the beach.",
+    best: "March to June, after the summer rain.",
+    days: [
+      ["The Glass House Mountains", "Climb Mount Ngungun early, 2.8 km return and steep. Have lunch in Maleny, then walk the Mary Cairncross loop and look for pademelons."],
+      ["Kondalilla Falls", "Be there by 8 am for the circuit, 4.7 km with more than 300 stairs. Spend the afternoon in Montville."],
+      ["Mooloolaba", "Swim between the flags, then buy cooked prawns at the trawler wharf. It's about 1 hr 20 min home."]
+    ],
+    book: [
+      "A cottage on the range for the weekend. Check that the whole Kondalilla circuit is open."
+    ],
+    stops: [["glass-house-mountains", 300, 1], ["kondalilla", 240, 1], ["mooloolaba", 240]],
+    guides: [["qld", "glass-house-mountains", "Glass House Mountains and Maleny"], ["qld", "kondalilla", "Montville and Kondalilla Falls"], ["qld", "mooloolaba", "Mooloolaba and Caloundra"]],
+    photo: {"alt":"Sunset over the peaks from Mount Ngungun","credit":"Newretreads","licence":"CC BY-SA 4.0","licenceUrl":"https://creativecommons.org/licenses/by-sa/4.0/","source":"https://commons.wikimedia.org/wiki/File:Glasshouse_Mountains_from_Mt_Ngungun_2.jpg"} },
+  { id: "turtles",
+    name: "Turtles at Mon Repos",
+    nights: 2,
+    state: "qld",
+    cover: "bundaberg",
+    from: {"qld": ["car", "About 4 hr 30 min to Bundaberg, or fly in under an hour."]},
+    why: "Stand on a dark beach while a loggerhead turtle lays her eggs.",
+    best: "Mid-November to January for nesting, and January to late March for hatchlings.",
+    days: [
+      ["Bargara, then the beach at night", "Swim at Bargara and have an early dinner. Be at Mon Repos for your time slot, and bring a jumper and patience."],
+      ["Rum and a flyer", "Sleep in. See the Hinkler Hall of Aviation or tour the distillery, then swim again."],
+      ["The slow way home", "Walk part of the Turtle Trail before you go."]
+    ],
+    book: [
+      "The turtle tour, $31.30 for an adult. It must be booked online, and holiday nights sell out. Storms can cancel it."
+    ],
+    stops: [["bundaberg", 300, 2]],
+    guides: [["qld", "bundaberg", "Bundaberg and Mon Repos"]],
+    photo: {"alt":"Two turtle hatchlings crossing the sand towards the sea at Mon Repos","credit":"Caroline","licence":"CC BY-SA 4.0","licenceUrl":"https://creativecommons.org/licenses/by-sa/4.0/","source":"https://commons.wikimedia.org/wiki/File:Turtle_Conservation_Park%2C_Mon_Repos%2C_Queensland%2C_2020%2C_01.jpg","focus":"50% 80%"} },
+  { id: "tangalooma",
+    name: "Tangalooma and the wrecks",
+    nights: 1,
+    state: "qld",
+    cover: "moreton-island",
+    from: {"qld": ["boat", "A ferry from Brisbane. Check-in and the crossing take about 1 hr 50 min."]},
+    why: "Snorkel over fifteen old ships, then see wild dolphins at the jetty.",
+    best: "September to May, on calm weekdays.",
+    days: [
+      ["The wrecks", "Take the first boat. Walk about 1.5 km up the beach and snorkel the wrecks at slack tide. Be at the jetty at dusk for the dolphins."],
+      ["The Desert", "Climb the bare dunes early, before the sand gets hot, then swim until the boat home."]
+    ],
+    book: [
+      "The boat and a room, well before weekends and holidays. Go another day if it's windy."
+    ],
+    stops: [["moreton-island", 420, 1]],
+    guides: [["qld", "moreton-island", "Mulgumpin / Moreton Island"]],
+    photo: {"alt":"Rusting shipwrecks off a beach at sunset","credit":"[mapu]","licence":"CC BY 2.0","licenceUrl":"https://creativecommons.org/licenses/by/2.0/","source":"https://commons.wikimedia.org/wiki/File:Moreton_Island_shipwrecks.jpg"} },
+  { id: "margaret-river",
+    name: "Margaret River",
+    nights: 3,
+    state: "wa",
+    cover: "margaret-river",
+    from: {"wa": ["car", "About 3 hr 15 min, with Busselton as the break."]},
+    why: "Wine, caves, karri trees and two capes, without rushing any of it.",
+    best: "October and November, and March to May.",
+    days: [
+      ["Busselton, then sunset", "Walk or ride the train along the Busselton Jetty. Drive on to Sugarloaf Rock for sunset."],
+      ["Wilyabrup", "See three cellar doors, with a long lunch at one of them."],
+      ["South to the lighthouse", "See Lake Cave, the Boranup forest and the stingrays at Hamelin Bay, then climb the lighthouse at Cape Leeuwin."],
+      ["A last swim", "Go to the farmers market if it's Saturday, swim at Meelup, then drive home."]
+    ],
+    book: [
+      "The big lunch, a few weeks ahead, and the train on the jetty."
+    ],
+    stops: [["busselton", 120], ["margaret-river", 180, 3]],
+    guides: [["wa", "margaret-river", "Margaret River"], ["wa", "busselton", "Busselton and Dunsborough"]],
+    photo: {"alt":"Sugarloaf Rock standing in the sea near Cape Naturaliste","credit":"David Stanley","licence":"CC BY 2.0","licenceUrl":"https://creativecommons.org/licenses/by/2.0/","source":"https://commons.wikimedia.org/wiki/File:Sugarloaf_Rock_%2823760632472%29.jpg"} },
+  { id: "rottnest",
+    name: "A night on Rottnest",
+    nights: 1,
+    state: "wa",
+    cover: "rottnest",
+    from: {"wa": ["boat", "Ferries take 25 minutes from Fremantle, 45 from Hillarys and 90 from Perth."], "vic": ["plane", "Fly to Perth, about 4 hours, then take the ferry."], "nsw": ["plane", "Fly to Perth, about 5 hours, then take the ferry."], "qld": ["plane", "Fly to Perth, about 5 hr 20 min, then take the ferry."]},
+    why: "Quokkas, bikes and 63 beaches, and the place to yourself after the last day boat.",
+    best: "October to April, and midweek if you can.",
+    days: [
+      ["The near bays", "Take the first ferry and pick up a bike. Swim at the Basin, then climb Wadjemup Lighthouse. The quokkas come out around the settlement at dusk."],
+      ["West End", "Ride out to the seals and the boardwalk at the end of the island. Snorkel at Little Salmon Bay on the way back, then catch a late ferry."]
+    ],
+    book: [
+      "A room or cabin, months ahead for summer, with your ferry and bike."
+    ],
+    stops: [["rottnest", 480, 1]],
+    guides: [["wa", "rottnest", "Rottnest Island"]],
+    photo: {"alt":"A quokka on Rottnest Island","credit":"SeanMack","licence":"CC BY-SA 3.0","licenceUrl":"https://creativecommons.org/licenses/by-sa/3.0/","source":"https://commons.wikimedia.org/wiki/File:Rottnest_Quokka_2004_SeanMcClean.jpg"} },
+  { id: "pinnacles-and-kalbarri",
+    name: "Pinnacles to Kalbarri",
+    nights: 4,
+    state: "wa",
+    cover: "kalbarri",
+    from: {"wa": ["car", "About 2 hours to Cervantes. Kalbarri is about 6 hr 15 min from Perth in one go."]},
+    why: "Limestone spires at sunset, a pink lake and red river gorges.",
+    best: "August to October, for wildflowers and cool mornings.",
+    days: [
+      ["The Pinnacles", "Stop at Lancelin for the dunes and Cervantes for lobster. Be at the Pinnacles 90 minutes before sunset, and stay in Cervantes."],
+      ["Up the coast", "Look around Geraldton's museum and the HMAS Sydney II Memorial. See Hutt Lagoon, pinkest in the middle of a sunny day, on the way to Kalbarri."],
+      ["The gorges", "Be at Nature's Window for sunrise, then walk out on the Skywalk. Swim at the river mouth in the afternoon."],
+      ["The cliffs", "Walk part of the Bigurda Trail past Natural Bridge. Watch the sun go down at Red Bluff."],
+      ["Home", "Start early. Watch for kangaroos at both ends of the day."]
+    ],
+    book: [
+      "Rooms in Kalbarri for spring. Don't plan gorge walks in the warm months, when the Loop Trail closes at 7 am."
+    ],
+    stops: [["pinnacles", 150, 1], ["geraldton", 120], ["kalbarri", 150, 3]],
+    guides: [["wa", "pinnacles", "The Pinnacles and Cervantes"], ["wa", "geraldton", "Geraldton and the Abrolhos"], ["wa", "kalbarri", "Kalbarri"]],
+    photo: {"alt":"Nature's Window, a hole through layered red rock","credit":"Tirin","licence":"CC BY-SA 3.0","licenceUrl":"https://creativecommons.org/licenses/by-sa/3.0/","source":"https://commons.wikimedia.org/wiki/File:Kalbarri_Natures_Window.jpg"} },
+  { id: "albany-and-denmark",
+    name: "Albany, Denmark and the giant trees",
+    nights: 4,
+    state: "wa",
+    cover: "denmark",
+    from: {"wa": ["car", "About 4 hr 45 min to Albany, or fly in a little over an hour."]},
+    why: "Wild granite coast, a green swimming hole and a walk through the treetops.",
+    best: "November to April for swimming, and June to October for whales.",
+    days: [
+      ["The Porongurups", "Break the drive with the Granite Skywalk, 4.7 km return with a ladder at the end. Sleep in Albany."],
+      ["Albany", "Give the National Anzac Centre two hours, then see The Gap and Natural Bridge. Stay well back from the edges."],
+      ["Little Beach", "Take a picnic to Two Peoples Bay, then drive to Denmark for the night."],
+      ["Greens Pool and the giants", "Swim at Greens Pool before nine, then walk up into the tingle trees in the Valley of the Giants."],
+      ["Scotsdale Road", "Buy cheese and wine for home, then start the long drive."]
+    ],
+    book: [
+      "The Tree Top Walk, $23 for an adult, and rooms for the summer holidays."
+    ],
+    stops: [["porongurup", 150], ["albany", 90, 2], ["denmark", 420, 2]],
+    guides: [["wa", "albany", "Albany and the south coast"], ["wa", "denmark", "Denmark, Greens Pool and the tree tops"], ["wa", "porongurup", "Porongurup Granite Skywalk"]],
+    photo: {"alt":"Sheltered water and low rocks at Greens Pool on a cloudy day","credit":"Aliceinthealice","licence":"CC0","licenceUrl":"https://creativecommons.org/publicdomain/zero/1.0/","source":"https://commons.wikimedia.org/wiki/File:Greens_Pool_at_William_Bay_National_Park%2C_September_2026_01.jpg"} },
+  { id: "karri-forest",
+    name: "Pemberton and the karri forest",
+    nights: 2,
+    state: "wa",
+    cover: "pemberton",
+    from: {"wa": ["car", "About 3 hr 40 min to Pemberton."]},
+    why: "Some of the tallest trees in the world, and a fire to sit beside afterwards.",
+    best: "September to November for wildflowers. Winter is misty, with the falls running.",
+    days: [
+      ["Under the big trees", "Drive in through Manjimup. Look up at the Gloucester Tree late in the day, and climb only if it's open and you want to."],
+      ["Warren and Beedelup", "Drive the Heartbreak Trail down to the Warren River, then cross the swinging bridge at Beedelup Falls. Have a long lunch between them."],
+      ["Big Brook Dam", "Walk or swim at the dam in the forest, then drive home."]
+    ],
+    book: [
+      "A cottage in the trees. Check the park alerts for the climbing trees."
+    ],
+    stops: [["pemberton", 420, 2]],
+    guides: [["wa", "pemberton", "Pemberton and the karri forest"]],
+    photo: {"alt":"Climbing pegs winding up the Gloucester Tree","credit":"badjonni","licence":"CC BY-SA 2.0","licenceUrl":"https://creativecommons.org/licenses/by-sa/2.0/","source":"https://commons.wikimedia.org/wiki/File:Climbing_the_gloucester_tree_%28845071407%29.jpg"} },
+  { id: "fremantle-by-train",
+    name: "Fremantle by train",
+    nights: 1,
+    state: "wa",
+    cover: "fremantle",
+    from: {"wa": ["train", "About 30 minutes from Perth station. Everything is on foot from there."]},
+    why: "Convict history, markets and a drink with your feet almost in the sand.",
+    best: "Friday to Sunday, when the markets are open.",
+    days: [
+      ["The prison and the markets", "Take a tour of Fremantle Prison, then eat your way around the markets. Have a drink at Bathers Beach at sunset."],
+      ["Shipwrecks", "See the stern of the Batavia in the Shipwrecks Museum. Have a long lunch before the train home, or take the ferry to Rottnest."]
+    ],
+    book: [
+      "A prison tour, from $25. The torchlight one fills up."
+    ],
+    stops: [["fremantle", 420, 1]],
+    guides: [["wa", "fremantle", "Fremantle"]],
+    photo: {"alt":"Old stone buildings along High Street, Fremantle","credit":"Calistemon","licence":"CC BY-SA 4.0","licenceUrl":"https://creativecommons.org/licenses/by-sa/4.0/","source":"https://commons.wikimedia.org/wiki/File:High_Street%2C_Fremantle%2C_seen_from_Cliff_Street%2C_May_2026.jpg"} },
+  { id: "wave-rock",
+    name: "York and Wave Rock",
+    nights: 1,
+    state: "wa",
+    cover: "wave-rock",
+    from: {"wa": ["car", "About 1 hr 25 min to York, and under 4 hours to Wave Rock."]},
+    why: "An old main street, golden wheat and a granite wave fifteen metres high.",
+    best: "August to October, for canola and wildflowers.",
+    days: [
+      ["Out through York", "Walk up Avon Terrace and look in at the Town Hall. Reach Wave Rock for the late light, when the stripes glow."],
+      ["Sunrise on top", "Climb the steps early, then walk to Hippo's Yawn. See the hand stencils at Mulka's Cave before the drive home."]
+    ],
+    book: [
+      "A room in Hyden. Entry to Wave Rock is $15 a vehicle."
+    ],
+    stops: [["york", 120], ["wave-rock", 240, 1]],
+    guides: [["wa", "york", "York and the Avon Valley"], ["wa", "wave-rock", "Wave Rock and Hyden"]],
+    photo: {"alt":"Wave Rock curling over bare granite","credit":"DaHuzyBru","licence":"CC BY-SA 4.0","licenceUrl":"https://creativecommons.org/licenses/by-sa/4.0/","source":"https://commons.wikimedia.org/wiki/File:Wave_Rock%2C_January_2025_01.jpg"} },
+  { id: "ningaloo",
+    name: "Ningaloo Reef",
+    nights: 4,
+    state: "wa",
+    cover: "ningaloo",
+    from: {"wa": ["plane", "Fly to Exmouth, about 2 hours, and hire a car."], "vic": ["plane", "Fly to Perth, about 4 hours, then on to Exmouth, about 2 hours. Hire a car."], "nsw": ["plane", "Fly to Perth, about 5 hours, then on to Exmouth, about 2 hours. Hire a car."], "qld": ["plane", "Fly to Perth, about 5 hr 20 min, then on to Exmouth, about 2 hours. Hire a car."]},
+    why: "Walk in off the sand, put your face in the water and you're over the coral.",
+    best: "April and May, when the whale sharks are in and the wind has dropped.",
+    days: [
+      ["Exmouth", "Pick up the car and some food. See the sunset from Vlamingh Head lighthouse."],
+      ["Turquoise Bay and Yardie Creek", "Walk above the red gorge at Yardie Creek early and look for rock-wallabies. Then snorkel the calm Bay side of Turquoise Bay. The Drift side is for strong swimmers, and you must get out before the sandbar."],
+      ["A day on a boat", "Swim beside whale sharks from March to early August. Otherwise, go for mantas or humpbacks."],
+      ["Coral Bay", "Drive down and stay the night. The reef starts at the beach."],
+      ["Charles Knife Canyon", "Drive the ridge road on the way back to Exmouth, then fly home."]
+    ],
+    book: [
+      "The whale shark swim, about $400 to $500, and rooms well before the April and July holidays."
+    ],
+    start: "exmouth",
+    stops: [["ningaloo", 420, 3], ["coral-bay", 300, 1]],
+    guides: [["wa", "ningaloo", "Ningaloo and Exmouth"], ["wa", "coral-bay", "Coral Bay"], ["wa", "charles-knife", "Charles Knife Canyon"]],
+    photo: {"alt":"Ningaloo Reef hugging the North West Cape, from the air","credit":"Andrew Turner","licence":"CC BY-SA 4.0","licenceUrl":"https://creativecommons.org/licenses/by-sa/4.0/","source":"https://commons.wikimedia.org/wiki/File:Cape_Range_National_Park_and_Ningaloo_Reef_from_the_air.jpg"} },
+  { id: "broome",
+    name: "Broome in the dry",
+    nights: 4,
+    state: "wa",
+    cover: "broome",
+    from: {"wa": ["plane", "Fly direct, about 2 hr 35 min."], "vic": ["plane", "Direct flights run in the dry season only. Otherwise change in Perth."], "nsw": ["plane", "Direct flights run in the dry season only. Otherwise change in Perth."], "qld": ["plane", "Change in Perth, and allow a full day each way."]},
+    why: "Red cliffs, a milky blue sea and nothing urgent to do.",
+    best: "May to October. Around a full moon is best of all.",
+    days: [
+      ["Cable Beach", "Swim between the flags, then stay for the sunset."],
+      ["Chinatown and the cliffs", "See the pearl shops and the Japanese Cemetery. Be at Gantheaume Point for low tide, and see a film outdoors at Sun Pictures."],
+      ["Up the Cape", "Take the sealed road to the Dampier Peninsula. Book ahead, and ask before you enter a community."],
+      ["A day of nothing", "Swim, read and eat. The Staircase to the Moon shows at Town Beach after a full moon, from March to October."],
+      ["Town Beach", "Have breakfast by the water, then fly home."]
+    ],
+    book: [
+      "Flights and rooms months ahead for June to August. Check the tide times, and obey any crocodile closures."
+    ],
+    start: "broome-town",
+    stops: [["broome", 480, 3], ["dampier-peninsula", 300, 1]],
+    guides: [["wa", "broome", "Broome and Cable Beach"], ["wa", "dampier-peninsula", "Dampier Peninsula"]],
+    photo: {"alt":"Red rock beside a pale green sea at Gantheaume Point","credit":"Dan arndt","licence":"CC BY-SA 4.0","licenceUrl":"https://creativecommons.org/licenses/by-sa/4.0/","source":"https://commons.wikimedia.org/wiki/File:Broome_-_Gantheaume_Point_03.jpg"} },
+  { id: "esperance",
+    name: "Esperance and Lucky Bay",
+    nights: 3,
+    state: "wa",
+    cover: "esperance",
+    from: {"wa": ["plane", "Fly about 1 hr 35 min and hire a car. It's about 8 hr 40 min by road."]},
+    why: "Kangaroos on very white sand, and water that doesn't look real.",
+    best: "December to April for swimming, and September and October for flowers.",
+    days: [
+      ["Great Ocean Drive", "Follow the 40 km loop west of town and swim at Twilight Beach."],
+      ["Cape Le Grand", "See Lucky Bay before 9 am, then Thistle Cove and Hellfire Bay. Take all your food and water."],
+      ["Frenchman Peak", "Climb it early if it's dry and still, about 3 km return and very steep. Spend the afternoon on a boat to the islands, or on a beach."],
+      ["One more swim", "Have breakfast in town and fly home."]
+    ],
+    book: [
+      "The flight and the car together, because there aren't many of either."
+    ],
+    start: "esperance-town",
+    stops: [["esperance", 480, 3]],
+    guides: [["wa", "esperance", "Esperance and Lucky Bay"]],
+    photo: {"alt":"Lucky Bay in Cape Le Grand National Park","credit":"Cookaa","licence":"CC BY-SA 3.0","licenceUrl":"https://creativecommons.org/licenses/by-sa/3.0/","source":"https://commons.wikimedia.org/wiki/File:Lucky_Bay_WA.JPG"} },
 ];
