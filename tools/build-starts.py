@@ -41,7 +41,7 @@ def read_site():
       for (const id of Object.keys(window.STATES)) {
         require(id === "vic" ? "./data/places.js" : `./data/${id}/places.js`);
         const { dayTrips, regions } = window.SITE;
-        out.places[id] = dayTrips.map((t) => ({ id: t.id, name: t.name, number: t.number, area: t.area, lat: t.lat, lon: t.lon, drive: t.driveMinutes, photo: Boolean(t.photo), gateway: t.from ?? regions[t.region].from ?? null }));
+        out.places[id] = dayTrips.map((t) => ({ id: t.id, name: t.name, number: t.number, area: t.area, lat: t.lat, lon: t.lon, drive: t.driveMinutes, photo: Boolean(t.photo && !t.photo.rendered), gateway: t.from ?? regions[t.region].from ?? null }));
       }
       console.log(JSON.stringify(out));"""
     return json.loads(subprocess.run(["node", "-e", script], capture_output=True, text=True, check=True).stdout)

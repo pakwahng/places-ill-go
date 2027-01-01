@@ -9,7 +9,7 @@ It is a plain static site with no build step. Open `index.html` in a browser to 
 Everything comes from [`data/places.js`](data/places.js):
 
 - **Add a place:** copy an existing block in `overseas` or `dayTrips`, give it a new `id`, and set its `lat` and `lon`. The pins and list follow. Day trips also need `driveMinutes` (sets their order), a `number` that never changes, `tags`, `directionsTo`, `plan` and `driveHome`, all explained in the file. Places more than 2 hours away are weekends, with `weekend` and `nights` in place of a day plan.
-- **Add a photo:** save it as `photos/<id>.jpg` (up to 1200 px) with copies at `photos/medium/<id>.jpg` (up to 800 px) and `photos/small/<id>.jpg` (up to 480 px). Then give the trip a `photo` with `alt`, `credit`, `licence`, `licenceUrl` and `source`. A `secondPhoto` works the same way, saved as `photos/<id>-2.jpg`. Only use photos whose licence allows reuse, and add `cropped: true` if you cropped it.
+- **Add a photo:** save it as `photos/<id>.jpg` (up to 1200 px) with copies at `photos/medium/<id>.jpg` (up to 800 px) and `photos/small/<id>.jpg` (up to 480 px). Then give the trip a `photo` with `alt`, `credit`, `licence`, `licenceUrl` and `source`. A `secondPhoto` works the same way, saved as `photos/<id>-2.jpg`. Only use photos whose licence allows reuse, and add `cropped: true` if you cropped it. Where no free photo exists, a rendered picture can stand in: give `photo` just `alt` and `rendered: true`, and the guide labels it. Small copies keep the drawing, as the label wouldn't fit.
 - **Fuller guides:** [`data/stories.js`](data/stories.js) holds the longer guides, matched by `id`: an introduction, stops in order, the best time, tips and what to skip. Every place has one, overseas included. A new place without one shows its `things` instead. The front page features five a day.
 - **Screens:** the page shows one part at a time: Ideas, Places, Trip, Overseas and the starting point, plus Map at 560 px and under. `body[data-view]` says which, and `setView` and `goTo` in `assets/app.js` switch it. From 1001 px the map sits beside the list, and moves beside the stops on Trip.
 - **Covers:** the front page photo changes daily. The list is at the top of `index.html`, with 1920 px copies in `photos/cover` and tall crops for phones ending in `-phone.jpg`.
@@ -98,7 +98,7 @@ These are saved in the visitor's own browser, like hearts. They aren't part of s
 - Take distance, time, grade and closures from the park's own page. Mark `ours` when the park gives no grade.
 - A dated closure goes in `closedUntil`, and drops off by itself. Recheck closures at least each season.
 - `WALK_LINKS` in `data/popular.js` links guides to their walks. Keep it matching each walk's `guide`.
-- `photo.use` names a file in both `photos/` and `photos/medium/`. New ones go in `photos/walks/`. A walk without a photo shows its park's name instead.
+- `photo.use` names a file in both `photos/` and `photos/medium/`. New ones go in `photos/walks/`. A walk without a photo shows its park's name instead. A rendered picture has just `use`, `alt` and `rendered: true`, and is labelled.
 
 ## Big Things
 

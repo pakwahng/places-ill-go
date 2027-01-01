@@ -354,6 +354,13 @@ window.SITE = {
     {
       id: "murrumbateman",
       drawing: "yarra-glen",
+      photo: {
+        alt: "The old public school at Murrumbateman, now the library",
+        credit: "Bidgee",
+        licence: "CC BY-SA 3.0 au",
+        licenceUrl: "https://creativecommons.org/licenses/by-sa/3.0/au/deed.en",
+        source: "https://commons.wikimedia.org/wiki/File:Murrumbateman_Libray_(former_public_school).jpg",
+      },
       number: 908,
       name: "Murrumbateman wineries",
       area: "North of Canberra",

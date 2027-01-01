@@ -630,8 +630,9 @@
 
   // A small copy of the trip's photo. Its drawing steps in if there is no photo or it can't load.
   // `sizes` says how wide it will be, for the places where a sharp screen needs a larger photo.
-  function picture(place, className, sizes) {
-    if (!place.photo) return drawingOf(place, className);
+  // A rendered picture only shows where its label fits, so small copies keep the drawing.
+  function picture(place, className, sizes, labelled) {
+    if (!place.photo || (place.photo.rendered && !labelled)) return drawingOf(place, className);
     const img = el("img", { className, alt: "", loading: "lazy" });
     if (sizes) Object.assign(img, { sizes, srcset: `photos/small/${place.id}.jpg 480w, photos/medium/${place.id}.jpg 800w, photos/${place.id}.jpg 1200w` });
     img.src = `photos/small/${place.id}.jpg`;
@@ -1276,7 +1277,7 @@
 
   // A photo with a name under it that opens the guide.
   function photoButton(trip, note, ...more) {
-    const open = el("button", { type: "button", className: "photo-button" }, ...picture(trip, "photo", "(max-width: 560px) 80vw, 420px"),
+    const open = el("button", { type: "button", className: "photo-button" }, ...picture(trip, "photo", "(max-width: 560px) 80vw, 420px", true),
       ...(trip.photo?.rendered ? [el("span", { className: "rendered", textContent: RENDERED })] : []),
       el("strong", { textContent: numbered(trip) }), el("span", { textContent: note }), ...more);
     open.addEventListener("click", () => openPlace(trip.id));
@@ -1549,7 +1550,7 @@
         const img = el("img", { className: "photo", alt: "", loading: "lazy", src });
         img.style.objectPosition = photo ? photo.focus ?? "" : trip?.photo?.focus ?? "";
         img.addEventListener("error", () => img.replaceWith(...(trip ? drawingOf(trip, "photo") : [])));
-        const face = trip && !trip.photo && !photo ? drawingOf(trip, "photo") : [img];
+        const face = trip && (!trip.photo || trip.photo.rendered) && !photo ? drawingOf(trip, "photo") : [img];
         const open = el(trip ? "button" : "a", { className: "season-card", ...(trip ? { type: "button" } : { href: `./?state=${state}#${id}` }) }, ...face,
           el("strong", { textContent: name }), el("span", { textContent: text }), ...(small ? [el("small", { textContent: small })] : []));
         if (trip) open.addEventListener("click", () => openPlace(id));
