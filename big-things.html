@@ -1,0 +1,121 @@
+<!DOCTYPE html>
+<html lang="en-AU">
+<head>
+<meta charset="utf-8">
+<title>Big Things | Places I'll Go</title>
+<meta name="description" content="Australia's Big Things in one list: where they are, how big they are, and how far each one is from where you start.">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="icon" href="assets/icon.svg" type="image/svg+xml">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="apple-touch-icon" href="assets/icon-192.png">
+<meta name="theme-color" content="#0d1b2a">
+<link rel="stylesheet" href="assets/leaflet/leaflet.css">
+<link rel="stylesheet" href="assets/style.css">
+<link rel="stylesheet" href="assets/beaches.css">
+<link rel="stylesheet" href="assets/big-things.css">
+</head>
+<body class="beaches bigs">
+<a class="skip" href="#list">Skip to the big things</a>
+
+<nav class="beach-bar" aria-label="Guide">
+  <a href="./">Places I'll Go</a>
+  <a href="#find">Find one</a>
+  <a href="#map-part">Map</a>
+  <a href="#list">List</a>
+  <a href="#gone">Gone</a>
+</nav>
+
+<header class="beach-cover">
+  <img src="photos/big/big-lobster-kingston-se.jpg" alt="" fetchpriority="high">
+  <div class="wrap">
+    <h1>Big Things</h1>
+    <p><span data-count></span> giant animals, fruit, people and odd objects beside Australia's roads.</p>
+  </div>
+</header>
+
+<main>
+  <section class="wrap finder" id="find" aria-labelledby="find-title">
+    <h2 id="find-title">What do you want to find?</h2>
+    <fieldset class="chips" id="needs"><legend class="visually-hidden">What do you want to find?</legend></fieldset>
+    <div class="finder-row">
+      <label>Starting from <select id="start"></select></label>
+      <label>Driving to <select id="to"><option value="">Nowhere yet</option></select></label>
+      <label id="far-label">How far away? <select id="far">
+        <option value="">Anywhere</option>
+        <option value="60">Close by, 60 km</option>
+        <option value="150">A day trip, 150 km</option>
+        <option value="400">A weekend, 400 km</option>
+      </select></label>
+      <label>State <select id="state"><option value="">All of Australia</option></select></label>
+      <label>Order <select id="order"><option value="known">Best known first</option><option value="near">Nearest first</option><option value="old">Oldest first</option><option value="new">Newest first</option></select></label>
+      <button type="button" id="locate">Use my location</button>
+    </div>
+    <div class="finder-row">
+      <label class="tick"><input type="checkbox" id="sure"> Only ones confirmed lately</label>
+      <label class="tick"><input type="checkbox" id="unseen"> Hide ones I've seen</label>
+    </div>
+    <p id="result-line" role="status"></p>
+    <p id="seen-line"></p>
+  </section>
+
+  <section class="wrap" id="map-part" aria-labelledby="map-title">
+    <h2 id="map-title">On the map</h2>
+    <p class="intro">Every dot matches your choices above. Larger dots are the best known, and a dashed edge means the spot is approximate. Tap one for its details.</p>
+    <ul class="map-key" id="map-key"></ul>
+    <div class="map map-local" id="beach-map"></div>
+    <p class="map-save"><button type="button" id="save-map">Save these to your own map</button> <span>Downloads a KML file that opens in Google My Maps, Google Earth and most navigation apps.</span></p>
+  </section>
+
+  <section class="wrap" id="trip" aria-labelledby="trip-title" hidden>
+    <div class="trip-box">
+      <h2 id="trip-title">My trip</h2>
+      <p id="trip-line" role="status"></p>
+      <ol id="trip-stops"></ol>
+      <p class="actions"><a class="button" id="trip-go">Open the route in Google Maps</a> <button type="button" id="trip-clear">Clear the trip</button></p>
+      <p id="trip-note"></p>
+    </div>
+  </section>
+
+  <section class="wrap" aria-label="Big Things">
+    <ol class="beach-list" id="list"></ol>
+    <button type="button" id="more" hidden></button>
+    <p class="empty" id="none" hidden>Nothing big fits all of that. <button type="button" id="reset">Clear the choices</button></p>
+  </section>
+
+  <section class="rips" id="gone" aria-labelledby="gone-title">
+    <div class="wrap">
+      <h2 id="gone-title">Gone, so don't go looking</h2>
+      <p>Older lists still include these.</p>
+      <ul class="gone-list" id="gone-list"></ul>
+    </div>
+  </section>
+
+  <section class="wrap how" id="how" aria-labelledby="how-title">
+    <h2 id="how-title">About this list</h2>
+    <p>Nobody keeps an official register, and new ones keep going up. This list brings together tourism sites, councils, motoring clubs, news and big things fans. It leaves out painted silos and water towers, and things on private land that you can't see from the road.</p>
+    <p><strong>"Not confirmed lately"</strong> means it's on a fan list or an encyclopedia, but we found no dated photo from 2024 or later, and no current page from a tourism body, council, motoring club or news site. Most are probably still there. Look it up before you drive a long way.</p>
+    <p>Kilometres are in a straight line, and the road is longer. "Driving to" looks either side of a straight line too, so check the detour in Google Maps. Many big things belong to a shop or farm, so please buy something and stay off the sculpture unless there are stairs.</p>
+  </section>
+</main>
+
+<dialog id="beach" aria-labelledby="big-name">
+  <div class="beach-top"><button type="button" id="big-close">Back</button><button type="button" id="big-share">Share</button></div>
+  <article id="beach-page"></article>
+</dialog>
+
+<footer>
+  <div class="wrap">
+    <p>Checked 1 January 2027. Know one we missed, or one that's gone? Tell whoever sent you this page.</p>
+    <p>Photos come from Wikimedia Commons and are resized. Each one is credited in the details. Some positions come from the Big Things layers on <a href="https://tlcmap.org/layers/2346">TLCMap</a> and from <a href="https://overturemaps.org/">Overture Maps</a>. Street map by <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> contributors.</p>
+    <p><a href="./">All the places</a>, <a href="walks.html">bushwalks</a> or <a href="beaches.html">summer beaches</a></p>
+  </div>
+</footer>
+
+<noscript><p class="wrap">The list on this page needs JavaScript turned on.</p></noscript>
+<script src="data/start-towns.js"></script>
+<script src="data/big-things.js"></script>
+<script src="assets/leaflet/leaflet.js"></script>
+<script src="assets/australia.js"></script>
+<script src="assets/big-things.js"></script>
+</body>
+</html>

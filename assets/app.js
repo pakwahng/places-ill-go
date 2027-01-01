@@ -145,6 +145,9 @@
     const walks = window.WALK_LINKS[place.id];
     if (walks) facts.append(el("div", {}, el("dt", { textContent: "Bushwalks" }), el("dd", {}, "Distance, time and grade for ",
       ...walks.flatMap(([id, name], i) => [i ? (i === walks.length - 1 ? " and " : ", ") : "", el("a", { href: `walks.html#${id}`, textContent: name })]), ".")));
+    const bigs = window.BIG_LINKS[place.id];
+    if (bigs) facts.append(el("div", {}, el("dt", { textContent: "Big Things" }), el("dd", {},
+      ...bigs.flatMap(([id, name], i) => [i ? (i === bigs.length - 1 ? " and " : ", ") : "", el("a", { href: `big-things.html#${id}`, textContent: name })]), ", up to 25 km away.")));
     if (number && window.TOILETS) facts.append(toiletFact(place));
     if (number) fact("Fire district", place.fireDistrict ?? STATE.fireDistrict);
     const [linkText, url] = place.link;
