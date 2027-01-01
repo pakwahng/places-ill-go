@@ -15,6 +15,10 @@
 .big-word { display: flex; flex-direction: column; justify-content: center; aspect-ratio: 1; padding: 20px; overflow: hidden; background: var(--kind); color: #fff; font: 400 clamp(34px, 3.4vw, 46px)/1.02 var(--display); overflow-wrap: anywhere; }
 .big-word span { font-size: 1.9em; }
 
+.rendered { position: relative; }
+.rendered img { display: block; width: 100%; }
+.rendered span { position: absolute; left: 8px; bottom: 8px; padding: 4px 8px; background: var(--navy); color: #fff; font-size: 14px; line-height: 1.3; }
+
 .seen { position: relative; z-index: 1; align-self: flex-start; }
 .card-buttons { display: flex; flex-wrap: wrap; gap: 8px; margin-top: auto; }
 .beach-card .seen { min-height: 44px; }
@@ -24,7 +28,7 @@
 #seen-line { margin: 4px 0 0; color: var(--text-mid); }
 #seen-line:empty { display: none; }
 
-.bigs #beach-page > img { height: auto; max-height: 62vh; object-fit: contain; background: var(--navy); }
+.bigs #beach-page > img, .bigs #beach-page > .rendered img { height: auto; max-height: 62vh; object-fit: contain; background: var(--navy); }
 .bigs .beach-body .seen { min-height: 48px; }
 
 .big-pin { display: grid; place-items: center; }

@@ -106,7 +106,7 @@ These are saved in the visitor's own browser, like hearts. They aren't part of s
 
 - Mark `unsure` unless a tourism body, council, motoring club or news site still lists it, or there is a dated photo from 2024 or later.
 - When one is taken down, move it to `BIG_GONE` with what happened and when.
-- Photos go in `photos/big/<id>.jpg` and `photos/medium/big/<id>.jpg`. One without a photo shows its name instead.
+- Photos go in `photos/big/<id>.jpg` and `photos/medium/big/<id>.jpg`. One without a photo shows its name instead. `render: true` marks a made-up picture, used only where no free photo exists, and the page says so.
 - Recheck by October 2027: Mildura's Big Sultana, Berri's Big Orange and the Mermaid Beach golf ball.
 
 ## Without reception
