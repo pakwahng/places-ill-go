@@ -1794,6 +1794,13 @@ window.SITE = {
       area: "Central West",
       region: "west",
       drawing: "olinda",
+      photo: {
+        alt: "The Japanese Garden at Cowra, with a teahouse, lawns and clipped hedges",
+        credit: "Tim J Keegan from Lake Macquarie, Australia",
+        licence: "CC BY-SA 2.0",
+        licenceUrl: "https://creativecommons.org/licenses/by-sa/2.0",
+        source: "https://commons.wikimedia.org/wiki/File:Cowra_Japanese_Garden_(3379217011).jpg",
+      },
       lat: -33.829,
       lon: 148.701,
       driveMinutes: 240,

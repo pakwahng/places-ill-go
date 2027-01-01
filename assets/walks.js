@@ -70,10 +70,14 @@
   const seasonText = (w) => (w.best ? `Best ${season(w)}${inSeason(w) ? "" : ". Not a good time now"}.` : "Good all year, but skip very hot days.");
   const closedNote = (w) => closed(w) && el("p", { className: "heads-up closed-now", textContent: `Closed now, until about ${longDate(w.closedUntil)}.` });
 
+  // `rendered` is set on a picture made on a computer. Every one says so.
+  const RENDERED = "Rendered picture, not a photo";
+
   function card(w) {
     return el("li", { className: "beach-card" },
       w.photo ? el("img", { className: "photo", src: `photos/medium/${w.photo.use}.jpg`, alt: w.photo.alt, loading: "lazy" }) : el("div", { className: "walk-no-photo", ariaHidden: "true", textContent: w.park }),
       el("div", { className: "beach-card-body" },
+        w.photo?.rendered && el("span", { className: "rendered", textContent: RENDERED }),
         el("div", {}, el("h3", {}, el("button", { type: "button", textContent: w.name, onclick: () => show(w.id) })),
           el("p", { className: "beach-where", textContent: `${w.park === w.name ? "" : `${w.park}, `}${SHORT[w.state]}. ${kmText(w)}` })),
         el("div", { className: "walk-size" }, gradeBadge(w), el("span", { textContent: size(w) })),
@@ -141,6 +145,7 @@
     return [
       photo ? el("img", { src: `photos/${photo.use}.jpg`, alt: photo.alt }) : el("div", { className: "no-photo" }),
       el("div", { className: "beach-body" },
+        photo?.rendered && el("span", { className: "rendered", textContent: RENDERED }),
         el("h2", { id: "walk-name", tabIndex: -1, textContent: w.name }),
         el("p", { className: "beach-where", textContent: `${w.park === w.name ? "" : `${w.park}, `}${STATES[w.state]}. ${kmText(w)} from ${start.name}, in a straight line.` }),
         el("p", { textContent: w.see }),
@@ -151,7 +156,8 @@
         el("p", { className: "actions" },
           el("a", { className: "button primary", textContent: "Get directions", href: `https://www.google.com/maps/dir/?api=1&destination=${encodeURIComponent(w.start)}` }),
           w.guide && link("Plan a day around it", `./${w.state === "vic" ? "" : `?state=${w.state}`}#${w.guide}`)),
-        photo && el("p", { className: "credit" }, `${photo.alt}. Photo: `, link(photo.credit, photo.source), ", ", link(photo.licence, photo.licenceUrl), photo.cropped ? ", cropped" : "")),
+        photo?.rendered && el("p", { className: "credit", textContent: `${RENDERED}. We found no photo of this walk that's free to use, so the real one may look different.` }),
+        photo && !photo.rendered && el("p", { className: "credit" }, `${photo.alt}. Photo: `, link(photo.credit, photo.source), ", ", link(photo.licence, photo.licenceUrl), photo.cropped ? ", cropped" : "")),
     ];
   }
   const current = () => byId.get(location.hash.slice(1));

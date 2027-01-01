@@ -16,7 +16,7 @@ const lines = Object.keys(STATES).map((state) => {
   const rank = (id) => { const i = (POPULAR[state] ?? []).indexOf(id); return i < 0 ? 99 : i; };
   // Best known first. Each row: id, name, area, summary, things to see, then 1 for a photo or the name of a drawing.
   const rows = [...dayTrips].sort((a, b) => rank(a.id) - rank(b.id))
-    .map((t) => [t.id, t.name, t.area, t.summary, things(t), t.photo ? 1 : t.drawing ?? ""]);
+    .map((t) => [t.id, t.name, t.area, t.summary, things(t), t.photo && !t.photo.rendered ? 1 : t.drawing ?? ""]);
   return `  ${state}: [\n${rows.map((row) => `    ${JSON.stringify(row)},`).join("\n")}\n  ],`;
 });
 // The beaches, bushwalks and Big Things have pages of their own. Each row: id, name, where, state.

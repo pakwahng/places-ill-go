@@ -1999,6 +1999,13 @@ window.SITE = {
       area: "Gulf Country",
       region: "outback",
       drawing: "werribee-gorge",
+      photo: {
+        alt: "Lawn Hill Gorge, with red cliffs on both sides of green water",
+        credit: "Lobster1",
+        licence: "CC BY-SA 3.0",
+        licenceUrl: "https://creativecommons.org/licenses/by-sa/3.0",
+        source: "https://commons.wikimedia.org/wiki/File:Lawn_Hill_Gorge_-_panoramio_(13).jpg",
+      },
       from: { name: "Mount Isa", lat: -20.725, lon: 139.493 },
       lat: -18.701,
       lon: 138.487,
