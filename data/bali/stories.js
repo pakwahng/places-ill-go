@@ -31,7 +31,7 @@ window.STORIES = {
       ["Tirta Empul", "Watch first, then decide if you want to take part."],
       ["Gunung Kawi", "Ten royal shrines carved in the 11th century, down 300 steps."],
     ],
-    best: "In place by 7.30 am with the sun coming over the palms.",
+    best: "In place by 7:30 am with the sun coming over the palms.",
     tips: [
       "Wear shoes with grip.",
       "Hire the green bathing sarong at Tirta Empul if you go in the water.",
@@ -167,7 +167,7 @@ window.STORIES = {
       ["Le Mayeur Museum", "Paintings by a Belgian artist who stayed for love."],
       ["Mertasari Beach", "Kites in the windy months, and space."],
     ],
-    best: "Sunrise, about 6 to 6.30 am.",
+    best: "Sunrise, about 6 to 6:30 am.",
     tips: [
       "Stay here the night before an island boat.",
       "Swim at high tide, as it's shallow otherwise.",

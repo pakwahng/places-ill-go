@@ -6,7 +6,7 @@
 .is-thing { --kind: var(--thing); }
 
 /* Most big things are tall, so the photos are square. */
-.bigs .beach-card .photo { aspect-ratio: 1; }
+.bigs .beach-card .photo { aspect-ratio: 1; object-position: 50% 20%; } /* keeps the heads in */
 .bigs .beach-list { grid-template-columns: repeat(auto-fill, minmax(min(100%, 280px), 1fr)); }
 .bigs .beach-card-body { padding-bottom: 12px; }
 .big-size { font-weight: 600; color: var(--navy); }

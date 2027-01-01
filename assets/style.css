@@ -49,7 +49,7 @@ h1.country { padding-bottom: .1em; }
 .home-city a { padding: 12px 4px; color: #fff; }
 .home-city .narrow { display: none; }
 @media (max-width: 560px) { .home-city .wide { display: none; } .home-city .narrow { display: inline; } .cover .home-city button { padding: 8px 14px; } }
-.cover-search { display: flex; gap: 8px; width: 100%; max-width: 460px; }
+.cover-search { display: flex; gap: 8px; width: 100%; min-width: 0; max-width: 460px; }
 .cover-search input { flex: 1; min-width: 0; min-height: 48px; padding: 8px 18px; border: 1px solid #fff; border-radius: 24px; background: #fff; color: var(--text); font: inherit; }
 .cover .cover-search button { min-height: 48px; border-color: var(--gold-light); background: var(--gold-light); }
 .button.cover-choose { border-color: #fff; background: rgb(13 27 42 / .5); color: #fff; font-weight: 600; text-decoration: none; }
@@ -138,7 +138,7 @@ a.pin:focus-visible span { outline: 3px solid var(--gold); border-radius: 3px; }
 .chooser { padding: 32px 0; }
 .chooser h2 { margin-bottom: 18px; }
 .world { padding-top: 56px; }
-.chooser h2, .world h2 { color: #fff; }
+.chooser h2, .world :is(h2, h3) { color: #fff; }
 .chooser .intro, .world .intro { color: #d5dde6; margin-bottom: 20px; }
 .chips { position: relative; min-width: 0; display: flex; flex-wrap: wrap; align-items: center; gap: 8px; margin: 0 0 14px; padding: 0 0 0 205px; border: 0; }
 .chips legend { position: absolute; left: 0; top: 10px; padding: 0; font-weight: 600; }
@@ -164,6 +164,7 @@ button:disabled { opacity: .45; cursor: default; border-color: #6f8399; }
 .elsewhere li .photo { width: 96px; height: 72px; object-fit: cover; background: var(--cream-dark); }
 .elsewhere li strong { display: block; font: 400 21px/1.2 var(--display); }
 .elsewhere li a:hover strong { text-decoration: underline; text-decoration-color: var(--gold); text-underline-offset: 4px; }
+#other-pages li a { grid-template-columns: 1fr; gap: 0; }
 .elsewhere .in-state { display: block; font-weight: 600; font-size: 15px; }
 .region-tile { display: block; color: #fff; text-decoration: none; }
 .region-tile .photo { aspect-ratio: 3 / 2; }
@@ -341,6 +342,7 @@ select { min-height: 44px; padding: 6px 10px; border: 1px solid #8a97a6; border-
 .start-note { margin: 0 0 18px; }
 .start-pin { border: 3px solid #fff; border-radius: 50%; background: #a3361f; box-shadow: 0 0 0 2px #a3361f; }
 .start-pin span { position: absolute; top: 50%; right: calc(100% + 8px); transform: translateY(-50%); padding: 2px 7px; border-radius: 4px; background: #a3361f; color: #fff; font: 600 13px/18px var(--body); white-space: nowrap; }
+.start-pin.is-at-edge span { right: auto; left: calc(100% + 8px); }
 .australia svg { display: block; width: 100%; height: auto; }
 .australia path { fill: #2f4c6b; stroke: var(--navy); stroke-width: 2; stroke-linejoin: round; }
 .australia circle { fill: #2f4c6b; stroke: var(--navy); stroke-width: 2; }
@@ -405,7 +407,7 @@ th .primary { background: var(--navy); border-color: var(--navy); color: #fff; }
 /* One screen at a time */
 @media screen {
   body:not([data-view="ideas"]) :is(.cover, #notices, #big-names, #getaways, .beaches-banner, #practical, #forecast, #season, #breaks, #features, .by-region),
-  body:not([data-view="places"]) :is(#chooser, #elsewhere, #day-list, #empty),
+  body:not([data-view="places"]) :is(#chooser, #elsewhere, #other-pages, #day-list, #empty),
   body:not([data-view="places"], [data-view="map"]) .split,
   body:not([data-view="trip"]) #planner,
   body:not([data-view="start"]) #where-to { display: none; }
@@ -521,6 +523,7 @@ th .primary { background: var(--navy); border-color: var(--navy); color: #fff; }
 .season ul { display: flex; gap: 14px; margin: 0; padding: 0 0 10px; list-style: none; overflow-x: auto; scroll-snap-type: x proximity; }
 .season li { flex: 0 0 min(270px, 72%); display: flex; scroll-snap-align: start; }
 #season-where { max-width: 100%; font-size: .74em; }
+@media (max-width: 560px) { #season-where { padding-inline: 0; font-size: .62em; } }
 .season-card { display: flex; flex: 1; color: inherit; text-decoration: none; flex-direction: column; align-items: flex-start; justify-content: flex-start; padding: 0 0 16px; border: 0; border-radius: 6px; overflow: hidden; background: var(--cream); text-align: left; line-height: 1.45; }
 .season-card .photo { width: 100%; aspect-ratio: 3 / 2; border-radius: 0; margin-bottom: 12px; }
 .season-card > :not(.photo) { padding-inline: 16px; }
@@ -631,7 +634,7 @@ footer p { margin: 0 0 6px; max-width: 75ch; }
 @media screen and (max-width: 560px) {
   .cover { min-height: 46svh; justify-content: flex-end; }
   .cover::after { background: linear-gradient(rgb(13 27 42 / .35), rgb(13 27 42 / .72) 35%, rgb(13 27 42 / .9)); }
-  .cover-title { grid-template-columns: 1fr; padding-bottom: 24px; }
+  .cover-title { grid-template-columns: minmax(0, 1fr); padding-bottom: 24px; }
   h1 { font-size: 13vw; }
   .cover p { font-size: 17px; }
   .cover-actions { margin-top: 4px; align-items: center; }
@@ -668,6 +671,7 @@ footer p { margin: 0 0 6px; max-width: 75ch; }
   .reader-cover { min-height: 68svh; }
   .reader-cover h2 { font-size: clamp(36px, 12vw, 60px); }
   .glance { display: grid; grid-template-columns: 1fr 1fr; gap: 10px 0; }
+  .glance > :last-child:nth-child(odd) { grid-column: 1 / -1; padding-right: 0; }
   .glance dd { font-size: 20px; }
   .reader-columns { padding-block: 32px 40px; }
   .story { font-size: 17px; }

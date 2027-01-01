@@ -365,7 +365,7 @@
   const regionTrips = (id) => trips.filter((t) => t.region === id);
 
   function regionPage({ id, name, cover, summary, intro, best, stay, start }) {
-    const list = regionTrips(id), { photo } = places.get(cover);
+    const list = regionTrips(id), { photo } = places.get(cover); // some covers have no free photo yet
     const near = list[0], far = list.filter((t) => !t.flyTo).at(-1) ?? near;
     const howFar = near.flyTo ? driveLabel(near) : near === far ? formatDrive(near.fromStart) : `${formatDrive(near.fromStart)} to ${formatDrive(far.fromStart)}`;
     const rides = ideas.filter((idea) => idea.stops.some(([stop]) => tripById.get(stop).region === id));
@@ -383,20 +383,20 @@
     const row = (className, cards) => el("div", { className }, ...cards);
     const fact = (term, text) => el("div", {}, el("dt", { textContent: term }), el("dd", { textContent: text }));
     return [
-      el("header", { className: "reader-cover" }, coverPhoto(places.get(cover)),
+      el("header", { className: `reader-cover${photo ? "" : " is-plain"}` }, ...(photo ? [coverPhoto(places.get(cover))] : []),
         el("div", { className: "wrap" }, el("h2", { id: "reader-title", tabIndex: -1, textContent: name }), paragraph("", summary))),
       el("div", { className: "wrap region-page" },
         el("dl", { className: "glance" }, fact("Places", list.length), fact(near.flyTo ? "Getting there" : `${ABROAD ? "F" : "Drive f"}rom ${START.name}`, howFar), fact("Where to stay", stay)),
-        locator(list, `Where the ${list.length} places are.`),
+        locator(list, list.length > 1 ? `Where the ${list.length} places are.` : "Where it is."),
         el("p", { className: "reader-actions" }, toMap, share), told,
         el("div", { className: "region-words" }, paragraph("standfirst", intro),
           el("div", { className: "verdicts" }, el("div", {}, heading("Best time"), paragraph("", best)))),
         heading("Start here"),
         row("row region-start", start.map(([trip, why]) => photoButton(tripById.get(trip), why))),
         ...(rides.length ? [heading(rides.length > 1 ? "Ready-made trips" : "A ready-made trip"), row("ideas", rides.map(ideaButton))] : []),
-        heading(`All ${list.length}, closest first`),
+        heading(list.length > 1 ? `All ${list.length}, closest first` : "The place to go"),
         row("row region-all", list.map((t) => photoButton(t, `${driveWords(t)}. ${t.summary}`))),
-        creditLine(photo)),
+        ...(photo ? [creditLine(photo)] : [])),
     ];
   }
 
@@ -738,11 +738,17 @@
   const searchable = (points, text) => ({ points, text, words: ` ${plain(text).replace(/[^a-z0-9]+/g, " ")}` });
 
   // Every place in the other states and countries, so a search from any page finds Uluru. It loads with the first search.
-  let everywhere, loadingEverywhere;
+  let everywhere, otherPages, loadingEverywhere;
+  const otherNames = (id) => window.ALSO_KNOWN[id] ? [searchable(60, window.ALSO_KNOWN[id])] : [];
+  const OTHER_PAGES = { beaches: ["Beach", "beaches swimming surf"], walks: ["Bushwalk", "bushwalks walks hikes tracks trails"], "big-things": ["Big Thing", "big things"] };
   const loadEverywhere = () => loadingEverywhere ??= script("data/search.js").then(() => {
     everywhere = Object.entries(window.SEARCH).filter(([state]) => state !== STATE.id).flatMap(([state, rows]) => rows.map(([id, name, area, summary, things, photo]) => ({
       state, id, name, area, summary, photo,
-      fields: [searchable(60, name), searchable(40, area), searchable(35, window.STATES[state].name), searchable(20, things), searchable(10, summary)],
+      fields: [searchable(60, name), ...otherNames(id), searchable(40, area), searchable(35, window.STATES[state].name), searchable(20, things), searchable(10, summary)],
+    })));
+    // Beaches, bushwalks and Big Things have pages of their own.
+    otherPages = Object.entries(window.SEARCH_PAGES).flatMap(([page, rows]) => rows.map(([id, name, area, state]) => ({
+      page, id, name, area, state, fields: [searchable(60, name), searchable(40, area), searchable(35, window.STATES[state].name), searchable(10, OTHER_PAGES[page][1])],
     })));
   }).catch(() => { loadingEverywhere = undefined; }); // no reception, so try again next time
 
@@ -751,15 +757,15 @@
   function buildSearch() {
     searchFields = new Map(trips.map((t) => {
       const { intro, stops, tips } = storyOf(t.id) ?? { intro: [], stops: [], tips: [] };
-      return [t.id, [[60, t.name], [40, t.area], [25, regions[t.region].name], [25, t.tags.map((tag) => tripTypes[tag]).join(". ")],
+      return [t.id, [[60, t.name], [60, window.ALSO_KNOWN[t.id] ?? ""], [40, t.area], [25, regions[t.region].name], [25, t.tags.map((tag) => tripTypes[tag]).join(". ")],
         ...(t.things ?? []).map(([name, text]) => [20, `${name}: ${text}`]), ...stops.map(([name, text]) => [15, `${name}: ${text}`]), [15, t.eat],
         ...(t.walks ?? []).map(([name, text]) => [15, `${name}: ${text}`]), [10, t.summary], ...[...intro, ...tips].map((text) => [5, text])]
         .map(([points, text]) => searchable(points, text))];
     }));
     // Names people might misspell.
-    knownWords = [...new Set([...(everywhere ?? []).flatMap((p) => [p.name, p.area]), ...trips.flatMap((t) => [t.name, t.area, ...(t.things ?? []).map(([name]) => name)])].flatMap((text) => plain(text).split(/[^a-z]+/)).filter((w) => w.length > 3))];
+    knownWords = [...new Set([...(everywhere ?? []).flatMap((p) => [p.name, p.area]), ...(otherPages ?? []).flatMap((p) => [p.name, p.area]), ...Object.values(window.ALSO_KNOWN), ...trips.flatMap((t) => [t.name, t.area, ...(t.things ?? []).map(([name]) => name)])].flatMap((text) => plain(text).split(/[^a-z]+/)).filter((w) => w.length > 3))];
   }
-  const found = (word) => [...searchFields.values(), ...(everywhere ?? []).map((p) => p.fields)].some((fields) => fields.some((f) => f.words.includes(` ${word}`)));
+  const found = (word) => [...searchFields.values(), ...[...(everywhere ?? []), ...(otherPages ?? [])].map((p) => p.fields)].some((fields) => fields.some((f) => f.words.includes(` ${word}`)));
 
   // How many letters to add, drop or change to turn one word into the other.
   function editsBetween(a, b) {
@@ -771,14 +777,15 @@
   }
 
   // Words start-match, so "water" finds waterfalls. A word that finds nothing is swapped for the closest known name.
-  const SMALL_WORDS = new Set("a an and at best do for in me my near of on places the things to visit".split(" "));
+  const SMALL_WORDS = new Set("a an and at best do for friendly in me my near of on places the things to visit".split(" "));
   function readSearch(text) {
     const short = Object.values(window.STATES).find((s) => plain(s.short ?? "") === plain(text).trim()); // "WA" or "Tas"
     const all = plain(short?.name ?? text).split(/[^a-z0-9]+/).filter(Boolean), telling = all.filter((word) => !SMALL_WORDS.has(word));
     return (telling.length ? telling : all).map((typed) => {
+      if (typed === "mt") return "mount";
       const word = typed.length > 4 ? typed.replace(/ies$|(?<=[cs]h)es$|(?<!s)s$/, "") : typed; // beaches, bakeries, gardens
       if (word.length < 4 || found(word)) return word;
-      const [best] = knownWords.map((known) => ({ known, edits: editsBetween(word, known) })).sort((a, b) => a.edits - b.edits);
+      const [best] = knownWords.map((known) => ({ known, edits: Math.min(editsBetween(word, known), editsBetween(typed, known)) })).sort((a, b) => a.edits - b.edits);
       return best.edits <= (word.length > 6 ? 2 : 1) ? best.known : word;
     });
   }
@@ -792,6 +799,8 @@
       if (!points) return 0;
       total += points;
     }
+    // The words side by side, as in "Bells Beach", say more than the same words scattered about.
+    if (filter.words.length > 1) total += Math.max(0, ...fields.filter((f) => f.points >= 15 && f.words.includes(filter.phrase)).map((f) => f.points >= 60 ? 100 : 80));
     return total;
   }
 
@@ -805,6 +814,7 @@
       .sort((a, b) => b.points + known(b.p) - a.points - known(a.p));
     const states = !words.length ? [] : Object.entries(window.STATES).filter(([id, s]) => id !== STATE.id && words.every((word) => ` ${plain(s.name)}`.includes(` ${word}`)));
     box.hidden = !hits.length && !states.length;
+    byId("elsewhere-states").replaceChildren();
     if (box.hidden) return false;
     byId("elsewhere-title").textContent = ABROAD ? "In Australia and overseas" : "In other states, Bali and Japan";
     byId("elsewhere-states").replaceChildren(...states.map(([id, s]) => leaving(el("a", { className: "button", href: `${pageOf(id)}#chooser`, textContent: `All ${s.count} places in ${theState(s)}` }))));
@@ -816,6 +826,23 @@
     more.textContent = `Show ${hits.length - ELSEWHERE_SHOWN} more`;
     const here = Math.max(0, ...trips.filter((t) => shown.has(t.id)).map(searchPoints));
     byId("day-list")[states.length || Math.max(...hits.map((h) => h.points)) > here ? "before" : "after"](box);
+    return true;
+  }
+
+  // Matches on the beaches, bushwalks and Big Things pages. They go first only when nothing in the guides fits better.
+  function drawOtherPages(shown) {
+    const byId = (id) => document.getElementById(id), box = byId("other-pages"), more = byId("other-pages-more");
+    const scored = (list) => list.map((p) => ({ p, points: pointsFor(p.fields) })).filter((h) => h.points);
+    const hits = !filter.words.length || !otherPages ? [] : scored(otherPages).sort((a, b) => b.points + 10 * (b.p.state === STATE.id) - a.points - 10 * (a.p.state === STATE.id));
+    box.hidden = !hits.length;
+    if (box.hidden) return false;
+    byId("other-pages-list").replaceChildren(...hits.map(({ p }, i) => el("li", { hidden: i >= ELSEWHERE_SHOWN }, leaving(el("a", { href: `${p.page}.html#${p.id}` },
+      el("strong", { textContent: p.name }), el("span", { textContent: `${OTHER_PAGES[p.page][0]}, ${p.area}, ${window.STATES[p.state].name}` }))))));
+    more.hidden = hits.length <= ELSEWHERE_SHOWN;
+    more.textContent = `Show ${hits.length - ELSEWHERE_SHOWN} more`;
+    const guides = Math.max(0, ...trips.filter((t) => shown.has(t.id)).map(searchPoints), ...scored(everywhere).map((h) => h.points));
+    if (filter.words.length > 1 && byId("elsewhere-states").childElementCount === 0 && hits[0].points > guides) byId("found").closest(".split > div").prepend(box);
+    else byId("empty").before(box);
     return true;
   }
 
@@ -831,7 +858,9 @@
         buildSearch();
         searchFields.everywhere = Boolean(everywhere);
       }
-      filter.words = readSearch(document.getElementById("search").value);
+      const typed = document.getElementById("search").value;
+      filter.words = readSearch(typed);
+      filter.phrase = searchable(0, typed.trim()).words.replace(/^ mt /, " mount ");
       applyFilters();
       scrollTo({ top: 0, behavior: "instant" });
     });
@@ -933,6 +962,7 @@
   const ownPlan = () => readPlan(read(PLAN_KEY) ?? {});
   const sharedPlan = readPlan({ stops: linked.get("plan") ?? "", leave: linked.get("leave") });
   let isShared = sharedPlan.stops.length > 0; // someone else's plan is only a preview until it's kept
+  const ownBreak = isShared && window.GETAWAYS?.find((g) => g.id === linked.get("break")); // opened from one of this guide's short breaks
   let plan = isShared ? sharedPlan : ownPlan();
   let route; // the line on the map
 
@@ -1082,6 +1112,7 @@
     byId("plan").hidden = !any;
     byId("ideas").hidden = byId("plan-intro").hidden = any;
     byId("plan-shared").hidden = !isShared;
+    byId("plan-from").textContent = ownBreak ? `This is the plan for "${ownBreak.name}".` : "Someone shared this plan with you.";
     byId("plan-date").value = plan.date;
     byId("plan-leave").value = plan.leave;
     byId("plan-order").disabled = plan.stops.length < 2;
@@ -1338,7 +1369,7 @@
     share.addEventListener("click", () => sendOut(name, `${plural(nights, "night")}. ${why}`, `${PAGE_URL}#break-${id}`, (text) => { told.textContent = text; }, "Link copied. Paste it into a message."));
     // Plans from the town someone picked, if it's in the same state.
     const leaveFrom = start ?? (state === STATE.id ? START.id : { vic: "melbourne-east", nsw: "sydney" }[state]);
-    const plan = stops && el("a", { className: "button primary", textContent: "Open in the trip planner", href: `${pageOf(state)}&plan=${PLANNER.encode(stops.map(([stop, stay, stayNights = 0]) => ({ id: stop, stay, nights: stayNights })))}&leave=540&start=${leaveFrom}` });
+    const plan = stops && el("a", { className: "button primary", textContent: "Open in the trip planner", href: `${pageOf(state)}&plan=${PLANNER.encode(stops.map(([stop, stay, stayNights = 0]) => ({ id: stop, stay, nights: stayNights })))}&leave=540&start=${leaveFrom}&break=${id}` });
     const cities = Object.keys(from).sort((a, b) => (b === STATE.id) - (a === STATE.id));
     return [
       el("header", { className: "reader-cover" }, coverPhoto({ id: cover, photo }),
@@ -1942,7 +1973,8 @@
     byId("compare").hidden = saved.size < 2;
     byId("compare-shared").hidden = filter.shared?.size < 2;
     const elsewhere = drawElsewhere(shown);
-    byId("empty").hidden = shown.size > 0 || elsewhere;
+    const onOtherPages = drawOtherPages(shown);
+    byId("empty").hidden = shown.size > 0 || elsewhere || onOtherPages;
     byId("empty").textContent = filter.savedOnly && !saved.size ? "Nothing saved yet. Tap the heart on a place to keep it here." : "No trips match. Try a different word, or clear the filters to see them all.";
     byId("chooser").classList.toggle("is-narrowed", shown.size < trips.length);
     byId("chooser").classList.toggle("is-saved", filter.savedOnly);
@@ -1956,7 +1988,7 @@
     byId("filter-toggle").textContent = narrowed ? `Filters (${narrowed})` : "Filters";
     byId("send-list").hidden = !shown.size;
     byId("send-list").textContent = shown.size === 1 ? "Send this place" : `Send ${shown.size === trips.length ? "all" : "these"} ${shown.size} as a list`;
-    byId("status").textContent = shown.size === trips.length ? "" : elsewhere ? `${shown.size || "None"} in ${theState(STATE)}, more elsewhere` : `Showing ${shown.size} of ${trips.length}`;
+    byId("status").textContent = shown.size === trips.length ? "" : elsewhere || onOtherPages ? `${shown.size || "None"} in ${theState(STATE)}, more elsewhere` : `Showing ${shown.size} of ${trips.length}`;
   }
 
   // A search lists its best matches first, so cards move out of their distance groups and back again afterwards.
@@ -2043,10 +2075,10 @@
       byId("anywhere").blur(); // puts the phone keyboard away
       if (byId("anywhere").value.trim()) searchFor(byId("anywhere").value);
     });
-    byId("elsewhere-more").addEventListener("click", () => {
-      const items = [...byId("elsewhere-list").children];
+    for (const name of ["elsewhere", "other-pages"]) byId(`${name}-more`).addEventListener("click", () => {
+      const items = [...byId(`${name}-list`).children];
       items.forEach((item) => { item.hidden = false; });
-      byId("elsewhere-more").hidden = true;
+      byId(`${name}-more`).hidden = true;
       items[ELSEWHERE_SHOWN].querySelector("a").focus({ preventScroll: true });
     });
     const left = sessionStorage.getItem(keyFor("search"));
@@ -2255,6 +2287,7 @@
 
     tripMap.createPane("state").style.zIndex = 250; // over the streets, under the pins
     L.polygon(window.OUTLINE.map((ring) => [ring.map(([lon, lat]) => [lat, lon])]), { pane: "state", interactive: false, color: "#0d1b2a", weight: 2, opacity: .55, fill: false }).addTo(tripMap);
+    if (!window.COAST) L.polygon(window.OUTLINE.map((ring) => [ring.map(([lon, lat]) => [lat, lon])]), { pane: "outline", interactive: false, stroke: false, fillColor: "#2a4460", fillOpacity: 1 }).addTo(tripMap);
 
     trips.forEach((trip) => {
       const icon = L.divIcon({ className: "trip-pin", html: `${trip.number}<span class="pin-name">${trip.name}</span>`, iconSize: [28, 28] });
@@ -2269,7 +2302,12 @@
       leaders.set(trip.id, L.polyline([], { color: "#0d1b2a", weight: 1.5, interactive: false }));
     });
 
-    L.marker(latLng(START), { icon: L.divIcon({ className: "start-pin", html: `<span>${START.name}</span>`, iconSize: [18, 18] }), interactive: false, keyboard: false, zIndexOffset: 500 }).addTo(tripMap);
+    const startPin = L.marker(latLng(START), { icon: L.divIcon({ className: "start-pin", html: `<span>${START.name}</span>`, iconSize: [18, 18] }), interactive: false, keyboard: false, zIndexOffset: 500 }).addTo(tripMap);
+    // The name sits left of its pin, or right of it where the map's edge would cut it off.
+    tripMap.on("moveend resize", () => {
+      const pin = startPin.getElement(), { x } = tripMap.latLngToContainerPoint(latLng(START));
+      pin?.classList.toggle("is-at-edge", x > 0 && x < pin.firstChild.offsetWidth + 20);
+    });
     for (const [id, { short, label }] of Object.entries(regions)) {
       const icon = L.divIcon({ className: "region-label", html: `<span>${short}</span>`, iconSize: [0, 0] });
       regionLabels.set(id, L.marker(label, { icon, keyboard: false, zIndexOffset: -500 }).on("click", () => chooseRegion(id)));

@@ -117,7 +117,7 @@ dialog#beach[open] { display: flex; flex-direction: column; }
   .beach-bar { gap: 20px; }
   .beach-bar a:first-child { font-size: 18px; }
   .finder-row > label:not(.tick) { flex: 1 1 calc(50% - 10px); min-width: 0; }
-  .finder-row select { width: 100%; }
+  .finder-row select { width: 100%; padding-inline: 10px 4px; font-size: 15px; font-weight: 400; }
   .beach-body { padding: 18px 18px 26px; }
   .beach-facts > div { grid-template-columns: minmax(0, 1fr); }
   .beach-facts dt { flex-direction: row; align-items: center; gap: 12px; }
