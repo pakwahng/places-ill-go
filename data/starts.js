@@ -58,7 +58,7 @@ window.STARTS = {
   },
   // The closest places in other states, within 180 minutes.
   over: {
-    "hamilton-town": [{"state":"sa","id":"mount-gambier","name":"Mount Gambier and the Blue Lake","number":508,"area":"Limestone Coast","photo":true,"minutes":100},{"state":"sa","id":"naracoorte","name":"Naracoorte Caves and Coonawarra","number":519,"area":"Limestone Coast","photo":true,"minutes":130},{"state":"sa","id":"robe","name":"Robe","number":520,"area":"Limestone Coast","photo":true,"minutes":175}],
+    "hamilton-town": [{"state":"sa","id":"mount-gambier","name":"Mount Gambier and the Blue Lake","number":508,"area":"Limestone Coast","photo":true,"minutes":100},{"state":"sa","id":"naracoorte","name":"Naracoorte Caves and Coonawarra","number":519,"area":"Limestone Coast","photo":true,"minutes":130},{"state":"sa","id":"beachport","name":"Beachport and Southend","number":537,"area":"Limestone Coast","photo":true,"minutes":145},{"state":"sa","id":"robe","name":"Robe","number":520,"area":"Limestone Coast","photo":true,"minutes":175}],
     "horsham": [{"state":"sa","id":"naracoorte","name":"Naracoorte Caves and Coonawarra","number":519,"area":"Limestone Coast","photo":true,"minutes":125}],
     "mildura-city": [{"state":"sa","id":"renmark","name":"Renmark and the Riverland","number":518,"area":"The Riverland","photo":true,"minutes":105},{"state":"nsw","id":"mungo","name":"Mungo National Park","number":227,"area":"The outback","photo":true,"minutes":105}],
     "shepparton-city": [{"state":"nsw","id":"tumbarumba","name":"Tumbarumba and Batlow","number":297,"area":"Snowy Valleys","photo":true,"minutes":175}],

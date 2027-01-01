@@ -30,14 +30,14 @@ window.STATES = {
     hotline: "Queensland SES 132 500.",
   },
   sa: {
-    name: "South Australia", short: "SA", count: 27, at: [-29.8, 135.2], timeZone: "Australia/Adelaide", capital: { name: "Adelaide", lat: -34.928, lon: 138.6 },
+    name: "South Australia", short: "SA", count: 39, at: [-29.8, 135.2], timeZone: "Australia/Adelaide", capital: { name: "Adelaide", lat: -34.928, lon: 138.6 },
     line: "Wine valleys close to Adelaide, then wild coast, big wildlife and the ranges at the edge of the outback.",
     covers: ["flinders-ranges", "kangaroo-island", "mclaren-vale"],
     checks: [["fire bans and danger ratings", "https://cfs.sa.gov.au/warnings-restrictions/restrictions/total-fire-bans-ratings/"], ["park closures", "https://parks.sa.gov.au/know-before-you-go/closures-and-alerts"], ["Alert SA", "https://www.alert.sa.gov.au/"]],
     hotline: "CFS bushfire information 1800 362 361.",
   },
   wa: {
-    name: "Western Australia", short: "WA", count: 54, at: [-25.6, 121.6], timeZone: "Australia/Perth", capital: { name: "Perth", lat: -31.953, lon: 115.857 },
+    name: "Western Australia", short: "WA", count: 70, at: [-25.6, 121.6], timeZone: "Australia/Perth", capital: { name: "Perth", lat: -31.953, lon: 115.857 },
     line: "Day trips and weekends around Perth, the long way north, and the best known trips around Australia, measured from where you start.",
     covers: ["esperance", "karijini", "broome"],
     checks: [["Emergency WA fire bans and warnings", "https://www.emergency.wa.gov.au/"], ["park closures", "https://alerts.dbca.wa.gov.au/"], ["main roads", "https://travelmap.mainroads.wa.gov.au/"]],

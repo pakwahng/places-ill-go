@@ -1011,4 +1011,324 @@ window.STORIES = {
     ],
     skip: "The mudflats, which swallow cars.",
   },
+  scarborough: {
+    intro: [
+      "Cottesloe gets the postcards. Scarborough gets the crowd. It has real surf, a snake-shaped skate bowl, a heated pool and a grassy bank where half the city comes to watch the sun drop into the sea.",
+      "It was rebuilt a few years ago, and it works. You can spend a whole day here and not move the car.",
+    ],
+    stops: [
+      ["The beach", "Swim between the flags. The shore break is strong."],
+      ["The beach pool", "A heated 50 metre pool that looks over the sand."],
+      ["The amphitheatre", "Bring a rug for sunset."],
+      ["The markets", "Food stalls on summer Thursday evenings in most years. Check the dates."],
+      ["Trigg Island", "Rock pools at low tide and a cafe with a view."],
+    ],
+    best: "From four o'clock on a summer's day until after dark.",
+    tips: [
+      "The sea breeze comes in most afternoons. Mornings are calmer.",
+      "Buses run from Stirling station.",
+      "Snorkel at Mettams Pool, ten minutes north, when it's calm.",
+    ],
+    skip: "Swimming outside the flags. Rips here pull people out most weeks.",
+  },
+  hillarys: {
+    intro: [
+      "AQWA has one of the longest underwater tunnels in the country, 98 metres of it. You stand on a moving path and sharks, rays and a loggerhead turtle slide over your head.",
+      "Outside, a breakwater makes a beach with no waves at all, so small children and nervous swimmers love it.",
+    ],
+    stops: [
+      ["The tunnel", "Go round twice. Nobody minds."],
+      ["The touch pool", "Sea stars and small sharks you can feel."],
+      ["Sorrento Quay", "Shops and ice cream on a boardwalk over the water."],
+      ["The harbour beach", "Shallow, calm and netted in by the walls."],
+      ["Rottnest ferries", "They leave from here too."],
+    ],
+    best: "AQWA at nine, then the beach before the car park fills.",
+    tips: [
+      "Tickets last all day, so you can leave for lunch.",
+      "Ask about the feeding times as you come in.",
+      "The harbour gets very busy in January.",
+    ],
+    skip: "Driving in at midday on a hot Sunday.",
+  },
+  araluen: {
+    intro: [
+      "A youth group built this valley in the 1930s as a holiday camp, with log cabins, stone terraces and a grove of pencil pines planted like a cathedral.",
+      "The valley faces the right way to stay cool, so tulips, camellias and magnolias grow here as they don't anywhere else near Perth.",
+    ],
+    stops: [
+      ["The tulip beds", "Come on a weekday in the first half of September."],
+      ["The Grove of the Unforgotten", "Terraces and water steps, built for members who died in the First World War."],
+      ["The Totem Pole and log cabin", "Left from the 1930s camp."],
+      ["The rose garden", "Best in late spring."],
+      ["Canning River", "Kookaburras in the picnic area."],
+    ],
+    best: "Arrive at nine in tulip season.",
+    tips: [
+      "Open every day from 9 am to 4 pm, with last entry at 3 pm.",
+      "It closes on most public holidays, including Australia Day, Labour Day and Easter.",
+      "Paths are steep in parts. Ask about the easier route.",
+    ],
+    skip: "Turning up on a public holiday without checking.",
+  },
+  toodyay: {
+    intro: [
+      "Moondyne Joe wasn't much of a bushranger, but he was very good at getting out of gaol. He escaped so often that the authorities built a special cell for him, and then he escaped from the yard outside it.",
+      "Toodyay hasn't forgotten him. The main street is a row of brick and stone from his day, and the road there winds through the best of the Avon Valley.",
+    ],
+    stops: [
+      ["Newcastle Gaol Museum", "Finished in 1865, with cells, stables and the Moondyne Joe story."],
+      ["Connor's Mill", "Three floors of old milling machinery that still turns."],
+      ["Stirling Terrace", "The heritage main street, and the bakery."],
+      ["Coorinja Winery", "Fortified wines, sold from an old stone cellar since the 1870s. Check its days."],
+      ["Avon Valley National Park", "Granite, wandoo trees and river views, half an hour west."],
+    ],
+    best: "A green Sunday in August.",
+    tips: [
+      "The gaol museum is open from 10 am to 3 pm every day, apart from a few holidays.",
+      "Freight trains rumble past. Children love it.",
+      "Motorbikes like this road as well, so take care on the bends.",
+    ],
+    skip: "A hot February afternoon. The valley bakes.",
+  },
+  northam: {
+    intro: [
+      "Get up at four, drive over the hills in the dark, and by sunrise you can be a thousand feet over yellow canola with no sound but the burner.",
+      "Or sleep in and come for the swans. White ones don't belong in Western Australia, but a small flock has lived on this stretch of the Avon for more than a century.",
+    ],
+    stops: [
+      ["The suspension bridge", "117 metres long, and it bounces."],
+      ["Bilya Koort Boodja", "River, heart, land. A clever small museum of Ballardong Noongar culture."],
+      ["The swans", "Near the bridge most of the day."],
+      ["Old railway station museum", "Steam engines and carriages, on selected days."],
+      ["The silo art", "Murals eight storeys high on working grain silos."],
+    ],
+    best: "A balloon at dawn, breakfast, then the river.",
+    tips: [
+      "Balloons only fly in light wind, so keep a spare morning.",
+      "Flights usually stop over summer.",
+      "The Northam Museum and the station are run by volunteers. Check the days.",
+    ],
+    skip: "Booking a flight on your last day in Perth.",
+  },
+  guilderton: {
+    intro: [
+      "Children swim in the tea-coloured river. Everyone else lies on the sandbar and looks at the surf. It's been the same summer holiday here for three generations.",
+      "The sandbar closes the river off for much of the year. When it breaks, the river runs out to sea in a day or so.",
+    ],
+    stops: [
+      ["The river beach", "Shallow, calm and good for small children."],
+      ["The ocean beach", "Ten steps away, with waves and strong currents."],
+      ["Canoes", "Paddle upstream until it goes quiet."],
+      ["The lighthouse", "Red brick, from 1983, and one of the last built in the state. Tours on some days."],
+      ["Moore River tours", "Small boats go looking for birds."],
+    ],
+    best: "A weekday morning in late summer.",
+    tips: [
+      "Ask locals whether the bar is open before you swim near it.",
+      "The caravan park books out a year ahead for January.",
+      "It's halfway to Lancelin, so do both.",
+    ],
+    skip: "The ocean side with small children.",
+  },
+  lancelin: {
+    intro: [
+      "The dunes start where the houses stop. They're pure white, three storeys high, and go on for a couple of kilometres, with four-wheel drives and buses crawling over them like beetles.",
+      "Climb, sit, push off. You'll have sand in your ears for a week.",
+    ],
+    stops: [
+      ["Sandboarding", "Sit down first. Standing up is for the second hour."],
+      ["Lancelin Bay", "Protected by reefs and two small islands, and famous for windsurfing."],
+      ["Edward Island", "Seals and terns, just offshore."],
+      ["The sunset", "From the lookout, with the dunes turning pink behind you."],
+      ["The Pinnacles", "An hour north on Indian Ocean Drive."],
+    ],
+    best: "Dunes at nine, a swim at noon, the Pinnacles at sunset.",
+    tips: [
+      "Wax the board every run. It makes all the difference.",
+      "Stay away from the vehicle area when you're on foot.",
+      "The sand gets too hot for bare feet in summer.",
+    ],
+    skip: "The dunes on a windy afternoon. It's like being sanded.",
+  },
+  yallingup: {
+    intro: [
+      "The road comes over the last hill, and there's the whole bay, with lines of swell rolling onto the reef. People have been pulling over at that spot for seventy years.",
+      "Inside the reef is a lagoon where children snorkel. Outside it are some of the best waves in the country.",
+    ],
+    stops: [
+      ["Yallingup Lagoon", "Snorkelling at high tide on a calm day."],
+      ["Ngilgi Cave", "350 steps, and worth it. Open from 9 am."],
+      ["Canal Rocks", "A footbridge over water that surges through granite."],
+      ["Sugarloaf Rock", "Sunset, with red-tailed tropicbirds in summer."],
+      ["Meelup Beach", "Turquoise water and shade near Dunsborough."],
+    ],
+    best: "Spring, with a walk in the morning and a whale or two after lunch.",
+    tips: [
+      "Smiths Beach has rips. Swim where there's a patrol.",
+      "Book dinner in Dunsborough in holidays.",
+      "Kangaroos are on the roads at dusk.",
+    ],
+    skip: "Standing on the low rocks at Canal Rocks. King waves take people.",
+  },
+  augusta: {
+    intro: [
+      "Stand at the rail and the Southern Ocean is on your left and the Indian on your right, or so the sign says. The wind doesn't care, and there's nothing in front of you until Antarctica.",
+      "Augusta itself is a quiet old town on the Blackwood River. It gets the whales first, in June, when everyone else is still waiting.",
+    ],
+    stops: [
+      ["The lighthouse", "176 steps, finished in 1896 and built of local stone."],
+      ["Jewel Cave", "The biggest of the region's show caves, with huge straws."],
+      ["Flinders Bay", "Whales close enough to see from the grass."],
+      ["Hamelin Bay", "Wild stingrays glide through the shallows, by the ruins of a jetty."],
+      ["The Blackwood River", "A slow cruise in the warmer months."],
+    ],
+    best: "A cold, clear July day, with a whale boat in the morning.",
+    tips: [
+      "Lighthouse tours run daily from 8:45 am, apart from Christmas Day. Book in school holidays.",
+      "Don't feed or touch the rays. They have barbs.",
+      "Boranup's karri forest is on the way from Margaret River.",
+    ],
+    skip: "The cape without a jacket, at any time of the year.",
+  },
+  walpole: {
+    intro: [
+      "Red tingle trees grow in one small patch of the world, and this is it. They live for 400 years, get burnt hollow at the base, and keep going.",
+      "The steel walkway takes you 40 metres up through the crowns. Afterwards, go down to the inlet and get on the eco cruise, because the guide is half the reason to come to Walpole.",
+    ],
+    stops: [
+      ["The Tree Top Walk", "It sways a little. Good for wheelchairs and prams."],
+      ["Ancient Empire", "Walk straight through the middle of a living tree."],
+      ["The wilderness cruise", "Two and a half hours of stories and cake on the inlet."],
+      ["Circular Pool", "Brown, frothy river water like a giant cappuccino."],
+      ["Conspicuous Cliff", "A wild beach with whales in season."],
+    ],
+    best: "The trees at nine, and the cruise at ten.",
+    tips: [
+      "The Tree Top Walk opens at 9 am and sells its last ticket at 4:15 pm. It has longer hours until 26 January.",
+      "Denmark is 45 minutes east, and Pemberton is an hour and a half west.",
+      "Check park alerts for planned burns in spring and autumn.",
+    ],
+    skip: "Hurrying through between Pemberton and Albany.",
+  },
+  manjimup: {
+    intro: [
+      "This one shire grows most of Australia's black truffles, and sends them to Paris when it's summer there. In July you can walk out with a spaniel and a farmer and dig one up before lunch.",
+      "The Pink Lady apple was bred here as well. Add cherries, marron and a lot of very large trees, and you can see why people slow down.",
+    ],
+    stops: [
+      ["A truffle hunt", "Dog finds it, you smell it, everyone goes quiet."],
+      ["Manjimup Heritage Park", "A free timber museum, a tall slide and a model of a climbing tree."],
+      ["The Four Aces", "Karris up to 75 metres tall, in a straight line."],
+      ["Diamond Tree", "Look up only. It's closed to climbers for good."],
+      ["Fonty's Pool", "A big old spring-fed pool in gardens, ten minutes south."],
+    ],
+    best: "A frosty July weekend.",
+    tips: [
+      "Book hunts weeks ahead. There are only a few each weekend.",
+      "The Gloucester Tree at Pemberton reopened to climbers in 2026, with a platform 37 metres up.",
+      "Roads through the forest are dark and full of kangaroos at night.",
+    ],
+    skip: "Expecting truffles in January. They're a winter thing.",
+  },
+  "tom-price": {
+    intro: [
+      "Trucks here carry more than 200 tonnes of rock at a time, and the trains are over two kilometres long. You can stand in the middle of it in a hard hat and feel very small.",
+      "Most people come for Karijini, which starts half an hour away. The town has the shops, the fuel and the only hot showers for a while.",
+    ],
+    stops: [
+      ["The mine tour", "Two hours. Wear long pants, long sleeves and closed shoes."],
+      ["Jarndunmunha", "Walk it at dawn, or drive up if you have a proper four-wheel drive."],
+      ["Hamersley Gorge", "Folded, striped rock and a deep pool, an hour north."],
+      ["Kings Lake", "Lawn, ducks and shade on the edge of town."],
+      ["The night sky", "No light for a long way in any direction."],
+    ],
+    best: "The mine tour on your way into Karijini.",
+    tips: [
+      "Fill the car. The next fuel is a long way off.",
+      "Mining crews fill the motels during the week. Book ahead.",
+      "The private rail road to Karratha needs a permit and a short video.",
+    ],
+    skip: "Summer. It's over 40 for weeks.",
+  },
+  "mount-augustus": {
+    intro: [
+      "Wajarri people call it Burringurrah, after a boy who ran away from his initiation and was speared, and whose body you can see in the shape of the mountain.",
+      "It's eight kilometres long and stands 715 metres above the plain. It changes from grey to orange to purple, and you can drive all the way around it in a morning.",
+    ],
+    stops: [
+      ["The Loop Drive", "45 km around the base, fine for a normal car when it's dry."],
+      ["Cattle Pool", "Swim, watch corellas and wait for the sunset colours."],
+      ["Mundee and Ooramboo", "Engravings of animals and tracks, close to the road."],
+      ["Emu Hill lookout", "The best spot for a photo of the whole thing at dusk."],
+      ["The summit", "A very long day and a very long view."],
+    ],
+    best: "Two full days in June.",
+    tips: [
+      "All the roads in have long unsealed sections. Carry two spare tyres, water and food.",
+      "There's no drinking water in the park.",
+      "Fuel is sold at the tourist park. Ring to check first.",
+    ],
+    skip: "The summit if you aren't fit, or if you start late.",
+  },
+  gwalia: {
+    intro: [
+      "The mine shut three days after Christmas in 1963. Within three weeks the population had gone from 1,200 to 40. They left curtains, beds and tins in the cupboards, and some of it's still there.",
+      "The first mine manager was a 23-year-old American called Herbert Hoover. He drew up plans for a fine house on the hill, and went on to the White House.",
+    ],
+    stops: [
+      ["Hoover House", "Three bedrooms to stay in, and a verandah over the open pit."],
+      ["Patroni's Guest Home", "A miners' boarding house with its plates still out."],
+      ["The headframe", "Made of Oregon pine, and the only one of its kind left in the country."],
+      ["The miners' cottages", "Flattened tins, hessian walls and paper."],
+      ["Leonora", "A wide main street from the 1890s."],
+    ],
+    best: "Stay a night in Hoover House and have the place to yourself.",
+    tips: [
+      "The museum is open from 9 am to 4 pm every day, with short breaks at Easter and Christmas.",
+      "Kookynie, another near-ghost town, is an hour south-east. It still has a pub.",
+      "Lake Ballard's statues are on the way from Kalgoorlie.",
+    ],
+    skip: "Going in January. Tin houses get hot.",
+  },
+  eucla: {
+    intro: [
+      "In the 1870s this was one of the busiest telegraph stations in the country, passing messages between two colonies that used different codes. Then rabbits ate the plants that held the dunes, and the sand moved in.",
+      "Some years you see whole walls. Some years it's only a chimney. Either way it's the best stop on a drive that has one road, one bend every hour and the longest straight in the country.",
+    ],
+    stops: [
+      ["The telegraph station", "Early or late, when the sand has shadows."],
+      ["Bunda Cliffs", "A hundred kilometres of them, over the South Australian border. Use the signed lookouts only."],
+      ["Head of Bight", "Southern right whales from mid-May to late October."],
+      ["The 90 Mile Straight", "146.6 km without a bend, between Balladonia and Caiguna."],
+      ["Nullarbor Links", "An 18-hole golf course that's 1,365 km long."],
+    ],
+    best: "Three days from Kalgoorlie or Ceduna, stopping often.",
+    tips: [
+      "Don't drive at dusk or dawn. Kangaroos, camels and wombats are out.",
+      "Fuel stops are up to 200 km apart, and dearer than in town.",
+      "There's an odd time zone here, 45 minutes ahead of Perth. Fresh fruit and honey can't cross into either state.",
+    ],
+    skip: "Walking near the cliff edges. They're undercut, and bits fall off.",
+  },
+  "fitzroy-crossing": {
+    intro: [
+      "Each wet season the Fitzroy River rises sixteen metres up these walls and scrubs them clean. That's why the bottom half is white and the top is orange.",
+      "In 2023 a record flood took out the town's bridge. A new one opened within the year. The Bunuba people have been reading this river for a lot longer than that, and a tour with one of them is the best way to see it.",
+    ],
+    stops: [
+      ["A gorge boat trip", "An hour or so, with freshwater crocodiles on the ledges."],
+      ["A Bunuba heritage tour", "Longer, with bush food and stories."],
+      ["Mangkaja Arts", "Big, bright desert and river paintings, sold by the artists' own centre."],
+      ["The Crossing Inn", "The oldest pub in the Kimberley, by the river."],
+      ["Mimbi Caves", "A Gooniyandi guide, a lamp and a walk under the hills, an hour east."],
+    ],
+    best: "The first boat of the day in July.",
+    tips: [
+      "Tour days change from year to year. Ring before you plan around one.",
+      "It's a handy stop between Broome and Kununurra.",
+      "Lock the car and park in the open.",
+    ],
+    skip: "Driving at night. Cattle sleep on the warm road.",
+  },
 };
