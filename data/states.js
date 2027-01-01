@@ -9,7 +9,7 @@
 // byTrain  times are by train, not by car
 window.STATES = {
   vic: {
-    name: "Victoria", short: "Vic", count: 164, at: [-36.85, 144.1], timeZone: "Australia/Melbourne", capital: { name: "Melbourne", lat: -37.814, lon: 144.963 },
+    name: "Victoria", short: "Vic", count: 169, at: [-36.85, 144.1], timeZone: "Australia/Melbourne", capital: { name: "Melbourne", lat: -37.814, lon: 144.963 },
     line: "The best known trips around Australia, Bali and Japan, measured from where you start.",
     covers: ["twelve-apostles", "warburton", "cape-schanck"], wideCovers: true,
     checks: [["fire bans and danger ratings", "https://www.cfa.vic.gov.au/warnings-restrictions/total-fire-bans-and-ratings"], ["park closures", "https://www.parks.vic.gov.au/coc-listing"], ["VicEmergency", "https://www.emergency.vic.gov.au/"]],
@@ -44,14 +44,14 @@ window.STATES = {
     hotline: "Emergency WA information 13 3337.",
   },
   tas: {
-    name: "Tasmania", short: "Tas", count: 27, at: [-41.9, 146.6], timeZone: "Australia/Hobart", capital: { name: "Hobart", lat: -42.882, lon: 147.329 },
+    name: "Tasmania", short: "Tas", count: 37, at: [-41.9, 146.6], timeZone: "Australia/Hobart", capital: { name: "Hobart", lat: -42.882, lon: 147.329 },
     line: "Mountains, convict history, orange rocks and very good food, all within a few hours of Hobart or Launceston.",
     covers: ["cradle-mountain", "freycinet", "bay-of-fires"],
     checks: [["total fire bans", "https://fire.tas.gov.au/total-fire-bans-fire-permits-burn-registrations"], ["park closures", "https://parks.tas.gov.au/explore-our-parks/know-before-you-go/alerts"], ["TasALERT", "https://alert.tas.gov.au/"]],
     hotline: "Tasmania bushfire information 1800 000 699.",
   },
   nt: {
-    name: "Northern Territory", short: "NT", count: 20, at: [-19.6, 133.4], timeZone: "Australia/Darwin", capital: { name: "Darwin", lat: -12.463, lon: 130.842 },
+    name: "Northern Territory", short: "NT", count: 26, at: [-19.6, 133.4], timeZone: "Australia/Darwin", capital: { name: "Darwin", lat: -12.463, lon: 130.842 },
     line: "Waterfalls and rock art near Darwin in the Top End, then desert gorges, Uluru and huge skies in the Red Centre.",
     covers: ["uluru", "kakadu", "west-macdonnell"],
     checks: [["SecureNT warnings", "https://securent.nt.gov.au/"], ["which parks are open", "https://nt.gov.au/leisure/parks-reserves/check-park-open-darwin"], ["road conditions", "https://nt.gov.au/driving/safety/check-road-conditions"]],

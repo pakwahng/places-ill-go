@@ -371,4 +371,124 @@ window.STORIES = {
     ],
     skip: "Fitting it in after Uluru at noon. Give it its own morning.",
   },
+  nightcliff: {
+    intro: [
+      "Visitors see Mindil Beach. Locals ride here after work, buy something from a van and sit on the red cliffs while the sun falls into the Timor Sea.",
+      "On Sunday mornings the market at Nightcliff is smaller and greener than the big ones, with pawpaw salad, mango smoothies and people who know each other.",
+    ],
+    stops: [
+      ["The jetty", "Fishing lines, and now and then a crocodile below."],
+      ["The Sunday market", "Under the trees at Progress Drive, from early."],
+      ["The foreshore pool", "Salt water and a sea view. Safe to swim."],
+      ["Rapid Creek", "A footbridge, mangroves and birds."],
+      ["Lee Point", "Migratory shorebirds from September to April. Give them room."],
+    ],
+    best: "Market, a swim at the pool, and back at six for sunset.",
+    tips: [
+      "Never swim in the sea or creeks here. Crocodiles and box jellyfish are both about.",
+      "Buses run from the city.",
+      "One stretch of Casuarina Beach is clothing optional, and signed.",
+    ],
+    skip: "Midday in November.",
+  },
+  "mary-river": {
+    intro: [
+      "If you've only got a day and can't get to Kakadu, come here. An open boat slides through water lilies, and every log has a good chance of looking back at you.",
+      "Sea eagles, jabirus and brolgas work the edges. In the late dry, when the floodplain shrinks, it's almost too much to look at.",
+    ],
+    stops: [
+      ["A billabong cruise", "From an hour and a half to two and a half. Sunset is the one to book."],
+      ["Window on the Wetlands", "Limilngan-Wulna stories, and the Adelaide River plain below."],
+      ["Bird Billabong", "An easy walk in the dry to a hide."],
+      ["Shady Camp", "Where anglers and crocodiles wait for the same fish."],
+      ["Jumping crocodile cruises", "On the Adelaide River, closer to Darwin."],
+    ],
+    best: "Out after lunch, sunset cruise, dinner at a tavern.",
+    tips: [
+      "Book the cruise first. The road to the boat is partly gravel.",
+      "Keep your arms in the boat. Nobody is joking.",
+      "It's on the road to Kakadu, so stop on the way.",
+    ],
+    skip: "Standing near the water's edge to fish or take a photo.",
+  },
+  leliyn: {
+    intro: [
+      "Most travellers go to Katherine Gorge and stop there. This is the other end of the same park, forty minutes up the highway, and you can walk from the car to the water in two minutes.",
+      "Climb the loop early. At the top, red rock holds a pool with its own small waterfall, and the whole valley behind you.",
+    ],
+    stops: [
+      ["The upper pool", "Swim under the falls and look out over the edge."],
+      ["The plunge pool", "Big, deep and lovely, when it's open."],
+      ["The campground", "Grassy and shady. Book online before you come."],
+      ["Sweetwater", "Take lunch and stay all day."],
+      ["Pine Creek", "Gold rush relics and a good little railway museum, half an hour north."],
+    ],
+    best: "A June morning, upper pool first.",
+    tips: [
+      "The plunge pool has a pool lift, run from the kiosk.",
+      "This is where the five-day Jatbula Trail ends.",
+      "It's 20 km off the Stuart Highway, all sealed.",
+    ],
+    skip: "Jumping in where signs say no. Water levels change fast.",
+  },
+  katherine: {
+    intro: [
+      "Katherine is where the road from the south, the road from the west and the road to Darwin all meet. Fill up, shop, then go and lie in the springs.",
+      "The river can rise by many metres, and the town has flooded more than once. The high-water marks are on the walls.",
+    ],
+    stops: [
+      ["The hot springs", "A string of clear pools at about 32 degrees, with steps."],
+      ["Cutta Cutta Caves", "Tropical limestone caves with ghost bats and blind shrimps, 30 km south."],
+      ["Godinymayin Yijard Rivers Arts Centre", "The best of the region's Aboriginal art, in a fine building."],
+      ["Katherine Museum", "Dr Clyde Fenton's Gipsy Moth, flown by the first flying doctor here."],
+      ["The old railway bridge", "Built in the 1920s, and now for walkers."],
+    ],
+    best: "A base for two nights, with the gorge on one day and Leliyn on the other.",
+    tips: [
+      "Don't swim in the river itself. Crocodiles move with the floods.",
+      "Shops shut early on Saturday.",
+      "Lock the car wherever you stop.",
+    ],
+    skip: "Passing through at noon without a swim.",
+  },
+  judbarra: {
+    intro: [
+      "Between Katherine and Kununurra the highway runs under red cliffs for an hour, and most people see it at 110 km an hour. Stop.",
+      "The explorer Augustus Gregory camped here in 1855 and 1856, and the date is still cut into a boab. The tree was sacred to the Ngarinyman people long before that, so look and don't touch.",
+    ],
+    stops: [
+      ["Gregory's Tree", "One big boab, with a story on both sides."],
+      ["A Victoria River cruise", "Crocodiles, sea eagles and the sunset, when it's running."],
+      ["The Escarpment Walk", "Go late, for the colour."],
+      ["Nackeroo lookout", "Where a small mounted unit watched the coast in the Second World War."],
+      ["Keep River", "Sandstone towers on the WA border. Reopens in June."],
+    ],
+    best: "An overnight stop each way between Katherine and Kununurra.",
+    tips: [
+      "Saltwater crocodiles are in every waterway. There's no safe swimming in the park.",
+      "Fresh fruit, plants and honey can't go over the WA border.",
+      "Carry spare fuel if you leave the highway.",
+    ],
+    skip: "The four-wheel drive tracks on your own.",
+  },
+  nhulunbuy: {
+    intro: [
+      "In 1963 the people of Yirrkala sent a petition to Parliament, typed in two languages and glued onto painted bark. It didn't stop the mine, but it started the land rights movement.",
+      "The art centre at Yirrkala still makes the country's finest bark paintings and memorial poles, and there are beaches nearby where yours will be the only footprints.",
+    ],
+    stops: [
+      ["Buku-Larrnggay Mulka", "A museum and a gallery in one. See the Church Panels."],
+      ["Rainbow Cliff", "Coloured rock above the sea, sacred and beautiful."],
+      ["Little Bondi", "A perfect small curve of white sand. Look only, or wade with great care."],
+      ["Turtle Beach", "Shade, sand and nobody."],
+      ["A tour with Yolŋu guides", "Weaving, spearfishing and a lot of laughing."],
+    ],
+    best: "Four days, with a guide for at least one of them.",
+    tips: [
+      "Get the pass from Dhimurru before you leave town.",
+      "Fly from Darwin or Cairns. The road in is 700 km of dirt, and needs its own permit.",
+      "Ask before you photograph anyone. Some places can close for ceremony, with no notice.",
+    ],
+    skip: "Swimming, except in a pool. There are crocodiles at every beach.",
+  },
 };

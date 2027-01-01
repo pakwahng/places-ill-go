@@ -29,5 +29,6 @@ window.STARTS = {
   },
   // The closest places in other states, within 180 minutes.
   over: {
+    "kununurra": [{"state":"nt","id":"judbarra","name":"Timber Creek and Judbarra","number":825,"area":"Victoria River","photo":true,"minutes":150}],
   },
 };
