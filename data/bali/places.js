@@ -415,7 +415,7 @@ window.SITE = {
       driveHome: 35,
       drawing: "williamstown",
       directionsTo: "Jimbaran Beach, Bali",
-      when: "April to October. Dinner is best from 5.30 pm.",
+      when: "April to October. Dinner is best from 5:30 pm.",
       eat: "The seafood cafes on the sand. You choose the fish, they weigh it and grill it over coconut husks.",
       cost: "The beach is free. Agree on the price by weight before they cook your seafood.",
       parking: "Behind the restaurants.",

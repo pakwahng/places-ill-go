@@ -42,7 +42,7 @@
     if (!b.usual || !inSeason()) return false;
     return b.usual[0] === "daily" || (b.usual[0] === "weekends" && day !== ANY_DAY && isWeekend());
   }
-  const clock = (time) => { const [h, m] = time.split(":").map(Number); return `${h % 12 || 12}${m ? `.${String(m).padStart(2, "0")}` : ""} ${h < 12 ? "am" : "pm"}`; };
+  const clock = (time) => { const [h, m] = time.split(":").map(Number); return `${h % 12 || 12}${m ? `:${String(m).padStart(2, "0")}` : ""} ${h < 12 ? "am" : "pm"}`; };
   const span = ([from, to]) => `${clock(from)} to ${clock(to)}`;
   function patrolText(b) {
     const hours = hoursOn(b);

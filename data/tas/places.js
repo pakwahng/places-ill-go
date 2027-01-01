@@ -5,8 +5,8 @@ window.SITE = {
   notices: [
     {
       until: "2027-01-06",
-      title: "Fires in the south-west and on Flinders Island",
-      text: "The South Coast Track is closed between South Cape Rivulet and Melaleuca because of a fire. A large fire on Flinders Island will take weeks to contain. The Three Capes Track was due to reopen on Thursday 31 December, so check before you go.",
+      title: "Fires on Flinders Island and in the south-west",
+      text: "A large fire on Flinders Island will take weeks to contain. The South Coast Track was due to reopen on Friday 1 January and the Three Capes Track on Thursday 31 December, so check both are open before you go.",
       link: ["See current warnings on TasALERT", "https://alert.tas.gov.au/"],
       places: ["flinders-island"],
     },

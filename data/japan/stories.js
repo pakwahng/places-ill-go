@@ -72,7 +72,7 @@ window.STORIES = {
       ["Ginza Six", "Free roof garden."],
       ["Kabukiza Theatre", "Single act tickets are sometimes sold on the day."],
     ],
-    best: "Tsukiji by 8.30 am.",
+    best: "Tsukiji by 8:30 am.",
     tips: [
       "Bring cash for the smaller stalls.",
       "Tax-free shopping changed on 1 November 2026: you pay the full price and claim the refund at the airport.",
@@ -395,7 +395,7 @@ window.STORIES = {
       "The bamboo path is short, about 400 metres. The rest of the valley is why you should stay for half a day.",
     ],
     stops: [
-      ["The bamboo grove", "By 7.30 am."],
+      ["The bamboo grove", "By 7:30 am."],
       ["Tenryu-ji", "A pond garden from the 14th century."],
       ["Togetsukyo Bridge", "Hills on one side and herons on the other."],
       ["Iwatayama Monkey Park", "A 20 minute climb and a view over the city."],
@@ -479,7 +479,7 @@ window.STORIES = {
       ["The keep", "Six floors of dark timber."],
       ["Koko-en", "Nine small gardens, and tea."],
     ],
-    best: "In line by 8.45 am.",
+    best: "In line by 8:45 am.",
     tips: [
       "It's a 30 minute Shinkansen ride from Osaka and a good stop on the way to Hiroshima.",
       "Lockers at the station fit suitcases.",
@@ -528,7 +528,7 @@ window.STORIES = {
   },
   hiroshima: {
     intro: [
-      "At 8.15 am on 6 August 1945, one bomb destroyed this city. The museum tells it through school uniforms, watches and lunch boxes. It's upsetting, and worth every minute.",
+      "At 8:15 am on 6 August 1945, one bomb destroyed this city. The museum tells it through school uniforms, watches and lunch boxes. It's upsetting, and worth every minute.",
       "Then you walk out into a green, busy, kind place with trams and baseball. Both parts matter.",
     ],
     stops: [

@@ -1180,28 +1180,6 @@ window.STORIES = {
     ],
     skip: "October and November if you can choose your dates, as floods are common. For a swim, choose An Bang over Cua Dai, which has lost much of its sand.",
   },
-  kyoto: {
-    intro: [
-      "More than a thousand temples and shrines, with a modern city around them. The famous ones are crowded for good reason, and the trick is timing: go early to one big sight a day, then wander.",
-      "Pick one side of the city each day. Crossing back and forth by bus is what wears people out.",
-    ],
-    stops: [
-      ["Fushimi Inari at dawn", "Take the JR Nara line. Keep climbing past the first gates, as most people turn back within half an hour."],
-      ["Kiyomizu-dera and Higashiyama", "The temple opens at 6 am. Walk down through the old lanes before the shops open."],
-      ["Philosopher's Path", "A quiet canal walk in the east, with Honen-in and Eikan-do close by."],
-      ["Arashiyama", "Take the train, see the bamboo by 7 am, then walk north to the moss garden at Gio-ji."],
-      ["Nishiki Market", "Late morning, once the stalls are open. Eat at the stall instead of walking with food."],
-      ["Gion in the evening", "Lantern light and wooden teahouses. Stay on the main streets."],
-    ],
-    best: "Weekdays in January, February or June. For blossom or autumn leaves, book many months ahead.",
-    tips: [
-      "Use trains where you can. The buses are often full and stuck in traffic.",
-      "Send large suitcases ahead with a luggage delivery service.",
-      "Some private lanes in Gion are closed to visitors, and taking photos there can bring a fine.",
-      "Carry a small bag for rubbish, as public bins are rare.",
-    ],
-    skip: "Trying to see five famous temples in a day. Daitoku-ji's small gardens are calmer than the Golden Pavilion.",
-  },
   vancouver: {
     intro: [
       "A city with a rainforest at one end of downtown and mountains across the water. You can cycle a seawall, eat well at a market and stand in tall forest on the same day.",

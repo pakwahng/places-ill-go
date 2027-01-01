@@ -2326,7 +2326,7 @@ window.SITE = {
       summary: "The easiest island in the Whitsundays, with its own airport and golf buggies for cars.",
       when: "May to October.",
       eat: "The marina has a bakery, a pub and several restaurants. Book dinner ahead.",
-      cost: "Ferry from Airlie Beach $74.50 an adult and $63 a child one way, rising to $77.50 and $65.50 on 1 January 2027. Hotels are the main expense.",
+      cost: "Ferry from Airlie Beach $77.50 an adult and $65.50 a child one way. Hotels are the main expense.",
       parking: "Paid at the Port of Airlie. There are no visitor cars on the island.",
       dogs: "Not for visitors.",
       wetDay: "The pools, the wildlife park and a long lunch.",
