@@ -1142,4 +1142,484 @@ window.STORIES = {
     ],
     skip: "Swimming anywhere near the river.",
   },
+  "mossman-gorge": {
+    intro: [
+      "The water comes straight off the mountains, and it's cold even when the air isn't. Granite boulders as big as cars sit in the river, worn smooth.",
+      "This is Kuku Yalanji country. Take the guided Dreamtime walk if you can, because you'll see three times as much as you would alone.",
+    ],
+    stops: [
+      ["The Dreamtime walk", "A smoking ceremony, bush soap, and stories from someone who grew up here."],
+      ["Rex Creek Bridge", "It sways. Look for turtles below."],
+      ["The swimming spots", "Only on calm, clear days, and close to the edge."],
+      ["The gallery", "Paintings by local Kuku Yalanji artists."],
+      ["Port Douglas", "Twenty minutes back down the road for dinner."],
+    ],
+    best: "The first shuttle at 8 am.",
+    tips: [
+      "Shuttles leave every 15 minutes, and the last one comes back at 4:30 pm.",
+      "One ticket covers as many trips as you like that day.",
+      "There's no footpath beside the road, so take the bus.",
+    ],
+    skip: "Swimming after rain. The river rises without warning.",
+  },
+  "paronella-park": {
+    intro: [
+      "José Paronella came from Catalonia in 1913, cut cane for eleven years, and then built the castle he'd promised himself as a boy. It had a ballroom, a cinema, tennis courts and its own power from the waterfall.",
+      "Floods, fire and cyclones have had a go at it since. The jungle has moved in, and it's better for it.",
+    ],
+    stops: [
+      ["The castle and the grand staircase", "Made by hand from river sand and old rails."],
+      ["Mena Creek Falls", "The view that sold him the land."],
+      ["Kauri Avenue", "Trees he planted in the 1930s, now enormous."],
+      ["The night tour", "The castle and falls lit up by its own hydro plant."],
+      ["Innisfail", "Art deco streets, rebuilt after a cyclone in 1918."],
+    ],
+    best: "Late afternoon, then stay for the tour after dark.",
+    tips: [
+      "Your ticket is usually good for another visit, so ask when you arrive.",
+      "Bring repellent.",
+      "Small crocodile warning signs by the creek mean it. Don't swim.",
+    ],
+    skip: "A quick look on the way past. It needs two hours.",
+  },
+  babinda: {
+    intro: [
+      "Clouds hit Mount Bartle Frere and drop more than four metres of rain a year on Babinda. It all comes down through the boulders.",
+      "The swimming hole at the picnic ground is wide and calm. Downstream is a stretch called Devil's Pool, where many people have died, and where a Yidinji story tells of a young woman still calling for her lover.",
+    ],
+    stops: [
+      ["The Boulders swimming hole", "The marked area by the grass is the only place to get in."],
+      ["The lookouts", "Stay behind the rails. The rocks are slick and the current goes under them."],
+      ["Josephine Falls", "A wide natural slide that fills with people on hot days."],
+      ["Babinda", "A sugar town with its own way of saying how much it rained."],
+      ["The Bruce Highway cane trains", "They cross the road from June to November."],
+    ],
+    best: "An early swim at the Boulders on a dry winter morning.",
+    tips: [
+      "Read the signs every time, even if you swam last year.",
+      "Take a dry bag and a change of clothes.",
+      "Look for Ulysses butterflies along both walks.",
+    ],
+    skip: "The rocks around Devil's Pool, however calm it looks.",
+  },
+  "green-island": {
+    intro: [
+      "Most reef islands are either sand or trees. Green Island is both, a 6,000-year-old pile of coral sand with more than a hundred kinds of plant growing on it.",
+      "You can walk around it in less than an hour. Then put on a mask and step in from the beach.",
+    ],
+    stops: [
+      ["Snorkelling off the beach", "Turtles graze on the seagrass near the jetty."],
+      ["The boardwalk", "Shade, doves and signs about the island's plants."],
+      ["Marineland Melanesia", "An old-fashioned collection with very large crocodiles."],
+      ["Glass-bottom boat", "For anyone who doesn't want to get wet."],
+      ["The last hour", "Most visitors leave mid-afternoon. Take the later boat."],
+    ],
+    best: "Out on the 8:30 am boat and back on the 4:30 pm.",
+    tips: [
+      "Lycra suits protect from sun as well as stingers. Hire one on the boat.",
+      "Seagulls steal lunch. Guard it.",
+      "If you've never snorkelled, this is a gentle place to start.",
+    ],
+    skip: "The island if you want big outer reef coral. Take a pontoon trip for that.",
+  },
+  cardwell: {
+    intro: [
+      "Hinchinbrook fills the whole window as you drive into Cardwell. It's 37 kilometres of jagged granite with a cloud stuck on top, and nobody lives there.",
+      "Hikers come from all over the world for the trail down its eastern side. Everyone else gets the view for free, with a pie.",
+    ],
+    stops: [
+      ["The jetty", "Sunrise over the island, and a chance of dugong in the channel."],
+      ["The Cardwell Spa Pool", "A creek pool that can turn milky blue in the dry season."],
+      ["Attie Creek Falls", "A short forest drive to a swimming hole."],
+      ["Hinchinbrook lookout", "Pull over on the range south of town for the view of the channel."],
+      ["Murray Falls", "Granite steps and clear pools, 45 minutes north-west."],
+    ],
+    best: "Sunrise on the jetty in July.",
+    tips: [
+      "Estuarine crocodiles live along this coast. Don't swim off the beach.",
+      "The blue of the Spa Pool comes and goes. Be happy with a swim.",
+      "Trail permits for the best months go within days of release.",
+    ],
+    skip: "The forest drive after heavy rain. Creek crossings flood.",
+  },
+  chillagoe: {
+    intro: [
+      "Four hundred million years ago this was a coral reef. Now it's grey limestone towers in the middle of dry bush, hollow with more than 500 caves.",
+      "In 1901 a smelter opened to treat copper, lead and silver. It lost money for forty years, and its chimneys still stand on the hill.",
+    ],
+    stops: [
+      ["Donna Cave", "9 am, and about an hour. The one with the best formations."],
+      ["Trezkinn Cave", "11 am, short, with a great chandelier of stone."],
+      ["Royal Arch Cave", "1:30 pm. You carry a lamp, and daylight falls in through the roof."],
+      ["The smelters", "Go late, when the bricks glow."],
+      ["Mungana rock art", "Paintings on a wall of limestone, 15 minutes west."],
+    ],
+    best: "Two caves and a sunset at the smelters.",
+    tips: [
+      "Ring to book tours, then pay at The Hub before you go to the cave.",
+      "The last stretch of road has some unsealed sections. Watch for cattle.",
+      "Bring shoes with grip and a light layer.",
+    ],
+    skip: "Trying to do it as a day trip. You'd be driving home with the kangaroos.",
+  },
+  undara: {
+    intro: [
+      "About 190,000 years ago a volcano here let go of enough lava to fill Sydney Harbour in six days. The outside of the flow cooled first, and the inside kept running and drained away.",
+      "What's left is a set of tunnels up to 20 metres high. Trees grow where the roofs fell in, and the insides are striped like a tide mark.",
+    ],
+    stops: [
+      ["The archway tour", "The biggest and easiest tubes, on boardwalks."],
+      ["The sunset wildlife tour", "Ends with thousands of small bats leaving a cave, and snakes waiting for them."],
+      ["The railway carriages", "Timber, brass and a door that opens to the bush."],
+      ["Kalkani Crater", "See the line of green trees that marks the tubes."],
+      ["Mount Surprise", "A tiny town where you can look for topaz."],
+    ],
+    best: "Sunset tour on the first night, archway tour in the morning.",
+    tips: [
+      "The road is sealed all the way from Cairns and Townsville.",
+      "Book a bed and your tours together.",
+      "Nights are cold in July.",
+    ],
+    skip: "Arriving without a tour booked. You can't go in alone.",
+  },
+  "cobbold-gorge": {
+    intro: [
+      "The family that runs this cattle station only found the gorge in the early 1990s. It had been sitting there all along, at the back of the property, hidden by rock.",
+      "You walk up over the sandstone, cross a glass bridge, and then drift through on a quiet boat with rock walls close enough to touch on both sides.",
+    ],
+    stops: [
+      ["The gorge cruise", "Electric boats, freshwater crocodiles and not much talking."],
+      ["The glass bridge", "Two metres wide, with the water 17 metres under your shoes."],
+      ["Paddleboarding", "The same gorge at water level, if you're game."],
+      ["The infinity pool", "Looks over a dam full of birds."],
+      ["Forsayth", "An old gold town with a good pub."],
+    ],
+    best: "The morning tour, then the pool.",
+    tips: [
+      "The tour takes three hours, with about 1.5 km of walking over rock.",
+      "The road from Forsayth is unsealed. Ask about its condition when you book.",
+      "It fits neatly with Undara. Allow four or five days for both.",
+    ],
+    skip: "Turning up without a booking. You can only see it on a tour.",
+  },
+  mackay: {
+    intro: [
+      "About a third of the country's sugar is grown around here. From June to November the mills steam, and little trains run across the roads.",
+      "Most travellers pass through on their way to the islands. Stop for a night and you get wide sand, good food and wallabies at Cape Hillsborough in the morning.",
+    ],
+    stops: [
+      ["Bluewater Lagoon", "Three pools and a waterfall beside the river. No stingers, no crocodiles."],
+      ["The city centre", "Art deco banks and pubs, rebuilt after the 1918 cyclone."],
+      ["Mackay Marina", "Boats, lunch and a long breakwater."],
+      ["Blacks Beach", "Six kilometres of sand, with cafes near one end."],
+      ["Sarina Sugar Shed", "See how cane becomes sugar, and then rum."],
+    ],
+    best: "A night here before Cape Hillsborough or Eungella.",
+    tips: [
+      "Trains and flights from Brisbane stop here.",
+      "Turtles nest at some beaches from November to February. Keep lights off.",
+      "The tide goes out a long way. Check the time for a swim.",
+    ],
+    skip: "Swimming at the beaches from November to May without a stinger net.",
+  },
+  "airlie-beach": {
+    intro: [
+      "Everyone in Airlie is either about to get on a boat or has just got off one. The town knows it, and it's good at both ends of the day.",
+      "Before you go, or after, there's a free swimming lagoon, a Saturday market by the water and a long boardwalk past the marinas.",
+    ],
+    stops: [
+      ["The lagoon", "Stinger-free, with lifeguards and barbecues."],
+      ["The Saturday market", "Local fruit, clothes and sunhats on the foreshore."],
+      ["Coral Sea Marina", "Walk the jetties and choose a boat you can't afford."],
+      ["Shute Harbour", "Ten minutes out, where the island ferries used to fill the bay."],
+      ["Cedar Creek Falls", "Half an hour inland. Only worth it after rain."],
+    ],
+    best: "Arrive the afternoon before your boat, and keep the next morning free.",
+    tips: [
+      "Compare day trips by how long you get at Whitehaven, not by price alone.",
+      "The airport at Proserpine is 35 minutes away, and buses meet the flights.",
+      "Pack light for an overnight sail. Soft bags only.",
+    ],
+    skip: "Booking a boat for the morning you fly home. Wind can change everything.",
+  },
+  "porcupine-gorge": {
+    intro: [
+      "There's no warning. You drive through flat savannah, park the car, walk a hundred metres, and the ground isn't there any more.",
+      "At the bottom is a creek with clear pools and a pink and white sandstone hill shaped like a pyramid.",
+    ],
+    stops: [
+      ["The gorge lookout", "Sheer walls, in the deepest part."],
+      ["The Pyramid", "Go early, swim if there's water, and climb out before it's hot."],
+      ["Flinders Discovery Centre", "Meet Hughie, a cast of a seven-metre dinosaur found nearby."],
+      ["Hughenden's windmill and murals", "An easy hour on foot."],
+      ["Richmond", "Kronosaurus Korner, one of the best fossil museums in the country, 75 minutes west."],
+    ],
+    best: "The Pyramid track at first light.",
+    tips: [
+      "The gorge is about an hour north of Hughenden on a sealed road.",
+      "Carry plenty of water. Heat collects at the bottom.",
+      "Camping must be booked before you arrive.",
+    ],
+    skip: "The Pyramid track in the middle of a summer's day.",
+  },
+  karumba: {
+    intro: [
+      "It's one of the few places in Queensland where the sun sets over the sea, and people drive two thousand kilometres to watch it with a bucket of prawns.",
+      "Normanton, an hour inland, has a purple pub, a railway that was never joined to any other, and a statue of an 8.6 metre crocodile that was shot here in 1957.",
+    ],
+    stops: [
+      ["Sunset at the Point", "Get a table early and stay."],
+      ["The Gulflander", "A 1950s railmotor that rattles between Normanton and Croydon."],
+      ["The barramundi centre", "Feed a very large fish by hand."],
+      ["A Norman River cruise", "Crocodiles, brolgas and mangroves."],
+      ["Mutton Hole Wetlands", "Birdlife between the two towns."],
+    ],
+    best: "August, with the prawns and a cruise at dusk.",
+    tips: [
+      "In the 2026 season the Gulflander left Normanton on Wednesdays. Check the new timetable.",
+      "Fly from Cairns if you haven't got a fortnight.",
+      "Fuel up at every town. Distances are real.",
+    ],
+    skip: "The water's edge. There are crocodiles at the boat ramp, the beach and the river.",
+  },
+  birdsville: {
+    intro: [
+      "Birdsville has about a hundred residents. On the first weekend in September it has several thousand, all there for the horse races and most of them covered in dust.",
+      "The rest of the year it's quieter and better. The pub has stood since 1884, and 35 kilometres west the first and tallest of eleven hundred sand ridges marks the start of the Simpson Desert.",
+    ],
+    stops: [
+      ["The Birdsville Hotel", "Sandstone walls and a ceiling of hats."],
+      ["Big Red", "Take cold drinks and a rug for sunset."],
+      ["The ruins", "The old Royal Hotel, which was also a hospital."],
+      ["Burke and Wills tree", "A blazed coolibah by the river."],
+      ["The Diamantina River", "Pelicans, if there's been water."],
+    ],
+    best: "Two nights in July, with an evening on Big Red.",
+    tips: [
+      "A four-wheel drive and two spare tyres are wise on any road in.",
+      "You need a pass and real experience for the Simpson Desert.",
+      "Small planes land here from Brisbane via several outback towns.",
+    ],
+    skip: "Coming on your own in summer. People have died on these roads.",
+  },
+  charleville: {
+    intro: [
+      "Far from any city, with dry air and a flat horizon, Charleville's sky looks as if somebody has cleaned it. At the Cosmos Centre the roof rolls back and a guide points a telescope at Saturn.",
+      "By day, go and meet the bilbies. They're bred here for release, and they have silly ears and a serious fan club.",
+    ],
+    stops: [
+      ["Outback Stargazing", "Rug up. It's outdoors."],
+      ["The Charleville Bilby Experience", "Watch them hop about in a night house by the old station."],
+      ["WWII Secret Base", "The US Air Force kept a hush-hush bombsight here in 1942."],
+      ["Hotel Corones", "A grand 1920s pub with a good tour."],
+      ["The Vortex guns", "Two giant steel cones meant to make rain in 1902. They didn't."],
+    ],
+    best: "A winter night close to new moon.",
+    tips: [
+      "Book the telescopes ahead. Moonless nights go first.",
+      "The Westlander train comes from Brisbane twice a week.",
+      "Kangaroos are thick on the road after dark.",
+    ],
+    skip: "Stargazing at full moon. You'll see the moon and little else.",
+  },
+  gemfields: {
+    intro: [
+      "In 1935 a boy called Roy Spencer picked up a pretty black stone near here. It was used as a doorstop for about ten years before anyone worked out it was the Black Star of Queensland, one of the largest star sapphires ever found.",
+      "So people keep looking. You can buy a bucket of gravel, wash it in a trough, and have your find cut by the person at the next table.",
+    ],
+    stops: [
+      ["A walk-in mine", "Forty minutes underground, and always cool."],
+      ["A fossicking park", "The easiest way to learn what a rough sapphire looks like."],
+      ["Rubyvale", "Buildings made of local billy boulders, and serious jewellery."],
+      ["Emerald's big easel", "A 25 metre copy of a Van Gogh sunflower painting."],
+      ["Lake Maraboon", "A huge lake, and full of redclaw."],
+    ],
+    best: "A bucket in the morning, a mine at midday, a beer at the Rubyvale pub.",
+    tips: [
+      "You need a licence to dig on public ground. Parks that sell buckets don't ask for one.",
+      "Sapphires are green, yellow and blue. Keep anything that looks like bottle glass.",
+      "GemFest brings dealers from everywhere each August.",
+    ],
+    skip: "Digging in January.",
+  },
+  "heron-island": {
+    intro: [
+      "There's no town and no road. There's a resort, a university research station and a national park, all on sixteen hectares of sand in the middle of a living reef.",
+      "You can snorkel from the beach at breakfast. In summer the trees fill with noddies, the burrows fill with shearwaters, and the noise goes on all night.",
+    ],
+    stops: [
+      ["The wreck in the harbour", "An old navy ship, and turtles resting around it."],
+      ["Shark Bay", "Small reef sharks and rays in water up to your knees."],
+      ["Heron Bommie", "One of the most famous dives on the whole reef."],
+      ["The research station", "Ask about a tour of the largest one of its kind on the reef."],
+      ["Sunset on the sand", "Boats go home. You don't."],
+    ],
+    best: "Three nights in December for the turtles, or August for quiet, clear water.",
+    tips: [
+      "The boat leaves Gladstone at 9:30 am on Monday, Wednesday, Friday, Saturday and Sunday. It takes two hours and can be rough.",
+      "Pack earplugs in summer. The birds are loud.",
+      "Keep torches off on the beach at night. Light confuses turtles.",
+    ],
+    skip: "Trying to do it in a day. The boat turns around soon after it arrives.",
+  },
+  barcaldine: {
+    intro: [
+      "In 1891 a thousand striking shearers camped here and met under a ghost gum outside the station. The Labor Party traces its beginnings to those meetings.",
+      "In 2006 somebody poisoned the tree. Its trunk now stands inside a cube hung with thousands of pieces of timber, which move in the wind and glow green after dark.",
+    ],
+    stops: [
+      ["The memorial at night", "Stand under it and look up."],
+      ["Australian Workers Heritage Centre", "Shearers, teachers, police and nurses, told through their work."],
+      ["The pubs", "Five still pour, and the Shakespeare is known to everyone as the Shakey."],
+      ["The windmill", "Marks the first bore, sunk in 1886."],
+      ["Aramac", "Art in the scrub along a 200 km sculpture trail, 45 minutes north."],
+    ],
+    best: "Arrive at dusk, see the tree lit up, then choose a pub.",
+    tips: [
+      "It's an easy stop between Emerald and Longreach.",
+      "The Spirit of the Outback train stops here.",
+      "A cutting from the old tree grows at the heritage centre.",
+    ],
+    skip: "Rushing through on the way to Longreach before dark. Stay the night.",
+  },
+  "natural-bridge": {
+    intro: [
+      "The creek once ran over the top of a cliff and into a pothole. Another fall was digging a cave below. One day the two met, and now the water drops through a hole in the ceiling.",
+      "Walk down through strangler figs and hoop pines and you stand inside the cave, looking out at it.",
+    ],
+    stops: [
+      ["The cave", "Wait for your eyes to adjust. Tiny bats live in the roof."],
+      ["The glow worms", "Come back after dark with a torch pointed at your feet."],
+      ["The upper bridge", "Look down into the hole where the creek disappears."],
+      ["Numinbah Valley", "Green farms under the cliffs of Lamington and Springbrook."],
+      ["Murwillumbah", "Over the border for lunch and a good gallery, half an hour south."],
+    ],
+    best: "Arrive at dusk, see it in the last light, then wait.",
+    tips: [
+      "No photos with flash, and no torches on the walls. The light harms the glow worms.",
+      "Tour buses come early in the evening. Go later or on a weeknight.",
+      "There's no phone signal at the car park.",
+    ],
+    skip: "Any idea of a swim. It's banned, and rangers do fine people.",
+  },
+  "mount-barney": {
+    intro: [
+      "Mount Barney is what's left of a volcano 24 million years old. It has two peaks, no easy way up, and a very good swimming hole at the bottom.",
+      "Boonah is half an hour away, in a bowl of dark soil that grows carrots, camels for milk and good wine. You don't have to climb anything to enjoy it.",
+    ],
+    stops: [
+      ["Lower Portals", "Cold, clear water in a slot of rock. Take a towel."],
+      ["Boonah's main street", "Coffee, murals and the old butter factory's history."],
+      ["Lake Maroon", "Flat water with the mountains behind."],
+      ["The camel dairy", "Near Harrisville. Yes, there's gelato."],
+      ["Kooroomba", "Lavender rows and a view of Cunninghams Gap."],
+    ],
+    best: "Lower Portals early, then lunch in Boonah.",
+    tips: [
+      "The Lower Portals track crosses creeks. Turn back if they're high.",
+      "Phone signal is poor. Tell someone your plan.",
+      "June is when the farms open their gates.",
+    ],
+    skip: "The summit as a first bushwalk. Rescues here are common.",
+  },
+  warwick: {
+    intro: [
+      "Warwick was the second town in Queensland, and it was rich early. The sandstone came out of nearby hills, and the town hall, schools and convent were built to last.",
+      "In winter it's cold enough to light fires, so the town dresses its trees in knitted jumpers.",
+    ],
+    stops: [
+      ["Palmerin Street", "Look up. The best bits are above the awnings."],
+      ["Leslie Park", "Roses, including a red one bred for the town."],
+      ["Glengallan Homestead", "A grand 1867 sandstone house that was never finished, ten minutes north."],
+      ["Abbey of the Roses", "A convent that's now a place to stay, with tea on some days."],
+      ["Leslie Dam", "Granite boulders and a picnic."],
+    ],
+    best: "A crisp Saturday in July.",
+    tips: [
+      "It's on the way to Stanthorpe, Killarney and Queen Mary Falls.",
+      "Cunninghams Gap can have delays after storms.",
+      "Steam trains run to nearby towns on some weekends.",
+    ],
+    skip: "Passing straight through on the highway.",
+  },
+  goondiwindi: {
+    intro: [
+      "Say it gun-da-windy. In the 1970s a grey horse called Gunsynd won 29 races, got a song written about him and had his statue put up by the river. Locals still call him the Goondiwindi Grey.",
+      "The bridge over the Macintyre is the border, and the customs house beside it used to tax everything that crossed.",
+    ],
+    stops: [
+      ["Gunsynd's statue", "Under the trees near the bridge."],
+      ["Customs House Museum", "Small, sweet and run by volunteers."],
+      ["The Victoria Hotel", "Wide verandahs and a crooked little tower."],
+      ["The water park", "Skiing and swimming on a long artificial lake."],
+      ["A cotton farm tour", "Picking is from April to June."],
+    ],
+    best: "Sunset on the levee, then dinner on the pub verandah.",
+    tips: [
+      "It's the natural overnight stop between Brisbane and the inland road to Melbourne.",
+      "Queensland doesn't use daylight saving. The other side of the bridge does.",
+      "Check tour days at the visitor centre.",
+    ],
+    skip: "Arriving late on a Sunday and hoping for dinner.",
+  },
+  kingaroy: {
+    intro: [
+      "The silos in the middle of Kingaroy are full of peanuts, and the van across the road sells them in flavours you didn't ask for. The town has been the peanut capital of the country for a century.",
+      "Around it there are a dozen wineries, two big lakes and the Bunya Mountains on the skyline.",
+    ],
+    stops: [
+      ["The Peanut Van", "Try them warm, straight from the shell."],
+      ["The silos", "The tallest things in town, and hard to miss."],
+      ["Moffatdale wineries", "Above Lake Barambah, with lunch."],
+      ["Kingaroy Observatory", "Telescopes and a laser pointer on clear nights. Book first."],
+      ["Wondai", "Timber museum and a friendly main street."],
+    ],
+    best: "A weekend with the Bunya Mountains on one day and the wineries on the other.",
+    tips: [
+      "Most cellar doors open Thursday to Sunday.",
+      "Nights can be frosty in July.",
+      "Hire bikes near the trail, or bring your own.",
+    ],
+    skip: "Visiting on a Monday. Much of it is shut.",
+  },
+  wynnum: {
+    intro: [
+      "Before there were motorways to the Gold Coast, Brisbane took the train to Wynnum. The wading pool was built during the Depression and children still fill it every weekend.",
+      "At low tide the bay empties and you can walk out to a small island of mangroves. At high tide, you sit and eat chips.",
+    ],
+    stops: [
+      ["The wading pool", "Free, shallow, salty and heritage listed."],
+      ["Wynnum Jetty", "Fishing, and a long view to Moreton Island."],
+      ["Manly Boat Harbour", "Hundreds of masts, and lunch."],
+      ["St Helena Island", "A prison island for 65 years. Some cruises go there, so look for dates."],
+      ["Fort Lytton", "Cannons guarding the river, open on Sundays."],
+    ],
+    best: "An incoming tide in the late afternoon.",
+    tips: [
+      "Trains run to Wynnum Central and Manly from the city.",
+      "Take insect repellent for the boardwalk.",
+      "Turn back from King Island before the tide turns.",
+    ],
+    skip: "Hoping for surf. It's a bay, and a muddy one.",
+  },
+  broadwater: {
+    intro: [
+      "Everyone comes to the Gold Coast for the surf. If you have small children, or you just don't want sand up your nose, come around the corner.",
+      "The Broadwater is a long, sheltered lagoon behind the beaches. You can paddle, swim in an enclosure, hire a tinny, or sit on the grass and watch the yachts.",
+    ],
+    stops: [
+      ["Broadwater Parklands", "A big playground, water play and barbecues."],
+      ["The Spit", "Dunes, fishing and a jetty by the Seaway."],
+      ["Doug Jennings Park", "Good for watching boats, and dolphins on a lucky day."],
+      ["South Stradbroke Island", "Wallabies and empty beaches, a short boat trip away."],
+      ["Wavebreak Island", "Sandbars for a picnic if you have a boat."],
+    ],
+    best: "A still morning on a paddleboard.",
+    tips: [
+      "The tram runs from Helensvale station right along the coast.",
+      "Hire boats don't need a licence if they're small enough. Ask.",
+      "Fireworks here are less crowded than at Surfers.",
+    ],
+    skip: "Swimming in the Seaway. It's deep and fast, and big sharks like it.",
+  },
 };

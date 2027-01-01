@@ -380,6 +380,22 @@ window.BIG_LINKS = {
 
 // Other names people search for, by place: older names, nicknames and famous spots the guide files under something else.
 window.ALSO_KNOWN = {
+  "paronella-park": "Mena Creek Falls, Innisfail",
+  "babinda": "Josephine Falls, Devil's Pool, Babinda",
+  "cardwell": "Hinchinbrook, Thorsborne Trail",
+  "airlie-beach": "Airlie, Whitsundays gateway, Shute Harbour",
+  "porcupine-gorge": "Hughenden, Flinders Shire",
+  "karumba": "Gulflander, Normanton, Krys the crocodile",
+  "birdsville": "Simpson Desert, Birdsville Races, Big Red Bash",
+  "charleville": "Cosmos Centre, bilbies",
+  "gemfields": "Rubyvale, Sapphire, Anakie, fossicking",
+  "barcaldine": "Tree of Knowledge, shearers' strike",
+  "natural-bridge": "Natural Arch, glow worms Gold Coast, Numinbah",
+  "mount-barney": "Lower Portals, Boonah",
+  "goondiwindi": "Gunsynd",
+  "kingaroy": "Peanuts, South Burnett",
+  "wynnum": "St Helena Island, Manly Brisbane, bayside",
+  "broadwater": "The Spit, Southport, South Stradbroke",
   "ballina": "Big Prawn",
   "bellingen": "Urunga, Never Never River, Bello",
   "forster": "Great Lakes, Wallis Lake",
