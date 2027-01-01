@@ -3035,4 +3035,104 @@ window.STORIES = {
     ],
     skip: "Brunswick Street late on a Friday, unless that's what you came for.",
   },
+  brighton: {
+    intro: [
+      "These boxes have no power and no water, and nobody may sleep in them. They still sell for more than some houses in the country. People have been getting changed in them for more than a century.",
+      "There are over 90, all the same shape and all painted by their owners. One has a kangaroo, one has a big Australian flag, and everyone photographs that one.",
+    ],
+    stops: [
+      ["The boxes", "Before nine, you'll have them to yourself."],
+      ["Dendy Street Beach", "Safe, sandy and shallow."],
+      ["Middle Brighton Baths", "An old sea bath, with people swimming all winter."],
+      ["The pier and breakwater", "City views, and fishing."],
+      ["Church Street", "Coffee and expensive shops, near the station."],
+    ],
+    best: "An early morning, with breakfast afterwards.",
+    tips: [
+      "Brighton Beach station is a ten-minute walk away on the Sandringham line.",
+      "The boxes are private. Sit on the sand, not the steps.",
+      "Skip it if there's been heavy rain. The bay isn't clean for a day or so.",
+    ],
+    skip: "Arriving at midday with three tour buses.",
+  },
+  altona: {
+    intro: [
+      "The west has its own beach, and for a long time it kept quiet about it. The sand is wide, the water is shallow for a long way out, and kite surfers love the afternoon wind.",
+      "A few minutes along the coast, old salt works have gone back to being lagoons. Small birds fly here from the Arctic each spring, and go back in autumn.",
+    ],
+    stops: [
+      ["The pier", "Rebuilt and longer, with the city in the distance."],
+      ["Cherry Lake", "An easy loop of about 3.5 km around a big lake."],
+      ["Cheetham Wetlands", "Bring binoculars."],
+      ["Louis Joel Arts Centre", "Local art, in an old hospital."],
+      ["Truganina Explosives Reserve", "Strange old powder magazines in parkland, open on some days."],
+    ],
+    best: "A calm summer morning, and lunch on Pier Street.",
+    tips: [
+      "Trains run to Altona station, two blocks from the sand.",
+      "The wind often rises after lunch.",
+      "Pair it with Williamstown or Point Cook.",
+    ],
+    skip: "Kite surfers' end of the beach with small children.",
+  },
+  "yarra-bend": {
+    intro: [
+      "Four kilometres from the middle of the city, the river bends around sandstone cliffs and red gums, and you can hear bellbirds over the freeway.",
+      "At dusk in summer, a colony of grey-headed flying-foxes wakes up, argues, and pours out over the suburbs to look for flowers. It's one of the best free shows in Melbourne.",
+    ],
+    stops: [
+      ["Fairfield Boathouse", "Rowing boats, canoes and a tea garden from another age."],
+      ["Studley Park Boathouse", "Going since 1863."],
+      ["Bellbird Picnic Area", "The closest place to see the flying-foxes."],
+      ["Dights Falls", "A weir where the Merri meets the Yarra, and a meeting place for the Wurundjeri."],
+      ["Kanes Bridge", "A swing bridge children will cross nine times."],
+    ],
+    best: "Row at four, picnic at six, bats after sunset.",
+    tips: [
+      "Never touch a bat, dead or alive. Call a wildlife rescuer.",
+      "The river runs fast and brown after rain, and boats stop.",
+      "The path joins on to Abbotsford Convent and the Collingwood Children's Farm.",
+    ],
+    skip: "The bat lookout in a heatwave. They're stressed, so give them peace.",
+  },
+  horsham: {
+    intro: [
+      "Driving from Melbourne to Adelaide, people stop here for petrol. If you stop for a day, you'll find a river with pelicans on it, an art deco town hall and some very good lamb.",
+      "It's also the easy way to do several good things. Arapiles, the silo art trail and the quiet side of the Grampians are all within an hour.",
+    ],
+    stops: [
+      ["The regional gallery", "Strong on Australian photography, in a 1939 hall."],
+      ["The river precinct", "Paths, a playground and a nature trail."],
+      ["Mount Zero Olives", "At the northern tip of the Grampians, with a shop on some days."],
+      ["Green Lake or Lake Fyans", "For a swim, if there's water."],
+      ["Murtoa Stick Shed", "A cathedral made of 560 unmilled tree trunks, built to store wheat in 1941."],
+    ],
+    best: "A spring weekend with the canola out.",
+    tips: [
+      "The Stick Shed opens daily, 10 am to 3 pm. Adults pay $12.",
+      "Summer is fiercely hot.",
+      "The Overland train and V/Line coaches stop here.",
+    ],
+    skip: "The river after a long dry spell. It can go green.",
+  },
+  colac: {
+    intro: [
+      "Red Rock went off so many times that it left about 40 craters in one small patch. From the top you look down into lakes, and across a stony plain that's some of the youngest volcanic country in Australia.",
+      "Colac sits beside Victoria's largest natural freshwater lake. Most people only see the highway, which is a pity, because the good bits are ten minutes either side.",
+    ],
+    stops: [
+      ["Red Rock", "Go for sunset. Some of the crater lakes dry to white."],
+      ["Lake Corangamite", "The biggest permanent salt lake in the country, off to the west."],
+      ["Colac Botanic Gardens", "Laid out in the 1860s, above the lake."],
+      ["The stone walls", "Built without mortar by early farmers, all around Pomborneit."],
+      ["Forrest and Birregurra", "For a brewery and a very good lunch."],
+    ],
+    best: "A winter afternoon, then the fire at a pub in the Otways.",
+    tips: [
+      "It's a handy way home from the Great Ocean Road.",
+      "The lake is shallow, and can get blue-green algae. Read the signs.",
+      "Trains stop at Colac on the Warrnambool line.",
+    ],
+    skip: "The lookout in a gale.",
+  },
 };

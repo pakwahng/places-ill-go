@@ -497,4 +497,204 @@ window.STORIES = {
     ],
     skip: "A day visit without the cruise. It's too far for that.",
   },
+  bicheno: {
+    intro: [
+      "Everything here is painted orange. It's lichen on granite, and against the blue water it looks like somebody turned the colour up.",
+      "People race through on the way to Freycinet. Stay a night, because the best part starts after sunset, when the penguins come up the beach.",
+    ],
+    stops: [
+      ["A penguin tour", "About 70 minutes at dusk, with no flash and no fuss."],
+      ["The blowhole", "Stand back. It soaks someone every few minutes."],
+      ["Diamond Island", "Walk over the sand at low tide, and watch the time."],
+      ["East Coast Natureworld", "Tasmanian devils and friendly kangaroos, just north."],
+      ["Douglas-Apsley", "A deep, cold river pool in dry forest."],
+    ],
+    best: "One full day and the evening.",
+    tips: [
+      "Only see penguins on a tour. Torches and dogs do real harm.",
+      "It's half an hour to Freycinet, and usually cheaper to stay.",
+      "Book the penguins ahead in January.",
+    ],
+    skip: "Standing on the wet rocks at the blowhole.",
+  },
+  "st-helens": {
+    intro: [
+      "This is the biggest town on the coast and the base for the Bay of Fires. It's also Tasmania's big game fishing port, so the talk at breakfast is about tuna.",
+      "Half an hour inland the country goes bright green. There's a cheese farm, a tall waterfall and a pub with a pig that used to drink beer.",
+    ],
+    stops: [
+      ["Georges Bay", "A flat path around the water, and oysters to follow."],
+      ["St Columba Falls", "Reopened in December 2025 after storm repairs."],
+      ["Pyengana Dairy", "Cloth-wrapped cheddar, and a toastie made with it."],
+      ["Pub in the Paddock", "Pouring since 1880, and it is in a paddock."],
+      ["The Bay of Fires Trail", "42 km of mountain biking from the Blue Tier to the sea."],
+    ],
+    best: "Two nights, with one day for the hills and one for the beaches.",
+    tips: [
+      "Binalong Bay is 15 minutes away, and has hardly any food. Shop here first.",
+      "Shuttles take riders and bikes to the top. Book ahead.",
+      "The road from Launceston over the Sideling is slow and winding.",
+    ],
+    skip: "Driving on to Launceston after dark. It's full of wildlife.",
+  },
+  "new-norfolk": {
+    intro: [
+      "Settlers moved here from Norfolk Island in 1807 and 1808, and gave the town its name. Later it held the colony's biggest asylum, Willow Court, and that long history is still being worked through.",
+      "Now half the old shops sell beautiful second-hand things, and the asylum's old kitchen and school ward have some of the best food in the state.",
+    ],
+    stops: [
+      ["High Street antiques", "Allow longer than you think."],
+      ["Willow Court", "Stone barracks from the 1830s."],
+      ["Salmon Ponds", "Trout and salmon in an English garden at Plenty, since 1864."],
+      ["St Matthew's Church", "Dates from the 1820s, one of the oldest in Tasmania."],
+      ["Oast houses", "Pointed roofs over the hop farms at Bushy Park."],
+    ],
+    best: "A Saturday in late April, then on to Mount Field.",
+    tips: [
+      "Mount Field and Russell Falls are 35 minutes further.",
+      "Book the Agrarian Kitchen weeks ahead.",
+      "Buses run from Hobart.",
+    ],
+    skip: "Mondays and Tuesdays, when many shops close.",
+  },
+  cygnet: {
+    intro: [
+      "The French explorer d'Entrecasteaux sailed up here in 1793, saw a lot of black swans and called it the port of swans. The swans are still here.",
+      "Orchardists came first, then potters, boat builders and musicians. The best drive in the south loops right round the coast from Kettering, past roadside stalls with a tin for the money.",
+    ],
+    stops: [
+      ["Mary Street", "Secondhand books, art and a proper coffee."],
+      ["The boat yards", "Port Cygnet's wooden boats, best seen from the jetty."],
+      ["Roadside stalls", "Cherries in January, apples in March, jam always. Carry coins."],
+      ["The channel road", "Woodbridge, Middleton and Verona Sands, with Bruny across the water."],
+      ["Pagan Cider and local wineries", "Tastings between Cygnet and Huonville."],
+    ],
+    best: "A slow loop, out by Kettering and back by Huonville.",
+    tips: [
+      "The market is at the town hall on the first and third Sunday of the month, 10 am to 2 pm.",
+      "The folk festival sells out beds a year ahead.",
+      "It pairs well with the Huon Valley or a Bruny ferry.",
+    ],
+    skip: "Hurrying. The road won't let you.",
+  },
+  "liffey-falls": {
+    intro: [
+      "You drop from dry forest into green shade in about a minute. Myrtles, sassafras and ferns close over the track, and there are three small falls before the big one.",
+      "The stones at the bottom hold fossils from a cold sea 250 million years ago. Look, and leave them.",
+    ],
+    stops: [
+      ["The main falls", "Sit on the flat rocks when the river is low."],
+      ["The cascades on the way", "Spout Falls is the prettiest."],
+      ["The big tree", "A browntop stringybark about 50 metres high, by the picnic ground."],
+      ["Deloraine", "Sculptures by the river, and a good bakery."],
+      ["The Great Lake road", "Up over the Tiers to the plateau if you want to go on."],
+    ],
+    best: "Mid-morning on a drizzly weekday.",
+    tips: [
+      "The road in from the highland side has tight, gravel bends.",
+      "In ice or snow use the lower car park.",
+      "Snakes sun themselves on the track in summer.",
+    ],
+    skip: "Taking a caravan to the top car park.",
+  },
+  sheffield: {
+    intro: [
+      "In the 1980s the dairy jobs were going and the town was fading. Somebody read about a Canadian town that saved itself with paint, and the first mural went up in 1986.",
+      "There are well over a hundred of them now, in the town and on walls and sheds all around it. The background to every photo is Mount Roland, which doesn't need any help.",
+    ],
+    stops: [
+      ["Main Street", "Farmers, thylacines and a hermit called Gustav Weindorfer."],
+      ["Mural Park", "Last festival's finalists, side by side."],
+      ["Redwater Creek steam trains", "Short rides on some weekends."],
+      ["Lake Barrington", "Flat rowing water below dark forest."],
+      ["Wilmot's letterboxes", "An odd trail of homemade ones, half an hour west."],
+    ],
+    best: "A stop on the way to Cradle Mountain.",
+    tips: [
+      "The ferry terminal at Devonport is half an hour away.",
+      "Cradle Mountain is just under an hour further.",
+      "Check the train days before you promise anyone a ride.",
+    ],
+    skip: "Mount Roland in cloud. You'd see nothing and could get lost.",
+  },
+  devonport: {
+    intro: [
+      "The ferry slides up the river so close to town that you can wave to people having breakfast. A new walkway and a hotel sit right on the bank to watch it.",
+      "Out at the Bluff there are old Aboriginal rock markings, a striped lighthouse from 1889 and a small surf beach.",
+    ],
+    stops: [
+      ["Mersey Bluff", "The lighthouse, the playground and the cafe."],
+      ["Lillico Beach", "Little penguins come in at dusk from September to March, with volunteers to guide you."],
+      ["Don River Railway", "Old trains along the river. Check the days."],
+      ["Home Hill", "The house of Joe Lyons, the only prime minister from Tasmania, and Dame Enid, the first woman in the House of Representatives."],
+      ["House of Anvers", "Chocolate, ten minutes south at Latrobe."],
+    ],
+    best: "The evening before your sailing.",
+    tips: [
+      "Night ferries check in early, so eat first.",
+      "New, bigger Spirit of Tasmania ships were due to start in late October 2026. Check your ship and times.",
+      "Platypuses live at Warrawee Reserve near Latrobe.",
+    ],
+    skip: "Arriving with fresh fruit in the car. Quarantine dogs will find it.",
+  },
+  burnie: {
+    intro: [
+      "Burnie was a paper mill town for 70 years. When the mill closed, people were still good at making things, and you can watch some of them at work by the sea.",
+      "The surprise is the wildlife. Little penguins nest beside the main road, a few minutes' walk from the shops, and volunteers stand by with red torches to show you.",
+    ],
+    stops: [
+      ["The Little Penguin Observation Centre", "Be there half an hour before dark, from October to March."],
+      ["Fern Glade", "Sit still on the bank. Platypuses come closer than you'd think."],
+      ["Federation Street", "A 1900 street rebuilt indoors, in the museum."],
+      ["Emu Valley Rhododendron Garden", "A hillside of colour from September to November."],
+      ["Table Cape", "Tulips and a lighthouse, 25 minutes west."],
+    ],
+    best: "An afternoon, and stay for the penguins.",
+    tips: [
+      "Use no white light or flash near penguins.",
+      "Cruise ships come in on some summer days, and the town fills.",
+      "Platypuses are best seen at dawn and dusk.",
+    ],
+    skip: "The penguin path with a dog.",
+  },
+  "arthur-river": {
+    intro: [
+      "Waves arrive here after crossing half the planet, and throw whole trees up the beach. The air is measured just up the coast at Kennaook / Cape Grim, and it's some of the cleanest in the world.",
+      "The Arthur River hasn't been dammed or logged on its lower banks. An old boat goes fourteen kilometres up it, through forest that looks much as it did before anyone wrote it down.",
+    ],
+    stops: [
+      ["The Edge of the World lookout", "Stand, lean into it, read the poem."],
+      ["The river cruise", "White-bellied sea eagles, and a walk in the rainforest at lunch."],
+      ["The Tarkine Drive", "A sealed loop past sinkholes, old forest and lookouts."],
+      ["Couta Rocks and Sarah Anne Rocks", "Orange boulders and heavy surf."],
+      ["Marrawah", "Green farms down to one of the best surf breaks in the state."],
+    ],
+    best: "Two days from Stanley, with one on the river.",
+    tips: [
+      "Cruises don't run all year, and need a minimum number. Ring first.",
+      "Fill up in Smithton. There's little fuel further on.",
+      "Aboriginal middens and carvings line this coast. Keep vehicles and feet off them.",
+    ],
+    skip: "Swimming. It's wild, cold water, and nobody's watching.",
+  },
+  "king-island": {
+    intro: [
+      "The cows eat grass blown with sea salt, and kelp off the beach, and the cheese tastes of it. So does the beef.",
+      "Sailing ships came past in the dark after three months at sea, and about 140 wrecks lie around the shore. The worst was the Cataraqui in 1845, when 400 people drowned within sight of land.",
+    ],
+    stops: [
+      ["Cape Wickham Lighthouse", "At 48 metres, the tallest in the Southern Hemisphere."],
+      ["Seal Rocks", "Cliffs 60 metres high."],
+      ["Martha Lavinia Beach", "Surfers fly here on purpose."],
+      ["The Boathouse", "The restaurant with no food, by the harbour in Currie."],
+      ["The golf", "Three links courses, one of them often ranked the best in the country."],
+    ],
+    best: "Three nights, a hire car and no plans.",
+    tips: [
+      "Flights come from Melbourne, Hobart, Launceston and Burnie. Weather can delay them.",
+      "Ask whether the dairy's shop is open before you build a day around it.",
+      "Drive slowly at dusk. Wallabies are everywhere.",
+    ],
+    skip: "Flying home the same day as another connection.",
+  },
 };

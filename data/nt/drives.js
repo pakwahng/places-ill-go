@@ -2,7 +2,7 @@
 // Roads: Overture Maps 2026-12-16.0 and OpenStreetMap contributors (ODbL).
 // Row n holds the minutes from place n to each place before it.
 window.DRIVES = {
-  places: ["darwin", "litchfield", "kakadu", "nitmiluk", "alice-springs", "west-macdonnell", "uluru", "kings-canyon", "berry-springs", "fogg-dam", "karlu-karlu", "mataranka", "finke-gorge", "east-macdonnell", "rainbow-valley", "tiwi-islands", "daly-waters", "tennant-creek", "curtin-springs", "kata-tjuta"],
+  places: ["darwin", "litchfield", "kakadu", "nitmiluk", "alice-springs", "west-macdonnell", "uluru", "kings-canyon", "berry-springs", "fogg-dam", "karlu-karlu", "mataranka", "finke-gorge", "east-macdonnell", "rainbow-valley", "tiwi-islands", "daly-waters", "tennant-creek", "curtin-springs", "kata-tjuta", "nightcliff", "mary-river", "leliyn", "katherine", "judbarra", "nhulunbuy"],
   minutes: [
     [],
     [120],
@@ -24,6 +24,12 @@ window.DRIVES = {
     [585,580,630,415,285,380,605,535,555,590,65,335,410,360,390,585,235],
     [1100,1095,1145,935,245,335,90,160,1070,1110,465,850,365,305,250,1100,755,520],
     [1205,1200,1250,1040,345,440,60,265,1175,1210,570,955,470,410,355,1205,860,625,110],
+    [15,125,200,230,865,960,1190,1115,50,70,645,270,990,940,970,20,360,585,1105,1205],
+    [110,170,170,280,915,1010,1235,1160,100,80,690,320,1040,985,1020,110,410,635,1150,1255,115],
+    [195,190,240,80,715,810,1035,965,170,205,495,120,840,790,820,195,210,435,950,1055,200,245],
+    [200,195,245,35,670,765,990,915,170,205,445,75,795,740,775,200,165,390,905,1010,200,250,50],
+    [355,350,400,190,820,915,1145,1070,325,360,600,230,945,895,925,355,315,540,1060,1165,355,405,205,160],
+    [930,925,975,765,1335,1430,1660,1585,900,935,1115,745,1460,1410,1440,930,830,1055,1575,1675,930,980,780,735,885],
   ],
   byFerry: [],
 };
