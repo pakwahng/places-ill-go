@@ -240,7 +240,7 @@
       el("p", { className: "actions" }, el("a", { className: "button primary", textContent: "Get directions", href: `https://www.google.com/maps/dir/?api=1&destination=${encodeURIComponent(spot(b))}` }), tripButton(b), seenButton(b)),
       b.near && el("p", { className: "beach-where", textContent: "The pin on our map is approximate." }),
       nearby(b),
-      photo?.render && el("p", { className: "credit" }, "Rendered picture, not a photo. We made it from a description because we found no photo free to use, so the real one may look different."),
+      photo?.render && el("p", { className: "credit" }, `Rendered picture, not a photo. We made it from a description because we found no photo free to use. We guessed ${photo.guess}, so the real one may look different.`),
       photo && !photo.render && el("p", { className: "credit" }, `${photo.alt}. Photo: `, link(photo.credit, photo.source), ", ", photo.licenceUrl ? link(photo.licence, photo.licenceUrl) : photo.licence, photo.cropped && ", cropped"));
     return [photo ? badge(b, el("img", { src: `photos/big/${b.id}.jpg`, alt: photo.alt })) : el("div", { className: "no-photo" }), body];
   }
