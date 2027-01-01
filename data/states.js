@@ -23,7 +23,7 @@ window.STATES = {
     hotline: "NSW RFS bush fire line 1800 679 737.",
   },
   qld: {
-    name: "Queensland", short: "Qld", count: 61, at: [-23.2, 144.6], timeZone: "Australia/Brisbane", capital: { name: "Brisbane", lat: -27.47, lon: 153.025 },
+    name: "Queensland", short: "Qld", count: 85, at: [-23.2, 144.6], timeZone: "Australia/Brisbane", capital: { name: "Brisbane", lat: -27.47, lon: 153.025 },
     line: "Day trips and weekends around Brisbane, then the reef, and the best known trips around Australia, measured from where you start.",
     covers: ["whitsundays", "noosa", "daintree"],
     checks: [["fire warnings", "https://www.fire.qld.gov.au/Current-Incidents"], ["park closures", "https://parks.qld.gov.au/park-alerts"], ["weather warnings", "https://www.bom.gov.au/qld/warnings/"]],
