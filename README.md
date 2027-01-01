@@ -100,6 +100,15 @@ These are saved in the visitor's own browser, like hearts. They aren't part of s
 - `WALK_LINKS` in `data/popular.js` links guides to their walks. Keep it matching each walk's `guide`.
 - `photo.use` names a file in both `photos/` and `photos/medium/`. New ones go in `photos/walks/`. A walk without a photo shows its park's name instead.
 
+## Big Things
+
+`big-things.html` lists Australia's Big Things. Its data is in `data/big-things.js`, and the notes at the top of that file explain each field. The page shares `assets/beaches.css`.
+
+- Mark `unsure` unless a tourism body, council, motoring club or news site still lists it, or there is a dated photo from 2024 or later.
+- When one is taken down, move it to `BIG_GONE` with what happened and when.
+- Photos go in `photos/big/<id>.jpg` and `photos/medium/big/<id>.jpg`. One without a photo shows its name instead.
+- Recheck by October 2027: Mildura's Big Sultana, Berri's Big Orange and the Mermaid Beach golf ball.
+
 ## Without reception
 
 [`sw.js`](sw.js) saves the page, the data and the small photos on the first visit. New versions still show straight away when there is a connection. If you add a file the page needs, add it to `SHELL` in `sw.js`. If you replace a photo but keep its name, raise the number in `PHOTOS`. Map tiles are not saved, because OpenStreetMap doesn't allow bulk downloads.
