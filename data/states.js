@@ -24,7 +24,7 @@ window.STATES = {
   },
   qld: {
     name: "Queensland", short: "Qld", count: 51, at: [-23.2, 144.6], timeZone: "Australia/Brisbane", capital: { name: "Brisbane", lat: -27.47, lon: 153.025 },
-    line: "Islands, reef and rainforest, from Brisbane and the Gold Coast hinterland to Cairns and the Daintree.",
+    line: "Day trips and weekends around Brisbane, then the reef, and the best known trips around Australia, measured from where you start.",
     covers: ["whitsundays", "noosa", "daintree"],
     checks: [["fire warnings", "https://www.fire.qld.gov.au/Current-Incidents"], ["park closures", "https://parks.qld.gov.au/park-alerts"], ["weather warnings", "https://www.bom.gov.au/qld/warnings/"]],
     hotline: "Queensland SES 132 500.",
@@ -38,7 +38,7 @@ window.STATES = {
   },
   wa: {
     name: "Western Australia", short: "WA", count: 44, at: [-25.6, 121.6], timeZone: "Australia/Perth", capital: { name: "Perth", lat: -31.953, lon: 115.857 },
-    line: "Island beaches and wine near Perth, then reef, red gorges and some of the longest, emptiest coast in the country.",
+    line: "Day trips and weekends around Perth, the long way north, and the best known trips around Australia, measured from where you start.",
     covers: ["esperance", "karijini", "broome"],
     checks: [["Emergency WA fire bans and warnings", "https://www.emergency.wa.gov.au/"], ["park closures", "https://alerts.dbca.wa.gov.au/"], ["main roads", "https://travelmap.mainroads.wa.gov.au/"]],
     hotline: "Emergency WA information 13 3337.",
@@ -84,11 +84,19 @@ window.STATES = {
   },
 };
 
+// The cities a visitor can say they live near, each with where its trips start in data/start-towns.js.
+window.HOME_CITIES = {
+  vic: { name: "Melbourne", start: "melbourne-east" },
+  nsw: { name: "Sydney", start: "sydney" },
+  qld: { name: "Brisbane", start: "brisbane-city" },
+  wa: { name: "Perth", start: "perth" },
+};
+
 window.STATE = (() => {
   const id = new URLSearchParams(location.search).get("state");
   const chosen = id && Object.hasOwn(window.STATES, id) ? id : "vic";
   const home = chosen === "vic";
-  // Most visitors live near Melbourne or Sydney, so both pages work as a front page: the whole country as well as the state.
-  const isFront = home || chosen === "nsw";
+  // A page with a home city works as a front page: the whole country as well as the state.
+  const isFront = Object.hasOwn(window.HOME_CITIES, chosen);
   return { id: chosen, ...window.STATES[chosen], isHome: home, isFront, folder: home ? "data/" : `data/${chosen}/`, page: home ? "./" : `./?state=${chosen}` };
 })();

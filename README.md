@@ -34,8 +34,8 @@ This repository is public, so keep travel dates, bookings, addresses and names o
 - Place numbers start with the state's postcode digit: 2 for NSW, 4 Queensland, 5 SA, 6 WA, 7 Tasmania, 8 NT, 9 ACT. Victoria uses 1 to 199. Never reuse a number.
 - Bali uses 301 to 349 and Japan 351 to 399. They load like a state (`?state=japan`), with `abroad: true` in `data/states.js`, plus `byTrain: true` where people travel by train. Their starts are places to stay, they have `practical` facts with the date each was checked, and they have no toilets or events.
 - `tools/build-legs.mjs` holds the travel times for Bali and Japan as a list of legs, and writes their `drives.js` and `starts.js`. Rerun it after adding a place or a base there: `node tools/build-legs.mjs`. Their outlines come from Natural Earth's 1:10m countries file, not from `build-outlines.py`.
-- `data/popular.js` lists each state's best known places, which come first in every group, and the big names on the front page. Each big name has `getThere`, with how to get there from Melbourne (`vic`) and from Sydney (`nsw`). Flight times are estimates; check that the direct flight still runs.
-- The front page asks if you live near Melbourne or Sydney, and remembers it in the browser. Choosing Sydney makes the bare address open `?state=nsw` next time. Links with a place in them always open as sent.
+- `data/popular.js` lists each state's best known places, which come first in every group, and the big names on the front page. Each big name has `getThere`, with how to get there from Melbourne (`vic`), Sydney (`nsw`), Brisbane (`qld`) and Perth (`wa`). Flight times are estimates; check that the direct flight still runs.
+- The front page asks if you live near Melbourne, Sydney, Brisbane or Perth, and remembers it in the browser. Choosing one of the last three makes the bare address open that state next time, and the beaches, bushwalks and Big Things pages start there too. The cities are `HOME_CITIES` in `data/states.js`; keep them equal. Links with a place in them always open as sent.
 - Drives start from the capital, or from the `from` city of the region or place, such as Cairns.
 - `offSeason: { months: [12, 1, 2], why: "..." }` warns about a place in those months and leaves it out of "Help me choose".
 - `good: [[[6, 7, 8], "Cool, dry days."]]` fills "Good in" for each month.
@@ -67,7 +67,7 @@ If the service can't be reached, the last saved forecast shows with its age.
 
 `data/breaks.js` holds each state's long weekends and school holidays, shown under "Next time off". The places beside each one are chosen by the page. Add 2028 once the states publish it.
 
-`data/getaways.js` holds the weekends and short breaks on the Melbourne and Sydney pages, each opening at `#break-<id>`. Its notes explain the fields. Recheck the prices, opening days and flights with the guides they point to.
+`data/getaways.js` holds the weekends and short breaks on the Melbourne, Sydney, Brisbane and Perth pages, each opening at `#break-<id>`. Its notes explain the fields. Recheck the prices, opening days and flights with the guides they point to.
 
 "Good in <month>" on the front page has two lists. `data/best-months.js` holds popular places around Australia, Bali and Japan, and only repeats what each guide says. The state's own list comes from `months` in Victoria and from each place's `good` months elsewhere. A card shows the guide's main photo unless `data/season-photos.js` names a better one, so check the row by eye after adding to it: the photo should show what the words promise.
 

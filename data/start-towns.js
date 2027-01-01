@@ -175,3 +175,12 @@ window.START_TOWNS = {
     { id: "naha-japan", name: "Naha", lat: 26.212, lon: 127.679, maps: "Naha, Okinawa" },
   ],
 };
+
+// The start to offer on the beaches, bushwalks and Big Things pages: the one chosen on the home city's page, or that city.
+window.homeStart = () => {
+  try {
+    const home = localStorage.getItem("places-ill-go:home"), state = Object.hasOwn(window.START_TOWNS, home) ? home : "vic";
+    const chosen = JSON.parse(localStorage.getItem(`places-ill-go:start${state === "vic" ? "" : `:${state}`}`))?.id;
+    return Object.values(window.START_TOWNS).flat().some(({ id }) => id === chosen) ? chosen : window.START_TOWNS[state][0].id;
+  } catch { return window.START_TOWNS.vic[0].id; } // private browsing
+};
