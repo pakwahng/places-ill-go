@@ -150,6 +150,9 @@
     const walks = window.WALK_LINKS[place.id];
     if (walks) facts.append(el("div", {}, el("dt", { textContent: "Bushwalks" }), el("dd", {}, "Distance, time and grade for ",
       ...walks.flatMap(([id, name], i) => [i ? (i === walks.length - 1 ? " and " : ", ") : "", el("a", { href: `walks.html#${id}`, textContent: name })]), ".")));
+    const rides = window.RIDE_LINKS[place.id];
+    if (rides) facts.append(el("div", {}, el("dt", { textContent: "Bike rides" }), el("dd", {}, "Route maps and distances for ",
+      ...rides.flatMap(([id, name], i) => [i ? (i === rides.length - 1 ? " and " : ", ") : "", el("a", { href: `rides.html#${id}`, textContent: name })]), ".")));
     const bigs = window.BIG_LINKS[place.id];
     if (bigs) facts.append(el("div", {}, el("dt", { textContent: "Big Things" }), el("dd", {},
       ...bigs.flatMap(([id, name], i) => [i ? (i === bigs.length - 1 ? " and " : ", ") : "", el("a", { href: `big-things.html#${id}`, textContent: name })]), ", up to 25 km away.")));
@@ -773,13 +776,13 @@
   // Every place in the other states and countries, so a search from any page finds Uluru. It loads with the first search.
   let everywhere, otherPages, loadingEverywhere;
   const otherNames = (id) => window.ALSO_KNOWN[id] ? [searchable(60, window.ALSO_KNOWN[id])] : [];
-  const OTHER_PAGES = { beaches: ["Beach", "beaches swimming surf"], walks: ["Bushwalk", "bushwalks walks hikes tracks trails"], "big-things": ["Big Thing", "big things"] };
+  const OTHER_PAGES = { beaches: ["Beach", "beaches swimming surf"], walks: ["Bushwalk", "bushwalks walks hikes tracks trails"], rides: ["Bike ride", "bike rides cycling bicycle cycle rail trails paths mountain biking mtb"], "big-things": ["Big Thing", "big things"] };
   const loadEverywhere = () => loadingEverywhere ??= script("data/search.js").then(() => {
     everywhere = Object.entries(window.SEARCH).filter(([state]) => state !== STATE.id).flatMap(([state, rows]) => rows.map(([id, name, area, summary, things, photo]) => ({
       state, id, name, area, summary, photo,
       fields: [searchable(60, name), ...otherNames(id), searchable(40, area), searchable(35, window.STATES[state].name), searchable(20, things), searchable(10, summary)],
     })));
-    // Beaches, bushwalks and Big Things have pages of their own.
+    // Beaches, bushwalks, bike rides and Big Things have pages of their own.
     otherPages = Object.entries(window.SEARCH_PAGES).flatMap(([page, rows]) => rows.map(([id, name, area, state]) => ({
       page, id, name, area, state, fields: [searchable(60, name), searchable(40, area), searchable(35, window.STATES[state].name), searchable(10, OTHER_PAGES[page][1])],
     })));
@@ -862,7 +865,7 @@
     return true;
   }
 
-  // Matches on the beaches, bushwalks and Big Things pages. They go first only when nothing in the guides fits better.
+  // Matches on the beaches, bushwalks, bike rides and Big Things pages. They go first only when nothing in the guides fits better.
   function drawOtherPages(shown) {
     const byId = (id) => document.getElementById(id), box = byId("other-pages"), more = byId("other-pages-more");
     const scored = (list) => list.map((p) => ({ p, points: pointsFor(p.fields) })).filter((h) => h.points);
@@ -914,7 +917,7 @@
   const hereAs = (trip) => ({ id: trip.id, name: trip.name, line: `${trip.area}, ${driveLabel(trip)}`, href: `#${trip.id}`, photo: trip.photo && !trip.photo.rendered });
   const thereAs = (p, line) => p.state === STATE.id && tripById.has(p.id) ? hereAs(tripById.get(p.id)) : { id: p.id, name: p.name, line, href: `${pageOf(p.state)}#${p.id}`, photo: p.photo === 1 };
 
-  // The best few matches of every kind: places, short breaks, beaches, bushwalks, Big Things and whole states.
+  // The best few matches of every kind: places, short breaks, beaches, bushwalks, bike rides, Big Things and whole states.
   function suggestionsFor(typed, placesOnly) {
     const words = readSearch(typed), phrase = phraseOf(typed), start = phrase.trim();
     if (!words.length || !start) return [];

@@ -37,7 +37,7 @@ This repository is public, so keep travel dates, bookings, addresses and names o
 - `data/popular.js` lists each state's best known places, which come first in every group, and the big names on the front page. Each big name has `getThere`, with how to get there from Melbourne (`vic`), Sydney (`nsw`), Brisbane (`qld`) and Perth (`wa`). Flight times are estimates; check that the direct flight still runs.
 - The site has five screens: a short front page with four choices, then Plan trip, Ideas, Day trips and Overseas. Each has an address that links use (`#cover`, `#planner`, `#ideas-top`, `#day-trips`, `#overseas`), and old addresses such as `#chooser` and `#forecast` still open the right one. `viewOf` in `assets/app.js` decides which. Day trips opens on places within two hours, and a search, region, heart or shared list looks through every place.
 - `data/practical.js` says where to stay, how to manage without a car and what suits children, by place id, for every Australian place. Name a part of town to stay in, never one hotel. Recheck any named coach or its days each year.
-- The front page asks if you live near Melbourne, Sydney, Brisbane or Perth, and remembers it in the browser. Choosing one of the last three makes the bare address open that state next time, and the beaches, bushwalks and Big Things pages start there too. The cities are `HOME_CITIES` in `data/states.js`; keep them equal. Links with a place in them always open as sent.
+- The front page asks if you live near Melbourne, Sydney, Brisbane or Perth, and remembers it in the browser. Choosing one of the last three makes the bare address open that state next time, and the beaches, bushwalks, bike rides and Big Things pages start there too. The cities are `HOME_CITIES` in `data/states.js`; keep them equal. Links with a place in them always open as sent.
 - Drives start from the capital, or from the `from` city of the region or place, such as Cairns.
 - `offSeason: { months: [12, 1, 2], why: "..." }` warns about a place in those months and leaves it out of "Help me choose".
 - `good: [[[6, 7, 8], "Cool, dry days."]]` fills "Good in" for each month.
@@ -59,7 +59,7 @@ My trips are named plans from every state, kept in the browser under `places-ill
 
 ## Search
 
-Typing in the front page box suggests places, short breaks, beaches, bushwalks, Big Things and states (`suggest()` in `assets/app.js`). Plan a trip uses the same list for places. With nothing typed it shows what was looked at lately, kept in the browser.
+Typing in the front page box suggests places, short breaks, beaches, bushwalks, bike rides, Big Things and states (`suggest()` in `assets/app.js`). Plan a trip uses the same list for places. With nothing typed it shows what was looked at lately, kept in the browser.
 
 The search box, on the front page and on Places, looks through the open state's full guides and through `data/search.js` for everywhere else. `data/search.js` is generated. Rerun `node tools/build-search.mjs` after adding, renaming or rewriting a place in any state.
 
@@ -116,6 +116,16 @@ These are saved in the visitor's own browser, like hearts. They aren't part of s
 - `WALK_LINKS` in `data/popular.js` links guides to their walks. Keep it matching each walk's `guide`.
 - `photo.use` names a file in both `photos/` and `photos/medium/`. New ones go in `photos/walks/`. A walk without a photo shows its park's name instead. A rendered picture has just `use`, `alt` and `rendered: true`, and is labelled.
 
+## Bike rides
+
+`rides.html` lists bike rides across Australia with their routes. The data is in `data/rides.js`, and the notes at the top of that file explain each field. `assets/rides.js` makes the suggestions, filters, maps, heights and GPX files, and the page shares `assets/beaches.css` and `assets/walks.css`.
+
+- Take lengths, surfaces and closures from the trail's own page or [Rail Trails Australia](https://www.railtrails.org.au/). Leave the length out with `noKm` when no page gives one.
+- Route lines and heights are in `data/ride-lines.js`, made by `python3 tools/build-rides.py`. For a new ride, add its OpenStreetMap route numbers or path names to the list in that file and run it again. A ride with no line still works, without the map. A ride with no photo shows the shape of its line.
+- `RIDE_LINKS` in `data/popular.js` links guides to their rides. Keep it matching each ride's `guide`.
+- `photo` works as it does for bushwalks. New ones go in `photos/rides/` and `photos/medium/rides/`.
+- Recheck closures each season.
+
 ## Big Things
 
 `big-things.html` lists Australia's Big Things. Its data is in `data/big-things.js`, and the notes at the top of that file explain each field. The page shares `assets/beaches.css`.
@@ -139,4 +149,4 @@ In the repository's Settings, open Pages, choose "Deploy from a branch", then `m
 
 ## Credits
 
-Map outlines: [Natural Earth](https://www.naturalearthdata.com/) (public domain). Street map: [OpenStreetMap](https://www.openstreetmap.org/copyright) contributors, shown with [Leaflet](https://leafletjs.com/) (BSD licence, copy in `assets/leaflet`). Toilets and driving times: [Overture Maps](https://overturemaps.org/) and OpenStreetMap (ODbL). Projections: [d3-geo](https://github.com/d3/d3-geo) (ISC licence). Photos: Wikimedia Commons contributors, resized, with the photographer, licence and source for each in `data/places.js`. They keep their own licences. Fonts: Playfair Display and Inter (SIL Open Font Licence, copies in `assets/fonts`).
+Map outlines: [Natural Earth](https://www.naturalearthdata.com/) (public domain). Street map: [OpenStreetMap](https://www.openstreetmap.org/copyright) contributors, shown with [Leaflet](https://leafletjs.com/) (BSD licence, copy in `assets/leaflet`). Toilets, driving times and bike routes: [Overture Maps](https://overturemaps.org/) and OpenStreetMap (ODbL). Heights on bike rides: [Terrain Tiles](https://registry.opendata.aws/terrain-tiles/). Projections: [d3-geo](https://github.com/d3/d3-geo) (ISC licence). Photos: Wikimedia Commons contributors, resized, with the photographer, licence and source for each in `data/places.js`. They keep their own licences. Fonts: Playfair Display and Inter (SIL Open Font Licence, copies in `assets/fonts`).

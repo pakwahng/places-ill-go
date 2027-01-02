@@ -1,5 +1,5 @@
 // Rebuilds data/search.js, which lets the search box find places in every state and country, not only the open one,
-// and the beaches, bushwalks and Big Things. Run it after adding, renaming or moving any of them: node tools/build-search.mjs
+// and the beaches, bushwalks, bike rides and Big Things. Run it after adding, renaming or moving any of them: node tools/build-search.mjs
 import { readFileSync, writeFileSync } from "node:fs";
 import vm from "node:vm";
 
@@ -19,8 +19,8 @@ const lines = Object.keys(STATES).map((state) => {
     .map((t) => [t.id, t.name, t.area, t.summary, things(t), t.photo && !t.photo.rendered ? 1 : t.drawing ?? ""]);
   return `  ${state}: [\n${rows.map((row) => `    ${JSON.stringify(row)},`).join("\n")}\n  ],`;
 });
-// The beaches, bushwalks and Big Things have pages of their own. Each row: id, name, where, state.
-const { BEACHES, WALKS, BIG_THINGS } = read(["data/beaches.js", "data/walks.js", "data/big-things.js"]);
-const pages = { beaches: BEACHES.list.map((b) => [b.id, b.name, b.area, b.state]), walks: WALKS.map((w) => [w.id, w.name, w.park, w.state]), "big-things": BIG_THINGS.map((b) => [b.id, b.name, b.town, b.state]) };
+// The beaches, bushwalks, bike rides and Big Things have pages of their own. Each row: id, name, where, state.
+const { BEACHES, WALKS, RIDES, BIG_THINGS } = read(["data/beaches.js", "data/walks.js", "data/rides.js", "data/big-things.js"]);
+const pages = { beaches: BEACHES.list.map((b) => [b.id, b.name, b.area, b.state]), walks: WALKS.map((w) => [w.id, w.name, w.park, w.state]), rides: RIDES.map((r) => [r.id, r.name, r.place, r.state]), "big-things": BIG_THINGS.map((b) => [b.id, b.name, b.town, b.state]) };
 const extra = Object.entries(pages).map(([page, rows]) => `  "${page}": [\n${rows.map((row) => `    ${JSON.stringify(row)},`).join("\n")}\n  ],`);
 writeFileSync(new URL("../data/search.js", import.meta.url), `// Made by tools/build-search.mjs, so don't edit it by hand.\nwindow.SEARCH = {\n${lines.join("\n")}\n};\nwindow.SEARCH_PAGES = {\n${extra.join("\n")}\n};\n`);
