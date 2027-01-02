@@ -80,6 +80,8 @@
       <li><a href="beaches.html">Beaches</a></li>
       <li><a href="walks.html">Bushwalks</a></li>
       <li><a href="big-things.html">Big Things</a></li>
+      <li><a href="#road-trips">Road trips</a></li>
+      <li><a href="#practical">Before you go</a></li>
       <li><a href="#local-map">Map</a></li>
       <li id="home-saved" hidden><button type="button"></button></li>
     </ul>
@@ -122,6 +124,8 @@
       <a href="#season">Good this month</a>
       <a href="#events">What's on</a>
       <a href="#breaks">Long weekends</a>
+      <a href="#road-trips">Road trips</a>
+      <a href="#practical">Before you go</a>
       <a href="#features">Worth the drive</a>
     </nav>
     <div class="wrap forecast" id="forecast">
@@ -167,9 +171,15 @@
         <span><strong>Big Things</strong> Map the Big Banana and 439 more, near you or along your next drive.</span>
       </a>
     </section>
-    <section class="wrap practical" id="practical" data-abroad>
-      <h2>Before you go</h2>
-      <p>For Australian travellers, checked <span data-practical-checked></span>. Rules and prices change, so open the official links before you book.</p>
+    <section class="wrap getaways drives" id="road-trips" aria-labelledby="road-trips-title" data-australia>
+      <h2 id="road-trips-title">Great Australian road trips</h2>
+      <p class="getaways-intro">A week or two behind the wheel, with the nights, the drives and what to book first.</p>
+      <ul id="road-trips-list"></ul>
+      <button type="button" id="road-trips-all"></button>
+    </section>
+    <section class="wrap practical" id="practical">
+      <h2>Before you go<span data-australia> to <span data-state></span></span></h2>
+      <p><span data-abroad>For Australian travellers, c</span><span data-australia>C</span>hecked <span data-practical-checked></span>. Rules and prices change, so open the official links before you book.</p>
       <div id="practical-facts"></div>
     </section>
     <div class="wrap season" id="season" hidden>
@@ -404,6 +414,8 @@
 <script src="data/popular.js"></script>
 <script src="data/practical.js"></script>
 <script src="data/getaways.js"></script>
+<script src="data/road-trips.js"></script>
+<script src="data/before.js"></script>
 <script src="data/best-months.js"></script>
 <script src="data/season-photos.js"></script>
 <script src="assets/planner.js"></script>
