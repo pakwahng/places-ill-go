@@ -26,11 +26,7 @@
   const START_KEY = "places-ill-go:beach-start"; // shared with the beaches page
   const byId = new Map(RIDES.map((w) => [w.id, w]));
 
-  const el = (tag, props = {}, ...children) => {
-    const node = Object.assign(document.createElement(tag), props);
-    node.append(...children.filter((c) => c != null && c !== false && c !== ""));
-    return node;
-  };
+  const { el, svg, routeOf, makeMap, drawRoute, heights, saveRoute } = window.OUTDOORS;
   const link = (textContent, href) => el("a", { textContent, href });
   const upper = (text) => text[0].toUpperCase() + text.slice(1);
 
@@ -94,12 +90,6 @@
 
   const kindTag = (w) => { const tag = el("span", { className: "ride-kind", textContent: KINDS[w.kind][0] }); tag.style.setProperty("--ride", KINDS[w.kind][1]); return tag; };
 
-  const svg = (tag, attributes, ...children) => {
-    const node = document.createElementNS("http://www.w3.org/2000/svg", tag);
-    for (const [k, v] of Object.entries(attributes)) node.setAttribute(k, v);
-    node.append(...children);
-    return node;
-  };
   // A ride without a photo shows the shape of its route, or its name until the lines have loaded.
   function shape(w) {
     const box = el("div", { className: "walk-no-photo ride-shape", ariaHidden: "true" });
@@ -162,29 +152,8 @@
 
   // ---- Map
   let map, layer, lines;
-  const shapes = new Map(); // ride id to its decoded route
-  function decode(text) { // Google's encoded polyline
-    const points = []; let i = 0, lat = 0, lon = 0;
-    const next = () => { let shift = 0, value = 0, c; do { c = text.charCodeAt(i++) - 63; value |= (c & 31) << shift; shift += 5; } while (c >= 32); return value & 1 ? ~(value >> 1) : value >> 1; };
-    while (i < text.length) { lat += next(); lon += next(); points.push([lat / 1e5, lon / 1e5]); }
-    return points;
-  }
   const line = (w) => window.RIDE_LINES?.[w.id];
-  function route(w) {
-    if (!shapes.has(w.id) && line(w)) shapes.set(w.id, line(w).l.map(decode));
-    return shapes.get(w.id);
-  }
-  function makeMap(id) {
-    const map = L.map(id, { preferCanvas: true, scrollWheelZoom: false, minZoom: 3, maxZoom: 17, zoomSnap: 0.25 });
-    map.attributionControl.setPrefix(false);
-    map.on("click focus dragstart", () => map.scrollWheelZoom.enable());
-    map.createPane("outline").style.zIndex = 150; // shows when street tiles can't load
-    for (const rings of Object.values(window.AUSTRALIA)) for (const ring of rings) {
-      L.polygon(ring.map(([lon, lat]) => [lat, lon]), { pane: "outline", interactive: false, stroke: false, fillColor: "#2a4460", fillOpacity: 1 }).addTo(map);
-    }
-    if (location.protocol !== "file:") L.tileLayer("https://tile.openstreetmap.org/{z}/{x}/{y}.png", { maxZoom: 19, attribution: '&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> contributors' }).addTo(map);
-    return map;
-  }
+  const route = (w) => routeOf(line(w));
   function setUpMap() {
     if (!window.L) return;
     map = makeMap("beach-map");
@@ -224,32 +193,6 @@
     const [kids, easy, keen] = slow ? [5, 8, 13] : [8, 13, 20]; // km/h, moving
     return `${w.grade < 3 ? `${upper(hours(w.km / kids))} with children, ` : ""}${hours(w.km / easy)} at an easy pace, ${hours(w.km / keen)} if you're keen. Add time for stops.`;
   }
-  // The ups and downs, from the start to the far end.
-  function heights(w) {
-    const { h, k } = line(w) ?? {};
-    if (!h) return null;
-    const low = Math.min(...h), high = Math.max(...h), peak = h.indexOf(high);
-    const span = Math.max(high - low, 60); // a flat ride should look flat
-    const W = 600, H = 110;
-    const x = (i) => (i / (h.length - 1)) * W, y = (v) => H - 6 - ((v - low) / span) * (H - 16);
-    const top = h.map((v, i) => `${x(i).toFixed(1)},${y(v).toFixed(1)}`).join(" L");
-    const first = h[0], last = h.at(-1);
-    const words = high - low < 25 ? `Almost flat, between ${low} m and ${high} m above the sea.`
-      : `Starts at ${first} m above the sea, tops out at ${high} m about ${Math.round(peak / (h.length - 1) * k)} km in, and ends at ${last} m.`;
-    return el("figure", { className: "heights" }, el("h3", { textContent: "Ups and downs" }),
-      svg("svg", { viewBox: `0 0 ${W} ${H}`, preserveAspectRatio: "none", "aria-hidden": "true" },
-        svg("path", { class: "heights-fill", d: `M0,${H} L${top} L${W},${H} Z` }), svg("path", { class: "heights-line", d: `M${top}` })),
-      el("div", { className: "heights-scale", ariaHidden: "true" }, el("span", { textContent: "Start" }), el("span", { textContent: `${Math.round(k / 2)} km` }), el("span", { textContent: `${Math.round(k)} km` })),
-      el("figcaption", { textContent: words }));
-  }
-  function saveRoute(w) {
-    const safe = (text) => text.replace(/[&<>]/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;" })[c]);
-    const parts = route(w).map((part) => `<trkseg>${part.map(([lat, lon]) => `<trkpt lat="${lat}" lon="${lon}"/>`).join("")}</trkseg>`).join("\n");
-    const text = `<?xml version="1.0" encoding="UTF-8"?>\n<gpx version="1.1" creator="Places I'll Go" xmlns="http://www.topografix.com/GPX/1/1">\n<metadata><name>${safe(w.name)}</name><desc>Simplified line. Follow the signs.</desc><copyright author="OpenStreetMap contributors"><license>https://www.openstreetmap.org/copyright</license></copyright></metadata>\n<trk><name>${safe(w.name)}</name>\n${parts}\n</trk>\n</gpx>\n`;
-    const url = URL.createObjectURL(new Blob([text], { type: "application/gpx+xml" }));
-    el("a", { href: url, download: `${w.id}.gpx` }).click();
-    setTimeout(() => URL.revokeObjectURL(url), 10000);
-  }
   function page(w) {
     const facts = el("dl", { className: "beach-facts" });
     const fact = (label, ...value) => facts.append(el("div", {}, el("dt", { textContent: label }), el("dd", {}, ...value)));
@@ -281,8 +224,8 @@
         has && el("div", { className: "map ride-map", id: "ride-map" }),
         has && el("p", { className: "ride-map-note" },
           line(w).part ? "Only part of this route is on the map, so follow the signs. " : network(w) ? "Named trails near the start. Check the signs for which ones are for bikes. " : "A simplified line, so follow the signs. ",
-          el("button", { type: "button", className: "text-button", textContent: "Save the route for your bike computer (GPX)", onclick: () => saveRoute(w) })),
-        heights(w),
+          el("button", { type: "button", className: "text-button", textContent: "Save the route for your bike computer (GPX)", onclick: () => saveRoute(w, line(w)) })),
+        heights(line(w)),
         facts,
         nearby(w),
         el("p", { className: "actions" },
@@ -290,16 +233,6 @@
           w.guide && link("Plan a day around it", `./${w.state === "vic" ? "" : `?state=${w.state}`}#${w.guide}`)),
         photo && el("p", { className: "credit" }, `${photo.alt}${photo.near ? ", near the ride" : ""}. Photo: `, link(photo.credit, photo.source), ", ", link(photo.licence, photo.licenceUrl), photo.cropped ? ", cropped" : "")),
     ];
-  }
-  let rideMap;
-  function drawRoute(w) {
-    rideMap?.remove();
-    rideMap = null;
-    if (!window.L || !route(w)) return;
-    rideMap = makeMap("ride-map");
-    const shape = L.polyline(route(w), { color: KINDS[w.kind][1], weight: 5, opacity: 0.9, smoothFactor: 0.5, interactive: false }).addTo(rideMap);
-    L.marker([w.lat, w.lon], { icon: L.divIcon({ className: `beach-pin ride-${w.kind}`, html: "S", iconSize: [28, 28] }), alt: "Start", title: "Start", interactive: false, keyboard: false }).addTo(rideMap);
-    rideMap.fitBounds(shape.getBounds().extend([w.lat, w.lon]), { padding: [20, 20], maxZoom: 15, animate: false });
   }
   const current = () => byId.get(location.hash.slice(1));
   function show(id) { if (location.hash !== `#${id}`) location.hash = id; else follow(); }
@@ -313,7 +246,7 @@
     if (!box.open) box.showModal();
     $("beach-page").scrollTop = 0;
     $("ride-name").focus();
-    drawRoute(w);
+    drawRoute("ride-map", w, line(w), { colour: KINDS[w.kind][1], className: `ride-${w.kind}` });
   }
   function closeRide() {
     if (!current()) return;

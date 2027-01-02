@@ -225,7 +225,10 @@ def height(p, z=12):
     if k not in TILES:
         f = f"{TMP}/h-{z}-{k[0]}-{k[1]}.png"
         if not os.path.exists(f):
-            b = urllib.request.urlopen(f"https://s3.amazonaws.com/elevation-tiles-prod/terrarium/{z}/{k[0]}/{k[1]}.png", timeout=60).read()
+            for again in range(5):
+                try: b = urllib.request.urlopen(f"https://s3.amazonaws.com/elevation-tiles-prod/terrarium/{z}/{k[0]}/{k[1]}.png", timeout=60).read(); break
+                except OSError:
+                    if again == 4: raise
             open(f, "wb").write(b)
         TILES[k] = Image.open(f).convert("RGB").load()
     r, g, b = TILES[k][int((x % 1) * 256), int((y % 1) * 256)]
@@ -271,6 +274,7 @@ def lines():
     print(len(out), "rides,", os.path.getsize(f"{HERE}/data/ride-lines.js") // 1024, "KB")
 
 
-for name, step in (("rel.osm.pbf", relations), ("routes.json", routes), ("seg", segments), ("idx.pkl", index)):
+if __name__ == "__main__":
+  for name, step in (("rel.osm.pbf", relations), ("routes.json", routes), ("seg", segments), ("idx.pkl", index)):
     if not os.path.exists(f"{TMP}/{name}"): print("step:", step.__name__, flush=True); step()
-lines()
+  lines()
