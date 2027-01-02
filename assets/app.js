@@ -1127,10 +1127,11 @@
   const fromHome = (id) => tripById.get(id).driveMinutes;
   const linked = new URLSearchParams(location.search);
   const emptyPlan = () => ({ stops: [], leave: 540, date: "" });
-  const readPlan = ({ stops, leave, date } = {}) => ({
+  const readPlan = ({ stops, leave, date, key } = {}) => ({
     stops: PLANNER.decode(typeof stops === "string" ? stops : ""),
     leave: LEAVE_TIMES.includes(Number(leave)) ? Number(leave) : 540,
     date: /^\d{4}-\d\d-\d\d$/.test(date) && date >= localToday() ? date : "",
+    ...(typeof key === "string" && { key }),
   });
   const ownPlan = () => readPlan(read(PLAN_KEY) ?? {});
   const sharedPlan = readPlan({ stops: linked.get("plan") ?? "", leave: linked.get("leave") });
@@ -1141,8 +1142,119 @@
 
   function savePlan(change = {}) {
     plan = { ...plan, ...change };
-    if (!isShared) store(PLAN_KEY, { ...plan, stops: PLANNER.encode(plan.stops) });
+    if (!isShared) {
+      const kept = { ...plan, stops: PLANNER.encode(plan.stops) };
+      store(PLAN_KEY, kept);
+      if (plan.key && plan.stops.length) saveMyTrips(myTrips().map((t) => t.key === plan.key ? { ...t, ...kept } : t));
+    }
     drawPlan();
+  }
+
+  // Named trips, from every state in one list. A plan with a `key` is one of them, and changes to it save there too.
+  const TRIPS_KEY = "places-ill-go:trips", OPEN_KEY = "places-ill-go:open-trip";
+  const myTrips = () => { const list = read(TRIPS_KEY); return Array.isArray(list) ? list.filter((t) => t?.key && window.STATES[t.state] && typeof t.stops === "string") : []; };
+  const saveMyTrips = (list) => store(TRIPS_KEY, list);
+  const nameFor = (stops) => {
+    const names = [...new Set([stops[0], stops.at(-1)].map(({ id }) => tripById.get(id).name.split(/,| and |:/)[0]))];
+    return names.join(" to ");
+  };
+
+  function openMyTrip(trip) {
+    if (trip.state !== STATE.id) {
+      try { sessionStorage.setItem(OPEN_KEY, trip.key); } catch { /* it opens that state's planner, without the trip */ }
+      return void (location.href = `${pageOf(trip.state)}#planner`);
+    }
+    const before = plan;
+    isShared = false;
+    plan = emptyPlan();
+    savePlan(readPlan(trip));
+    if (before.stops.length && !before.key) sayWithUndo(`Opened ${trip.name}. `, before);
+    goTo("planner");
+  }
+
+  function drawMyTrips() {
+    const byId = (id) => document.getElementById(id), list = myTrips();
+    byId("my-trips").hidden = !list.length;
+    byId("my-trips-list").replaceChildren(...list.map((trip) => {
+      const here = trip.key === plan.key, stops = trip.stops.split(",").length;
+      const open = el("button", { type: "button", className: "my-trip", disabled: here }, el("strong", { textContent: trip.name }),
+        el("span", { textContent: `${plural(stops, "stop")}, ${window.STATES[trip.state].name}${here ? ". Open now" : ""}` }));
+      open.addEventListener("click", () => openMyTrip(trip));
+      const remove = el("button", { type: "button", textContent: "Delete", ariaLabel: `Delete ${trip.name}` });
+      remove.addEventListener("click", () => {
+        const all = myTrips();
+        saveMyTrips(all.filter((t) => t.key !== trip.key));
+        drawPlan();
+        toast(`Deleted ${trip.name}.`, "Undo", () => { saveMyTrips(all); drawPlan(); });
+      });
+      return el("li", {}, open, remove);
+    }));
+  }
+
+  // "Build a trip for me": days, driving and likes in, a whole plan out.
+  const LIKES = [["The coast", ["coast"]], ["Food and wine", ["food"]], ["Animals", ["animals"]], ["History and art", ["history", "art"]], ["Big walks", ["walk"]], ["Waterfalls", ["falls"]], ["Big views", ["views"]]]
+    .filter(([, tags]) => trips.some((t) => tags.some((tag) => t.tags.includes(tag))));
+  const NEAR_HOME = 75; // minutes
+  const BUILD_DAYS = [1, 2, 3, 4, 5, 6, 7, 10, 14];
+  const offered = new Set(); // what earlier builds used, so another try finds other places
+  let builtPlan = "";
+
+  function buildTrip() {
+    const byId = (id) => document.getElementById(id), days = Number(byId("build-days").value);
+    const likes = [...byId("build-likes").querySelectorAll(":checked")].map((input) => LIKES[input.value][1]);
+    let home;
+    try { home = localStorage.getItem("places-ill-go:home"); } catch { /* private browsing */ }
+    const atHome = (home ?? "vic") === STATE.id; // someone else is visiting, and sleeps in the city too
+    const warned = currentNotices().flatMap((n) => n.places ?? []), month = Number((plan.date || localToday()).slice(5, 7));
+    const places = trips.filter((t) => !t.flyTo && !t.byAir && (ABROAD || !t.byPlane) && !warned.includes(t.id) && !t.offSeason?.months.includes(month)).map((t) => {
+      const fits = likes.filter((tags) => tags.some((tag) => t.tags.includes(tag))).length;
+      let worth = (likes.length ? (fits ? 2 + fits : .4) : 1.6) + 2.2 * popular.includes(t.id) + 3 * saved.has(t.id);
+      if (visits[t.id]?.been) worth *= .25;
+      if (offered.has(t.id)) worth *= .3;
+      // Near home, a few days away should go away: nobody sleeps, or spends their holiday, half an hour from their own bed.
+      if (atHome && days > 1 && t.driveMinutes < NEAR_HOME) worth *= .3;
+      const bed = atHome && t.driveMinutes < NEAR_HOME ? null : Number(ABROAD || Boolean(window.PRACTICAL?.[t.id]?.stay));
+      const { id, stay } = newStop(t.id);
+      return { id, stay, worth, bed, nights: isWeekend(t) ? t.nights : 1 };
+    });
+    const stops = PLANNER.build({ places, days, pace: byId("build-pace").value, fromHome });
+    if (!stops.length) return say(`Nothing fits that from ${START.name}. Try more days, or more travel in a day.`);
+    stops.forEach((s) => offered.add(s.id));
+    const before = plan;
+    builtPlan = PLANNER.encode(stops);
+    plan = { ...emptyPlan(), date: before.date };
+    savePlan({ stops });
+    goTo("planner");
+    const nights = stops.reduce((sum, s) => sum + s.nights, 0);
+    if (nights < days - 1) say(`There's enough within reach for ${plural(nights + 1, "day")}, so this is a little shorter.`);
+  }
+
+  function setUpBuilder() {
+    const byId = (id) => document.getElementById(id);
+    byId("build-where").append(...Object.entries(window.STATES).map(([id, s]) => el("option", { value: id, textContent: s.name, selected: id === STATE.id })));
+    byId("build-where").addEventListener("change", (e) => { location.href = `${pageOf(e.target.value)}#planner`; });
+    byId("build-days").append(...BUILD_DAYS.map((n) => el("option", { value: n, textContent: n === 1 ? "A day" : `${n} days`, selected: n === 3 })));
+    byId("build-likes").append(...LIKES.map(([label], i) => el("label", {}, el("input", { type: "checkbox", value: i }), label)));
+    byId("builder").addEventListener("submit", (e) => { e.preventDefault(); buildTrip(); });
+    byId("build-again").addEventListener("click", buildTrip);
+    byId("build-change").addEventListener("click", () => { plan = emptyPlan(); savePlan(); byId("build-days").focus(); });
+    byId("plan-name").addEventListener("submit", (e) => {
+      e.preventDefault();
+      const name = byId("plan-title").value.trim() || nameFor(plan.stops), list = myTrips();
+      byId("plan-title").blur();
+      if (plan.key && list.some((t) => t.key === plan.key)) saveMyTrips(list.map((t) => t.key === plan.key ? { ...t, name } : t));
+      else {
+        plan.key = Date.now().toString(36);
+        saveMyTrips([{ key: plan.key, name, state: STATE.id }, ...list].map((t) => t.key === plan.key ? { ...t, stops: PLANNER.encode(plan.stops) } : t));
+      }
+      savePlan();
+      say(`Saved "${name}" in My trips.`);
+    });
+    // A trip picked from the list on another state's page.
+    let key;
+    try { key = sessionStorage.getItem(OPEN_KEY); sessionStorage.removeItem(OPEN_KEY); } catch { /* no session storage */ }
+    const asked = key && myTrips().find((t) => t.key === key && t.state === STATE.id);
+    if (asked) openMyTrip(asked);
   }
 
   function newStop(id) {
@@ -1284,7 +1396,16 @@
     const days = planDays(), any = plan.stops.length > 0;
     byId("plan").hidden = !any;
     byId("ideas").hidden = byId("plan-starters").hidden = byId("plan-intro").hidden = any;
+    byId("builder").hidden = any;
     byId("plan-add").hidden = plan.stops.length >= PLANNER.MAX_STOPS;
+    byId("built").hidden = !any || PLANNER.encode(plan.stops) !== builtPlan;
+    const mine = plan.key && myTrips().find((t) => t.key === plan.key);
+    if (plan.key && !mine) delete plan.key; // deleted since
+    byId("plan-name").hidden = isShared;
+    if (any) byId("plan-title").value = mine ? mine.name : nameFor(plan.stops);
+    byId("plan-save").textContent = mine ? "Rename" : "Save trip";
+    drawMyTrips();
+    byId(any ? "plan" : "plan-status").after(byId("my-trips"));
     if (any && byId("choice-plan")) byId("choice-plan").textContent = `Carry on with your trip. ${plural(plan.stops.length, "stop")} so far.`;
     byId("plan-shared").hidden = !isShared;
     byId("plan-from").textContent = ownBreak ? `This is the plan for "${ownBreak.name}".` : "Someone shared this plan with you.";
@@ -1377,7 +1498,8 @@
     button.addEventListener("click", async () => {
       await closeGuide();
       const before = plan;
-      savePlan({ stops: stops.map(([id, stay, n = 0]) => ({ id, stay, nights: n })) });
+      plan = emptyPlan();
+      savePlan({ date: before.date, stops: stops.map(([id, stay, n = 0]) => ({ id, stay, nights: n })) });
       if (before.stops.length) sayWithUndo("This replaced the trip you had. ", before);
       goTo("planner");
     });
@@ -1438,8 +1560,9 @@
     });
     byId("plan-clear").addEventListener("click", () => {
       const before = plan;
-      savePlan(emptyPlan());
-      sayWithUndo("Plan cleared. ", before);
+      plan = emptyPlan(); // a trip in My trips stays there
+      savePlan();
+      sayWithUndo(before.key ? "Your trip is still in My trips. " : "Plan cleared. ", before);
     });
     const leaveShared = (next) => {
       isShared = false;
@@ -1450,6 +1573,7 @@
     byId("plan-back").addEventListener("click", () => leaveShared(ownPlan()));
     route = L.polyline([], { color: "#a3361f", weight: 3, dashArray: "6 7", interactive: false }).addTo(tripMap);
     drawPlan();
+    setUpBuilder();
   }
 
   function nearby(place) {
@@ -1655,7 +1779,7 @@
       // Every state goes in. Victoria's sits at the top, as it did before there were others.
       const kept = (id) => ({ saved: read(keyFor("saved", id)) ?? [], visits: read(keyFor("visits", id)) ?? {}, plan: read(keyFor("plan", id)) ?? {} });
       const states = Object.fromEntries(Object.keys(window.STATES).filter((id) => id !== "vic").map((id) => [id, kept(id)]));
-      download(`Travel-Guide-Backup-${fileDate()}a.json`, "application/json", JSON.stringify({ site: "places-ill-go", version: 2, ...kept("vic"), states }, null, 2));
+      download(`Travel-Guide-Backup-${fileDate()}a.json`, "application/json", JSON.stringify({ site: "places-ill-go", version: 2, ...kept("vic"), states, trips: myTrips() }, null, 2));
       tell("Backup saved. Send the file to your other device, open this page there and choose Restore a backup.");
     });
     byId("restore").addEventListener("click", () => byId("restore-file").click());
@@ -1668,6 +1792,7 @@
       if (data?.site !== "places-ill-go") return tell("That file isn't a backup from this site, so nothing changed.");
       restoreState("vic", data);
       for (const [id, theirs] of Object.entries(data.states ?? {})) if (Object.hasOwn(window.STATES, id) && id !== "vic") restoreState(id, theirs);
+      if (Array.isArray(data.trips)) saveMyTrips([...myTrips(), ...data.trips.filter((t) => t?.key && !myTrips().some((mine) => mine.key === t.key))]);
       try { sessionStorage.setItem("places-ill-go:restored", "1"); } catch { /* only loses the message */ }
       location.reload();
     });

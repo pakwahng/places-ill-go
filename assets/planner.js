@@ -58,6 +58,67 @@ window.PLANNER = (() => {
     return best.stops ?? [];
   }
 
+  // Makes a trip from nothing. `places` are { id, worth, stay, nights, bed }: how good a fit each is, minutes to see it,
+  // the nights it deserves, and whether it suits sleeping there: 1 for yes, 0 for only if needed, null for never.
+  // It tries many trips that come home on time without driving too long in a day, and keeps the best.
+  const PACES = { gentle: { driving: 180, stops: 2 }, keen: { driving: 300, stops: 3 } };
+  const DAY_ENDS = 1080, HOME_BY = 1170;
+  function build({ places, days, pace, fromHome, tries = 1200 }) {
+    const { driving: most, stops: perDay } = PACES[pace];
+    let best = null;
+    for (let n = 0; n < tries; n++) {
+      const trip = attempt();
+      if (trip && (!best || trip.points > best.points)) best = trip;
+    }
+    return best?.stops ?? [];
+
+    function attempt() {
+      const stops = [], used = new Set();
+      let left = days - 1, clock = MORNING, driving = 0, today = 0, last = null, total = 0, points = 0;
+      const drive = (id) => last ? driveBetween(last.id, id) : fromHome(id);
+      const sleep = (nights) => {
+        last.nights += nights;
+        left -= nights;
+        clock = MORNING;
+        driving = today = 0;
+      };
+      for (;;) {
+        const options = stops.length === MAX_STOPS || today === perDay ? [] : places.flatMap((place) => {
+          if (used.has(place.id)) return [];
+          const way = drive(place.id), home = fromHome(place.id);
+          if (way === null || driving + way > most || home > most * Math.max(1, left)) return [];
+          if (left ? clock + way + place.stay > DAY_ENDS : driving + way + home > most || clock + way + place.stay + home > HOME_BY) return [];
+          return [{ place, way, pull: place.worth ** 2 / (way + 40) }];
+        });
+        let at = Math.random() * options.reduce((sum, o) => sum + o.pull, 0);
+        const next = options.find((o) => (at -= o.pull) <= 0) ?? options.at(-1);
+        if (next) {
+          last = { id: next.place.id, stay: next.place.stay, nights: 0, deserves: next.place.nights, bed: next.place.bed };
+          stops.push(last);
+          used.add(last.id);
+          clock += next.way + next.place.stay;
+          driving += next.way;
+          total += next.way;
+          today++;
+          points += next.place.worth;
+          if (left && last.bed !== null && (today === perDay || last.deserves > 1 || Math.random() < .45)) {
+            const nights = last.deserves - (pace === "keen" && days < 8) + (days > 8 && Math.random() < .4);
+            sleep(Math.min(left, 3, Math.max(1, nights)));
+          }
+        } else if (left) {
+          if (!last || last.bed === null) return null;
+          if (last.nights < 3) sleep(1);
+          else break;
+        } else break;
+      }
+      const home = last ? fromHome(last.id) : Infinity;
+      if (driving + home > most || clock + home > HOME_BY) return null;
+      // A far place seen for an hour, or three nights in a small town, makes a poor trip.
+      for (const stop of stops) points += Math.min(stop.nights, stop.deserves) * .6 - Math.max(0, stop.nights - Math.max(1, stop.deserves)) * 2.5 - (stop.deserves > 1 && !stop.nights ? 4 : 0) - (stop.nights && !stop.bed ? 2.5 : 0);
+      return { points: points - left * 4 - (total + home) / 60 * .7, stops: stops.map(({ id, stay, nights }) => ({ id, stay, nights })) };
+    }
+  }
+
   const encode = (stops) => stops.map((s) => [s.id, s.stay, s.nights].join(":")).join(",");
   function decode(text) {
     const seen = new Set();
@@ -98,5 +159,5 @@ window.PLANNER = (() => {
     return ["BEGIN:VCALENDAR", "VERSION:2.0", "PRODID:-//Places I'll Go//Trip plan//EN", ...events.flat(), "END:VCALENDAR", ""].map(fold).join("\r\n");
   }
 
-  return { MAX_STOPS, driveBetween, howBetween, schedule, bestOrder, encode, decode, calendar };
+  return { MAX_STOPS, driveBetween, howBetween, schedule, bestOrder, build, encode, decode, calendar };
 })();
