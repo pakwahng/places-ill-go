@@ -57,6 +57,7 @@ minyon|%Minyon Falls Walking Track
 breadknife|^<Pincham Camp Track|%Grand High Tops Track
 yulludunida|>Yulludunida Walking Track
 gloucester-tops|^<Gloucester Falls Track|%Gloucester Falls Track|%River Walk|%Beech Forest Walk
+warrandyte|^-37.7388,145.2002|-37.73734,145.19886|-37.73167,145.20053|-37.73098,145.20811|-37.7326,145.2095
 kokoda|%1000 Steps / Kokoda Track Memorial Walk|@One Tree Hill
 sherbrooke|^>Sherbrooke Track|@Sherbrooke Falls
 masons-falls|%Running Creek Track|%Mount Sugarloaf Ridge Track

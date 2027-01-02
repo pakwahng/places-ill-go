@@ -17,6 +17,8 @@ GORA, GC, SC = "https://greatoceanroadauthority.vic.gov.au/Stay-and-Explore/Acce
 COAST, CC = "https://www.sydney.com/articles/best-snorkelling-in-sydney", "https://www.centralcoast.nsw.gov.au/residents/accessibility-and-inclusion/accessible-nature-beaches-and-bush"
 PARK = "No. It's in a national park, where pets aren't allowed."
 NOTES = {
+    "darwin-lagoon": {"access": ["A ramp, a mat into the water from 10 am to 6 pm, and a beach wheelchair.", "https://waterfront.nt.gov.au/recreation-lagoon"]},
+    "kings-beach-pool": {"access": ["The pool has disabled access.", "https://www.sunshinecoast.qld.gov.au/Experience-Sunshine-Coast/Sports-and-Leisure/Aquatic-Centres-and-Pools/Kings-Beach-Ocean-Pool"]},
     "bondi": {"access": ["The lifeguards lend a beach wheelchair, and a mat goes down on some days. Book ahead with the council.", IDEAS]},
     "manly": {"access": ["The lifeguards lend a beach wheelchair, free.", IDEAS]},
     "cronulla": {"access": ["Three free beach wheelchairs, and a mat when lifeguards are on. Book with the council.", "https://www.sutherlandshire.nsw.gov.au/your-environment/beaches-and-waterways/beaches/accessible-beaches"], "snorkel": ["At Oak Park, the rocky bay south of the beaches: sponges, blue gropers and schools of fish.", COAST]},

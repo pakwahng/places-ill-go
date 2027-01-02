@@ -2,6 +2,7 @@
 // Each row: id, name, area, lat, lon, minutes to spend, nights, the closest place, where to drive to, closed until.
 window.OUTDOOR_STOPS = [
   ["beach-mindil","Mindil Beach","Darwin",-12.44556,130.83028,150,0,"darwin","",""],
+  ["beach-darwin-lagoon","Darwin Waterfront Lagoon","Darwin",-12.46804,130.84716,150,0,"darwin","",""],
   ["walk-uluru-base","Uluru base walk","Uluru-Kata Tjuta National Park",-25.344,131.02,210,0,"uluru","Mala carpark, Uluru NT",""],
   ["walk-valley-winds","Valley of the Winds","Kata Tjuta",-25.2899,130.7387,240,0,"kata-tjuta","Valley of the Winds carpark, Kata Tjuta NT",""],
   ["walk-kings-canyon","Kings Canyon Rim Walk","Watarrka National Park",-24.2556,131.5699,240,0,"kings-canyon","Kings Canyon carpark, Watarrka NT",""],

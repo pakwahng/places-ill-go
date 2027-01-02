@@ -172,6 +172,55 @@ window.OUTDOORS = (() => {
     };
   }
 
+  // ---- Finding one by name. While there's text in the box, the other choices wait.
+  const plain = (text) => ` ${text.toLowerCase().normalize("NFD").replace(/[\u0300-\u036f'’.]/g, "").replace(/[^a-z0-9]+/g, " ")} `;
+  function nameSearch({ hint, about, redraw }) { // about(item): [its name, where it is, what we say about it]
+    const input = el("input", { type: "search", id: "name", placeholder: hint, autocomplete: "off", enterKeyHint: "search" });
+    document.getElementById("find-title").after(el("label", { className: "name-search" }, "Name or place ", input));
+    const hideRest = () => document.getElementById("find").classList.toggle("is-naming", Boolean(words().length));
+    input.addEventListener("input", () => { hideRest(); redraw(); });
+    input.addEventListener("keydown", (e) => { if (e.key === "Enter") { input.blur(); document.getElementById("result-line").scrollIntoView(); } });
+    const words = () => plain(input.value).trim().split(" ").filter(Boolean).map((w) => (w.length > 4 ? w.replace(/s$/, "") : w)) /* Otways finds Great Otway */;
+    const score = (item) => { // 3 for its name, 2 for where it is, 1 for what we say about it
+      let text = "";
+      return about(item).findIndex((part) => { text += plain(part); return words().every((w) => text.includes(` ${w}`)); }) * -1 + 3;
+    };
+    return {
+      get text() { return words().length ? input.value.trim() : ""; },
+      find: (items) => items.map((item) => [score(item), item]).filter(([n]) => n < 4).sort((a, b) => b[0] - a[0]).map(([, item]) => item),
+      clear: () => { input.value = ""; hideRest(); },
+    };
+  }
+
+  // A long list leaves the choices far behind, so a button brings them back. Going back to the page, or reloading it, keeps them.
+  function keepChoices(page) {
+    const finder = document.getElementById("find"), list = document.getElementById("list"), key = `places-ill-go:choices:${page}`;
+    const button = el("button", { type: "button", className: "to-choices", textContent: "Change choices", hidden: true, onclick: () => finder.scrollIntoView() });
+    document.body.append(button);
+    const seen = new Map();
+    const watch = new IntersectionObserver((entries) => {
+      for (const e of entries) seen.set(e.target, e.isIntersecting);
+      button.hidden = seen.get(finder) || !seen.get(list);
+    });
+    watch.observe(finder); watch.observe(list);
+
+    const fields = () => [...finder.querySelectorAll("select, input")].filter((f) => f.id !== "start");
+    const onOff = (f) => ["radio", "checkbox"].includes(f.type);
+    addEventListener("pagehide", () => { try { sessionStorage.setItem(key, JSON.stringify(fields().map((f) => (onOff(f) ? f.checked : f.value)))); } catch { /* private browsing */ } });
+    if (!["back_forward", "reload"].includes(performance.getEntriesByType("navigation")[0]?.type)) return;
+    let was;
+    try { was = JSON.parse(sessionStorage.getItem(key)); } catch { return; }
+    if (!Array.isArray(was) || was.length !== fields().length) return;
+    fields().forEach((f, i) => {
+      if (was[i] === (onOff(f) ? f.checked : f.value)) return;
+      if (onOff(f)) f.checked = was[i]; else f.value = was[i];
+      if (f.type === "radio" && !f.checked) return; // the one that's on speaks for the rest
+      if (f.tagName === "SELECT" && f.selectedIndex < 0) f.selectedIndex = 0; // a day that has gone by
+      f.dispatchEvent(new Event(f.type === "search" ? "input" : "change"));
+    });
+    if (finder.querySelector("details")?.querySelector("input:checked") || was.some((v, i) => v && fields()[i].closest("details") && fields()[i].tagName === "SELECT" && fields()[i].selectedIndex > 0)) finder.querySelector("details").open = true;
+  }
+
   // ---- Hearts and trip stops, kept with the guide's places in the visitor's browser. app.js reads both.
   const keyFor = (name, state) => `places-ill-go:${name}${state === "vic" ? "" : `:${state}`}`;
   const MOST_STOPS = 8; // the same as planner.js
@@ -232,7 +281,7 @@ window.OUTDOORS = (() => {
       const [name, lat, lon, km] = lookout;
       rows.push(row("Lookout", el("a", { href: `https://www.google.com/maps/search/?api=1&query=${lat},${lon}`, target: "_blank", rel: "noopener", textContent: name }), el("span", { textContent: `${away(km)}. Opens a map.` })));
     }
-    return el("div", { className: "nearby day-out" }, el("h3", { textContent: "Make a day of it" }), el("p", { textContent: "Distances are in a straight line, so the drive is longer." }), el("ul", {}, ...rows));
+    return el("div", { className: "nearby day-out" }, el("h3", { textContent: "Make a day of it" }), el("p", { textContent: "Distances are by road." }), el("ul", {}, ...rows));
   }
 
   // ---- Lifesavers. The exact hours cover one week, and any other day falls back on the usual summer pattern. No date means any summer day.
@@ -325,5 +374,5 @@ window.OUTDOORS = (() => {
     setTimeout(() => URL.revokeObjectURL(url), 10000);
   }
 
-  return { el, svg, upper, read, write, STATES, SHORT, towns, findStart, keepStart, startOptions, locate, kmBetween, kmWords, days, dayFrom, closed, inSeason, loadWeek, weatherOn, waveOn, weatherWords, suits, suitLine, suitBadge, dayPicker, isSaved, saveButton, tripButton, dayOut, patrol, routeOf, makeMap, drawRoute, heights, saveRoute };
+  return { el, svg, upper, read, write, STATES, SHORT, towns, findStart, keepStart, startOptions, locate, kmBetween, kmWords, days, dayFrom, closed, inSeason, loadWeek, weatherOn, waveOn, weatherWords, suits, suitLine, suitBadge, dayPicker, nameSearch, keepChoices, isSaved, saveButton, tripButton, dayOut, patrol, routeOf, makeMap, drawRoute, heights, saveRoute };
 })();
