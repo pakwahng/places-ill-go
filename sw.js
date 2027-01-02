@@ -2,18 +2,18 @@
 // straight away, and from the saved copy when the network is missing or slow. Street map tiles are never saved here:
 // OpenStreetMap doesn't allow bulk downloads. Victoria is saved on the first visit, and each other state when it's opened.
 self.window = self;
-importScripts("data/places.js"); // lists the photos, and a change to it makes browsers save a fresh copy
+importScripts("data/places.js", "data/overseas.js"); // lists the photos, and a change to it makes browsers save a fresh copy
 
 const PAGES = "places-ill-go:pages";
 const PHOTOS = "places-ill-go:photos-1"; // raise the number after replacing a photo that keeps its file name
 const SLOW = 4000;
-const SHELL = ["./", "manifest.webmanifest", "data/places.js", "data/states.js", "data/stories.js", "data/drives.js", "data/starts.js", "data/start-towns.js", "data/events.js", "data/breaks.js", "data/popular.js", "data/practical.js", "data/getaways.js", "data/best-months.js", "data/season-photos.js", "data/search.js", "assets/start.js", "assets/app.js", "assets/planner.js", "assets/weather.js", "assets/scenes.js", "assets/geo.js", "assets/world.js", "assets/australia.js", "data/toilets.js",
+const SHELL = ["./", "manifest.webmanifest", "data/places.js", "data/overseas.js", "data/states.js", "data/stories.js", "data/drives.js", "data/starts.js", "data/start-towns.js", "data/events.js", "data/breaks.js", "data/popular.js", "data/practical.js", "data/getaways.js", "data/best-months.js", "data/season-photos.js", "data/search.js", "assets/start.js", "assets/app.js", "assets/planner.js", "assets/weather.js", "assets/scenes.js", "assets/geo.js", "assets/world.js", "assets/australia.js", "data/toilets.js",
   "assets/d3-geo.js", "assets/style.css", "assets/icon.svg", "assets/icon-192.png", "assets/leaflet/leaflet.js", "assets/leaflet/leaflet.css",
   "assets/fonts/inter-latin-400-normal.woff2", "assets/fonts/inter-latin-600-normal.woff2", "assets/fonts/playfair-display-latin-400-normal.woff2",
   "beaches.html", "data/beaches.js", "data/patrols.js", "assets/beaches.css", "assets/beaches.js",
   "walks.html", "data/walks.js", "assets/walks.css", "assets/walks.js",
   "big-things.html", "data/big-things.js", "assets/big-things.css", "assets/big-things.js"];
-const SMALL_PHOTOS = [...self.SITE.dayTrips, ...self.SITE.overseas].filter((t) => t.photo).map((t) => `photos/small/${t.id}.jpg`);
+const SMALL_PHOTOS = [...self.SITE.dayTrips, ...self.OVERSEAS].filter((t) => t.photo).map((t) => `photos/small/${t.id}.jpg`);
 
 self.addEventListener("install", (event) => {
   event.waitUntil((async () => {
