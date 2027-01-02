@@ -2459,7 +2459,7 @@
     byId("filter-toggle").textContent = narrowed ? `Filters (${narrowed})` : "Filters";
     byId("send-list").hidden = !shown.size;
     byId("send-list").textContent = shown.size === 1 ? "Send this place" : `Send ${shown.size === trips.length ? "all" : "these"} ${shown.size} as a list`;
-    byId("status").textContent = shown.size === total ? "" : elsewhere || onOtherPages ? shown.size ? `${shown.size} in ${theState(STATE)}, more elsewhere` : `Not in ${theState(STATE)}, but found elsewhere` : `Showing ${shown.size} of ${total}`;
+    byId("status").textContent = shown.size === total || (filter.savedOnly && !filter.words.length && !shown.size) ? "" : elsewhere || onOtherPages ? shown.size ? `${shown.size} in ${theState(STATE)}, more elsewhere` : `Not in ${theState(STATE)}, but found elsewhere` : `Showing ${shown.size} of ${total}`;
   }
 
   // A search lists its best matches first, so cards move out of their distance groups and back again afterwards.

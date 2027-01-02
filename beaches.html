@@ -48,11 +48,11 @@
       <button type="button" id="locate">Use my location</button>
     </div>
     <details class="more-choices">
-      <summary>More choices</summary>
+      <summary>More choices: toilets, dogs, snorkelling, access and Bali</summary>
+      <fieldset class="chips" id="must"><legend>It must have</legend></fieldset>
       <div class="finder-row">
-        <label>State <select id="state"><option value="">All of Australia</option></select></label>
+        <label>Where <select id="state"><option value="">All of Australia</option></select></label>
         <label>Order <select id="order"><option value="best">Best match first</option><option value="near">Nearest first</option></select></label>
-        <label class="tick"><input type="checkbox" id="patrolled"> Only beaches usually patrolled</label>
       </div>
     </details>
     <div class="result-row">
@@ -119,6 +119,7 @@
     <p><strong>Waves and weather</strong> are computer forecasts from <a href="https://open-meteo.com/">Open-Meteo</a> (<a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>) for the sea near the beach. They aren't warnings, and surf at the sand can be bigger or smaller.</p>
     <p><strong>A day you pick</strong> in the next week changes the order. Big waves, strong wind, rain and cold move a beach down for swimming, and a little swell moves it up for surf.</p>
     <p><strong>Patrol hours</strong> are a guide, from Beachsafe's roster for the last week of December 2026. Expect fewer patrols outside the summer school holidays, and check Beachsafe on the day.</p>
+    <p><strong>Toilets and parking</strong> are within about 500 metres, from Beachsafe and OpenStreetMap. <strong>Dog rules, wheelchair access and snorkelling</strong> come from the pages linked beside them, mostly councils', read on 2 January 2027. Where we found nothing, the beach is left out of that choice, so it may still have it.</p>
     <p>Distances are in a straight line. The road is longer.</p>
   </section>
 </main>
@@ -139,6 +140,7 @@
 <noscript><p class="wrap">The beaches on this page need JavaScript turned on.</p></noscript>
 <script src="data/start-towns.js"></script>
 <script src="data/beaches.js"></script>
+<script src="data/beach-facts.js"></script>
 <script src="data/patrols.js"></script>
 <script src="assets/leaflet/leaflet.js"></script>
 <script src="assets/australia.js"></script>

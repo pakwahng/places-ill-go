@@ -24,7 +24,7 @@
   const byId = new Map(RIDES.map((w) => [w.id, w]));
 
   const OUTDOORS = window.OUTDOORS;
-  const { el, upper, STATES, SHORT, startOptions, kmBetween, kmWords, saveButton, tripButton, suitLine, svg, routeOf, makeMap, drawRoute, heights, saveRoute } = OUTDOORS;
+  const { el, upper, STATES, SHORT, startOptions, kmBetween, kmWords, saveButton, tripButton, dayOut, suitLine, svg, routeOf, makeMap, drawRoute, heights, saveRoute } = OUTDOORS;
   const link = (textContent, href) => el("a", { textContent, href });
 
   // ---- Today: seasons and dated closures
@@ -218,6 +218,7 @@
           el("button", { type: "button", className: "text-button", textContent: "Save the route for your bike computer (GPX)", onclick: () => saveRoute(w, line(w)) })),
         heights(line(w)),
         facts,
+        dayOut("ride", w),
         nearby(w),
         el("p", { className: "actions" },
           el("a", { className: "button primary", textContent: "Get directions", href: `https://www.google.com/maps/dir/?api=1&destination=${encodeURIComponent(w.start)}` }),

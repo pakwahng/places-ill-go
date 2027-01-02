@@ -212,6 +212,29 @@ window.OUTDOORS = (() => {
     return el("span", { className: "trip-add" }, button, note);
   }
 
+  // ---- "Make a day of it": a swim, lunch and a lookout near a walk or ride, from data/day-out.js
+  function dayOut(kind, item) {
+    const { swim, lunch, lookout } = window.DAY_OUT?.[stopId(kind, item)] ?? {};
+    if (!swim && !lunch && !lookout) return null;
+    const row = (label, ...text) => el("li", {}, el("strong", { textContent: label }), ...text);
+    const away = (km) => (km < 2 ? "Close to the start" : `About ${km} km from the start`);
+    const rows = [];
+    if (swim) {
+      const [id, name, km, state, stingers] = swim;
+      rows.push(row("Swim", el("a", { href: `beaches.html#${id}`, textContent: name }), el("span", { textContent: `${away(km)}.${stingers ? " Check for stingers first." : ""}` }),
+        state === item.state && tripButton("beach", { id, name, state })));
+    }
+    if (lunch) {
+      const [id, state, name, eat, km] = lunch;
+      rows.push(row("Lunch", el("span", { textContent: eat }), el("span", {}, `${away(km)}. From our guide to `, el("a", { href: `./${state === "vic" ? "" : `?state=${state}`}#${id}`, textContent: name }), ".")));
+    }
+    if (lookout) {
+      const [name, lat, lon, km] = lookout;
+      rows.push(row("Lookout", el("a", { href: `https://www.google.com/maps/search/?api=1&query=${lat},${lon}`, target: "_blank", rel: "noopener", textContent: name }), el("span", { textContent: `${away(km)}. Opens a map.` })));
+    }
+    return el("div", { className: "nearby day-out" }, el("h3", { textContent: "Make a day of it" }), el("p", { textContent: "Distances are in a straight line, so the drive is longer." }), el("ul", {}, ...rows));
+  }
+
   // ---- Lifesavers. The exact hours cover one week, and any other day falls back on the usual summer pattern. No date means any summer day.
   const clock = (time) => { const [h, m] = time.split(":").map(Number); return `${h % 12 || 12}${m ? `:${String(m).padStart(2, "0")}` : ""} ${h < 12 ? "am" : "pm"}`; };
   const hoursFrom = ([from, to]) => `${clock(from)} to ${clock(to)}`;
@@ -302,5 +325,5 @@ window.OUTDOORS = (() => {
     setTimeout(() => URL.revokeObjectURL(url), 10000);
   }
 
-  return { el, svg, upper, read, write, STATES, SHORT, towns, findStart, keepStart, startOptions, locate, kmBetween, kmWords, days, dayFrom, closed, inSeason, loadWeek, weatherOn, waveOn, weatherWords, suits, suitLine, suitBadge, dayPicker, isSaved, saveButton, tripButton, patrol, routeOf, makeMap, drawRoute, heights, saveRoute };
+  return { el, svg, upper, read, write, STATES, SHORT, towns, findStart, keepStart, startOptions, locate, kmBetween, kmWords, days, dayFrom, closed, inSeason, loadWeek, weatherOn, waveOn, weatherWords, suits, suitLine, suitBadge, dayPicker, isSaved, saveButton, tripButton, dayOut, patrol, routeOf, makeMap, drawRoute, heights, saveRoute };
 })();

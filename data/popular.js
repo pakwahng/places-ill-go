@@ -117,11 +117,11 @@ window.BIG_NAMES = [
 
 // Beaches on beaches.html, under the place whose guide links to them: [beach id, name]. They match each beach's guide in data/beaches.js.
 window.BEACH_LINKS = {
-  "bondi-coogee": [["bondi","Bondi Beach"],["coogee","Coogee Beach"],["bronte","Bronte Beach"],["clovelly","Clovelly Beach"],["maroubra","Maroubra Beach"]],
-  "sydney-harbour": [["manly","Manly Beach"],["shelly","Shelly Beach"]],
+  "bondi-coogee": [["bondi","Bondi Beach"],["coogee","Coogee Beach"],["bronte","Bronte Beach"],["clovelly","Clovelly Beach"],["maroubra","Maroubra Beach"],["bondi-icebergs","Bondi Icebergs pool"],["bronte-baths","Bronte Baths"],["wylies-baths","Wylie's Baths"]],
+  "sydney-harbour": [["manly","Manly Beach"],["shelly","Shelly Beach"],["fairy-bower","Fairy Bower pool"]],
   "palm-beach": [["palm-beach","Palm Beach"]],
   "bouddi": [["terrigal","Terrigal Beach"],["avoca","Avoca Beach"]],
-  "newcastle": [["merewether","Merewether Beach"]],
+  "newcastle": [["merewether","Merewether Beach"],["newcastle-baths","Newcastle Ocean Baths"],["merewether-baths","Merewether Ocean Baths"]],
   "jervis-bay": [["hyams","Hyams Beach"]],
   "byron-bay": [["byron","Byron Bay: Main Beach and The Pass"],["wategos","Wategos Beach"]],
   "gold-coast": [["surfers-paradise","Surfers Paradise Beach"],["coolangatta","Coolangatta and Greenmount"]],
@@ -174,6 +174,16 @@ window.BEACH_LINKS = {
   "albany": [["little-beach","Little Beach"]],
   "coral-bay": [["coral-bay","Bills Bay, Coral Bay"]],
   "hobart": [["kingston","Kingston Beach"]],
+  "bermagui": [["bermagui-pool","Bermagui Blue Pool"]],
+  "forster": [["black-head-pool","Black Head ocean baths"]],
+  "sanur": [["sanur-beach","Sanur Beach"]],
+  "nusa-dua": [["nusa-dua-beach","Nusa Dua Beach"]],
+  "jimbaran": [["jimbaran-beach","Jimbaran Beach"]],
+  "kuta": [["kuta-beach","Kuta Beach"]],
+  "seminyak": [["seminyak-beach","Seminyak Beach"]],
+  "uluwatu": [["pandawa-beach","Pandawa Beach"],["padang-padang","Padang Padang Beach"]],
+  "amed": [["jemeluk-beach","Jemeluk Beach"]],
+  "nusa-penida": [["crystal-bay","Crystal Bay"]],
 };
 
 // Walks on walks.html, under the place whose guide links to them: [walk id, name]. They match each walk's guide in data/walks.js.
