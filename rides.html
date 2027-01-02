@@ -75,28 +75,29 @@
       <button type="button" id="locate">Use my location</button>
     </div>
     <details class="more-choices">
-      <summary>More choices</summary>
+      <summary>More choices: bike hire, state and order</summary>
       <div class="finder-row">
         <label>State <select id="state"><option value="">All of Australia</option></select></label>
         <label>Order <select id="order"><option value="near">Nearest first</option><option value="known">Best known first</option><option value="short">Shortest first</option></select></label>
         <label class="tick"><input type="checkbox" id="now"> Only rides at a good time of year</label>
+        <label class="tick"><input type="checkbox" id="hire"> Only rides with a bike hire shop we found</label>
       </div>
     </details>
     <p id="result-line" role="status"></p>
     <p id="day-line" role="status"></p>
   </section>
 
-  <section class="wrap" id="map-part" aria-labelledby="map-title">
-    <h2 id="map-title">On the map</h2>
-    <p class="intro">Zoom in to see the routes. The number is the ride's place in the list below, and you can tap a pin or a line for its details.</p>
-    <div class="map map-local" id="beach-map"></div>
-    <ul class="ride-key" id="key"></ul>
-  </section>
-
   <section class="wrap" id="rides" aria-label="Rides">
     <ol class="beach-list" id="list"></ol>
     <button type="button" id="more" hidden></button>
     <p class="empty" id="none" hidden>No ride fits all of that. <button type="button" id="reset">Clear the choices</button></p>
+  </section>
+
+  <section class="wrap" id="map-part" aria-labelledby="map-title">
+    <h2 id="map-title">On the map</h2>
+    <p class="intro">Zoom in to see the routes. The number is the ride's place in the list above, and you can tap a pin or a line for its details.</p>
+    <div class="map map-local" id="beach-map"></div>
+    <ul class="ride-key" id="key"></ul>
   </section>
 
   <section class="rips" id="safety" aria-labelledby="safety-title">
@@ -141,7 +142,7 @@
     <p><strong>Grades are this guide's own estimate.</strong> Flat and smooth suits a small child's bike. Easy has gentle hills or some gravel. Moderate has real climbs or rough ground. Hard and very hard are for fit, practised riders.</p>
     <p><strong>Your bike.</strong> "Any bike" means sealed or close to it. "Gravel or hybrid" means a wider tyre will be happier. "Mountain bike" means rough.</p>
     <p><strong>Maps.</strong> Lines come from OpenStreetMap and are simplified, so follow the signs on the ground. At mountain bike parks they show the named trails near the start, and a few may be for walkers only. Where there's no photo, the gold line is the shape of the route.</p>
-    <p><strong>What was checked.</strong> Lengths, surfaces and closures come mostly from trail, council and park pages. Where to hire, the shorter rides and what you'll see are mostly general knowledge and weren't checked one by one, so ring the bike shop first.</p>
+    <p><strong>What was checked.</strong> Lengths, surfaces and closures come mostly from trail, council and park pages. Bike hire shops with a link were found on tourism pages or their own sites on 2 January 2027, and there may be others. The shorter rides and what you'll see are mostly general knowledge and weren't checked one by one.</p>
   </section>
 </main>
 

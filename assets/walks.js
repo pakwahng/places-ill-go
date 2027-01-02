@@ -48,6 +48,7 @@
       && rightLength(w) && (!choice.hard || w.grade <= Number(choice.hard)) && (!choice.now || (inSeason(w) && !closed(w))))
     .sort(ORDERS[choice.order]);
 
+  const byName = OUTDOORS.nameSearch({ hint: "Otways, Wilsons Prom, waterfall", about: (w) => [w.name, `${w.park} ${w.start} ${w.guide ?? ""} ${STATES[w.state]}`, w.see], redraw: () => { choice.all = false; render(); } });
   const gradeText = (w) => (w.ours ? upper(GRADES[w.grade]) : `Grade ${w.grade}, ${GRADES[w.grade]}`);
   const gradeBadge = (w) => el("span", { className: `hazard hazard-${COLOURS[w.grade]}`, textContent: gradeText(w) });
   const size = (w) => `${w.km} km ${w.type}, ${w.time}`;
@@ -71,14 +72,14 @@
         el("p", { className: "walk-known", textContent: seasonText(w) })));
   }
   function render() {
-    const list = when.sort(found().filter((w) => !when.day || !closed(w)), (w) => (inSeason(w) ? 0 : -25));
+    const list = byName.text ? byName.find([...WALKS].sort(ORDERS.near)) : when.sort(found().filter((w) => !when.day || !closed(w)), (w) => (inSeason(w) ? 0 : -25));
     const shown = choice.all ? list : list.slice(0, FIRST);
     $("none").hidden = list.length > 0;
     $("list").replaceChildren(...shown.map(card));
     $("more").hidden = shown.length === list.length;
     $("more").textContent = `Show all ${list.length} walks`;
     const order = { near: `nearest to ${start.name} first`, known: "best known first", short: "shortest first" }[when.ready ? "day" : choice.order] ?? `the best weather on ${when.day.long} first`;
-    $("result-line").textContent = list.length ? `${list.length} ${list.length === 1 ? "walk" : "walks"}${choice.state ? ` in ${STATES[choice.state]}` : ""}, ${order}.` : "";
+    $("result-line").textContent = list.length && byName.text ? `${list.length} ${list.length === 1 ? "walk" : "walks"} for “${byName.text}”. Clear the name to use the other choices.` : list.length ? `${list.length} ${list.length === 1 ? "walk" : "walks"}${choice.state ? ` in ${STATES[choice.state]}` : ""}, ${order}.` : "";
     pins(list);
     when.check();
   }
@@ -203,6 +204,7 @@
   $("now").addEventListener("change", (e) => { choice.now = e.target.checked; choice.all = false; render(); });
   $("more").addEventListener("click", () => { choice.all = true; render(); $("list").children[FIRST]?.querySelector("button").focus(); });
   $("reset").addEventListener("click", () => {
+    byName.clear();
     Object.assign(choice, { need: "all", far: "", long: "", hard: "", state: "", now: false });
     for (const id of ["far", "long", "hard", "state"]) $(id).value = "";
     $("now").checked = false;
@@ -222,6 +224,7 @@
   $("beach").addEventListener("click", (e) => { if (e.target === $("beach")) closeWalk(); });
   addEventListener("hashchange", (e) => { opened = byId.has(new URL(e.newURL).hash.slice(1)); follow(); });
   setUpMap();
+  OUTDOORS.keepChoices("walks");
   render();
   follow();
   // The route lines come last, so the page doesn't wait for them.

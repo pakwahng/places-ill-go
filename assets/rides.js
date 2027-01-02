@@ -45,7 +45,7 @@
   const when = OUTDOORS.dayPicker({ kind: "ride", select: $("day"), status: $("day-line"), spots: () => [...(current() ? [current()] : []), ...found().sort(ORDERS.near)], redraw: () => { render(); if (current()) follow(); } });
 
   // ---- The list
-  const EMPTY = { need: "all", far: "", long: "", hard: "", bike: "", state: "", order: "near", now: false, kids: false, top: false };
+  const EMPTY = { need: "all", far: "", long: "", hard: "", bike: "", state: "", order: "near", now: false, hire: false, kids: false, top: false };
   const choice = { ...EMPTY, all: false };
   const network = (w) => w.way === "network";
   function rightLength(w, long) {
@@ -63,9 +63,10 @@
   };
   const fits = (w, c) => (c.need === "all" || (c.need === "saved" && OUTDOORS.isSaved("ride", w)) || w.kind === c.need || w.tags.includes(c.need)) && (!c.state || w.state === c.state) && (!c.far || km(w) <= Number(c.far))
     && rightLength(w, c.long) && (!c.hard || w.grade <= Number(c.hard)) && (!c.bike || SUITS[c.bike].includes(w.bike)) && (!c.kids || w.tags.includes("kids")) && (!c.top || w.tags.includes("top"))
-    && (!c.now || (inSeason(w) && !closed(w)));
+    && (!c.now || (inSeason(w) && !closed(w))) && (!c.hire || w.shops);
   const found = () => RIDES.filter((w) => fits(w, choice)).sort(ORDERS[choice.order]);
 
+  const byName = OUTDOORS.nameSearch({ hint: "Bright, Derby, vineyards", about: (w) => [w.name, `${w.place} ${w.start} ${w.guide ?? ""} ${STATES[w.state]}`, `${w.see} ${w.more ?? ""}`], redraw: () => { choice.all = false; render(); } });
   const gradeText = (w) => upper(GRADES[w.grade]);
   const gradeBadge = (w) => el("span", { className: `hazard hazard-${COLOURS[w.grade]}`, textContent: gradeText(w) });
   const distance = (w) => (w.noKm ? (network(w) ? "Trails of several lengths" : "Ride as much as you like") : network(w) ? `${w.km} km of trails` : `${w.km.toLocaleString("en-AU")} km ${w.way}`);
@@ -107,14 +108,14 @@
         el("p", { className: "walk-known", textContent: seasonText(w) })));
   }
   function render() {
-    const list = when.sort(found().filter((w) => !when.day || !closed(w)), (w) => (inSeason(w) ? 0 : -25));
+    const list = byName.text ? byName.find([...RIDES].sort(ORDERS.near)) : when.sort(found().filter((w) => !when.day || !closed(w)), (w) => (inSeason(w) ? 0 : -25));
     const shown = choice.all ? list : list.slice(0, FIRST);
     $("none").hidden = list.length > 0;
     $("list").replaceChildren(...shown.map(card));
     $("more").hidden = shown.length === list.length;
     $("more").textContent = `Show all ${list.length} rides`;
     const order = { near: `nearest to ${start.name} first`, known: "best known first", short: "shortest first" }[when.ready ? "day" : choice.order] ?? `the best weather on ${when.day.long} first`;
-    $("result-line").textContent = list.length ? `${list.length} ${list.length === 1 ? "ride" : "rides"}${choice.state ? ` in ${STATES[choice.state]}` : ""}, ${order}.` : "";
+    $("result-line").textContent = list.length && byName.text ? `${list.length} ${list.length === 1 ? "ride" : "rides"} for “${byName.text}”. Clear the name to use the other choices.` : list.length ? `${list.length} ${list.length === 1 ? "ride" : "rides"}${choice.state ? ` in ${STATES[choice.state]}` : ""}, ${order}.` : "";
     pins(list);
     when.check();
   }
@@ -133,9 +134,11 @@
   }
   // Puts a set of choices into the finder, clearing the rest.
   function choose(set) {
+    byName.clear();
     Object.assign(choice, EMPTY, set, { all: false });
     for (const id of ["far", "long", "hard", "bike", "state", "order"]) $(id).value = choice[id];
     $("now").checked = choice.now;
+    $("hire").checked = choice.hire;
     document.querySelector(`[name="need"][value="${choice.need}"]`).checked = true;
     render();
   }
@@ -195,7 +198,8 @@
     fact("Start", w.start);
     if (w.back) fact("Getting back", w.back);
     else if (w.tags.includes("train")) fact("No car", "Trains, trams or buses stop near the start. Check if bikes can go on board.");
-    if (w.hire) fact("Bike hire", `${w.hire}. Ring ahead to check.`);
+    if (w.shops) fact("Bike hire", ...w.shops.flatMap(([name, href], i) => [i ? ", " : "", link(name, href)]), ". Book ahead on weekends and in the holidays.");
+    else if (w.hire) fact("Bike hire", `${w.hire}. Ring ahead to check.`);
     fact("Closures", link(`Check ${new URL(w.link).host.replace("www.", "")} before you go`, w.link));
     const { photo } = w;
     const has = window.L && line(w);
@@ -261,7 +265,7 @@
   $("start").addEventListener("change", (e) => startFrom(OUTDOORS.towns.find((t) => t.id === e.target.value)));
   for (const [id, name] of Object.entries(STATES)) $("state").append(el("option", { value: id, textContent: name }));
   for (const id of ["far", "long", "hard", "bike", "state", "order"]) $(id).addEventListener("change", (e) => { choice[id] = e.target.value; Object.assign(choice, { all: false, kids: false, top: false }); render(); });
-  $("now").addEventListener("change", (e) => { choice.now = e.target.checked; choice.all = false; render(); });
+  for (const id of ["now", "hire"]) $(id).addEventListener("change", (e) => { choice[id] = e.target.checked; choice.all = false; render(); });
   $("more").addEventListener("click", () => { choice.all = true; render(); $("list").children[FIRST]?.querySelector("button").focus(); });
   $("reset").addEventListener("click", () => choose({}));
   $("locate").addEventListener("click", () => OUTDOORS.locate($("locate"), startFrom, (text) => { $("result-line").textContent = text; }));
@@ -278,6 +282,7 @@
   addEventListener("hashchange", (e) => { opened = byId.has(new URL(e.newURL).hash.slice(1)); follow(); });
   $("key").append(...Object.values(KINDS).map(([name, colour]) => { const item = el("li", { textContent: name }); item.style.setProperty("--ride", colour); return item; }));
   setUpMap();
+  OUTDOORS.keepChoices("rides");
   ideas();
   render();
   follow();

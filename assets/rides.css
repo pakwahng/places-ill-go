@@ -16,7 +16,7 @@
 .rides .beach-pin.ride-path { background: #1668a8; }
 .rides .beach-pin.ride-mtb { background: #2d6a45; }
 .rides .beach-pin.ride-tour { background: #6d3f8f; }
-@media (max-width: 640px) { .idea-list { gap: 10px; } .idea { padding: 13px 16px; } }
+@media (max-width: 640px) { .idea-list { display: flex; gap: 10px; margin-inline: -20px; padding-inline: 20px; overflow-x: auto; scroll-snap-type: x proximity; scroll-padding-inline: 20px; } .idea { flex: 0 0 74%; padding: 13px 16px; scroll-snap-align: start; } }
 .ride-shape { padding: 0; }
 .ride-shape svg { width: 100%; height: 100%; }
 .ride-shape path { fill: none; stroke: var(--gold-light); stroke-width: 2.5; stroke-linejoin: round; stroke-linecap: round; }

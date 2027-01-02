@@ -16,6 +16,7 @@ window.OUTDOOR_STOPS = [
   ["beach-little-beach","Little Beach","Albany",-34.97532,118.19875,150,0,"albany","",""],
   ["beach-twilight","Twilight Beach","Esperance",-33.894,121.82305,150,0,"esperance","",""],
   ["beach-coral-bay","Bills Bay, Coral Bay","Ningaloo Coast",-23.14192,113.771,150,0,"coral-bay","",""],
+  ["beach-coogee-enclosure","Coogee Beach swimming enclosure","Coogee, south of Fremantle",-32.1118,115.7622,150,0,"fremantle","",""],
   ["walk-bells-rapids","Bells Rapids","Swan Valley",-31.7753,116.0549,60,0,"swan-valley","Bells Rapids carpark, Brigadoon WA",""],
   ["walk-eagles-view","Eagle's View","John Forrest National Park",-31.8814,116.083,360,0,"swan-valley","John Forrest National Park ranger's office WA",""],
   ["walk-kittys-gorge","Kitty's Gorge","Serpentine National Park",-32.3367,116.0524,240,0,"serpentine","Jarrahdale Cemetery WA",""],

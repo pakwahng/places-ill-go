@@ -112,4 +112,12 @@ window.BEACH_FACTS = {
   "jemeluk-beach": {"parking": 1, "snorkel": ["Coral and fish close to the sand, best early. Snorkels are for hire.", ""]},
   "blue-lagoon": {"toilets": 1, "parking": 1, "snorkel": ["Coral and fish close to shore, inside the bay only. Snorkels are for hire.", ""]},
   "crystal-bay": {"snorkel": ["Clear water and coral, inside the bay only. The currents outside are dangerous.", ""]},
+  "cairns-lagoon": {"toilets": 1, "wc": 1, "parking": 1},
+  "airlie-lagoon": {"toilets": 1, "wc": 1, "parking": 1},
+  "darwin-lagoon": {"toilets": 1, "wc": 1, "parking": 1, "access": ["A ramp, a mat into the water from 10 am to 6 pm, and a beach wheelchair.", "https://waterfront.nt.gov.au/recreation-lagoon"]},
+  "streets-beach": {"toilets": 1, "wc": 1, "parking": 1},
+  "townsville-rockpool": {"toilets": 1, "wc": 1, "parking": 1},
+  "kings-beach-pool": {"toilets": 1, "wc": 1, "parking": 1, "access": ["The pool has disabled access.", "https://www.sunshinecoast.qld.gov.au/Experience-Sunshine-Coast/Sports-and-Leisure/Aquatic-Centres-and-Pools/Kings-Beach-Ocean-Pool"]},
+  "edithburgh-pool": {"toilets": 1, "parking": 1},
+  "coogee-enclosure": {"toilets": 1, "parking": 1},
 };

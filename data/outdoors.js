@@ -22,7 +22,7 @@ window.OUTDOOR_STOPS = [
   ["beach-port-fairy","East Beach, Port Fairy","South-west coast",-38.36813,142.25496,150,0,"port-fairy","",""],
   ["walk-kokoda","1000 Steps and One Tree Hill","Dandenong Ranges National Park",-37.8841,145.3211,120,0,"thousand-steps","1000 Steps, Upper Ferntree Gully VIC",""],
   ["walk-sherbrooke","Sherbrooke Falls","Dandenong Ranges National Park",-37.8811,145.3593,60,0,"sherbrooke-forest","Sherbrooke Picnic Ground VIC",""],
-  ["walk-warrandyte","Pound Bend river walk","Warrandyte State Park",-37.737,145.202,60,0,"warrandyte","Pound Bend, Warrandyte VIC",""],
+  ["walk-warrandyte","Pound Bend river walk","Warrandyte State Park",-37.73689,145.19914,90,0,"warrandyte","Pound Bend Reserve car park, Warrandyte VIC",""],
   ["walk-masons-falls","Masons Falls circuit","Kinglake National Park",-37.498,145.254,270,0,"kinglake","Masons Falls picnic area, Kinglake VIC",""],
   ["walk-cathedral","Sugarloaf and Razorback circuit","Cathedral Range State Park",-37.38,145.76,300,0,"cathedral-range","Cooks Mill, Cathedral Range VIC",""],
   ["walk-steavenson","Steavenson Falls","Marysville",-37.5295,145.7722,30,0,"marysville","Steavenson Falls, Marysville VIC",""],

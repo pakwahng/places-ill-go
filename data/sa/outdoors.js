@@ -8,6 +8,7 @@ window.OUTDOOR_STOPS = [
   ["beach-port-noarlunga","Port Noarlunga Beach","South of Adelaide",-35.15223,138.46876,150,0,"hallett-cove","",""],
   ["beach-port-willunga","Port Willunga Beach","McLaren Vale coast",-35.26046,138.45983,150,0,"mclaren-vale","",""],
   ["beach-vivonne","Vivonne Bay","Kangaroo Island",-35.97914,137.18683,150,0,"kangaroo-island","",""],
+  ["beach-edithburgh-pool","Edithburgh Tidal Pool","Edithburgh, Yorke Peninsula",-35.08179,137.74805,150,0,"hallett-cove","",""],
   ["walk-waterfall-gully","Waterfall Gully to Mount Lofty","Cleland National Park",-34.973,138.68,180,0,"cleland","Waterfall Gully SA",""],
   ["walk-three-falls","Three Falls Grand Hike","Morialta Conservation Park",-34.904,138.705,210,0,"morialta","Morialta Conservation Park carpark SA",""],
   ["walk-belair-waterfall","Belair Waterfall Hike","Belair National Park",-35,138.625,180,0,"cleland","Belair Station SA",""],

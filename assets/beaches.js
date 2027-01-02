@@ -44,7 +44,7 @@
     reviews: { label: "Top reviews", order: "best reviews first", score: wellLiked, why: (b) => (b.reviews ? `${b.reviews.score} out of 5 from ${b.reviews.count.toLocaleString("en-AU")} Tripadvisor reviews.` : "No score found."), part: "reviews" },
   };
   const byOrder = new Map(BEACHES.list.map((b, i) => [b, i]));
-  NEEDS.pools = { label: "Ocean pools", order: "best known first", score: (b) => -byOrder.get(b), why: (b) => b.best };
+  NEEDS.pools = { label: "Pools and lagoons", order: "best known first", score: (b) => -byOrder.get(b), why: (b) => b.best };
   NEEDS.saved = { ...NEEDS.all, label: "Saved", order: "your saved ones, best first" };
   const hazardLevel = (n) => (n >= 9 ? "extreme" : n >= 7 ? "high" : n >= 4 ? "moderate" : "low");
   const hazardBadge = (b, short) => (b.noSwim ? el("span", { className: "hazard hazard-extreme", textContent: "Don't swim" })
@@ -89,7 +89,9 @@
   };
   const choice = { need: "all", far: "", state: "", order: "best", must: new Set(), table: false, all: false };
   const inList = (b) => (choice.need === "saved" ? OUTDOORS.isSaved("beach", b) : choice.need === "pools" ? b.pool : choice.state === "bali" ? b.state === "bali" : isMain(b));
+  const byName = OUTDOORS.nameSearch({ hint: "Bondi, Gold Coast, Sanur", about: (b) => [b.name, `${b.area} ${WHERE[b.state]}`, b.best], redraw: () => { choice.all = false; render(); } });
   function found() {
+    if (byName.text) return byName.find([...BEACHES.list].sort((a, b) => km(a) - km(b)));
     const need = NEEDS[choice.need];
     return BEACHES.list
       .filter((b) => inList(b) && (!choice.state || b.state === choice.state) && (!choice.far || b.state === "bali" || km(b) <= Number(choice.far)) && [...choice.must].every((id) => MUST[id].has(b)))
@@ -150,7 +152,7 @@
     $("more").textContent = `Show all ${list.length}`;
     $("as-table").setAttribute("aria-pressed", choice.table);
     const order = choice.order === "near" ? `nearest to ${start.name} first` : NEEDS[choice.need].order;
-    $("result-line").textContent = none ? "" : `${list.length} ${choice.need === "pools" ? (list.length === 1 ? "ocean pool" : "ocean pools") : list.length === 1 ? "beach" : "beaches"}${choice.state ? ` in ${WHERE[choice.state]}` : ""} for ${day.long}, ${order}.`;
+    $("result-line").textContent = none ? "" : byName.text ? `${list.length} ${list.length === 1 ? "match" : "matches"} for “${byName.text}”. Clear the name to use the other choices.` : `${list.length} ${choice.need === "pools" ? (list.length === 1 ? "pool or lagoon" : "pools and lagoons") : list.length === 1 ? "beach" : "beaches"}${choice.state ? ` in ${WHERE[choice.state]}` : ""} for ${day.long}, ${order}.`;
     pins(list);
   }
 
@@ -301,6 +303,7 @@
     $("as-table").addEventListener("click", () => { choice.table = !choice.table; render(); });
     $("more").addEventListener("click", () => { choice.all = true; render(); $("list").children[FIRST]?.querySelector("button").focus(); });
     $("reset").addEventListener("click", () => {
+      byName.clear();
       Object.assign(choice, { far: "", state: "", must: new Set() });
       $("far").value = $("state").value = "";
       for (const input of document.querySelectorAll("#must input")) input.checked = false;
@@ -328,6 +331,7 @@
     const replace = history.replaceState.bind(history);
     history.replaceState = (...args) => { replace(...args); follow(); };
     setUpMap();
+    OUTDOORS.keepChoices("beaches");
     render();
     follow();
     showLive();

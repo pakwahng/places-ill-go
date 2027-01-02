@@ -117,6 +117,10 @@ window.BIG_NAMES = [
 
 // Beaches on beaches.html, under the place whose guide links to them: [beach id, name]. They match each beach's guide in data/beaches.js.
 window.BEACH_LINKS = {
+  "fremantle": [["coogee-enclosure","Coogee Beach swimming enclosure"]],
+  "airlie-beach": [["airlie-lagoon","Airlie Beach Lagoon"]],
+  "brisbane": [["streets-beach","Streets Beach"]],
+  "townsville": [["townsville-rockpool","The Strand Rockpool"]],
   "bondi-coogee": [["bondi","Bondi Beach"],["coogee","Coogee Beach"],["bronte","Bronte Beach"],["clovelly","Clovelly Beach"],["maroubra","Maroubra Beach"],["bondi-icebergs","Bondi Icebergs pool"],["bronte-baths","Bronte Baths"],["wylies-baths","Wylie's Baths"]],
   "sydney-harbour": [["manly","Manly Beach"],["shelly","Shelly Beach"],["fairy-bower","Fairy Bower pool"]],
   "palm-beach": [["palm-beach","Palm Beach"]],
@@ -127,10 +131,10 @@ window.BEACH_LINKS = {
   "gold-coast": [["surfers-paradise","Surfers Paradise Beach"],["coolangatta","Coolangatta and Greenmount"]],
   "burleigh": [["burleigh","Burleigh Heads"],["currumbin","Currumbin Beach"],["tallebudgera","Tallebudgera Creek"]],
   "noosa": [["noosa","Noosa Main Beach"]],
-  "mooloolaba": [["mooloolaba","Mooloolaba Beach"],["kings-beach","Kings Beach"]],
+  "mooloolaba": [["mooloolaba","Mooloolaba Beach"],["kings-beach","Kings Beach"],["kings-beach-pool","Kings Beach Ocean Pool"]],
   "whitsundays": [["whitehaven","Whitehaven Beach"]],
   "port-douglas": [["four-mile","Four Mile Beach"]],
-  "cairns": [["palm-cove","Palm Cove"]],
+  "cairns": [["cairns-lagoon","Cairns Esplanade Lagoon"],["palm-cove","Palm Cove"]],
   "st-kilda": [["st-kilda","St Kilda Beach"],["brighton","Brighton Beach"]],
   "mount-martha": [["mount-martha","Mount Martha"]],
   "torquay": [["torquay-front","Torquay Front Beach"],["bells","Bells Beach"]],
@@ -150,7 +154,7 @@ window.BEACH_LINKS = {
   "freycinet": [["wineglass-bay","Wineglass Bay"],["friendly","Friendly Beaches"]],
   "bay-of-fires": [["binalong-bay","Binalong Bay"]],
   "wynyard": [["boat-harbour","Boat Harbour Beach"]],
-  "darwin": [["mindil","Mindil Beach"]],
+  "darwin": [["darwin-lagoon","Darwin Waterfront Lagoon"],["mindil","Mindil Beach"]],
   "northern-beaches": [["freshwater","Freshwater Beach"],["dee-why","Dee Why Beach"],["avalon","Avalon Beach"]],
   "watsons-bay": [["camp-cove","Camp Cove"],["shark-beach","Shark Beach, Nielsen Park"]],
   "wollongong": [["austinmer","Austinmer Beach"]],

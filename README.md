@@ -107,7 +107,7 @@ A heart or "Add to trip" on a beach, walk or ride is kept with the guide's place
 
 ### Make a day of it
 
-Each walk and ride suggests a swim, a lunch stop and a lookout nearby, from `data/day-out.js`. `tools/build-day-out.py` makes it: swims are only beaches and pools from `beaches.html` that are usually patrolled or rated 4 or less for hazards, lunch is the `eat` line of its own or the closest guide, and lookouts are named ones in OpenStreetMap.
+Each walk and ride suggests a swim, a lunch stop and a lookout nearby, from `data/day-out.js`. `tools/build-day-out.py` makes it: swims are only beaches and pools from `beaches.html` that are usually patrolled or rated 4 or less for hazards, lunch is the `eat` line of its own or the closest guide, and lookouts are named ones in OpenStreetMap. Distances are by road, and a place has to be reachable by road from the start, so nothing across the water is suggested.
 
 ## Summer beaches
 
@@ -118,9 +118,10 @@ Each walk and ride suggests a swim, a lunch stop and a lookout nearby, from `dat
 - Set `noSwim` where people shouldn't swim, `stingers` in the tropics and `strong` for currents the rating leaves out. All three mark a beach down.
 - Copy review scores with their count, source and date.
 - Each beach needs `photos/beaches/medium/<id>.jpg` (800 px), and `photos/beaches/<id>.jpg` (1200 px) unless `photo.use` names one already in `photos/`.
-- Ocean pools (`pool`) and Bali beaches (`state: "bali"`) have no Beachsafe rating, so they only show when someone picks "Ocean pools", "Bali" or their hearts.
+- Pools and lagoons (`pool`, so sea pools, swimming lagoons and one netted enclosure) and Bali beaches (`state: "bali"`) have no Beachsafe rating, so they only show when someone picks "Pools and lagoons", "Bali" or their hearts.
 - `data/beach-facts.js` holds toilets, parking, dogs, wheelchair access and snorkelling for the filters. `tools/build-beach-facts.py` makes it, and the last three are notes by hand in that tool. Run it after adding a beach.
 - After adding a beach, also run `tools/build-outdoors.mjs`, `tools/build-search.mjs` and `tools/build-day-out.py`.
+- Rides, walks and beaches share a name search (`nameSearch`) and remember the choices until the tab closes (`keepChoices`), both in `assets/outdoors.js`. A ride's `shops` are bike hire places found on tourism or shop pages; `hire` is only the towns to try, for rides with no shop found.
 
 ## Bushwalks
 
