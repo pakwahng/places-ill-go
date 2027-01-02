@@ -95,6 +95,19 @@ body:not(.is-abroad) .cover { min-height: min(64svh, 640px); }
 .cover-search { display: flex; gap: 8px; width: 100%; min-width: 0; max-width: 460px; }
 .cover-search input { flex: 1; min-width: 0; min-height: 48px; padding: 8px 18px; border: 1px solid #fff; border-radius: 24px; background: #fff; color: var(--text); font: inherit; }
 .cover .cover-search button { min-height: 48px; border-color: var(--gold-light); background: var(--gold-light); }
+.cover-search, .plan-add { position: relative; }
+.cover-search input, .plan-add input { scroll-margin-top: 14px; }
+.suggestions { position: absolute; inset: calc(100% + 6px) 0 auto; z-index: 4; max-height: min(460px, 60vh); margin: 0; padding: 6px; overflow-y: auto; overscroll-behavior: contain; border: 1px solid var(--cream-dark); border-radius: 12px; background: #fff; color: var(--text); box-shadow: 0 12px 34px rgb(13 27 42 / .28); list-style: none; text-align: left; }
+.suggestions-title { padding: 8px 10px 4px; color: var(--text-mid); font-size: 14px; }
+.suggestions [role="option"] { display: flex; align-items: center; gap: 12px; min-height: 56px; padding: 6px 10px; border-radius: 8px; line-height: 1.3; cursor: pointer; }
+.suggestions [role="option"]:is(:hover, [aria-selected="true"]) { background: var(--cream-dark); }
+.suggestions img, .suggestions .no-photo { flex: none; width: 44px; height: 44px; border-radius: 6px; object-fit: cover; }
+.cover .suggestions img { position: static; }
+.suggestions .no-photo { background: var(--cream-dark) linear-gradient(135deg, transparent 48%, var(--gold) 49% 52%, transparent 53%); }
+.suggestions strong { display: block; font-weight: 600; }
+.suggestions strong + span { color: var(--text-mid); font-size: 14px; }
+.suggestions .suggestions-all { min-height: 48px; margin-top: 4px; border-top: 1px solid var(--cream-dark); border-radius: 0 0 8px 8px; }
+.cover:has(.suggestions:not([hidden])) { z-index: 4; overflow: visible; }
 .button.cover-choose { border-color: #fff; background: rgb(13 27 42 / .5); color: #fff; font-weight: 600; text-decoration: none; }
 .cover button { border-color: #fff; background: rgb(13 27 42 / .5); }
 

@@ -165,7 +165,7 @@
       textContent: "Directions",
     }));
     if (number) {
-      const toMap = el("button", { type: "button", textContent: "See on map" });
+      const toMap = el("button", { type: "button", textContent: "Map", ariaLabel: `See ${place.name} on the map` });
       toMap.addEventListener("click", () => showOnMap(place.id));
       actions.append(planButton(place), toMap);
     }
@@ -588,6 +588,7 @@
     document.getElementById("reader-place").textContent = place.name;
     document.getElementById("reader-share").hidden = !places.has(reading); // regions and breaks have their own button
     document.title = `${place.name} | ${SITE_TITLE}`;
+    if (tripById.has(reading)) rememberPlace(place);
     drawButtons();
     drawWeatherLines();
     if (!reader.open) reader.showModal();
@@ -822,15 +823,15 @@
 
   // Zero when any word is missing.
   const searchPoints = (trip) => pointsFor(searchFields.get(trip.id));
-  function pointsFor(fields) {
+  function pointsFor(fields, words = filter.words, phrase = filter.phrase) {
     let total = 0;
-    for (const word of filter.words) {
+    for (const word of words) {
       const points = Math.max(0, ...fields.filter((f) => f.words.includes(` ${word}`)).map((f) => f.points));
       if (!points) return 0;
       total += points;
     }
     // The words side by side, as in "Bells Beach", say more than the same words scattered about.
-    if (filter.words.length > 1) total += Math.max(0, ...fields.filter((f) => f.points >= 15 && f.words.includes(filter.phrase)).map((f) => f.points >= 60 ? 100 : 80));
+    if (words.length > 1) total += Math.max(0, ...fields.filter((f) => f.points >= 15 && f.words.includes(phrase)).map((f) => f.points >= 60 ? 100 : 80));
     return total;
   }
 
@@ -882,18 +883,146 @@
     return link;
   }
 
+  const phraseOf = (typed) => searchable(0, typed.trim()).words.replace(/^ mt /, " mount ");
+  const searchReady = () => Promise.all([loadDetails(), loadEverywhere()]).then(() => {
+    if (searchFields && (!everywhere || searchFields.everywhere)) return;
+    buildSearch();
+    searchFields.everywhere = Boolean(everywhere);
+  });
+
   function search() {
-    return Promise.all([loadDetails(), loadEverywhere()]).then(() => {
-      if (!searchFields || (everywhere && !searchFields.everywhere)) {
-        buildSearch();
-        searchFields.everywhere = Boolean(everywhere);
-      }
+    return searchReady().then(() => {
       const typed = document.getElementById("search").value;
       filter.words = readSearch(typed);
-      filter.phrase = searchable(0, typed.trim()).words.replace(/^ mt /, " mount ");
+      filter.phrase = phraseOf(typed);
       applyFilters();
       scrollTo({ top: 0, behavior: "instant" });
     });
+  }
+
+  /* ---------- Suggestions while someone types ---------- */
+
+  const SUGGESTIONS = 7;
+  const RECENT_KEY = "places-ill-go:recent", RECENT_KEPT = 6;
+  const recent = () => { const list = read(RECENT_KEY); return Array.isArray(list) ? list.filter((p) => p?.id && p.name && window.STATES[p.state]) : []; };
+  function rememberPlace({ id, name, photo }) {
+    store(RECENT_KEY, [{ state: STATE.id, id, name, photo: photo && !photo.rendered ? 1 : 0 }, ...recent().filter((p) => p.id !== id || p.state !== STATE.id)].slice(0, RECENT_KEPT));
+  }
+
+  const hereAs = (trip) => ({ id: trip.id, name: trip.name, line: `${trip.area}, ${driveLabel(trip)}`, href: `#${trip.id}`, photo: trip.photo && !trip.photo.rendered });
+  const thereAs = (p, line) => p.state === STATE.id && tripById.has(p.id) ? hereAs(tripById.get(p.id)) : { id: p.id, name: p.name, line, href: `${pageOf(p.state)}#${p.id}`, photo: p.photo === 1 };
+
+  // The best few matches of every kind: places, short breaks, beaches, bushwalks, Big Things and whole states.
+  function suggestionsFor(typed, placesOnly) {
+    const words = readSearch(typed), phrase = phraseOf(typed), start = phrase.trim();
+    if (!words.length || !start) return [];
+    const near = (name) => { const text = searchable(0, name).words.trim(); return text === start ? 120 : text.startsWith(start) ? 50 : 0; };
+    const score = (fields, name, extra) => { const points = pointsFor(fields, words, phrase); return points && points + near(name) + extra; };
+    const all = [
+      ...trips.map((t) => [score(searchFields.get(t.id), t.name, 12 + 25 * popular.includes(t.id)), () => hereAs(t)]),
+      ...(everywhere ?? []).map((p) => [score(p.fields, p.name, known(p)), () => thereAs(p, `${p.area}, ${window.STATES[p.state].name}`)]),
+    ];
+    if (!placesOnly) all.push(
+      ...[...getaways].filter(([, g]) => g.from[STATE.id]).map(([address, g]) => [score([searchable(60, g.name), searchable(20, (g.stops ?? []).map(([id]) => id).join(" "))], g.name, 0),
+        () => ({ name: g.name, line: `Short break, ${plural(g.nights, "night")}`, href: `#${address}`, id: g.cover, photo: true })]),
+      ...(otherPages ?? []).map((p) => [score(p.fields, p.name, -5), () => ({ name: p.name, line: `${OTHER_PAGES[p.page][0]}, ${p.area}, ${window.STATES[p.state].name}`, href: `${p.page}.html#${p.id}` })]),
+      ...Object.entries(window.STATES).map(([id, s]) => [[s.name, s.short ?? s.name].some((name) => plain(name) === start || (start.length > 2 && plain(name).startsWith(start))) ? 400 : 0,
+        () => ({ name: s.name, line: `All ${s.count} places`, href: id === STATE.id ? "#chooser" : `${pageOf(id)}#chooser`, id: s.covers?.[0], photo: Boolean(s.covers) })]),
+    );
+    return all.filter(([points]) => points).sort((a, b) => b[0] - a[0]).slice(0, SUGGESTIONS).map(([, make]) => make());
+  }
+
+  // A list under a search box. Arrow keys move through it, Enter opens one, Escape closes it.
+  // `pick` may take a suggestion itself. Otherwise its page opens.
+  function suggest(box, { placesOnly, pick, all, idle }) {
+    const list = el("ul", { className: "suggestions", id: `${box.id}-list`, hidden: true, role: "listbox", ariaLabel: "Suggestions" });
+    const heard = el("span", { className: "visually-hidden", role: "status" });
+    box.after(list, heard);
+    Object.assign(box, { role: "combobox", ariaExpanded: "false", ariaAutoComplete: "list" });
+    box.setAttribute("aria-controls", list.id);
+    let on = -1, turn = 0, shown = [];
+    const close = () => {
+      list.hidden = true;
+      on = -1;
+      box.ariaExpanded = "false";
+      box.removeAttribute("aria-activedescendant");
+    };
+    const open = (item) => {
+      close();
+      box.blur();
+      if (item.all) return all(box.value);
+      if (pick?.(item)) return;
+      box.value = "";
+      if (!item.href.startsWith("#")) return void (location.href = item.href);
+      if (hasPage(item.href.slice(1))) openPlace(item.href.slice(1));
+      else goTo(item.href.slice(1));
+    };
+    const mark = (next) => {
+      on = next;
+      [...list.querySelectorAll("[role=option]")].forEach((option, i) => {
+        option.ariaSelected = String(i === on);
+        if (i === on) { box.setAttribute("aria-activedescendant", option.id); option.scrollIntoView({ block: "nearest" }); }
+      });
+      if (on < 0) box.removeAttribute("aria-activedescendant");
+    };
+    const show = async () => {
+      const mine = ++turn, typed = box.value.trim();
+      let title = "";
+      if (typed) {
+        await searchReady();
+        if (mine !== turn || document.activeElement !== box) return;
+        shown = suggestionsFor(typed, placesOnly);
+        if (all) shown.push({ name: `See everything for "${typed}"`, all: true });
+      } else {
+        ({ title, items: shown } = idle?.() ?? { title: "", items: [] });
+      }
+      if (!shown.length) return close();
+      list.replaceChildren(...(title ? [el("li", { className: "suggestions-title", role: "presentation", textContent: title })] : []), ...shown.map((item, i) => {
+        const option = el("li", { id: `${list.id}-${i}`, role: "option", ariaSelected: "false", className: item.all ? "suggestions-all" : "" },
+          ...(item.all ? [] : [item.photo ? el("img", { src: `photos/small/${item.id}.jpg`, alt: "", loading: "lazy" }) : el("span", { className: "no-photo" })]),
+          el("span", {}, el("strong", { textContent: item.name }), ...(item.line ? [el("span", { textContent: item.line })] : [])));
+        option.addEventListener("click", () => open(item));
+        return option;
+      }));
+      on = -1;
+      box.removeAttribute("aria-activedescendant");
+      list.hidden = false;
+      box.ariaExpanded = "true";
+      const places = shown.filter((item) => !item.all).length;
+      heard.textContent = typed ? (places ? `${plural(places, "suggestion")}. Use the arrow keys.` : "No suggestions.") : "";
+    };
+    list.addEventListener("mousedown", (e) => e.preventDefault()); // keeps the keyboard where it is until something is chosen
+    box.addEventListener("focus", () => {
+      searchReady();
+      show();
+      if (phone.matches) box.scrollIntoView({ block: "start" }); // leaves room for the list above the keyboard
+    });
+    box.addEventListener("input", show);
+    box.addEventListener("blur", close);
+    box.addEventListener("keydown", (e) => {
+      if (e.key === "Escape" && !list.hidden) { e.preventDefault(); return close(); }
+      if (!["ArrowDown", "ArrowUp"].includes(e.key)) return;
+      e.preventDefault();
+      if (list.hidden) return show();
+      mark((on + (e.key === "ArrowDown" ? 1 : -1) + 1 + shown.length + 1) % (shown.length + 1) - 1);
+    });
+    // Enter takes the marked suggestion, or the one whose whole name was typed.
+    box.form.addEventListener("submit", (e) => {
+      const typed = plain(box.value.trim());
+      const item = list.hidden ? null : shown[on] ?? shown.find((s) => !s.all && plain(s.name) === typed);
+      turn++;
+      if (!item) return close();
+      e.preventDefault();
+      e.stopImmediatePropagation();
+      open(item);
+    });
+  }
+
+  // Before anything is typed: what someone looked at last, or the best known places.
+  function idleSuggestions() {
+    const looked = recent();
+    if (looked.length) return { title: "Looked at lately", items: looked.slice(0, 5).map((p) => thereAs(p, window.STATES[p.state].name)) };
+    return { title: "Best known here", items: popular.slice(0, 5).map((id) => hereAs(tripById.get(id))) };
   }
 
   function searchFor(text) {
@@ -1197,14 +1326,14 @@
     })), all);
   }
 
-  // Hearts and "Add to my trip", wherever they are on screen.
+  // Hearts and "Add to trip", wherever they are on screen.
   function drawButtons() {
     for (const button of document.querySelectorAll("[data-save]")) button.ariaPressed = String(saved.has(button.dataset.save));
     const chosen = new Set(plan.stops.map((s) => s.id));
     for (const button of document.querySelectorAll("[data-plan]")) {
       const inPlan = chosen.has(button.dataset.plan);
       button.ariaPressed = String(inPlan);
-      button.textContent = inPlan ? "In my trip" : button.closest("#plan-near") ? "Add" : "Add to my trip";
+      button.textContent = inPlan ? "In your trip" : button.closest("#plan-near") ? "Add" : "Add to trip";
     }
   }
 
@@ -1269,7 +1398,17 @@
     byId("plan-date").addEventListener("change", (e) => savePlan({ date: e.target.value }));
     byId("ideas").append(...[...ideas].sort((a, b) => START.isStandard ? 0 : tripById.get(a.stops[0][0]).fromStart - tripById.get(b.stops[0][0]).fromStart).map(ideaButton)); // the closest first
     byId("ideas-title").hidden = !ideas.length;
-    byId("plan-places").append(...trips.map((t) => t.name).sort().map((value) => el("option", { value })));
+    suggest(byId("plan-place"), { placesOnly: true, pick: ({ id, href }) => {
+      if (!href.startsWith("#")) return false; // another state has its own planner, so its guide opens there
+      addToPlan(tripById.get(id));
+      return true;
+    } });
+    const addToPlan = (trip) => {
+      byId("plan-place").value = "";
+      if (plan.stops.some((stop) => stop.id === trip.id)) return say(`${trip.name} is already in your trip.`);
+      savePlan({ stops: [...plan.stops, newStop(trip.id)] });
+      say(`Added ${trip.name}.`);
+    };
     byId("plan-add").addEventListener("submit", (e) => {
       e.preventDefault();
       const box = byId("plan-place"), typed = plain(box.value.trim());
@@ -1277,10 +1416,7 @@
       const names = trips.map((t) => [t, plain(t.name)]);
       const [trip] = names.find(([, name]) => name === typed) ?? names.find(([, name]) => name.startsWith(typed)) ?? names.find(([, name]) => name.includes(typed)) ?? [];
       if (!trip) return say(`There's no "${box.value.trim()}" in ${theState(STATE)}. Try another name, or pick from the list.`);
-      box.value = "";
-      if (plan.stops.some((stop) => stop.id === trip.id)) return say(`${trip.name} is already in your trip.`);
-      savePlan({ stops: [...plan.stops, newStop(trip.id)] });
-      say(`Added ${trip.name}.`);
+      addToPlan(trip);
     });
     byId("plan-order").addEventListener("click", () => {
       const best = PLANNER.bestOrder(plan.stops, fromHome);
@@ -2058,7 +2194,7 @@
     byId("filter-toggle").textContent = narrowed ? `Filters (${narrowed})` : "Filters";
     byId("send-list").hidden = !shown.size;
     byId("send-list").textContent = shown.size === 1 ? "Send this place" : `Send ${shown.size === trips.length ? "all" : "these"} ${shown.size} as a list`;
-    byId("status").textContent = shown.size === total ? "" : elsewhere || onOtherPages ? `${shown.size || "None"} in ${theState(STATE)}, more elsewhere` : `Showing ${shown.size} of ${total}`;
+    byId("status").textContent = shown.size === total ? "" : elsewhere || onOtherPages ? shown.size ? `${shown.size} in ${theState(STATE)}, more elsewhere` : `Not in ${theState(STATE)}, but found elsewhere` : `Showing ${shown.size} of ${total}`;
   }
 
   // A search lists its best matches first, so cards move out of their distance groups and back again afterwards.
@@ -2144,7 +2280,7 @@
       }, 250);
     });
     byId("search").addEventListener("focus", loadEverywhere, { once: true });
-    byId("anywhere").addEventListener("focus", loadEverywhere, { once: true });
+    suggest(byId("anywhere"), { all: searchFor, idle: idleSuggestions });
     byId("cover-search").addEventListener("submit", (e) => {
       e.preventDefault();
       byId("anywhere").blur(); // puts the phone keyboard away
