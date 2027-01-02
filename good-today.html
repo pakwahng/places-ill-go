@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<html lang="en-AU">
+<head>
+<meta charset="utf-8">
+<title>Good today | Places I'll Go</title>
+<meta name="description" content="Pick a day and see the bike rides, bushwalks and beaches near you that suit the weather.">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="icon" href="assets/icon.svg" type="image/svg+xml">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="apple-touch-icon" href="assets/icon-192.png">
+<meta name="theme-color" content="#0d1b2a">
+<link rel="stylesheet" href="assets/style.css">
+<link rel="stylesheet" href="assets/beaches.css">
+<link rel="stylesheet" href="assets/walks.css">
+<link rel="stylesheet" href="assets/good-today.css">
+</head>
+<body class="beaches walks good-today">
+<a class="skip" href="#parts">Skip to the suggestions</a>
+
+<nav class="beach-bar" aria-label="Guide">
+  <a href="./">Places I'll Go</a>
+  <a href="rides.html">Bike rides</a>
+  <a href="walks.html">Bushwalks</a>
+  <a href="beaches.html">Beaches</a>
+</nav>
+
+<header class="beach-cover today-cover">
+  <div class="wrap">
+    <h1>Good today</h1>
+    <p>Rides, walks and beaches near you that suit the weather.</p>
+  </div>
+</header>
+
+<main class="wrap">
+  <section class="finder" aria-label="When and where">
+    <fieldset class="chips today-days" id="days"><legend class="visually-hidden">Which day?</legend></fieldset>
+    <div class="finder-row">
+      <label>Starting from <select id="start"></select></label>
+      <label>How far? <select id="far">
+        <option value="60">Close by, 60 km</option>
+        <option value="150" selected>A day trip, 150 km</option>
+        <option value="400">A weekend, 400 km</option>
+      </select></label>
+      <button type="button" id="locate">Use my location</button>
+      <label class="tick"><input type="checkbox" id="kids"> With little kids</label>
+    </div>
+    <p id="locate-line" role="status"></p>
+    <div class="verdict" id="verdict" role="status"></div>
+  </section>
+  <div id="parts"></div>
+</main>
+
+<section class="rips" aria-labelledby="how-title">
+  <div class="wrap">
+    <h2 id="how-title">How it chooses</h2>
+    <p>It looks up the forecast at the nearest rides, walks and beaches, then takes points off for heat, cold, rain, wind and big waves. Well known, easier and closer spots come first when the weather is much the same.</p>
+    <p>It leaves out multi-day trips, anything we know is closed, and the bush on very hot and windy days. It can't see fire danger ratings, flooded tracks or rips, so check the park's page or <a href="https://beachsafe.org.au/">Beachsafe</a>, and swim between the flags.</p>
+    <p>Weather and waves are from <a href="https://open-meteo.com/">Open-Meteo</a> (<a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>). Distances are in a straight line. The road is longer.</p>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap">
+    <p>Each photo is credited in the details of its ride, walk or beach.</p>
+    <p><a href="./">All the places</a>, <a href="rides.html">bike rides</a>, <a href="walks.html">bushwalks</a>, <a href="beaches.html">summer beaches</a> or <a href="big-things.html">Big Things</a></p>
+  </div>
+</footer>
+
+<noscript><p class="wrap">This page needs JavaScript turned on.</p></noscript>
+<script src="data/start-towns.js"></script>
+<script src="data/rides.js"></script>
+<script src="data/walks.js"></script>
+<script src="data/beaches.js"></script>
+<script src="data/patrols.js"></script>
+<script src="assets/outdoors.js"></script>
+<script src="assets/good-today.js"></script>
+</body>
+</html>

@@ -1,46 +1,34 @@
 // The bushwalks page: filters data/walks.js by what the visitor wants and where they start, and opens a page for each walk.
 (() => {
-  const { WALKS, START_TOWNS } = window;
+  const { WALKS } = window;
   const $ = (id) => document.getElementById(id);
-  const STATES = { nsw: "New South Wales", vic: "Victoria", qld: "Queensland", sa: "South Australia", wa: "Western Australia", tas: "Tasmania", nt: "Northern Territory", act: "ACT" };
-  const SHORT = { nsw: "NSW", qld: "Qld", vic: "Vic", sa: "SA", wa: "WA", tas: "Tas", nt: "NT", act: "ACT" };
   const MONTHS = ["January", "February", "March", "April", "May", "June", "July", "August", "September", "October", "November", "December"];
   const GRADES = ["", "easy", "easy", "moderate", "hard", "very hard"];
   const COLOURS = ["", "low", "low", "moderate", "high", "extreme"];
   const NEEDS = { all: "Anything", falls: "Waterfalls", coast: "The coast", views: "Big views", forest: "Forest", kids: "Good with kids", dogs: "Dogs allowed", train: "No car needed" };
   const FIRST = 12; // cards shown before "Show more"
-  const START_KEY = "places-ill-go:beach-start"; // shared with the beaches page
   const byId = new Map(WALKS.map((w) => [w.id, w]));
 
-  const { el, routeOf, makeMap, drawRoute, heights, saveRoute } = window.OUTDOORS;
+  const OUTDOORS = window.OUTDOORS;
+  const { el, upper, STATES, SHORT, startOptions, kmBetween, kmWords, suitLine, routeOf, makeMap, drawRoute, heights, saveRoute } = OUTDOORS;
   const link = (textContent, href) => el("a", { textContent, href });
-  const upper = (text) => text[0].toUpperCase() + text.slice(1);
 
   // ---- Today: seasons and dated closures
   const now = new Date();
   const passed = (iso) => now > new Date(`${iso}T23:59`);
-  const closed = (w) => Boolean(w.closedUntil) && !passed(w.closedUntil);
-  function inSeason(w) {
-    if (!w.best) return true;
-    const [from, to] = w.best;
-    const month = now.getMonth() + 1;
-    return from <= to ? month >= from && month <= to : month >= from || month <= to;
-  }
+  const closed = (w) => OUTDOORS.closed(w, when.day?.iso);
+  const inSeason = (w) => OUTDOORS.inSeason(w, when.day?.iso);
   const season = (w) => (w.best ? `${MONTHS[w.best[0] - 1]} to ${MONTHS[w.best[1] - 1]}` : "");
   const notes = (w) => (w.know && !(w.knowUntil && passed(w.knowUntil)) ? w.know : "");
   const longDate = (iso) => new Date(`${iso}T12:00`).toLocaleDateString("en-AU", { day: "numeric", month: "long", year: "numeric" });
 
   // ---- Where they start
-  const towns = Object.entries(START_TOWNS).filter(([state]) => STATES[state]).flatMap(([state, list]) => list.map((t) => ({ ...t, state })));
-  const read = (key) => { try { return JSON.parse(localStorage.getItem(key)); } catch { return null; } };
-  const write = (key, value) => { try { localStorage.setItem(key, JSON.stringify(value)); } catch { /* private browsing */ } };
-  let start = towns.find((t) => t.id === (read(START_KEY) ?? window.homeStart()));
-  function km(w, from = start) {
-    const rad = Math.PI / 180;
-    const h = Math.sin((w.lat - from.lat) * rad / 2) ** 2 + Math.cos(w.lat * rad) * Math.cos(from.lat * rad) * Math.sin((w.lon - from.lon) * rad / 2) ** 2;
-    return 12742 * Math.asin(Math.sqrt(h));
-  }
-  const kmText = (w, from) => { const d = km(w, from); return `${(d < 20 ? Math.max(1, Math.round(d)) : d < 100 ? Math.round(d / 5) * 5 : Math.round(d / 10) * 10).toLocaleString("en-AU")} km away`; };
+  let start = OUTDOORS.findStart();
+  const km = (w, from = start) => kmBetween(w, from);
+  const kmText = (w, from) => kmWords(km(w, from));
+
+  // ---- The day they're going, once they pick one
+  const when = OUTDOORS.dayPicker({ kind: "walk", select: $("day"), status: $("day-line"), spots: () => found().sort(ORDERS.near), redraw: () => render() });
 
   // ---- The list
   const choice = { need: "all", far: "", long: "", hard: "", state: "", order: "near", now: false, all: false };
@@ -79,18 +67,20 @@
         el("div", { className: "walk-size" }, gradeBadge(w), el("span", { textContent: `${size(w)}${climbing(w) >= 25 ? `, ${roughly(climbing(w))} m up` : ""}` })),
         el("p", { className: "beach-why", textContent: w.see }),
         closedNote(w),
+        when.suits(w) && suitLine(when.suits(w), when.day),
         el("p", { className: "walk-known", textContent: seasonText(w) })));
   }
   function render() {
-    const list = found();
+    const list = when.sort(found().filter((w) => !when.day || !closed(w)), (w) => (inSeason(w) ? 0 : -25));
     const shown = choice.all ? list : list.slice(0, FIRST);
     $("none").hidden = list.length > 0;
     $("list").replaceChildren(...shown.map(card));
     $("more").hidden = shown.length === list.length;
     $("more").textContent = `Show all ${list.length} walks`;
-    const order = { near: `nearest to ${start.name} first`, known: "best known first", short: "shortest first" }[choice.order];
+    const order = { near: `nearest to ${start.name} first`, known: "best known first", short: "shortest first" }[when.ready ? "day" : choice.order] ?? `the best weather on ${when.day.long} first`;
     $("result-line").textContent = list.length ? `${list.length} ${list.length === 1 ? "walk" : "walks"}${choice.state ? ` in ${STATES[choice.state]}` : ""}, ${order}.` : "";
     pins(list);
+    when.check();
   }
 
   // ---- Map
@@ -157,6 +147,7 @@
         el("p", { className: "beach-where", textContent: `${w.park === w.name ? "" : `${w.park}, `}${STATES[w.state]}. ${kmText(w)} from ${start.name}, in a straight line.` }),
         el("p", { textContent: w.see }),
         closedNote(w),
+        when.suits(w) && suitLine(when.suits(w), when.day),
         notes(w) && el("p", { className: "heads-up", textContent: notes(w) }),
         has && el("h3", { textContent: "The route" }),
         has && el("div", { className: "map ride-map", id: "walk-map" }),
@@ -201,12 +192,10 @@
     input.addEventListener("change", () => { choice.need = id; choice.all = false; render(); });
     $("needs").append(el("label", {}, input, label));
   }
-  for (const state of Object.keys(START_TOWNS)) if (STATES[state]) {
-    $("start").append(Object.assign(el("optgroup", {}, ...START_TOWNS[state].map((t) => el("option", { value: t.id, textContent: t.name }))), { label: STATES[state] }));
-  }
+  $("start").append(...startOptions());
   $("start").value = start.id;
-  function startFrom(town) { start = town; $("start").value = town.id; write(START_KEY, town.id); render(); }
-  $("start").addEventListener("change", (e) => startFrom(towns.find((t) => t.id === e.target.value)));
+  function startFrom(town) { start = town; $("start").value = town.id; OUTDOORS.keepStart(town); render(); }
+  $("start").addEventListener("change", (e) => startFrom(OUTDOORS.towns.find((t) => t.id === e.target.value)));
   for (const [id, name] of Object.entries(STATES)) $("state").append(el("option", { value: id, textContent: name }));
   for (const id of ["far", "long", "hard", "state", "order"]) $(id).addEventListener("change", (e) => { choice[id] = e.target.value; choice.all = false; render(); });
   $("now").addEventListener("change", (e) => { choice.now = e.target.checked; choice.all = false; render(); });
@@ -218,17 +207,7 @@
     document.querySelector('[name="need"][value="all"]').checked = true;
     render();
   });
-  $("locate").addEventListener("click", () => {
-    const fail = (text) => { $("locate").disabled = false; $("result-line").textContent = text; };
-    if (!navigator.geolocation) return fail("This browser can't share your location. Choose a town instead.");
-    $("locate").disabled = true;
-    navigator.geolocation.getCurrentPosition(({ coords }) => {
-      // Stays in this page: only the nearest town is remembered.
-      const here = { lat: coords.latitude, lon: coords.longitude };
-      $("locate").disabled = false;
-      startFrom([...towns].sort((a, b) => km(a, here) - km(b, here))[0]);
-    }, () => fail("Your location wasn't shared. Choose a town instead."), { timeout: 10000, maximumAge: 6e5 });
-  });
+  $("locate").addEventListener("click", () => OUTDOORS.locate($("locate"), startFrom, (text) => { $("result-line").textContent = text; }));
   $("walk-share").addEventListener("click", async () => {
     const w = current();
     try {

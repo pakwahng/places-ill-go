@@ -1,4 +1,5 @@
-// What the bike rides, bushwalks and beaches pages share: route lines, the chart of ups and downs, and files to take along.
+// What the bike rides, bushwalks, beaches and good today pages share: where people start, the week's weather and what suits it,
+// route lines, the chart of ups and downs, and files to take along.
 window.OUTDOORS = (() => {
   const el = (tag, props = {}, ...children) => {
     const node = Object.assign(document.createElement(tag), props);
@@ -11,6 +12,189 @@ window.OUTDOORS = (() => {
     node.append(...children);
     return node;
   };
+
+  const upper = (text) => text[0].toUpperCase() + text.slice(1);
+  const read = (key) => { try { return JSON.parse(localStorage.getItem(key)); } catch { return null; } };
+  const write = (key, value) => { try { localStorage.setItem(key, JSON.stringify(value)); } catch { /* private browsing */ } };
+
+  const STATES = { nsw: "New South Wales", vic: "Victoria", qld: "Queensland", sa: "South Australia", wa: "Western Australia", tas: "Tasmania", nt: "Northern Territory", act: "ACT" };
+  const SHORT = { nsw: "NSW", qld: "Qld", vic: "Vic", sa: "SA", wa: "WA", tas: "Tas", nt: "NT", act: "ACT" };
+
+  // ---- Where they start, kept for every one of these pages
+  const START_KEY = "places-ill-go:beach-start";
+  const towns = Object.entries(window.START_TOWNS).filter(([state]) => STATES[state]).flatMap(([state, list]) => list.map((t) => ({ ...t, state })));
+  const findStart = () => towns.find((t) => t.id === read(START_KEY)) ?? towns.find((t) => t.id === window.homeStart());
+  const keepStart = (town) => write(START_KEY, town.id);
+  function kmBetween(a, b) {
+    const rad = Math.PI / 180;
+    const h = Math.sin((a.lat - b.lat) * rad / 2) ** 2 + Math.cos(a.lat * rad) * Math.cos(b.lat * rad) * Math.sin((a.lon - b.lon) * rad / 2) ** 2;
+    return 12742 * Math.asin(Math.sqrt(h));
+  }
+  const kmWords = (d) => `${(d < 20 ? Math.max(1, Math.round(d)) : d < 100 ? Math.round(d / 5) * 5 : Math.round(d / 10) * 10).toLocaleString("en-AU")} km away`;
+  const startOptions = () => Object.keys(window.START_TOWNS).filter((state) => STATES[state])
+    .map((state) => Object.assign(el("optgroup", {}, ...window.START_TOWNS[state].map((t) => el("option", { value: t.id, textContent: t.name }))), { label: STATES[state] }));
+  // Stays in the page: only the nearest town is remembered.
+  function locate(button, done, fail) {
+    if (!navigator.geolocation) return fail("This browser can't share your location. Choose a town instead.");
+    button.disabled = true;
+    navigator.geolocation.getCurrentPosition(({ coords }) => {
+      const here = { lat: coords.latitude, lon: coords.longitude };
+      button.disabled = false;
+      done([...towns].sort((a, b) => kmBetween(a, here) - kmBetween(b, here))[0]);
+    }, () => { button.disabled = false; fail("Your location wasn't shared. Choose a town instead."); }, { timeout: 10000, maximumAge: 6e5 });
+  }
+
+  // ---- The next seven days. Dates are ISO text.
+  const now = new Date();
+  const days = Array.from({ length: 7 }, (_, i) => {
+    const day = new Date(now.getFullYear(), now.getMonth(), now.getDate() + i, 12);
+    const iso = [day.getFullYear(), day.getMonth() + 1, day.getDate()].map((n) => String(n).padStart(2, "0")).join("-");
+    const long = day.toLocaleDateString("en-AU", { weekday: "long", day: "numeric", month: "long" }).replace(",", "");
+    const short = day.toLocaleDateString("en-AU", { weekday: "short", day: "numeric", month: "short" }).replace(",", "");
+    return { iso, long, short, label: ["Today", "Tomorrow"][i] ?? short };
+  });
+  // Seasons and closures on a day, or today without one. `best` is [first month, last month] and may run over the new year.
+  const closed = (item, iso = days[0].iso) => Boolean(item.closedUntil) && iso <= item.closedUntil;
+  function inSeason({ best }, iso = days[0].iso) {
+    if (!best) return true;
+    const month = Number(iso.slice(5, 7)), [from, to] = best;
+    return from <= to ? month >= from && month <= to : month >= from || month <= to;
+  }
+  const dayFrom = (iso) => days.find((d) => d.iso === iso);
+
+  // ---- The week's weather. Spots within about 10 km share a forecast, which is kept for an hour. Open-Meteo is free and needs no key.
+  const WEEK_KEY = "places-ill-go:outdoor-week", HOUR = 36e5, AT_ONCE = 90;
+  const AIR = "weather_code,temperature_2m_max,precipitation_probability_max,precipitation_sum,wind_gusts_10m_max,wind_speed_10m_max,uv_index_max";
+  const fresh = (kept) => (kept && Date.now() - kept.at < HOUR ? kept : { at: Date.now(), air: {}, sea: {} });
+  let week = fresh(read(WEEK_KEY));
+  const airCell = (p) => `${p.lat.toFixed(1)},${p.lon.toFixed(1)}`, seaCell = (p) => `${p.lat.toFixed(2)},${p.lon.toFixed(2)}`;
+  async function fill(part, cells, address, rows) {
+    const missing = [...new Set(cells)].filter((c) => !week[part][c]);
+    for (let i = 0; i < missing.length; i += AT_ONCE) {
+      const some = missing.slice(i, i + AT_ONCE), spots = some.map((c) => c.split(","));
+      const response = await fetch(`${address}latitude=${spots.map((s) => s[0])}&longitude=${spots.map((s) => s[1])}&timezone=auto&forecast_days=8`, { signal: AbortSignal.timeout(12000) });
+      if (!response.ok) throw new Error(`Forecast request failed: ${response.status}`);
+      const places = [await response.json()].flat();
+      some.forEach((c, n) => { week[part][c] = Object.fromEntries(places[n].daily.time.map((date, d) => [date, rows(places[n].daily, d)])); });
+    }
+  }
+  // `waves` are the beaches that face the open sea. Resolves to what couldn't be loaded, or "".
+  async function loadWeek(spots, waves = []) {
+    week = fresh(week);
+    const [air, sea] = await Promise.allSettled([
+      fill("air", spots.map(airCell), `https://api.open-meteo.com/v1/forecast?daily=${AIR}&`, (d, i) => ({
+        code: d.weather_code[i], max: Math.round(d.temperature_2m_max[i]), rain: d.precipitation_probability_max[i], mm: d.precipitation_sum[i],
+        gusts: Math.round(d.wind_gusts_10m_max[i]), wind: Math.round(d.wind_speed_10m_max[i]), uv: Math.round(d.uv_index_max[i]),
+      })),
+      fill("sea", waves.map(seaCell), "https://marine-api.open-meteo.com/v1/marine?daily=wave_height_max&", (d, i) => d.wave_height_max[i]),
+    ]);
+    write(WEEK_KEY, week);
+    return air.status === "rejected" ? "The weather" : sea.status === "rejected" ? "The wave forecast" : "";
+  }
+  const weatherOn = (spot, iso) => week.air[airCell(spot)]?.[iso] ?? null;
+  const waveOn = (beach, iso) => (beach.bay ? null : week.sea[seaCell(beach)]?.[iso] ?? null);
+
+  const THUNDER = 95;
+  // The daily code is the worst hour of the day, so the chance of rain decides first.
+  function sky({ code, rain, mm }) {
+    if (code >= THUNDER && rain >= 30) return "storms possible";
+    if (rain >= 50 && mm >= 5) return "rain likely";
+    if (rain >= 60) return "light rain likely";
+    if (rain >= 30) return "chance of rain";
+    return code <= 1 ? "sunny" : code === 2 ? "partly cloudy" : code === 45 || code === 48 ? "fog at times" : "mostly cloudy";
+  }
+  const weatherWords = (f) => `${f.max}°, ${sky(f)}, wind to ${f.wind} km/h`;
+
+  // How well a day suits a ride, walk or swim: { points out of 100, label, why, stay: true when it's better not to go }.
+  // Each part of the weather takes points off, and the worst part is the one the page mentions.
+  const PER = {
+    ride: (r, f) => [["heat", (f.max - 27) * 4], ["cold", (12 - f.max) * 3], ["wind", (f.wind - 20) * 2.5], ["rain", f.rain * .3 + Math.min(f.mm, 12) * 3], ["mud", r.kind === "mtb" && f.mm >= 5 ? 35 : 0]],
+    walk: (w, f) => [["heat", (f.max - 25) * (w.grade > 2 ? 5 : 3.5)], ["cold", (9 - f.max) * 4], ["wind", (f.gusts - 40) * (w.grade > 3 || w.tags.includes("views") || w.tags.includes("coast") ? 1.5 : .8)], ["rain", f.rain * (w.tags.includes("falls") ? .15 : .3) + Math.min(f.mm, 12) * 2.5]],
+    beach: (b, f, wave) => [["cool", (24 - f.max) * 4], ["waves", ((wave ?? 0) - 1.2) * 28], ["wind", (f.wind - 22) * 2.2], ["rain", f.rain * .25 + Math.min(f.mm, 12) * 2], ["heat", (f.max - 37) * 5]],
+  };
+  const WHY = {
+    ride: { heat: "Hot, so start at sunrise.", cold: "Cold, so take gloves.", wind: "Windy. Ride out into it and home with it behind you.", rain: "Rain about, so take a jacket.", mud: "Rain will make the trails muddy. Give them a day or two to dry.", none: "Mild, dry and not too windy." },
+    walk: { heat: "Hot, so start at sunrise and carry extra water.", cold: "Cold, so take warm layers.", wind: "Gusty, so take care on high or open ground.", rain: "Rain about, so expect slippery tracks.", none: "Comfortable walking weather." },
+    beach: { cool: "A bit cool for swimming.", waves: "Big waves, so better to watch than to swim.", wind: "Windy on the sand.", rain: "Rain about.", heat: "Very hot sand. Go early or late.", none: "Warm with small waves." },
+  };
+  function suits(kind, item, iso) {
+    const f = weatherOn(item, iso);
+    if (!f) return null;
+    const wave = kind === "beach" ? waveOn(item, iso) : null;
+    const costs = PER[kind](item, f, wave).map(([name, cost]) => [name, Math.max(0, cost)]).sort((a, b) => b[1] - a[1]);
+    const storms = f.code >= THUNDER && f.rain >= 50;
+    // Hot and windy together is fire weather, so it counts sooner than either alone.
+    const fire = kind !== "beach" && (f.max >= 38 || (f.max >= 32 && f.gusts >= 55));
+    const wild = f.gusts >= 80 || (wave ?? 0) >= 3.5;
+    const points = Math.max(0, 100 - costs.reduce((sum, [, cost]) => sum + cost, 0));
+    const stay = storms || fire || wild;
+    return {
+      f, wave, points: stay ? 0 : points, stay,
+      label: stay ? "Better not" : points >= 80 ? "Great" : points >= 60 ? "Good" : points >= 40 ? "Fair" : "Poor",
+      why: storms ? "Storms are likely." : fire ? "Too hot and dry. Check the fire danger and stay out of the bush." : wild ? "Too rough and windy." : costs[0][1] >= 8 ? WHY[kind][costs[0][0]] : kind === "beach" && wave == null ? "Warm and not too windy." : WHY[kind].none,
+    };
+  }
+  const suitBadge = (s) => el("span", { className: `suits suits-${s.stay ? "no" : s.label.toLowerCase()}`, textContent: s.label });
+  const suitLine = (s, day) => el("div", { className: "beach-day" }, el("p", { className: "beach-day-name" }, day.short, " ", suitBadge(s)),
+    el("p", { textContent: `${weatherWords(s.f)}${s.wave == null ? "" : `, waves to ${s.wave.toFixed(1)} m`}. ${s.why}` }));
+
+  // The "When?" choice on the rides and walks pages. `spots` gives what's on show, and `redraw` runs when the day or the weather changes.
+  function dayPicker({ kind, select, status, spots, redraw }) {
+    const MOST = 80; // nearest places to look up
+    let day = dayFrom(new URLSearchParams(location.search).get("day")) ?? null, missing = "", loading = false;
+    const say = () => status.replaceChildren(...(!day ? [] : loading ? ["Loading the weather."] : missing ? [`${missing} didn't load. `, el("button", { type: "button", textContent: "Try again", onclick: load })] : [`Best weather for ${day.long} first, out of the nearest ${MOST}. It's a computer forecast, so check again before you leave.`]));
+    async function load() {
+      if (loading) return;
+      loading = true; missing = "";
+      say();
+      missing = await loadWeek(spots().slice(0, MOST));
+      loading = false;
+      redraw();
+    }
+    // The page calls this each time it draws the list, as new choices bring in places with no weather yet.
+    function check() {
+      if (day && !loading && !missing && spots().slice(0, MOST).some((item) => !weatherOn(item, day.iso))) load(); else say();
+    }
+    select.append(el("option", { value: "", textContent: "Any day" }), ...days.map((d) => el("option", { value: d.iso, textContent: d.label })));
+    select.value = day?.iso ?? "";
+    select.addEventListener("change", () => { day = dayFrom(select.value) ?? null; missing = ""; redraw(); });
+    return {
+      get day() { return day; },
+      get ready() { return Boolean(day) && !missing; },
+      check,
+      suits: (item) => (day ? suits(kind, item, day.iso) : null),
+      // Only for the day on show, so the list keeps its order until the weather has loaded.
+      sort: (list, extra = () => 0) => {
+        if (!day) return list;
+        const rank = new Map(list.map((item, i) => { const s = suits(kind, item, day.iso); return [item, s ? s.points + extra(item) - i / 8 : -1000 - i]; }));
+        return [...list].sort((a, b) => rank.get(b) - rank.get(a));
+      },
+    };
+  }
+
+  // ---- Lifesavers. The exact hours cover one week, and any other day falls back on the usual summer pattern. No date means any summer day.
+  const clock = (time) => { const [h, m] = time.split(":").map(Number); return `${h % 12 || 12}${m ? `:${String(m).padStart(2, "0")}` : ""} ${h < 12 ? "am" : "pm"}`; };
+  const hoursFrom = ([from, to]) => `${clock(from)} to ${clock(to)}`;
+  function patrol(b, iso) {
+    const { PATROLS } = window, monthDay = iso.slice(5);
+    const hours = PATROLS && iso && iso >= PATROLS.from && iso <= PATROLS.to ? PATROLS.beaches[b.id]?.[iso] ?? [] : null;
+    const inSeason = !iso || monthDay >= "11-01" || monthDay <= "04-30"; // the shortest season we rely on
+    const inHolidays = !iso || monthDay >= "12-20" || monthDay <= "01-26"; // when the usual hours were checked
+    const weekend = iso && (["01-01", "01-26", "12-25", "12-26"].includes(monthDay) || [0, 6].includes(new Date(`${iso}T12:00`).getDay()));
+    const on = hours ? hours.length > 0 : Boolean(b.usual) && inSeason && (b.usual[0] === "daily" || (b.usual[0] === "weekends" && Boolean(weekend)));
+    const text = () => {
+      if (hours?.length) return `Patrolled ${hours.map(hoursFrom).join(" and ")}`;
+      if (!hours && b.usual) {
+        const [when, ...times] = b.usual;
+        if (!inSeason) return "Patrols may have stopped for the season, check Beachsafe";
+        if (when === "some") return `Patrolled some days, ${hoursFrom(times)}`;
+        if (when === "weekends") return `Usually patrolled on weekends and public holidays only, ${hoursFrom(times)}`;
+        return inHolidays ? `Usually patrolled every day, ${hoursFrom(times)}` : `Patrolled ${hoursFrom(times)} in the summer holidays, maybe less now`;
+      }
+      return b.patrolUnsure ? "Patrol not confirmed, check Beachsafe" : "No patrol listed";
+    };
+    return { on, text: text() };
+  }
 
   // ---- Lines on the map
   function decode(text) { // Google's encoded polyline
@@ -78,5 +262,5 @@ window.OUTDOORS = (() => {
     setTimeout(() => URL.revokeObjectURL(url), 10000);
   }
 
-  return { el, svg, routeOf, makeMap, drawRoute, heights, saveRoute };
+  return { el, svg, upper, read, write, STATES, SHORT, towns, findStart, keepStart, startOptions, locate, kmBetween, kmWords, days, dayFrom, closed, inSeason, loadWeek, weatherOn, waveOn, weatherWords, suits, suitLine, suitBadge, dayPicker, patrol, routeOf, makeMap, drawRoute, heights, saveRoute };
 })();
