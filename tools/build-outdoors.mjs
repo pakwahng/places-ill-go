@@ -20,6 +20,11 @@ function walkTime({ time }) {
 // A gentle 12 km/h with stops, and no more than half a day, as most people ride part of a long trail.
 const rideTime = (r) => [r.noKm || r.way === "network" ? 150 : tidy(Math.max(60, Math.min(240, r.km * 5))), 0];
 
+// How much "Build a trip for me" likes each one: 2 for the best known, 1 for the rest, 0 to leave out, then its first and last good month.
+const abroad = (item) => STATES[item.state].abroad;
+const beachPick = (b) => b.noSwim || b.boat || abroad(b) ? [0] : [b.family[0] + b.food[0] + (b.sand?.[0] ?? 3) >= 13 && (b.hazard ?? 5) <= 5 ? 2 : 1, ...(b.pool && b.state !== "nsw" && b.state !== "sa" ? [] : b.stingers ? [6, 10] : [11, 4])];
+const trailPick = (t) => (t.grade > 3 || t.kind === "tour" || ["overnight", "days"].some((tag) => t.tags.includes(tag)) || /days/.test(t.time ?? "") ? [0] : [t.tags.includes("top") ? 2 : 1, ...(t.best ?? [])]);
+
 const items = [
   ...BEACHES.list.map((b) => ["beach", b, b.area, [150, 0], ""]),
   ...WALKS.map((w) => ["walk", w, w.park, walkTime(w), w.start]),
@@ -32,10 +37,10 @@ for (const state of Object.keys(STATES)) {
   const places = SITE.dayTrips.filter((t) => DRIVES.places.includes(t.id));
   const rows = items.filter(([, item]) => item.state === state).map(([kind, item, area, [stay, nights], start]) => {
     const [near] = [...places].sort((a, b) => far(item, a) - far(item, b));
-    return [`${kind}-${item.id}`, item.name, area, item.lat, item.lon, stay, nights, near.id, start, item.closedUntil ?? ""];
+    return [`${kind}-${item.id}`, item.name, area, item.lat, item.lon, stay, nights, near.id, start, item.closedUntil ?? "", ...(kind === "beach" ? beachPick : trailPick)(item)];
   });
   writeFileSync(new URL(`../${folder}outdoors.js`, import.meta.url), `// Beaches, bushwalks and bike rides as trip stops. Made by tools/build-outdoors.mjs, so don't edit it by hand.
-// Each row: id, name, area, lat, lon, minutes to spend, nights, the closest place, where to drive to, closed until.
+// Each row: id, name, area, lat, lon, minutes to spend, nights, the closest place, where to drive to, closed until, how much a built trip likes it (0 to 2), first and last good month.
 window.OUTDOOR_STOPS = [
 ${rows.map((row) => `  ${JSON.stringify(row)},\n`).join("")}];
 `);

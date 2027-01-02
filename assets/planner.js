@@ -87,11 +87,12 @@ window.PLANNER = (() => {
   }
 
   // Makes a trip from nothing. `places` are { id, worth, stay, nights, bed }: how good a fit each is, minutes to see it,
+  // `same` is a place so close that a trip needs only one of the two. `kind` marks a swim, bushwalk or ride, and `wants` lists the kinds they asked for.
   // the nights it deserves, and whether it suits sleeping there: 1 for yes, 0 for only if needed, null for never.
   // It tries many trips that come home on time without driving too long in a day, and keeps the best.
   const PACES = { gentle: { driving: 180, stops: 2 }, keen: { driving: 300, stops: 3 } };
   const DAY_ENDS = 1080, HOME_BY = 1170;
-  function build({ places, days, pace, fromHome, tries = 1200 }) {
+  function build({ places, wants = [], days, pace, fromHome, tries = wants.length ? 3000 : 1200 }) {
     const { driving: most, stops: perDay } = PACES[pace];
     let best = null;
     for (let n = 0; n < tries; n++) {
@@ -112,7 +113,7 @@ window.PLANNER = (() => {
       };
       for (;;) {
         const options = stops.length === MAX_STOPS || today === perDay ? [] : places.flatMap((place) => {
-          if (used.has(place.id)) return [];
+          if (used.has(place.id) || used.has(place.same) || (place.kind && today && last.kind)) return []; // two swims in a row is one too many
           const way = drive(place.id), home = fromHome(place.id);
           if (way === null || driving + way > most || home > most * Math.max(1, left)) return [];
           if (left ? clock + way + place.stay > DAY_ENDS : driving + way + home > most || clock + way + place.stay + home > HOME_BY) return [];
@@ -121,9 +122,10 @@ window.PLANNER = (() => {
         let at = Math.random() * options.reduce((sum, o) => sum + o.pull, 0);
         const next = options.find((o) => (at -= o.pull) <= 0) ?? options.at(-1);
         if (next) {
-          last = { id: next.place.id, stay: next.place.stay, nights: 0, deserves: next.place.nights, bed: next.place.bed };
+          last = { id: next.place.id, stay: next.place.stay, nights: 0, deserves: next.place.nights, bed: next.place.bed, kind: next.place.kind };
           stops.push(last);
           used.add(last.id);
+          if (next.place.same) used.add(next.place.same);
           clock += next.way + next.place.stay;
           driving += next.way;
           total += next.way;
@@ -143,6 +145,11 @@ window.PLANNER = (() => {
       if (driving + home > most || clock + home > HOME_BY) return null;
       // A far place seen for an hour, or three nights in a small town, makes a poor trip.
       for (const stop of stops) points += Math.min(stop.nights, stop.deserves) * .6 - Math.max(0, stop.nights - Math.max(1, stop.deserves)) * 2.5 - (stop.deserves > 1 && !stop.nights ? 4 : 0) - (stop.nights && !stop.bed ? 2.5 : 0);
+      // Each kind of outing they asked for should turn up, about one every two days at most.
+      for (const kind of wants) {
+        const times = stops.filter((stop) => stop.kind === kind).length;
+        points += (times ? 5 : 0) - Math.max(0, times - Math.ceil(days / 2)) * 4;
+      }
       return { points: points - left * 4 - (total + home) / 60 * .7, stops: stops.map(({ id, stay, nights }) => ({ id, stay, nights })) };
     }
   }

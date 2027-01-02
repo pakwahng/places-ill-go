@@ -53,7 +53,7 @@ The long drives are written in `tools/build-road-trips.mjs`. Edit them there and
 
 ## Trip builder and My trips
 
-"Build a trip for me" takes days, travel in a day and likes. `PLANNER.build()` in `assets/planner.js` tries many random trips that get home on time and keeps the best one. `buildTrip()` in `assets/app.js` decides what each place is worth: likes, best known places and hearts count for more, places already visited or close to home for less, and closed or off season places are left out. It only plans a night where `data/practical.js` has somewhere to stay, unless nothing else fits.
+"Build a trip for me" takes days, travel in a day and likes. `PLANNER.build()` in `assets/planner.js` tries many random trips that get home on time and keeps the best one. It can add a swim, bushwalk or bike ride too: `data/outdoors.js` says how much it likes each one and in which months, and nobody sleeps at one. `buildTrip()` in `assets/app.js` decides what each place is worth: likes, best known places and hearts count for more, places already visited or close to home for less, and closed or off season places are left out. It only plans a night where `data/practical.js` has somewhere to stay, unless nothing else fits.
 
 My trips are named plans from every state, kept in the browser under `places-ill-go:trips` and included in the backup file. An open one saves its own changes.
 
@@ -103,7 +103,7 @@ A heart or "Add to trip" on a beach, walk or ride is kept with the guide's place
 
 ## Good today
 
-`good-today.html` picks the rides, walks and beaches near the visitor that suit one day's weather. `assets/outdoors.js` is shared with the beaches, bushwalks and bike rides pages: it holds where people start, the forecast (Open-Meteo, kept for an hour, one request for spots within about 10 km), patrol hours and `suits()`, which scores a day out of 100 for a ride, walk or swim. `?day=2027-01-04` on any of the four pages opens it on that day, if it's in the next week. A cloud server often hits Open-Meteo's limit, so test with a saved forecast.
+`good-today.html` picks the rides, walks, beaches and places near the visitor that suit one day's weather, with events that day and the closest Big Things. "My whole week" (`?day=week`) gives each day one outing: `week()` in `assets/good-today.js` lets the day with the least going for it choose first, so a wet day gets somewhere indoors. Places come from `data/good-places.js`, so run `node tools/build-good-places.mjs` after adding or rewriting one. `assets/outdoors.js` is shared with the beaches, bushwalks and bike rides pages: it holds where people start, the forecast (Open-Meteo, kept for an hour, one request for spots within about 10 km), patrol hours and `suits()`, which scores a day out of 100 for a ride, walk or swim. `?day=2027-01-04` on any of the four pages opens it on that day, if it's in the next week. A cloud server often hits Open-Meteo's limit, so test with a saved forecast.
 
 ### Make a day of it
 
