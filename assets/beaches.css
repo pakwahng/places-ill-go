@@ -132,3 +132,7 @@ dialog#beach[open] { display: flex; flex-direction: column; }
 .suits-fair { background: #fbeedd; color: #7a4308; }
 .suits-poor { background: #fbe4df; color: #8f2a1d; }
 .suits-no { background: #8f2a1d; color: #fff; }
+.beach-card > .save { position: absolute; right: 10px; top: 10px; z-index: 1; }
+.trip-add { display: inline-flex; flex-wrap: wrap; align-items: center; gap: 6px 14px; }
+.trip-note { font-size: 15px; color: var(--navy); }
+.trip-note:empty { display: none; }

@@ -139,7 +139,7 @@ window.OUTDOORS = (() => {
     el("p", { textContent: `${weatherWords(s.f)}${s.wave == null ? "" : `, waves to ${s.wave.toFixed(1)} m`}. ${s.why}` }));
 
   // The "When?" choice on the rides and walks pages. `spots` gives what's on show, and `redraw` runs when the day or the weather changes.
-  function dayPicker({ kind, select, status, spots, redraw }) {
+  function dayPicker({ kind, select, status, spots, redraw }) { // `redraw` also refreshes an open details page
     const MOST = 80; // nearest places to look up
     let day = dayFrom(new URLSearchParams(location.search).get("day")) ?? null, missing = "", loading = false;
     const say = () => status.replaceChildren(...(!day ? [] : loading ? ["Loading the weather."] : missing ? [`${missing} didn't load. `, el("button", { type: "button", textContent: "Try again", onclick: load })] : [`Best weather for ${day.long} first, out of the nearest ${MOST}. It's a computer forecast, so check again before you leave.`]));
@@ -170,6 +170,46 @@ window.OUTDOORS = (() => {
         return [...list].sort((a, b) => rank.get(b) - rank.get(a));
       },
     };
+  }
+
+  // ---- Hearts and trip stops, kept with the guide's places in the visitor's browser. app.js reads both.
+  const keyFor = (name, state) => `places-ill-go:${name}${state === "vic" ? "" : `:${state}`}`;
+  const MOST_STOPS = 8; // the same as planner.js
+  const stopId = (kind, item) => `${kind}-${item.id}`;
+  const hearts = (state) => { const ids = read(keyFor("saved", state)); return Array.isArray(ids) ? ids : []; };
+  const isSaved = (kind, item) => hearts(item.state).includes(stopId(kind, item));
+  function saveButton(kind, item, changed = () => {}) {
+    const button = el("button", { type: "button", className: "save", ariaLabel: `Save ${item.name}`, ariaPressed: String(isSaved(kind, item)) });
+    button.addEventListener("click", () => {
+      const id = stopId(kind, item), others = hearts(item.state).filter((other) => other !== id), isNew = !isSaved(kind, item);
+      write(keyFor("saved", item.state), isNew ? [...others, id] : others);
+      button.ariaPressed = String(isNew);
+      changed();
+    });
+    return button;
+  }
+  // The trip is text: "id:minutes:nights,id:minutes:nights". Blank minutes and nights take the usual ones for that stop.
+  function tripButton(kind, item) {
+    const id = stopId(kind, item), key = keyFor("plan", item.state), TRIPS = "places-ill-go:trips";
+    const stopsNow = () => { const { stops } = read(key) ?? {}; return typeof stops === "string" && stops ? stops.split(",") : []; };
+    const isIn = () => stopsNow().some((stop) => stop.split(":")[0] === id);
+    const button = el("button", { type: "button" }), note = el("span", { className: "trip-note", role: "status" });
+    const draw = () => { button.textContent = isIn() ? "Take out of trip" : "Add to trip"; };
+    button.addEventListener("click", () => {
+      const plan = read(key) ?? {}, was = isIn();
+      let stops = stopsNow().filter((stop) => stop.split(":")[0] !== id);
+      if (!was && stops.length >= MOST_STOPS) return note.replaceChildren("That's eight stops already. ", see("See trip"));
+      if (!was) stops = [...stops, `${id}::`];
+      const next = { ...plan, stops: stops.join(",") }, trips = read(TRIPS);
+      write(key, next);
+      // A trip with a name is kept in My trips too.
+      if (plan.key && stops.length && Array.isArray(trips)) write(TRIPS, trips.map((t) => (t?.key === plan.key ? { ...t, stops: next.stops } : t)));
+      draw();
+      note.replaceChildren(...(was ? ["Taken out."] : [`Stop ${stops.length} of your ${STATES[item.state] ?? "Bali"} trip. `, see("See trip")]));
+    });
+    const see = (textContent) => el("a", { href: `./?state=${item.state}#planner`, textContent });
+    draw();
+    return el("span", { className: "trip-add" }, button, note);
   }
 
   // ---- Lifesavers. The exact hours cover one week, and any other day falls back on the usual summer pattern. No date means any summer day.
@@ -262,5 +302,5 @@ window.OUTDOORS = (() => {
     setTimeout(() => URL.revokeObjectURL(url), 10000);
   }
 
-  return { el, svg, upper, read, write, STATES, SHORT, towns, findStart, keepStart, startOptions, locate, kmBetween, kmWords, days, dayFrom, closed, inSeason, loadWeek, weatherOn, waveOn, weatherWords, suits, suitLine, suitBadge, dayPicker, patrol, routeOf, makeMap, drawRoute, heights, saveRoute };
+  return { el, svg, upper, read, write, STATES, SHORT, towns, findStart, keepStart, startOptions, locate, kmBetween, kmWords, days, dayFrom, closed, inSeason, loadWeek, weatherOn, waveOn, weatherWords, suits, suitLine, suitBadge, dayPicker, isSaved, saveButton, tripButton, patrol, routeOf, makeMap, drawRoute, heights, saveRoute };
 })();

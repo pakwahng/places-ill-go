@@ -7,7 +7,34 @@ window.PLANNER = (() => {
   const MORNING = 540; // later days start at 9 am
   const MAX_STOPS = 8;
 
+  // Beaches, walks and rides aren't in the table of drives. Each one borrows the times of its closest place, stretched or
+  // shrunk to fit the distance, and short hops are worked out from the distance alone.
+  const extras = new Map(); // id to { lat, lon, near: { id, lat, lon }, stay, nights }
+  const addStops = (list) => { for (const stop of list) extras.set(stop.id, stop); };
+  let spotOf = () => null; // id to { lat, lon } for the places
+  const findSpots = (find) => { spotOf = find; };
+  const HOP = 25; // km
+  function kmBetween(a, b) {
+    const rad = Math.PI / 180;
+    const h = Math.sin((a.lat - b.lat) * rad / 2) ** 2 + Math.cos(a.lat * rad) * Math.cos(b.lat * rad) * Math.sin((a.lon - b.lon) * rad / 2) ** 2;
+    return 12742 * Math.asin(Math.sqrt(h));
+  }
+  const tidy = (minutes) => Math.max(5, Math.round(minutes / 5) * 5);
+  // `known` is the drive between the two places that stand in for them.
+  function estimate(a, b, nearA, nearB, known) {
+    const km = kmBetween(a, b), between = kmBetween(nearA, nearB);
+    if (km < HOP || between < HOP || !known) return tidy(5 + km * 1.5);
+    return tidy(known * Math.min(1.8, Math.max(.5, km / between)));
+  }
+
   function driveBetween(a, b) {
+    if (a === b) return 0;
+    if (extras.has(a) || extras.has(b)) {
+      const spotA = extras.get(a) ?? spotOf(a), spotB = extras.get(b) ?? spotOf(b);
+      if (!spotA || !spotB) return null;
+      const nearA = spotA.near ?? spotA, nearB = spotB.near ?? spotB;
+      return estimate(spotA, spotB, nearA, nearB, driveBetween(nearA.id, nearB.id));
+    }
     const i = row.get(a), j = row.get(b);
     if (i === undefined || j === undefined) return null;
     return i === j ? 0 : minutes[Math.max(i, j)][Math.min(i, j)];
@@ -15,7 +42,8 @@ window.PLANNER = (() => {
   const usesFerry = (a, b) => ferries.has(`${a} ${b}`) || ferries.has(`${b} ${a}`);
 
   // "boat" or "plane" when a leg overseas needs one.
-  const howBetween = (a, b) => Object.keys(by).find((how) => by[how].includes(`${a} ${b}`) || by[how].includes(`${b} ${a}`));
+  const standIn = (id) => extras.get(id)?.near.id ?? id;
+  const howBetween = (from, to) => { const a = standIn(from), b = standIn(to); return Object.keys(by).find((how) => by[how].includes(`${a} ${b}`) || by[how].includes(`${b} ${a}`)); };
 
   // Days of { day, leave, legs: [{ id, drive, ferry, arrive, stay }], home, end, driving, nights }.
   function schedule(stops, leave, fromHome) {
@@ -122,8 +150,8 @@ window.PLANNER = (() => {
   const encode = (stops) => stops.map((s) => [s.id, s.stay, s.nights].join(":")).join(",");
   function decode(text) {
     const seen = new Set();
-    return text.split(",").map((part) => part.split(":")).filter(([id]) => row.has(id) && !seen.has(id) && seen.add(id)).slice(0, MAX_STOPS)
-      .map(([id, stay, nights]) => ({ id, stay: within(stay, 30, 480, 120), nights: within(nights, 0, 3, 0) }));
+    return text.split(",").map((part) => part.split(":")).filter(([id]) => (row.has(id) || extras.has(id)) && !seen.has(id) && seen.add(id)).slice(0, MAX_STOPS)
+      .map(([id, stay, nights]) => ({ id, stay: within(stay, 30, 480, extras.get(id)?.stay ?? 120), nights: within(nights, 0, 3, extras.get(id)?.nights ?? 0) }));
   }
   function within(value, low, high, fallback) {
     const n = Math.round(Number(value));
@@ -159,5 +187,5 @@ window.PLANNER = (() => {
     return ["BEGIN:VCALENDAR", "VERSION:2.0", "PRODID:-//Places I'll Go//Trip plan//EN", ...events.flat(), "END:VCALENDAR", ""].map(fold).join("\r\n");
   }
 
-  return { MAX_STOPS, driveBetween, howBetween, schedule, bestOrder, build, encode, decode, calendar };
+  return { MAX_STOPS, addStops, findSpots, estimate, driveBetween, howBetween, schedule, bestOrder, build, encode, decode, calendar };
 })();
