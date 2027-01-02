@@ -303,7 +303,7 @@
   function viewOf(id) {
     const node = document.getElementById(id);
     if (id.startsWith("region-") && !node) return "places";
-    if (id.startsWith("break-") && !node) return "ideas";
+    if (/^(break|drive)-/.test(id) && !node) return "ideas";
     for (const [name, parts] of [["home", "body:not(.is-abroad) :is(#cover, #notices, #choices)"], ["map", "#map-tools"], ["trip", "#planner"], ["start", "#where-to"], ["places", "#chooser, .split"], ["overseas", "#overseas"]]) if (node?.closest(parts)) return onThisScreen(name);
     return "ideas";
   }
@@ -451,12 +451,13 @@
 
   // What Australians need to sort out before flying: visas, money, health and so on.
   function drawPractical() {
-    const { practical } = window.SITE;
-    if (!practical) return;
-    Object.assign(document.querySelector(".cover-title h1"), { textContent: STATE.name, className: "country" });
+    const { BEFORE } = window;
+    const practical = window.SITE.practical ?? { checked: BEFORE.checked, facts: [...BEFORE[STATE.id], ...BEFORE.all] };
     document.querySelector("[data-practical-checked]").textContent = practical.checked;
     document.getElementById("practical-facts").append(...practical.facts.map(([title, text, ...links]) => el("details", { open: !phone.matches }, el("summary", { textContent: title }),
       el("p", { textContent: text }), ...(links.length ? [el("p", { className: "practical-links" }, ...links.map(([textContent, href]) => el("a", { href, textContent })))] : []))));
+    if (!ABROAD) return;
+    Object.assign(document.querySelector(".cover-title h1"), { textContent: STATE.name, className: "country" });
     // The country's own places and rules come first here, and today's weather matters less.
     document.getElementById("features").after(document.getElementById("practical"));
     document.getElementById("state-guide").prepend(document.getElementById("features"));
@@ -557,7 +558,8 @@
   const places = new Map([...dayTrips, ...overseas].map((p) => [p.id, p]));
   const regionPages = new Map(Object.entries(regions).map(([id, region]) => [`region-${id}`, { id, ...region }]));
   const getaways = new Map(ABROAD ? [] : window.GETAWAYS.map((g) => [`break-${g.id}`, g]));
-  const hasPage = (id) => places.has(id) || regionPages.has(id) || getaways.has(id);
+  const roadTrips = new Map(ABROAD ? [] : window.ROAD_TRIPS.map((t) => [`drive-${t.id}`, t]));
+  const hasPage = (id) => places.has(id) || regionPages.has(id) || getaways.has(id) || roadTrips.has(id);
   let reading = null; // the address of the open page
 
   // Every open guide is a step in the browser's history, so the phone's back button closes it
@@ -575,7 +577,7 @@
     if (places.has(next) && !detailsLoaded) return loadDetails().then(showGuide);
     reading = next;
     highlight(reading);
-    const place = places.get(reading) ?? regionPages.get(reading) ?? getaways.get(reading);
+    const place = places.get(reading) ?? regionPages.get(reading) ?? getaways.get(reading) ?? roadTrips.get(reading);
     if (!place) {
       reader.close();
       readerPage.replaceChildren();
@@ -583,7 +585,7 @@
       return;
     }
     guideTargets = [];
-    readerPage.replaceChildren(...(places.has(reading) ? guide(place) : regionPages.has(reading) ? regionPage(place) : getawayPage(place)));
+    readerPage.replaceChildren(...(places.has(reading) ? guide(place) : regionPages.has(reading) ? regionPage(place) : getaways.has(reading) ? getawayPage(place) : roadTripPage(place)));
     document.getElementById("reader-save").replaceChildren(...(place.number ? [saveButton(place)] : []));
     document.getElementById("reader-place").textContent = place.name;
     document.getElementById("reader-share").hidden = !places.has(reading); // regions and breaks have their own button
@@ -925,6 +927,8 @@
     if (!placesOnly) all.push(
       ...[...getaways].filter(([, g]) => g.from[STATE.id]).map(([address, g]) => [score([searchable(60, g.name), searchable(20, (g.stops ?? []).map(([id]) => id).join(" "))], g.name, 0),
         () => ({ name: g.name, line: `Short break, ${plural(g.nights, "night")}`, href: `#${address}`, id: g.cover, photo: true })]),
+      ...[...roadTrips].map(([address, t]) => [score([searchable(60, t.name), searchable(45, "road trip drive"), searchable(20, t.legs.flatMap((leg) => [leg.title, ...leg.guides.map(([, , name]) => name)]).join(". "))], t.name, 0),
+        () => ({ name: t.name, line: `Road trip, ${plural(t.nights, "night")}`, href: `#${address}`, id: t.cover, photo: true })]),
       ...(otherPages ?? []).map((p) => [score(p.fields, p.name, -5), () => ({ name: p.name, line: `${OTHER_PAGES[p.page][0]}, ${p.area}, ${window.STATES[p.state].name}`, href: `${p.page}.html#${p.id}` })]),
       ...Object.entries(window.STATES).map(([id, s]) => [[s.name, s.short ?? s.name].some((name) => plain(name) === start || (start.length > 2 && plain(name).startsWith(start))) ? 400 : 0,
         () => ({ name: s.name, line: `All ${s.count} places`, href: id === STATE.id ? "#chooser" : `${pageOf(id)}#chooser`, id: s.covers?.[0], photo: Boolean(s.covers) })]),
@@ -1582,7 +1586,12 @@
     const region = el("button", { type: "button", textContent: `More in ${regions[place.region].name}` });
     region.addEventListener("click", () => openPlace(`region-${place.region}`));
     return el("section", { className: "nearby" }, ...(near.length ? [heading("Also close by"), el("div", { className: "row" },
-      ...near.map(({ trip, drive }) => photoButton(trip, `${formatDrive(drive)} from here`)))] : []), region);
+      ...near.map(({ trip, drive }) => photoButton(trip, `${formatDrive(drive)} from here`)))] : []),
+    el("p", { className: "actions" }, region, ...[...roadTrips].filter(([, t]) => t.legs.some((leg) => leg.guides.some(([state, id]) => state === STATE.id && id === place.id))).map(([address, t]) => {
+      const drive = el("button", { type: "button", textContent: `Road trip: ${t.name}` });
+      drive.addEventListener("click", () => openPlace(address));
+      return drive;
+    }), el("a", { className: "button", href: "#practical", textContent: `Before you go to ${theState(STATE)}` })));
   }
 
   // A photo with a name under it that opens the guide.
@@ -1707,19 +1716,123 @@
         heading("Before you go"),
         el("ul", { className: "getaway-words" }, ...book.map((textContent) => el("li", { textContent }))),
         heading("Full guides"),
-        el("ul", { className: "getaway-links" }, ...guides.map(([where, place, textContent]) => {
-          const here = where === STATE.id;
-          const link = el("a", { className: "button", textContent, href: here ? `#${place}` : `${pageOf(where)}#${place}` });
-          if (here) link.addEventListener("click", (e) => {
-            if (e.ctrlKey || e.metaKey || e.shiftKey) return;
-            e.preventDefault();
-            openPlace(place);
-          });
-          return el("li", {}, link);
-        })),
+        guideLinks(guides),
         paragraph("events-note", `Prices, hours and routes were checked up to ${window.GETAWAYS_CHECKED}. Travel times are estimates.`),
         creditLine(photo)),
     ];
+  }
+
+  // Buttons to guides, which may be in another state.
+  function guideLinks(guides) {
+    return el("ul", { className: "getaway-links" }, ...guides.map(([where, place, textContent]) => {
+      const here = where === STATE.id;
+      const link = el("a", { className: "button", textContent, href: here ? `#${place}` : `${pageOf(where)}#${place}` });
+      if (here) link.addEventListener("click", (e) => {
+        if (e.ctrlKey || e.metaKey || e.shiftKey) return;
+        e.preventDefault();
+        openPlace(place);
+      });
+      return el("li", {}, link);
+    }));
+  }
+
+  /* ---------- Road trips ---------- */
+
+  // The states a drive crosses, with its line and a dot for each night's stop. Names go where they fit.
+  function routeMap({ name, from, to, legs, states }) {
+    const line = [from, ...legs.map(({ title, at }) => [title, ...at]), to];
+    const lons = line.map((p) => p[1]), lats = line.map((p) => p[2]), pad = Math.max(1, (Math.max(...lons) - Math.min(...lons)) * .12, (Math.max(...lats) - Math.min(...lats)) * .12);
+    const [west, east, south, north] = [Math.min(...lons) - pad, Math.max(...lons) + pad, Math.min(...lats) - pad, Math.max(...lats) + pad];
+    const squash = Math.cos((south + north) / 2 * Math.PI / 180), scale = Math.min(620 / ((east - west) * squash), 440 / (north - south));
+    const width = Math.max(300, (east - west) * squash * scale), height = Math.max(200, (north - south) * scale);
+    const x = (lon) => width / 2 + (lon - (west + east) / 2) * squash * scale, y = (lat) => height / 2 - (lat - (south + north) / 2) * scale;
+    const svg = document.createElementNS(SVG, "svg");
+    svg.setAttribute("viewBox", `0 0 ${Math.round(width)} ${Math.round(height)}`);
+    svg.setAttribute("role", "img");
+    svg.setAttribute("aria-label", `Map of ${name}: ${[...new Set(line.map(([title]) => title))].join(", ")}`);
+    const add = (tag, attributes, text = "") => {
+      const node = document.createElementNS(SVG, tag);
+      for (const [key, value] of Object.entries(attributes)) node.setAttribute(key, value);
+      node.textContent = text;
+      svg.append(node);
+      return node;
+    };
+    for (const [state, rings] of Object.entries(window.AUSTRALIA)) add("path", { class: states.includes(state) ? "land crossed" : "land", d: rings.map((ring) => `M${ring.map(([lon, lat]) => `${x(lon).toFixed(1)} ${y(lat).toFixed(1)}`).join("L")}Z`).join("") });
+    add("polyline", { class: "route", points: line.map(([, lon, lat]) => `${x(lon).toFixed(1)},${y(lat).toFixed(1)}`).join(" ") });
+    const taken = line.map(([, lon, lat]) => ({ x: x(lon) - 7, y: y(lat) - 7, w: 14, h: 14 })), named = new Set();
+    line.forEach(([title, lon, lat], i) => {
+      const end = i === 0 || i === line.length - 1;
+      add("circle", { class: end ? "end" : "", cx: x(lon).toFixed(1), cy: y(lat).toFixed(1), r: end ? 7 : 5 });
+      const text = title.replace(/^The /, ""), w = text.length * 7.6 + 4;
+      if (named.has(text) || line.some(([other, a, b], n) => n < i && named.has(other.replace(/^The /, "")) && Math.hypot(x(a) - x(lon), y(b) - y(lat)) < 12)) return;
+      const spots = [[10, 5, "start"], [-10, 5, "end"], [0, -12, "middle"], [0, 21, "middle"]].map(([dx, dy, anchor]) => {
+        const left = x(lon) + dx - (anchor === "end" ? w : anchor === "middle" ? w / 2 : 0);
+        return { dx, dy, anchor, box: { x: left, y: y(lat) + dy - 13, w, h: 17 } };
+      });
+      const free = spots.find(({ box: b }) => b.x > 2 && b.x + b.w < width - 2 && b.y > 2 && b.y + b.h < height - 2 && !taken.some((t) => b.x < t.x + t.w && b.x + b.w > t.x && b.y < t.y + t.h && b.y + b.h > t.y));
+      if (!free) return;
+      named.add(text);
+      taken.push(free.box);
+      add("text", { x: (x(lon) + free.dx).toFixed(1), y: (y(lat) + free.dy).toFixed(1), "text-anchor": free.anchor }, text);
+    });
+    return el("figure", { className: "route-map" }, svg);
+  }
+
+  function roadTripPage({ id, name, cover, photo, why, best, km, car, nights, from, to, home, legs, book }) {
+    const fact = (term, text) => el("div", {}, el("dt", { textContent: term }), el("dd", { textContent: text }));
+    const told = el("p", { role: "status" });
+    const share = el("button", { type: "button", className: "primary", textContent: "Share this road trip" });
+    share.addEventListener("click", () => sendOut(name, `${plural(nights, "night")}, about ${km.toLocaleString("en-AU")} km. ${why}`, `${PAGE_URL}#drive-${id}`, (text) => { told.textContent = text; }, "Link copied. Paste it into a message."));
+    let day = 1;
+    const rows = legs.map(({ title, drive, nights: stay, text, guides }) => {
+      const first = day;
+      day += stay;
+      return el("li", {}, el("span", { textContent: stay > 1 ? `Days ${first} to ${day - 1}` : `Day ${first}` }),
+        el("div", {}, el("h4", { textContent: title }), paragraph("leg-facts", `${drive ? `${formatDrive(drive)} drive, then ` : ""}${plural(stay, "night")}`), paragraph("", text), guideLinks(guides)));
+    });
+    if (home) rows.push(el("li", {}, el("span", { textContent: `Day ${day}` }), el("div", {}, el("h4", { textContent: from[0] === to[0] ? `Back to ${to[0]}` : `On to ${to[0]}` }), paragraph("leg-facts", `${formatDrive(home)} drive`))));
+    return [
+      el("header", { className: "reader-cover" }, coverPhoto({ id: cover, photo }),
+        el("div", { className: "wrap" }, el("h2", { id: "reader-title", tabIndex: -1, textContent: name }), paragraph("", why))),
+      el("div", { className: "wrap region-page road-trip" },
+        el("dl", { className: "glance" }, fact("How long", plural(nights, "night")), fact("Distance", `About ${km.toLocaleString("en-AU")} km`), fact("What to drive", car)),
+        paragraph("getaway-words", `Best time: ${best}`),
+        el("p", { className: "reader-actions" }, share), told,
+        routeMap({ name, from, to, legs, states: roadTrips.get(`drive-${id}`).states }),
+        heading("Stop by stop"),
+        el("ol", { className: "getaway-days" }, ...rows),
+        heading("Book and check first"),
+        el("ul", { className: "getaway-words" }, ...book.map((textContent) => el("li", { textContent }))),
+        paragraph("events-note", `Checked ${window.ROAD_TRIPS_CHECKED}. Drive times are estimates without stops, so add some for lunch, fuel and a walk.`),
+        creditLine(photo)),
+    ];
+  }
+
+  const ROAD_TRIPS_SHOWN = 4;
+  function drawRoadTrips() {
+    if (ABROAD) return document.getElementById("road-trips")?.remove();
+    const list = document.getElementById("road-trips-list"), all = document.getElementById("road-trips-all");
+    const city = window.HOME_CITIES[STATE.id]?.name ?? "";
+    // The ones that leave from here come first, then the ones that pass through.
+    const rank = (t) => (t.from[0] === city ? 0 : t.states[0] === STATE.id ? 1 : t.states.includes(STATE.id) ? 2 : 3);
+    const sorted = [...window.ROAD_TRIPS].sort((a, b) => rank(a) - rank(b));
+    list.append(...sorted.map((t, i) => {
+      const link = el("a", { href: `#drive-${t.id}` },
+        el("img", { className: "photo", src: `photos/medium/${t.cover}.jpg`, srcset: `photos/small/${t.cover}.jpg 480w, photos/medium/${t.cover}.jpg 800w`, sizes: "(max-width: 560px) 46vw, 300px", alt: "", loading: "lazy", decoding: "async" }),
+        el("strong", { textContent: t.name }), el("span", { className: "nights", textContent: `${plural(t.nights, "night")}, about ${t.km.toLocaleString("en-AU")} km` }), el("span", { textContent: t.why }));
+      link.addEventListener("click", (e) => {
+        if (e.ctrlKey || e.metaKey || e.shiftKey) return;
+        e.preventDefault();
+        openPlace(`drive-${t.id}`);
+      });
+      return el("li", { hidden: i >= ROAD_TRIPS_SHOWN }, link);
+    }));
+    all.textContent = `Show all ${sorted.length}`;
+    all.addEventListener("click", () => {
+      for (const item of list.children) item.hidden = false;
+      all.hidden = true;
+      list.children[ROAD_TRIPS_SHOWN].querySelector("a").focus({ preventScroll: true });
+    });
   }
 
   function drawFeatures() {
@@ -3033,6 +3146,7 @@
   drawSeason();
   drawEvents();
   drawBreaks();
+  drawRoadTrips();
   setUpJump();
   drawRegions();
   setUpWhereTo();

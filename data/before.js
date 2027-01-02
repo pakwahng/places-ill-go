@@ -1,0 +1,74 @@
+// "Before you go" for each Australian state and territory, on the Ideas screen. Bali and Japan keep theirs in their own places.js.
+// Each fact is [title, words, ...links], and a link is [words, address]. Fees and rules were read on the linked official pages.
+// Recheck fees each July (Victoria's fares each January). `all` is added to the end of every list.
+window.BEFORE = {
+  checked: "2 January 2027",
+  vic: [
+    ["Best time", "February to April is the easiest: warm, settled and past the holiday crowds. Melbourne can turn cold in an hour in any month, so pack a jacket. The snow season runs from June to September."],
+    ["Park entry and camping", "National parks are free to enter. Camping isn't always, and the busy parks are booked out months ahead. Sites are released four times a year, and bookable ones are half price until 30 June 2027. Visiting the Twelve Apostles costs money from 12 April 2027.", ["Parks Victoria: booking", "https://www.parks.vic.gov.au/where-to-stay/booking-information"]],
+    ["Trains, trams and buses", "One daily cap covers the whole state, including V/Line trains to places such as Ballarat and Bendigo: $11.60 on weekdays and $8.40 on weekends and public holidays. Tap a bank card where readers accept it, or buy a myki. Some V/Line trains, and all its coaches, still need a ticket. Trams in the middle of Melbourne are free, and under 18s travel free with a Youth myki.", ["Fares from 2 January 2027", "https://transport.vic.gov.au/news-and-resources/news/annual-fare-change"], ["Visiting Victoria", "https://transport.vic.gov.au/plan-a-journey/visitors-to-victoria"]],
+    ["Toll roads", "CityLink, EastLink and the West Gate Tunnel have no cash booths. A Visitor's Pass covers all three for up to 30 days. It costs $3.50 online plus the tolls.", ["Linkt: Visitor's Pass", "https://www.linkt.com.au/accounts-and-passes/passes/visitors-pass"]],
+    ["Fire days", "From about November to March, check the fire danger rating the day before. On an Extreme day, stay away from forest and grassland if you can. On a Catastrophic day, don't go at all, and parks close. Set a watch zone in the VicEmergency app.", ["CFA: travelling safely", "https://www.cfa.vic.gov.au/fire-safety/travel-and-recreation/staying-safe-when-travelling"]],
+    ["Swimming", "Water is cool all year, and ocean beaches have strong rips. Swim between the flags. Bay beaches are calmer and better for small children.", ["Patrolled beaches", "beaches.html"]],
+  ],
+  nsw: [
+    ["Best time", "March to May and September to November suit almost everywhere. Summer is for the coast. The outback is best from April to September, and the snow season runs from June to early October."],
+    ["Park entry", "45 parks charge for a car, and the rest are free. It's $12 a day at Royal and Ku-ring-gai Chase, and $8 at Glenbrook in the Blue Mountains. Kosciuszko is $29 a day from the June long weekend to the October one, and $17 for the rest of the year. A Multi Parks Pass is $65 a year, without Kosciuszko.", ["Parks that charge", "https://www.nationalparks.nsw.gov.au/passes-and-fees/fee-collecting-parks"], ["Annual passes", "https://www.nationalparks.nsw.gov.au/passes-and-fees/national-parks-annual-pass-faqs"]],
+    ["Trains, ferries and buses", "Tap the same bank card or phone on and off around Sydney, the Blue Mountains, the Central Coast, Newcastle and Wollongong. Trains to the airport stations cost more than other trips. Longer trains and coaches, such as Dubbo and Byron Bay, need a booked seat.", ["How Opal fares work", "https://transportnsw.info/tickets-fares/fares/how-opal-fares-work"]],
+    ["Toll roads", "Sydney's toll roads have no cash booths, and it's easy to drive onto one by mistake. Set your map to avoid tolls, or pay by number plate within a few days. The Harbour Bridge and Tunnel are paid on a separate site.", ["Linkt: pay Sydney tolls", "https://www.linkt.com.au/pay-for-tolls/sydney"]],
+    ["Swimming", "Swim between the flags. Rips are the main danger at ocean beaches, even for strong swimmers. Sydney's ocean pools are a good choice on a rough day.", ["Patrolled beaches", "beaches.html"]],
+    ["Fire, floods and snow", "The Hazards Near Me NSW app shows all three. In the snow season, cars without four-wheel drive must carry chains on many alpine roads."],
+  ],
+  qld: [
+    ["Best time", "May to September for Cairns, the Whitsundays and the outback: dry, warm and free of stingers. The south-east is good all year. From November to April the north is hot and wet, and storms or cyclones can close roads."],
+    ["Stingers", "Box and Irukandji jellyfish are a danger in the north from about November to May. Swim inside a stinger net at a patrolled beach, or wear a full lycra suit. For a sting, call 000 and pour vinegar on it.", ["Dangerous marine life", "https://www.qld.gov.au/emergency/safety/recreation/dangerous-marine"]],
+    ["Crocodiles", "They live in rivers, creeks, lakes and beaches in the north, and not every spot has a sign. Swim only where it's marked as safe, stay back from the water's edge, and take extra care at night and from September to April."],
+    ["Park entry and sand driving", "Mainland national parks are free to enter, and camping needs a permit first. Driving on sand needs a vehicle permit too: $61.80 for up to a month on K'gari, and $15.40 a day online for Cooloola. Bribie Island is $59.30 for up to a week. Mulgumpin and Minjerribah sell their own.", ["Vehicle permits", "https://parks.qld.gov.au/management/managed-areas/recreation/vehicle-permits"]],
+    ["50 cent fares", "Trains, trams, buses and ferries in the south-east cost 50 cents a trip for everyone, and so do local buses in Cairns, Townsville and other regional cities. Tap a bank card. The Airtrain to Brisbane Airport isn't included.", ["Translink: 50 cent fares", "https://translink.com.au/tickets-and-fares/50-cent-fares"]],
+    ["The clock", "There's no daylight saving. From October to early April, Queensland is an hour behind Sydney and Melbourne."],
+    ["Distances", "It's about 1,700 km from Brisbane to Cairns, so most people fly one way or pick one part of the coast."],
+  ],
+  wa: [
+    ["Best time", "It depends how far north you go. Perth and the south-west are best from September to April, Ningaloo from April to October, and Broome and the Kimberley from May to September. Wildflowers start in the north in July and reach the south by October."],
+    ["Park entry", "Parks that charge cost $18 a day for a car, or $10.50 with a concession. Holiday passes start at $32, and a year in every park is $135. With three or more parks on your list, a pass is cheaper.", ["Which parks charge", "https://exploreparks.dbca.wa.gov.au/park-entry-fees"], ["Park passes", "https://shop.dbca.wa.gov.au/collections/park-passes"]],
+    ["Fruit, honey and plants", "Rules on fruit, vegetables, honey, nuts and plants are strict. Declare what you have to an inspector at the airport or the road border, and eat or bin the rest. Clean the soil off your boots too.", ["What you can bring", "https://www.dpird.wa.gov.au/individuals/what-can-I-bring-into-WA/"]],
+    ["Long drives", "Perth to Broome is over 2,000 km. Fill up at every chance, and carry water. Slow down between dusk and dawn for kangaroos and cattle. Roads in the north can close for weeks in the wet, from about November to April.", ["Road closures map", "https://travelmap.mainroads.wa.gov.au/"], ["Driving long distances", "https://www.mainroads.wa.gov.au/travel-information/driving-in-wa/long-distance-driving/"]],
+    ["Getting around Perth", "Free CAT buses loop the centre of Perth. Trains and buses are free there too if you stay inside the zone, and across the whole network on Sundays, as long as you tap a card. A train runs from the airport to the city.", ["Transperth: free travel", "https://www.transperth.wa.gov.au/tickets-fares/free-travel"]],
+    ["The clock", "Western Australia is two hours behind Sydney and Melbourne, and three hours from October to early April. Ring ahead with that in mind."],
+  ],
+  sa: [
+    ["Best time", "March to May and September to November suit the wine regions and the Flinders Ranges. Summer often passes 40 degrees inland, and is best kept for the beaches. Coober Pedy and the outback are for April to September."],
+    ["Fruit and vegetables", "Much fresh fruit can't cross the border, along with tomatoes, capsicums, chillies and eggplants. The Riverland is stricter still, and officers can fine you. Eat it, or use the bins before the border.", ["Travelling to South Australia", "https://fruitfly.sa.gov.au/travelling-restrictions/travelling-to-south-australia"]],
+    ["Park entry", "Some parks charge for each car, and you pay online before you arrive. Ikara-Flinders Ranges is $14.40. A two-month pass covers ten parks, including the Flinders, Innes, Coffin Bay and Lincoln. Kangaroo Island and the desert parks have passes of their own.", ["Park passes", "https://www.parks.sa.gov.au/book-and-pay/parks-passes"]],
+    ["Getting around Adelaide", "Trams are free in the city, and so are the City Connector buses. Tap a bank card anywhere else. Ordinary city buses run to the airport.", ["Visiting Adelaide", "https://www.adelaidemetro.com.au/plan-a-trip/visiting-adelaide"]],
+    ["Beaches", "The gulf beaches near Adelaide are calm. Ocean beaches further out have rips and few lifesavers.", ["Patrolled beaches", "beaches.html"]],
+    ["The clock", "South Australia is half an hour behind Sydney and Melbourne all year."],
+  ],
+  tas: [
+    ["Best time", "December to March has the longest, warmest days, and everything is open. Book early for January. April and May bring autumn colour. Winter is cold and quiet, with snow on the mountains and some tours closed. Pack for all four seasons at any time."],
+    ["Park entry", "You need a pass for every national park. A holiday pass is $95.50 a car for up to two months, and a day is $47.70, so two days in parks is enough to buy the longer one. The Cradle Mountain shuttle is extra: $15 for 72 hours with a pass, or $29.80 for a day ticket that includes entry.", ["Passes and fees", "https://parks.tas.gov.au/explore-our-parks/know-before-you-go/park-passes-and-entry-fees"]],
+    ["What you can't bring", "No fresh fruit, vegetables or herbs, and no honey unless it's filtered. Bags are checked at airports and the ferry. Eat it on the way, or put it in the bins.", ["Food you can and can't bring", "https://nre.tas.gov.au/biosecurity-tasmania/travellers-guide-to-tasmanian-biosecurity-what-you-can-and-cant-bring-into-tasmania/food"]],
+    ["The ferry", "The Spirit of Tasmania sails between Geelong and Devonport in 9 to 11 hours, by day or overnight. Check in closes 45 minutes before it leaves. Cars sell out first in summer.", ["Spirit of Tasmania: questions", "https://www.spiritoftasmania.com.au/contact-support/faqs/"]],
+    ["Driving", "Distances look short, but the roads wind. Allow an hour for every 60 km away from the Midland Highway. Wallabies, wombats and devils are out from dusk, so try to arrive before dark. Hire cars run short in January."],
+    ["Weather on walks", "Snow can fall on the mountains in any month. Take a raincoat, warm layers and food, even for Dove Lake."],
+  ],
+  nt: [
+    ["Best time", "May to September is the dry season in the Top End: blue skies, open roads and safe waterholes. From November to April it's hot and wet, and floods close roads and swimming spots. The Red Centre is best from April to September. Desert nights drop near freezing in June and July."],
+    ["Crocodiles and swimming", "Swim only where a sign says the swimming area is open. No sign means don't swim. Stay out of the sea and estuaries in the Top End, where there are crocodiles all year and box jellyfish from October to May. Darwin's Waterfront is the safe choice.", ["Where you can swim", "https://nt.gov.au/emergency/community-safety/crocodile-safety-be-crocwise/where-you-can-swim"]],
+    ["Three park passes", "Most parks, including Litchfield, Nitmiluk and Kings Canyon, need a Northern Territory pass: $10 for a day, $30 for two weeks. Uluru is separate, at $38 for three days, and free for under 18s. Kakadu is separate too, at $40 for a week from 15 May to 31 October and $25 for the rest of the year. Buy them all online.", ["Northern Territory pass", "https://nt.gov.au/parks/visitor-pass"], ["Uluru pass", "https://uluru.gov.au/plan/buy-your-pass/"], ["Kakadu pass", "https://kakadu.gov.au/plan/passes/"]],
+    ["Heat", "Walk at dawn. Long walks at Uluru, Kata Tjuta and Kings Canyon close during the day when it's very hot. Carry a litre of water for every hour on foot."],
+    ["Driving", "Darwin to Uluru is about 2,000 km, so many people fly between the two. Fill up at every roadhouse, and stay off the road at night. Hire cars often can't leave the sealed road, and may not be covered after dark. Check road conditions before you leave town.", ["Road report", "https://roadreport.nt.gov.au/"]],
+    ["Aboriginal land", "Some roads and communities need a permit. Ask before you take a photo of a person, and don't photograph sacred sites where signs ask you not to."],
+    ["The clock", "The Territory is half an hour behind Sydney and Melbourne, and an hour and a half from October to early April."],
+  ],
+  act: [
+    ["Best time", "Spring for Floriade and the blossom, and autumn for the colour and still, sunny days. Winter mornings are often below zero. When Parliament is sitting, hotels fill from Monday to Thursday and weekends cost less."],
+    ["What's free", "The National Gallery, National Museum, War Memorial, Parliament House and National Portrait Gallery have no general entry fee. Questacon and some exhibitions charge. The War Memorial's Last Post Ceremony is at 4.30 pm every day."],
+    ["Getting around", "The light rail runs from the city to Gungahlin every 5 to 15 minutes. Rapid bus 3 links the airport and the city, every half hour on weekdays and every hour on weekends. Public transport is free on Fridays at the moment. Tap a Mastercard or Visa on other days.", ["Getting around Canberra", "https://www.visitcanberra.com.au/traveller-information/getting-around-canberra"], ["Ways to pay", "https://www.transport.act.gov.au/tickets-and-myway/ways-to-pay"]],
+    ["Parking", "You pay to park in the city and beside the big museums, about $15 to $20 for a day. Bikes suit Canberra well, with a flat path around the lake."],
+    ["The mountains next door", "Namadgi is free to enter, and Tidbinbilla is $16.09 a car for the day. The snow is about two and a half hours away by car."],
+  ],
+  all: [
+    ["In an emergency", "Call 000. The free Emergency+ app shows where you are, so you can tell them exactly. Many parks and country roads have no reception, so save maps before you leave, and tell someone where you're going.", ["Emergency+", "https://www.emergencyplus.com.au/"]],
+  ],
+};

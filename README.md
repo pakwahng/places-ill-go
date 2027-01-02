@@ -45,6 +45,12 @@ This repository is public, so keep travel dates, bookings, addresses and names o
 - After adding a place, run `tools/build-drives.py tas` and `tools/build-toilets.py 2026-12-16.0 tas`.
 - `tools/build-outlines.py` draws the state shapes in `assets/geo.js`, `assets/australia.js` and each `outline.js`.
 
+## Road trips and "Before you go"
+
+The long drives are written in `tools/build-road-trips.mjs`. Edit them there and run it to make `data/road-trips.js`. It looks up each place, and warns about a drive that looks too fast or too slow for its distance. Pages are at `#drive-<id>`, and each guide on a route links to it.
+
+`data/before.js` has the facts for each state and territory: fees, tolls, swimming, quarantine, fire and the clock. Recheck fees each July, and Victoria's fares each January. Bali and Japan keep theirs in their own `places.js`. Both show at `#practical` on the Ideas screen.
+
 ## Trip builder and My trips
 
 "Build a trip for me" takes days, travel in a day and likes. `PLANNER.build()` in `assets/planner.js` tries many random trips that get home on time and keeps the best one. `buildTrip()` in `assets/app.js` decides what each place is worth: likes, best known places and hearts count for more, places already visited or close to home for less, and closed or off season places are left out. It only plans a night where `data/practical.js` has somewhere to stay, unless nothing else fits.
