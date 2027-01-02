@@ -270,6 +270,7 @@
       photo ? el("img", { src: `photos/${photo.use}.jpg`, alt: photo.alt }) : shape(w),
       el("div", { className: "beach-body" },
         kindTag(w),
+        photo?.rendered && el("span", { className: "rendered", textContent: RENDERED }),
         el("h2", { id: "ride-name", tabIndex: -1, textContent: w.name }),
         el("p", { className: "beach-where", textContent: `${w.place}, ${STATES[w.state]}. ${kmText(w)} from ${start.name}, in a straight line.` }),
         el("p", { textContent: w.see }),
@@ -288,7 +289,8 @@
         el("p", { className: "actions" },
           el("a", { className: "button primary", textContent: "Get directions", href: `https://www.google.com/maps/dir/?api=1&destination=${encodeURIComponent(w.start)}` }),
           w.guide && link("Plan a day around it", `./${w.state === "vic" ? "" : `?state=${w.state}`}#${w.guide}`)),
-        photo && el("p", { className: "credit" }, `${photo.alt}${photo.near ? ", near the ride" : ""}. Photo: `, link(photo.credit, photo.source), ", ", link(photo.licence, photo.licenceUrl), photo.cropped ? ", cropped" : "")),
+        photo?.rendered && el("p", { className: "credit", textContent: `${RENDERED}. We found no photo of this ride that's free to use, so the real one may look different.` }),
+        photo && !photo.rendered && el("p", { className: "credit" }, `${photo.alt}${photo.near ? ", near the ride" : ""}. Photo: `, link(photo.credit, photo.source), ", ", link(photo.licence, photo.licenceUrl), photo.cropped ? ", cropped" : "")),
     ];
   }
   let rideMap;
