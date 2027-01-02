@@ -71,7 +71,7 @@
 <main>
   <section class="wrap home" id="choices" aria-label="What would you like to do?" data-australia>
     <div class="choices">
-      <a href="#planner" data-view="trip"><img src="photos/medium/cradle-mountain.jpg" alt=""><strong>Plan a trip</strong> <span id="choice-plan">Join places into days, with times and directions.</span></a>
+      <a href="#planner" data-view="trip"><img src="photos/medium/cradle-mountain.jpg" alt=""><strong>Plan a trip</strong> <span id="choice-plan">Have one built for you, or pick your own places.</span></a>
       <a href="#ideas-top" data-view="ideas"><img src="photos/medium/uluru.jpg" alt=""><strong>Ideas</strong> <span id="choice-ideas">Best known trips, weekends and what's on.</span></a>
       <a href="#day-trips" data-view="places"><img src="photos/medium/blue-mountains.jpg" alt=""><strong>Day trips</strong> <span id="choice-day">Places close enough to be home for dinner.</span></a>
       <a href="#overseas" data-view="overseas"><img src="photos/medium/kyoto.jpg" alt=""><strong>Overseas trips</strong> <span id="choice-overseas">Bali, Japan and a few more.</span></a>
@@ -271,21 +271,37 @@
     <div class="planner" id="planner">
       <div class="wrap">
         <h2>Plan a trip</h2>
-        <p id="plan-intro">Add up to eight places. The guide works out the days, the driving and the times.</p>
+        <p id="plan-intro">Answer three questions for a ready plan, or add your own places. The guide works out the days, the driving and the times.</p>
+        <form class="builder" id="builder">
+          <h3>Build a trip for me</h3>
+          <div class="builder-choices">
+            <label class="build-where">Where <select id="build-where"></select></label>
+            <label>How long <select id="build-days"></select></label>
+            <label>Travel in a day <select id="build-pace"><option value="gentle">Up to 3 hours</option><option value="keen">Up to 5 hours</option></select></label>
+          </div>
+          <fieldset class="chips" id="build-likes"><legend>What do you like?</legend></fieldset>
+          <button type="submit" class="primary">Build my trip</button>
+        </form>
         <form class="plan-add" id="plan-add">
-          <label for="plan-place">Add a place</label>
+          <label for="plan-place">Add a place yourself</label>
           <input type="text" id="plan-place" placeholder="Type a name" autocomplete="off" enterkeyhint="done">
           <button type="submit" class="primary">Add</button>
         </form>
         <p id="plan-status" role="status"></p>
         <div id="plan-starters">
-          <h3>Not sure yet?</h3>
+          <h3>Looking for ideas?</h3>
           <p class="actions"><a class="button" href="#getaways" data-australia>Weekends and short breaks</a> <a class="button" href="#chooser">Pick from the list</a></p>
           <h3 id="ideas-title">Start with a ready-made trip</h3>
         </div>
         <div class="ideas" id="ideas"></div>
         <p class="shared-note" id="plan-shared" hidden><span id="plan-from">Someone shared this plan with you.</span> <button type="button" id="plan-keep">Keep it</button> <button type="button" id="plan-back">Back to my own</button></p>
         <div id="plan" hidden>
+          <p class="built" id="built" hidden>Built from your answers. Change anything you like. <button type="button" id="build-again">Try another</button> <button type="button" id="build-change">Change my answers</button></p>
+          <form class="plan-name" id="plan-name">
+            <label for="plan-title">Trip name</label>
+            <input type="text" id="plan-title" maxlength="60" autocomplete="off" enterkeyhint="done">
+            <button type="submit" id="plan-save"></button>
+          </form>
           <div class="plan-map" id="plan-map-home"></div>
           <div class="plan-settings">
             <label>Date <input type="date" id="plan-date"></label>
@@ -303,6 +319,11 @@
             <button type="button" id="plan-clear">Start again</button>
           </div>
         </div>
+        <section class="my-trips" id="my-trips" aria-labelledby="my-trips-title" hidden>
+          <h3 id="my-trips-title">My trips</h3>
+          <ul id="my-trips-list"></ul>
+          <p>Kept in this browser. Changes to an open trip save by themselves.</p>
+        </section>
       </div>
     </div>
   </section>

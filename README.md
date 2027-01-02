@@ -45,6 +45,12 @@ This repository is public, so keep travel dates, bookings, addresses and names o
 - After adding a place, run `tools/build-drives.py tas` and `tools/build-toilets.py 2026-12-16.0 tas`.
 - `tools/build-outlines.py` draws the state shapes in `assets/geo.js`, `assets/australia.js` and each `outline.js`.
 
+## Trip builder and My trips
+
+"Build a trip for me" takes days, travel in a day and likes. `PLANNER.build()` in `assets/planner.js` tries many random trips that get home on time and keeps the best one. `buildTrip()` in `assets/app.js` decides what each place is worth: likes, best known places and hearts count for more, places already visited or close to home for less, and closed or off season places are left out. It only plans a night where `data/practical.js` has somewhere to stay, unless nothing else fits.
+
+My trips are named plans from every state, kept in the browser under `places-ill-go:trips` and included in the backup file. An open one saves its own changes.
+
 ## Search
 
 Typing in the front page box suggests places, short breaks, beaches, bushwalks, Big Things and states (`suggest()` in `assets/app.js`). Plan a trip uses the same list for places. With nothing typed it shows what was looked at lately, kept in the browser.
