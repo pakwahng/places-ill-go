@@ -133,6 +133,10 @@
     fact("This holiday", (place.holidays ?? []).filter((h) => h.until >= localToday()).map((h) => h.text).join(" "));
     fact("When to go", place.when);
     fact("Getting around", place.gettingAround);
+    const practical = window.PRACTICAL[place.id] ?? {};
+    fact("Where to stay", practical.stay);
+    fact("Without a car", practical.noCar);
+    fact("With children", practical.kids);
     fact("Eat", place.eat);
     fact("Cost", place.cost);
     fact("Parking", place.parking);
@@ -647,7 +651,7 @@
   function creditLine({ credit, licence, licenceUrl, source, cropped, rendered }, label = "Main photo") {
     if (rendered) return el("p", { className: "credit", textContent: `${RENDERED}. We found no photo of this place that's free to use, so the real one may look different.` });
     return el("p", { className: "credit" }, `${label}: `, el("a", { href: source, textContent: credit }), ", ",
-      el("a", { href: licenceUrl, textContent: licence }), cropped ? ", cropped" : "");
+      licenceUrl ? el("a", { href: licenceUrl, textContent: licence }) : licence, cropped ? ", cropped" : "");
   }
 
   function photoFigure(photo, src, instead) {

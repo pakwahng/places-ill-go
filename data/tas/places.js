@@ -134,6 +134,13 @@ window.SITE = {
         licenceUrl: "https://creativecommons.org/licenses/by-sa/2.0/",
         source: "https://commons.wikimedia.org/wiki/File:Hobart_Tasmania_Salamanca_Place.jpg",
       },
+      secondPhoto: {
+        alt: "Mona's rusted steel and concrete walls above the Derwent",
+        credit: "Bahnfrend",
+        licence: "CC BY-SA 4.0",
+        licenceUrl: "https://creativecommons.org/licenses/by-sa/4.0",
+        source: "https://commons.wikimedia.org/wiki/File:MONA,_2013_(02).jpg",
+      },
       lat: -42.8866,
       lon: 147.3329,
       driveMinutes: 5,

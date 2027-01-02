@@ -197,6 +197,13 @@ window.SITE = {
         licenceUrl: "https://creativecommons.org/licenses/by-sa/4.0/",
         source: "https://commons.wikimedia.org/wiki/File:Floodplains_at_Ubirr%2C_Kakadu_National_Park.jpg",
       },
+      secondPhoto: {
+        alt: "Pink lotus flowers and lily pads on Yellow Water",
+        credit: "Dietmar Rabich",
+        licence: "CC BY-SA 4.0",
+        licenceUrl: "https://creativecommons.org/licenses/by-sa/4.0",
+        source: "https://commons.wikimedia.org/wiki/File:Kakadu_(AU),_Kakadu_National_Park,_Yellow_Water_--_2019_--_3957.jpg",
+      },
       lat: -12.8637,
       lon: 132.8115,
       driveMinutes: 170,
