@@ -414,7 +414,7 @@
 <noscript><p class="wrap">The maps and places on this page need JavaScript turned on.</p></noscript>
 <script>
   // Each state has its own places. The browser runs these in order before the scripts below.
-  for (const file of ["places", "drives", "starts", ...(window.STATE.isHome ? [] : ["outline"])]) document.write(`<script src="${window.STATE.folder}${file}.js"><\/script>`);
+  for (const file of ["places", "drives", "starts", "outdoors", ...(window.STATE.isHome ? [] : ["outline"])]) document.write(`<script src="${window.STATE.folder}${file}.js"><\/script>`);
 </script>
 <script src="data/overseas.js"></script>
 <script src="data/start-towns.js"></script>

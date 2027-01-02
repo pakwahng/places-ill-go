@@ -1,7 +1,7 @@
 // The summer beaches page: ranks data/beaches.js by what the visitor wants and the day they're going, and opens a page for each one.
 (() => {
   const { BEACHES, OUTDOORS } = window;
-  const { el, STATES, SHORT, days: dates, kmBetween, kmWords, weatherOn, waveOn } = OUTDOORS;
+  const { el, STATES, SHORT, days: dates, kmBetween, kmWords, saveButton, tripButton, weatherOn, waveOn } = OUTDOORS;
   const $ = (id) => document.getElementById(id);
   const FIRST = 12; // cards shown before "Show more"
   const byId = new Map(BEACHES.list.map((b) => [b.id, b]));
@@ -38,6 +38,7 @@
     sand: { label: "Beautiful sand", order: "best sand first", score: (b) => b.sand[0] * 5 + wellLiked(b), why: (b) => b.sand[1], part: "sand" },
     reviews: { label: "Top reviews", order: "best reviews first", score: wellLiked, why: (b) => (b.reviews ? `${b.reviews.score} out of 5 from ${b.reviews.count.toLocaleString("en-AU")} Tripadvisor reviews.` : "No score found."), part: "reviews" },
   };
+  NEEDS.saved = { ...NEEDS.all, label: "Saved", order: "your saved ones, best first" };
   const hazardLevel = (n) => (n >= 9 ? "extreme" : n >= 7 ? "high" : n >= 4 ? "moderate" : "low");
   const hazardBadge = (b, short) => (b.noSwim ? el("span", { className: "hazard hazard-extreme", textContent: "Don't swim" })
     : b.hazard == null ? el("span", { textContent: "Not found" })
@@ -73,7 +74,7 @@
   function found() {
     const need = NEEDS[choice.need];
     return BEACHES.list
-      .filter((b) => (!choice.state || b.state === choice.state) && (!choice.far || km(b) <= Number(choice.far)) && (!choice.patrolled || patrolled(b)))
+      .filter((b) => (!choice.state || b.state === choice.state) && (!choice.far || km(b) <= Number(choice.far)) && (!choice.patrolled || patrolled(b)) && (choice.need !== "saved" || OUTDOORS.isSaved("beach", b)))
       .sort(choice.order === "near" ? (a, b) => km(a) - km(b) : (a, b) => need.score(b) - need.score(a));
   }
 
@@ -93,7 +94,7 @@
   }
   function card(b) {
     const open = el("button", { type: "button", textContent: b.name, onclick: () => show(b.id) });
-    return el("li", { className: "beach-card" },
+    return el("li", { className: "beach-card" }, saveButton("beach", b),
       b.photo && el("img", { className: "photo", src: picture(b, "medium"), alt: b.photo.alt, loading: "lazy" }),
       el("div", { className: "beach-card-body" },
         el("div", {}, el("h3", {}, open), el("p", { className: "beach-where", textContent: `${b.area}, ${SHORT[b.state]}. ${kmText(b)}` })),
@@ -198,6 +199,7 @@
         nearby(b),
         el("p", { className: "actions" },
           el("a", { className: "button primary", textContent: "Get directions", href: `https://www.google.com/maps/dir/?api=1&destination=${b.lat},${b.lon}` }),
+          saveButton("beach", b), tripButton("beach", b),
           b.guide && link("Plan a day around it", `./${b.state === "vic" ? "" : `?state=${b.state}`}#${b.guide}`),
           ...(b.links ?? []).map(([text, href]) => link(text, href))),
         photo && el("p", { className: "credit" }, `${photo.alt}. Photo: `, link(photo.credit, photo.source), ", ", link(photo.licence, photo.licenceUrl), photo.cropped ? ", cropped" : "")),

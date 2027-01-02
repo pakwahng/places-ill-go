@@ -38,7 +38,7 @@
   }
   function card(kind, { item, s }) {
     const k = KINDS[kind], photo = k.photo(item);
-    return el("li", { className: "beach-card" },
+    return el("li", { className: "beach-card" }, OUTDOORS.saveButton(kind, item),
       photo ? el("img", { className: "photo", src: `photos/${photo}.jpg`, alt: item.photo.alt, loading: "lazy" }) : el("div", { className: "walk-no-photo", ariaHidden: "true", textContent: k.where(item) }),
       el("div", { className: "beach-card-body" },
         item.photo?.rendered && el("span", { className: "rendered", textContent: "Rendered picture, not a photo" }),

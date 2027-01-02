@@ -7,7 +7,7 @@
   const GRADES = ["", "flat and smooth", "easy", "moderate", "hard", "very hard"];
   const COLOURS = ["", "low", "low", "moderate", "high", "extreme"];
   const KINDS = { rail: ["Rail trail", "#b4452f"], path: ["Shared path", "#1668a8"], mtb: ["Mountain bike trails", "#2d6a45"], tour: ["Long distance", "#6d3f8f"] };
-  const NEEDS = { all: "Anything", rail: "Rail trails", path: "Paths", mtb: "Mountain biking", kids: "Good with kids", coast: "By the sea", river: "By water", food: "Food and wine", train: "No car needed" };
+  const NEEDS = { all: "Anything", rail: "Rail trails", path: "Paths", mtb: "Mountain biking", kids: "Good with kids", coast: "By the sea", river: "By water", food: "Food and wine", train: "No car needed", saved: "Saved" };
   const BIKES = { any: "Any bike", gravel: "Gravel bike, hybrid or mountain bike", mountain: "Mountain bike" };
   // Each suggestion sets the finder. `pick` is the same test, used to name the nearest ride that fits.
   const IDEAS = [
@@ -24,7 +24,7 @@
   const byId = new Map(RIDES.map((w) => [w.id, w]));
 
   const OUTDOORS = window.OUTDOORS;
-  const { el, upper, STATES, SHORT, startOptions, kmBetween, kmWords, suitLine, svg, routeOf, makeMap, drawRoute, heights, saveRoute } = OUTDOORS;
+  const { el, upper, STATES, SHORT, startOptions, kmBetween, kmWords, saveButton, tripButton, suitLine, svg, routeOf, makeMap, drawRoute, heights, saveRoute } = OUTDOORS;
   const link = (textContent, href) => el("a", { textContent, href });
 
   // ---- Today: seasons and dated closures
@@ -42,7 +42,7 @@
   const kmText = (w, from) => kmWords(km(w, from));
 
   // ---- The day they're going, once they pick one
-  const when = OUTDOORS.dayPicker({ kind: "ride", select: $("day"), status: $("day-line"), spots: () => found().sort(ORDERS.near), redraw: () => render() });
+  const when = OUTDOORS.dayPicker({ kind: "ride", select: $("day"), status: $("day-line"), spots: () => [...(current() ? [current()] : []), ...found().sort(ORDERS.near)], redraw: () => { render(); if (current()) follow(); } });
 
   // ---- The list
   const EMPTY = { need: "all", far: "", long: "", hard: "", bike: "", state: "", order: "near", now: false, kids: false, top: false };
@@ -61,7 +61,7 @@
     known: (a, b) => b.tags.includes("top") - a.tags.includes("top") || km(a) - km(b),
     short: (a, b) => a.km - b.km,
   };
-  const fits = (w, c) => (c.need === "all" || w.kind === c.need || w.tags.includes(c.need)) && (!c.state || w.state === c.state) && (!c.far || km(w) <= Number(c.far))
+  const fits = (w, c) => (c.need === "all" || (c.need === "saved" && OUTDOORS.isSaved("ride", w)) || w.kind === c.need || w.tags.includes(c.need)) && (!c.state || w.state === c.state) && (!c.far || km(w) <= Number(c.far))
     && rightLength(w, c.long) && (!c.hard || w.grade <= Number(c.hard)) && (!c.bike || SUITS[c.bike].includes(w.bike)) && (!c.kids || w.tags.includes("kids")) && (!c.top || w.tags.includes("top"))
     && (!c.now || (inSeason(w) && !closed(w)));
   const found = () => RIDES.filter((w) => fits(w, choice)).sort(ORDERS[choice.order]);
@@ -93,7 +93,7 @@
   }
 
   function card(w) {
-    return el("li", { className: "beach-card" },
+    return el("li", { className: "beach-card" }, saveButton("ride", w),
       w.photo ? el("img", { className: "photo", src: `photos/medium/${w.photo.use}.jpg`, alt: w.photo.alt, loading: "lazy" }) : shape(w),
       el("div", { className: "beach-card-body" },
         kindTag(w),
@@ -221,6 +221,7 @@
         nearby(w),
         el("p", { className: "actions" },
           el("a", { className: "button primary", textContent: "Get directions", href: `https://www.google.com/maps/dir/?api=1&destination=${encodeURIComponent(w.start)}` }),
+          saveButton("ride", w), tripButton("ride", w),
           w.guide && link("Plan a day around it", `./${w.state === "vic" ? "" : `?state=${w.state}`}#${w.guide}`)),
         photo && el("p", { className: "credit" }, `${photo.alt}${photo.near ? ", near the ride" : ""}. Photo: `, link(photo.credit, photo.source), ", ", link(photo.licence, photo.licenceUrl), photo.cropped ? ", cropped" : "")),
     ];

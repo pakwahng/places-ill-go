@@ -88,7 +88,7 @@
   const dayMinutes = (trip) => isWeekend(trip) ? Infinity : Math.round(trip.plan.reduce((sum, [drive, , stay]) => sum + drive + stay, trip.driveHome) / 5) * 5;
 
   const lengthOf = (trip) => isWeekend(trip) ? `${trip.nights} night${trip.nights > 1 ? "s" : ""}` : `${formatDrive(dayMinutes(trip))} day`;
-  const numbered = (trip) => `${trip.number}. ${trip.name}`;
+  const numbered = (trip) => trip.number ? `${trip.number}. ${trip.name}` : trip.name;
 
   function el(tag, props = {}, ...children) {
     const node = Object.assign(document.createElement(tag), props);
@@ -731,7 +731,23 @@
   /* ---------- Saved trips and filters ---------- */
 
   const tripIds = new Set(trips.map((t) => t.id));
-  const saved = new Set(loadSaved().filter((id) => tripIds.has(id)));
+  // Beaches, bushwalks and bike rides have their own pages, but their hearts and trip stops are kept with the places.
+  const OUTDOOR_PAGES = { beach: "beaches", walk: "walks", ride: "rides" };
+  const outdoors = (window.OUTDOOR_STOPS ?? []).map(([id, name, area, lat, lon, stay, nights, near, start, closedUntil]) => {
+    const place = trips.find((t) => t.id === near), [, kind, itsId] = /^(\w+?)-(.+)$/.exec(id), from = place.flyTo ?? START;
+    const closed = closedUntil >= localToday() && `Closed until about ${new Intl.DateTimeFormat("en-AU", { day: "numeric", month: "long", year: "numeric" }).format(new Date(`${closedUntil}T12:00`))}.`;
+    return {
+      id, name, area, lat, lon, stay, nights, near: place, state: STATE.id, page: OUTDOOR_PAGES[kind], href: `${OUTDOOR_PAGES[kind]}.html#${itsId}`,
+      isAway: place.isAway, flyTo: place.flyTo, byPlane: place.byPlane, byBoat: place.byBoat,
+      driveMinutes: Number.isFinite(from.lat) ? PLANNER.estimate(from, { lat, lon }, from, place, place.driveMinutes) : place.driveMinutes,
+      directionsTo: start || `${name}, ${area}, ${STATE.short}`, mapsTo: start || `${lat},${lon}`, ...(closed && { headsUp: closed }),
+    };
+  });
+  const outdoorIds = new Set(outdoors.map((t) => t.id));
+  PLANNER.addStops(outdoors);
+  PLANNER.findSpots((id) => trips.find((t) => t.id === id));
+  const saved = new Set(loadSaved().filter((id) => tripIds.has(id) || outdoorIds.has(id)));
+  const savedPlaces = () => trips.filter((t) => saved.has(t.id)), savedOutdoors = () => outdoors.filter((t) => saved.has(t.id));
   const visits = Object.fromEntries(Object.entries(read(VISITS_KEY) ?? {}).filter(([id]) => tripIds.has(id))); // { olinda: { been, rating, note } }
   const sharedIds = (new URLSearchParams(location.search).get("trips") ?? "").split(",").filter((id) => tripIds.has(id));
   const filter = { words: [], been: BEEN_CHOICES[0][1], drive: DRIVE_CHOICES[0][1], maxDay: Infinity, reach: "all", types: new Set(), region: "", savedOnly: false, shared: sharedIds.length ? new Set(sharedIds) : null };
@@ -869,14 +885,15 @@
   function drawOtherPages(shown) {
     const byId = (id) => document.getElementById(id), box = byId("other-pages"), more = byId("other-pages-more");
     const scored = (list) => list.map((p) => ({ p, points: pointsFor(p.fields) })).filter((h) => h.points);
-    const hits = !filter.words.length || !otherPages ? [] : scored(otherPages).sort((a, b) => b.points + 10 * (b.p.state === STATE.id) - a.points - 10 * (a.p.state === STATE.id));
+    const hits = filter.savedOnly && !filter.words.length ? savedOutdoors().map((t) => ({ p: { ...t, id: t.href.split("#")[1] }, points: 0 })) : !filter.words.length || !otherPages ? [] : scored(otherPages).sort((a, b) => b.points + 10 * (b.p.state === STATE.id) - a.points - 10 * (a.p.state === STATE.id));
     box.hidden = !hits.length;
     if (box.hidden) return false;
     byId("other-pages-list").replaceChildren(...hits.map(({ p }, i) => el("li", { hidden: i >= ELSEWHERE_SHOWN }, leaving(el("a", { href: `${p.page}.html#${p.id}` },
       el("strong", { textContent: p.name }), el("span", { textContent: `${OTHER_PAGES[p.page][0]}, ${p.area}, ${window.STATES[p.state].name}` }))))));
     more.hidden = hits.length <= ELSEWHERE_SHOWN;
     more.textContent = `Show ${hits.length - ELSEWHERE_SHOWN} more`;
-    const guides = Math.max(0, ...trips.filter((t) => shown.has(t.id)).map(searchPoints), ...scored(everywhere).map((h) => h.points));
+    byId("other-pages-title").textContent = filter.words.length ? "Beaches, bushwalks, bike rides and Big Things" : "Beaches, bushwalks and bike rides";
+    const guides = Math.max(0, ...trips.filter((t) => shown.has(t.id)).map(searchPoints), ...(filter.words.length ? scored(everywhere) : []).map((h) => h.points));
     if (filter.words.length > 1 && byId("elsewhere-states").childElementCount === 0 && hits[0].points > guides) byId("found").closest(".split > div").prepend(box);
     else byId("empty").before(box);
     return true;
@@ -1130,7 +1147,7 @@
 
   /* ---------- Trip planner ---------- */
 
-  const tripById = new Map(trips.map((t) => [t.id, t]));
+  const tripById = new Map([...trips, ...outdoors].map((t) => [t.id, t]));
   const fromHome = (id) => tripById.get(id).driveMinutes;
   const linked = new URLSearchParams(location.search);
   const emptyPlan = () => ({ stops: [], leave: 540, date: "" });
@@ -1145,7 +1162,7 @@
   let isShared = sharedPlan.stops.length > 0; // someone else's plan is only a preview until it's kept
   const ownBreak = isShared && window.GETAWAYS?.find((g) => g.id === linked.get("break")); // opened from one of this guide's short breaks
   let plan = isShared ? sharedPlan : ownPlan();
-  let route; // the line on the map
+  let route, outdoorPins; // the line on the map, and its beaches, walks and rides
 
   function savePlan(change = {}) {
     plan = { ...plan, ...change };
@@ -1266,6 +1283,7 @@
 
   function newStop(id) {
     const trip = tripById.get(id);
+    if (trip.href) return { id, stay: trip.stay, nights: trip.nights };
     const there = isWeekend(trip) ? 180 : trip.plan.reduce((sum, [, , stay]) => sum + stay, 0);
     return { id, stay: STAY_CHOICES.findLast((m) => m <= Math.max(30, Math.min(there, 240))), nights: isWeekend(trip) ? 1 : 0 };
   }
@@ -1307,7 +1325,7 @@
 
   // Later days start from wherever you are. The phone browser version of Google Maps takes three stops on the way, so days are split up.
   function routeLinks(day) {
-    const names = day.legs.map((leg) => tripById.get(leg.id).directionsTo);
+    const names = day.legs.map((leg) => tripById.get(leg.id)).map((trip) => trip.mapsTo ?? trip.directionsTo);
     const links = [];
     const most = STATE.byTrain ? 1 : 4; // Google's train directions take no stops on the way
     for (let i = 0; i < names.length; i += most) {
@@ -1357,8 +1375,8 @@
       b.addEventListener("click", onClick);
       return b;
     };
-    const name = el("button", { type: "button", className: "stop-name", textContent: numbered(trip) });
-    name.addEventListener("click", () => openPlace(trip.id));
+    const name = trip.href ? el("a", { className: "stop-name", href: trip.href, textContent: trip.name }) : el("button", { type: "button", className: "stop-name", textContent: numbered(trip) });
+    if (!trip.href) name.addEventListener("click", () => openPlace(trip.id));
     const f = plan.date && forecast?.find((d) => d.date === dateOf(day.day).toISOString().slice(0, 10))?.byTrip[trip.id];
     const stays = STAY_CHOICES.includes(leg.stay) ? STAY_CHOICES : [...STAY_CHOICES, leg.stay].sort((a, b) => a - b);
     const row = el("li", { className: "stop" }, el("time", { textContent: formatClock(leg.arrive) }),
@@ -1432,6 +1450,11 @@
     say("");
     if (!route) return;
     route.setLatLngs(plan.stops.map((s) => latLng(tripById.get(s.id))));
+    outdoorPins.clearLayers();
+    for (const trip of plan.stops.map((s) => tripById.get(s.id)).filter((t) => t.href)) {
+      L.circleMarker(latLng(trip), { radius: 9, color: "#fff", weight: 2, fillColor: "#a3361f", fillOpacity: 1 }).bindTooltip(trip.name, { permanent: true, direction: "right", offset: [8, 0] })
+        .on("click", () => { location.href = trip.href; }).addTo(outdoorPins);
+    }
     if (view === "trip") homeMap();
   }
 
@@ -1492,7 +1515,7 @@
     }
     download(`Trip-Plan-${fileDate()}a.ics`, "text/calendar", PLANNER.calendar(planDays(), plan.date, (leg) => {
       const trip = tripById.get(leg.id);
-      return { name: trip.name, place: trip.directionsTo, notes: [`${formatDrive(leg.drive)} drive to get here.`, `Eat: ${trip.eat}`, trip.headsUp && `Heads up: ${trip.headsUp}`, `${PAGE_URL}#${trip.id}`].filter(Boolean).join("\n") };
+      return { name: trip.name, place: trip.directionsTo, notes: [`${formatDrive(leg.drive)} drive to get here.`, trip.eat && `Eat: ${trip.eat}`, trip.headsUp && `Heads up: ${trip.headsUp}`, trip.href ? new URL(trip.href, location.href).href : `${PAGE_URL}#${trip.id}`].filter(Boolean).join("\n") };
     }));
     say("Calendar file saved. Open it to add the stops.");
   }
@@ -1554,7 +1577,7 @@
       say(same ? "This is already the quickest order." : `Reordered for the least ${ABROAD ? "travel" : "driving"}.`);
     });
     byId("plan-saved").addEventListener("click", () => {
-      const picks = trips.filter((t) => saved.has(t.id)).slice(0, PLANNER.MAX_STOPS).map((t) => plan.stops.find((s) => s.id === t.id) ?? newStop(t.id));
+      const picks = [...savedPlaces(), ...savedOutdoors()].sort((a, b) => a.driveMinutes - b.driveMinutes).slice(0, PLANNER.MAX_STOPS).map((t) => plan.stops.find((s) => s.id === t.id) ?? newStop(t.id));
       savePlan({ stops: PLANNER.bestOrder(picks, fromHome) });
       if (saved.size > picks.length) say("A trip holds eight stops, so this uses your eight closest hearts.");
       goTo("planner");
@@ -1579,6 +1602,7 @@
     byId("plan-keep").addEventListener("click", () => leaveShared({}));
     byId("plan-back").addEventListener("click", () => leaveShared(ownPlan()));
     route = L.polyline([], { color: "#a3361f", weight: 3, dashArray: "6 7", interactive: false }).addTo(tripMap);
+    outdoorPins = L.layerGroup().addTo(tripMap);
     drawPlan();
     setUpBuilder();
   }
@@ -2413,7 +2437,7 @@
     byId("saved-only").textContent = `Saved (${saved.size})`;
     byId("saved-only").ariaPressed = String(filter.savedOnly);
     byId("share").hidden = byId("plan-saved").hidden = !saved.size;
-    byId("compare").hidden = saved.size < 2;
+    byId("compare").hidden = savedPlaces().length < 2;
     if (byId("home-saved")) {
       byId("home-saved").hidden = !saved.size;
       byId("home-saved").firstChild.textContent = `Saved (${saved.size})`;
@@ -2422,7 +2446,7 @@
     const elsewhere = drawElsewhere(shown);
     const onOtherPages = drawOtherPages(shown);
     byId("empty").hidden = shown.size > 0 || elsewhere || onOtherPages;
-    byId("empty").textContent = filter.savedOnly && !saved.size ? "Nothing saved yet. Tap the heart on a place to keep it here." : "No trips match. Try a different word, or clear the filters to see them all.";
+    byId("empty").textContent = filter.savedOnly && !saved.size ? "Nothing saved yet. Tap the heart on a place, beach, walk or ride to keep it here." : "No trips match. Try a different word, or clear the filters to see them all.";
     byId("chooser").classList.toggle("is-narrowed", shown.size < total);
     byId("chooser").classList.toggle("is-saved", filter.savedOnly);
     byId("filters-done").textContent = shown.size ? `Show ${plural(shown.size, "place")}` : "No places match";
@@ -2623,9 +2647,9 @@
   const listText = (list) => [`Times are from ${START.name}.`, ...list.map((t) => `${numbered(t)} (${driveLabel(t)}): ${t.summary}`)].join("\n");
 
   async function shareSaved() {
-    const picks = trips.filter((t) => saved.has(t.id));
+    const picks = savedPlaces(), more = savedOutdoors().map((t) => `${t.name}, ${t.area}: ${new URL(t.href, location.href).href}`);
     const url = `${PAGE_URL}${PAGE_JOIN}trips=${picks.map((t) => t.id).join(",")}&start=${START.id}`;
-    await sendOut("Trip shortlist", listText(picks), url, (text) => { document.getElementById("status").textContent = text; }, "Shortlist copied. Paste it into a message.");
+    await sendOut("Trip shortlist", [...(picks.length ? [listText(picks)] : []), ...more].join("\n"), url, (text) => { document.getElementById("status").textContent = text; }, "Shortlist copied. Paste it into a message.");
   }
 
   // The places showing now as plain numbered text, for someone to answer with a number.

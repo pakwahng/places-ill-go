@@ -5,12 +5,12 @@
   const MONTHS = ["January", "February", "March", "April", "May", "June", "July", "August", "September", "October", "November", "December"];
   const GRADES = ["", "easy", "easy", "moderate", "hard", "very hard"];
   const COLOURS = ["", "low", "low", "moderate", "high", "extreme"];
-  const NEEDS = { all: "Anything", falls: "Waterfalls", coast: "The coast", views: "Big views", forest: "Forest", kids: "Good with kids", dogs: "Dogs allowed", train: "No car needed" };
+  const NEEDS = { all: "Anything", falls: "Waterfalls", coast: "The coast", views: "Big views", forest: "Forest", kids: "Good with kids", dogs: "Dogs allowed", train: "No car needed", saved: "Saved" };
   const FIRST = 12; // cards shown before "Show more"
   const byId = new Map(WALKS.map((w) => [w.id, w]));
 
   const OUTDOORS = window.OUTDOORS;
-  const { el, upper, STATES, SHORT, startOptions, kmBetween, kmWords, suitLine, routeOf, makeMap, drawRoute, heights, saveRoute } = OUTDOORS;
+  const { el, upper, STATES, SHORT, startOptions, kmBetween, kmWords, saveButton, tripButton, suitLine, routeOf, makeMap, drawRoute, heights, saveRoute } = OUTDOORS;
   const link = (textContent, href) => el("a", { textContent, href });
 
   // ---- Today: seasons and dated closures
@@ -28,7 +28,7 @@
   const kmText = (w, from) => kmWords(km(w, from));
 
   // ---- The day they're going, once they pick one
-  const when = OUTDOORS.dayPicker({ kind: "walk", select: $("day"), status: $("day-line"), spots: () => found().sort(ORDERS.near), redraw: () => render() });
+  const when = OUTDOORS.dayPicker({ kind: "walk", select: $("day"), status: $("day-line"), spots: () => [...(current() ? [current()] : []), ...found().sort(ORDERS.near)], redraw: () => { render(); if (current()) follow(); } });
 
   // ---- The list
   const choice = { need: "all", far: "", long: "", hard: "", state: "", order: "near", now: false, all: false };
@@ -44,7 +44,7 @@
     short: (a, b) => a.km - b.km,
   };
   const found = () => WALKS
-    .filter((w) => (choice.need === "all" || w.tags.includes(choice.need)) && (!choice.state || w.state === choice.state) && (!choice.far || km(w) <= Number(choice.far))
+    .filter((w) => (choice.need === "all" || (choice.need === "saved" ? OUTDOORS.isSaved("walk", w) : w.tags.includes(choice.need))) && (!choice.state || w.state === choice.state) && (!choice.far || km(w) <= Number(choice.far))
       && rightLength(w) && (!choice.hard || w.grade <= Number(choice.hard)) && (!choice.now || (inSeason(w) && !closed(w))))
     .sort(ORDERS[choice.order]);
 
@@ -58,7 +58,7 @@
   const RENDERED = "Rendered picture, not a photo";
 
   function card(w) {
-    return el("li", { className: "beach-card" },
+    return el("li", { className: "beach-card" }, saveButton("walk", w),
       w.photo ? el("img", { className: "photo", src: `photos/medium/${w.photo.use}.jpg`, alt: w.photo.alt, loading: "lazy" }) : el("div", { className: "walk-no-photo", ariaHidden: "true", textContent: w.park }),
       el("div", { className: "beach-card-body" },
         w.photo?.rendered && el("span", { className: "rendered", textContent: RENDERED }),
@@ -159,6 +159,7 @@
         nearby(w),
         el("p", { className: "actions" },
           el("a", { className: "button primary", textContent: "Get directions", href: `https://www.google.com/maps/dir/?api=1&destination=${encodeURIComponent(w.start)}` }),
+          saveButton("walk", w), tripButton("walk", w),
           w.guide && link("Plan a day around it", `./${w.state === "vic" ? "" : `?state=${w.state}`}#${w.guide}`)),
         photo?.rendered && el("p", { className: "credit", textContent: `${RENDERED}. We found no photo of this walk that's free to use, so the real one may look different.` }),
         photo && !photo.rendered && el("p", { className: "credit" }, `${photo.alt}. Photo: `, link(photo.credit, photo.source), ", ", link(photo.licence, photo.licenceUrl), photo.cropped ? ", cropped" : "")),
