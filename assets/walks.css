@@ -5,3 +5,14 @@
 .walks .beach-pin { background: #2d6a45; }
 .walks .beach-pin:hover { background: var(--gold-light); }
 .walk-known { margin-top: auto !important; font-size: 15px; color: var(--text-mid); }
+/* The route and its ups and downs, here and on the bike rides page. */
+.ride-map { height: 340px; margin: 10px 0 8px; }
+.ride-map-note { font-size: 15px; color: var(--text-mid); }
+.heights { margin: 22px 0; }
+.heights svg { display: block; width: 100%; height: 110px; margin-top: 8px; border-bottom: 1px solid #b9b1a2; }
+.heights-fill { fill: #e9dfc6; }
+.heights-line { fill: none; stroke: var(--navy); stroke-width: 2; vector-effect: non-scaling-stroke; }
+.heights-scale { display: flex; justify-content: space-between; font-size: 14px; color: var(--text-mid); }
+.heights figcaption { margin-top: 6px; }
+@media (max-width: 640px) { .ride-map { height: 270px; } }
+.text-button { min-height: 28px; padding: 0; border: 0; background: none; font: inherit; color: inherit; text-align: left; text-decoration: underline; text-underline-offset: 3px; }

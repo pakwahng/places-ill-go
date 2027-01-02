@@ -11,7 +11,7 @@ const SHELL = ["./", "manifest.webmanifest", "data/places.js", "data/overseas.js
   "assets/d3-geo.js", "assets/style.css", "assets/icon.svg", "assets/icon-192.png", "assets/leaflet/leaflet.js", "assets/leaflet/leaflet.css",
   "assets/fonts/inter-latin-400-normal.woff2", "assets/fonts/inter-latin-600-normal.woff2", "assets/fonts/playfair-display-latin-400-normal.woff2",
   "beaches.html", "data/beaches.js", "data/patrols.js", "assets/beaches.css", "assets/beaches.js",
-  "walks.html", "data/walks.js", "assets/walks.css", "assets/walks.js",
+  "walks.html", "data/walks.js", "data/walk-lines.js", "assets/outdoors.js", "assets/walks.css", "assets/walks.js",
   "rides.html", "data/rides.js", "data/ride-lines.js", "assets/rides.css", "assets/rides.js",
   "big-things.html", "data/big-things.js", "assets/big-things.css", "assets/big-things.js"];
 const SMALL_PHOTOS = [...self.SITE.dayTrips, ...self.OVERSEAS].filter((t) => t.photo).map((t) => `photos/small/${t.id}.jpg`);

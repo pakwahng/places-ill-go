@@ -113,6 +113,7 @@ These are saved in the visitor's own browser, like hearts. They aren't part of s
 
 - Take distance, time, grade and closures from the park's own page. Mark `ours` when the park gives no grade.
 - A dated closure goes in `closedUntil`, and drops off by itself. Recheck closures at least each season.
+- Route lines, heights and climbing are in `data/walk-lines.js`, made by `python3 tools/build-walks.py`. For a new walk, add a line to `SPEC` in that file saying how to follow it, run it again and compare its length with the park's. A walk with no line still works, without the map. `assets/outdoors.js` draws the lines here and on the bike rides page.
 - `WALK_LINKS` in `data/popular.js` links guides to their walks. Keep it matching each walk's `guide`.
 - `photo.use` names a file in both `photos/` and `photos/medium/`. New ones go in `photos/walks/`. A walk without a photo shows its park's name instead. A rendered picture has just `use`, `alt` and `rendered: true`, and is labelled.
 

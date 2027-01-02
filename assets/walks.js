@@ -12,11 +12,7 @@
   const START_KEY = "places-ill-go:beach-start"; // shared with the beaches page
   const byId = new Map(WALKS.map((w) => [w.id, w]));
 
-  const el = (tag, props = {}, ...children) => {
-    const node = Object.assign(document.createElement(tag), props);
-    node.append(...children.filter((c) => c != null && c !== false && c !== ""));
-    return node;
-  };
+  const { el, routeOf, makeMap, drawRoute, heights, saveRoute } = window.OUTDOORS;
   const link = (textContent, href) => el("a", { textContent, href });
   const upper = (text) => text[0].toUpperCase() + text.slice(1);
 
@@ -80,7 +76,7 @@
         w.photo?.rendered && el("span", { className: "rendered", textContent: RENDERED }),
         el("div", {}, el("h3", {}, el("button", { type: "button", textContent: w.name, onclick: () => show(w.id) })),
           el("p", { className: "beach-where", textContent: `${w.park === w.name ? "" : `${w.park}, `}${SHORT[w.state]}. ${kmText(w)}` })),
-        el("div", { className: "walk-size" }, gradeBadge(w), el("span", { textContent: size(w) })),
+        el("div", { className: "walk-size" }, gradeBadge(w), el("span", { textContent: `${size(w)}${climbing(w) >= 25 ? `, ${roughly(climbing(w))} m up` : ""}` })),
         el("p", { className: "beach-why", textContent: w.see }),
         closedNote(w),
         el("p", { className: "walk-known", textContent: seasonText(w) })));
@@ -98,22 +94,20 @@
   }
 
   // ---- Map
-  let map, layer;
+  const GREEN = "#2d6a45";
+  let map, layer, lines;
+  const line = (w) => window.WALK_LINES?.[w.id];
   function setUpMap() {
     if (!window.L) return;
-    map = L.map("beach-map", { scrollWheelZoom: false, minZoom: 3, maxZoom: 17, zoomSnap: 0.25 });
-    map.attributionControl.setPrefix(false);
-    map.on("click focus dragstart", () => map.scrollWheelZoom.enable());
-    map.createPane("outline").style.zIndex = 150; // shows when street tiles can't load
-    for (const rings of Object.values(window.AUSTRALIA)) for (const ring of rings) {
-      L.polygon(ring.map(([lon, lat]) => [lat, lon]), { pane: "outline", interactive: false, stroke: false, fillColor: "#2a4460", fillOpacity: 1 }).addTo(map);
-    }
-    if (location.protocol !== "file:") L.tileLayer("https://tile.openstreetmap.org/{z}/{x}/{y}.png", { maxZoom: 19, attribution: '&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> contributors' }).addTo(map);
+    map = makeMap("beach-map");
+    lines = L.layerGroup().addTo(map);
     layer = L.layerGroup().addTo(map);
   }
   function pins(list) {
     if (!map) return;
     layer.clearLayers();
+    lines.clearLayers();
+    for (const w of list) if (line(w)) L.polyline(routeOf(line(w)), { color: GREEN, weight: 4, opacity: 0.85 }).on("click", () => show(w.id)).addTo(lines);
     list.forEach((w, i) => {
       const icon = L.divIcon({ className: "beach-pin", html: String(i + 1), iconSize: [28, 28] });
       // Walks nearer the top of the list sit on top where pins overlap.
@@ -130,11 +124,23 @@
         el("button", { type: "button", textContent: o.name, onclick: () => show(o.id) }),
         el("span", { textContent: `${upper(kmText(o, w))}. ${size(o)}. ${gradeText(o)}.` })))));
   }
+  // All the climbing in the whole walk. Going back the same way climbs every dip again.
+  function climbing(w) {
+    const { u, h } = line(w) ?? {};
+    if (u == null) return null;
+    return w.type === "return" ? 2 * u - (h.at(-1) - h[0]) : u;
+  }
+  const roughly = (m) => (m < 100 ? Math.round(m / 10) * 10 : Math.round(m / 50) * 50).toLocaleString("en-AU");
+  function climbText(w) {
+    const m = climbing(w);
+    return m == null ? "" : m < 25 ? "Hardly any climbing" : `About ${roughly(m)} m of climbing`;
+  }
   function page(w) {
     const facts = el("dl", { className: "beach-facts" });
     const fact = (label, ...value) => facts.append(el("div", {}, el("dt", { textContent: label }), el("dd", {}, ...value)));
     fact("Distance", `${w.km} km ${w.type}`);
     fact("Time", w.time);
+    if (climbText(w)) fact("Climbing", `${climbText(w)} in all${w.type === "return" ? ", there and back" : ""}. Worked out from a height map, so it's an estimate.`);
     fact("How hard", gradeBadge(w), w.ours ? " This guide's estimate." : "");
     fact("Season", seasonText(w));
     fact("Start", w.start);
@@ -142,6 +148,7 @@
     if (w.tags.includes("train")) fact("No car", "You can get there by train, bus or ferry. Check times before you go.");
     fact("Closures", link(`Check ${new URL(w.link).host.replace("www.", "")} before you go`, w.link));
     const { photo } = w;
+    const has = window.L && line(w);
     return [
       photo ? el("img", { src: `photos/${photo.use}.jpg`, alt: photo.alt }) : el("div", { className: "no-photo" }),
       el("div", { className: "beach-body" },
@@ -151,6 +158,12 @@
         el("p", { textContent: w.see }),
         closedNote(w),
         notes(w) && el("p", { className: "heads-up", textContent: notes(w) }),
+        has && el("h3", { textContent: "The route" }),
+        has && el("div", { className: "map ride-map", id: "walk-map" }),
+        has && el("p", { className: "ride-map-note" },
+          line(w).part ? "Only part of this walk is on the map, so follow the signs. " : "A simplified line, so follow the signs and the park's own map. ",
+          el("button", { type: "button", className: "text-button", textContent: "Save the route for your phone or watch (GPX)", onclick: () => saveRoute(w, line(w)) })),
+        heights(line(w), { far: w.type === "return" ? "turns around at" : w.type === "loop" ? "comes back to" : "ends at" }),
         facts,
         nearby(w),
         el("p", { className: "actions" },
@@ -172,6 +185,7 @@
     if (!box.open) box.showModal();
     $("beach-page").scrollTop = 0;
     $("walk-name").focus();
+    drawRoute("walk-map", w, line(w), { colour: GREEN });
   }
   function closeWalk() {
     if (!current()) return;
@@ -229,5 +243,9 @@
   setUpMap();
   render();
   follow();
+  // The route lines come last, so the page doesn't wait for them.
+  const routes = el("script", { src: "data/walk-lines.js" });
+  routes.addEventListener("load", () => { render(); follow(); });
+  document.body.append(routes);
   if ("serviceWorker" in navigator && location.protocol !== "file:") navigator.serviceWorker.register("sw.js").catch(() => {});
 })();
