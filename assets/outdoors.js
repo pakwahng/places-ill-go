@@ -107,31 +107,38 @@ window.OUTDOORS = (() => {
 
   // How well a day suits a ride, walk or swim: { points out of 100, label, why, stay: true when it's better not to go }.
   // Each part of the weather takes points off, and the worst part is the one the page mentions.
+  const POOR_WET = /^(Poor|Don't|Not|No|Skip|Stay|Rare|Roads|Change)\b/; // how a guide's words for a wet day start when it isn't worth going
   const PER = {
     ride: (r, f) => [["heat", (f.max - 27) * 4], ["cold", (12 - f.max) * 3], ["wind", (f.wind - 20) * 2.5], ["rain", f.rain * .3 + Math.min(f.mm, 12) * 3], ["mud", r.kind === "mtb" && f.mm >= 5 ? 35 : 0]],
     walk: (w, f) => [["heat", (f.max - 25) * (w.grade > 2 ? 5 : 3.5)], ["cold", (9 - f.max) * 4], ["wind", (f.gusts - 40) * (w.grade > 3 || w.tags.includes("views") || w.tags.includes("coast") ? 1.5 : .8)], ["rain", f.rain * (w.tags.includes("falls") ? .15 : .3) + Math.min(f.mm, 12) * 2.5]],
     beach: (b, f, wave) => [["cool", (24 - f.max) * 4], ["waves", ((wave ?? 0) - 1.2) * 28], ["wind", (f.wind - 22) * 2.2], ["rain", f.rain * .25 + Math.min(f.mm, 12) * 2], ["heat", (f.max - 37) * 5]],
+    place: (p, f) => {
+      const has = (tag) => p.tags.includes(tag), [rain, mm] = has("rain") ? [.05, .3] : POOR_WET.test(p.wet) ? [.6, 4] : [.35, 2.5];
+      return [["heat", (f.max - 29) * (has("hot") ? 2 : has("rain") ? 2.5 : has("walk") ? 5 : 4)], ["cold", (13 - f.max) * 2.5], ["wind", (f.gusts - 45) * (has("rain") ? .4 : 1)], ["rain", f.rain * rain + Math.min(f.mm, 12) * mm]];
+    },
   };
   const WHY = {
     ride: { heat: "Hot, so start at sunrise.", cold: "Cold, so take gloves.", wind: "Windy. Ride out into it and home with it behind you.", rain: "Rain about, so take a jacket.", mud: "Rain will make the trails muddy. Give them a day or two to dry.", none: "Mild, dry and not too windy." },
     walk: { heat: "Hot, so start at sunrise and carry extra water.", cold: "Cold, so take warm layers.", wind: "Gusty, so take care on high or open ground.", rain: "Rain about, so expect slippery tracks.", none: "Comfortable walking weather." },
     beach: { cool: "A bit cool for swimming.", waves: "Big waves, so better to watch than to swim.", wind: "Windy on the sand.", rain: "Rain about.", heat: "Very hot sand. Go early or late.", none: "Warm with small waves." },
+    place: { heat: "Hot, so go early or late.", cold: "Cold, so take warm layers.", wind: "Windy.", rain: "Rain about.", none: "Good weather for a day out." },
   };
   function suits(kind, item, iso) {
     const f = weatherOn(item, iso);
     if (!f) return null;
     const wave = kind === "beach" ? waveOn(item, iso) : null;
     const costs = PER[kind](item, f, wave).map(([name, cost]) => [name, Math.max(0, cost)]).sort((a, b) => b[1] - a[1]);
-    const storms = f.code >= THUNDER && f.rain >= 50;
+    const indoors = kind === "place" && item.tags.includes("rain"); // enough to do under a roof
+    const storms = !indoors && f.code >= THUNDER && f.rain >= 50;
     // Hot and windy together is fire weather, so it counts sooner than either alone.
-    const fire = kind !== "beach" && (f.max >= 38 || (f.max >= 32 && f.gusts >= 55));
+    const fire = kind !== "beach" && !indoors && !(kind === "place" && !item.tags.includes("walk")) && (f.max >= 38 || (f.max >= 32 && f.gusts >= 55));
     const wild = f.gusts >= 80 || (wave ?? 0) >= 3.5;
     const points = Math.max(0, 100 - costs.reduce((sum, [, cost]) => sum + cost, 0));
     const stay = storms || fire || wild;
     return {
       f, wave, points: stay ? 0 : points, stay,
       label: stay ? "Better not" : points >= 80 ? "Great" : points >= 60 ? "Good" : points >= 40 ? "Fair" : "Poor",
-      why: storms ? "Storms are likely." : fire ? "Too hot and dry. Check the fire danger and stay out of the bush." : wild ? "Too rough and windy." : costs[0][1] >= 8 ? WHY[kind][costs[0][0]] : kind === "beach" && wave == null ? "Warm and not too windy." : WHY[kind].none,
+      why: storms ? "Storms are likely." : fire ? "Too hot and dry. Check the fire danger and stay out of the bush." : wild ? "Too rough and windy." : costs[0][1] >= 8 ? (kind === "place" && { rain: item.wet, heat: item.hot }[costs[0][0]]) || WHY[kind][costs[0][0]] : kind === "beach" && wave == null ? "Warm and not too windy." : WHY[kind].none,
     };
   }
   const suitBadge = (s) => el("span", { className: `suits suits-${s.stay ? "no" : s.label.toLowerCase()}`, textContent: s.label });
@@ -224,7 +231,7 @@ window.OUTDOORS = (() => {
   // ---- Hearts and trip stops, kept with the guide's places in the visitor's browser. app.js reads both.
   const keyFor = (name, state) => `places-ill-go:${name}${state === "vic" ? "" : `:${state}`}`;
   const MOST_STOPS = 8; // the same as planner.js
-  const stopId = (kind, item) => `${kind}-${item.id}`;
+  const stopId = (kind, item) => (kind === "place" ? item.id : `${kind}-${item.id}`);
   const hearts = (state) => { const ids = read(keyFor("saved", state)); return Array.isArray(ids) ? ids : []; };
   const isSaved = (kind, item) => hearts(item.state).includes(stopId(kind, item));
   function saveButton(kind, item, changed = () => {}) {
@@ -279,7 +286,7 @@ window.OUTDOORS = (() => {
     }
     if (lookout) {
       const [name, lat, lon, km] = lookout;
-      rows.push(row("Lookout", el("a", { href: `https://www.google.com/maps/search/?api=1&query=${lat},${lon}`, target: "_blank", rel: "noopener", textContent: name }), el("span", { textContent: `${away(km)}. Opens a map.` })));
+      rows.push(row("Lookout", el("a", { href: `https://www.google.com/maps/search/?api=1&query=${lat},${lon}`, target: "_blank", rel: "noopener", textContent: name }), el("span", { textContent: `${away(km)}. Opens a map. We haven't checked that it's open.` })));
     }
     return el("div", { className: "nearby day-out" }, el("h3", { textContent: "Make a day of it" }), el("p", { textContent: "Distances are by road." }), el("ul", {}, ...rows));
   }

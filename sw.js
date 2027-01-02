@@ -13,7 +13,7 @@ const SHELL = ["./", "manifest.webmanifest", "data/places.js", "data/overseas.js
   "beaches.html", "data/beaches.js", "data/patrols.js", "data/beach-facts.js", "assets/beaches.css", "assets/beaches.js",
   "walks.html", "data/walks.js", "data/walk-lines.js", "data/day-out.js", "assets/outdoors.js", "assets/walks.css", "assets/walks.js",
   "rides.html", "data/rides.js", "data/ride-lines.js", "assets/rides.css", "assets/rides.js",
-  "good-today.html", "assets/good-today.css", "assets/good-today.js",
+  "good-today.html", "data/good-places.js", "assets/good-today.css", "assets/good-today.js",
   "big-things.html", "data/big-things.js", "assets/big-things.css", "assets/big-things.js"];
 const SMALL_PHOTOS = [...self.SITE.dayTrips, ...self.OVERSEAS].filter((t) => t.photo).map((t) => `photos/small/${t.id}.jpg`);
 

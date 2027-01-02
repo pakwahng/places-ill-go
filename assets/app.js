@@ -733,11 +733,11 @@
   const tripIds = new Set(trips.map((t) => t.id));
   // Beaches, bushwalks and bike rides have their own pages, but their hearts and trip stops are kept with the places.
   const OUTDOOR_PAGES = { beach: "beaches", walk: "walks", ride: "rides" };
-  const outdoors = (window.OUTDOOR_STOPS ?? []).map(([id, name, area, lat, lon, stay, nights, near, start, closedUntil]) => {
+  const outdoors = (window.OUTDOOR_STOPS ?? []).map(([id, name, area, lat, lon, stay, nights, near, start, closedUntil, likes, ...best]) => {
     const place = trips.find((t) => t.id === near), [, kind, itsId] = /^(\w+?)-(.+)$/.exec(id), from = place.flyTo ?? START;
     const closed = closedUntil >= localToday() && `Closed until about ${new Intl.DateTimeFormat("en-AU", { day: "numeric", month: "long", year: "numeric" }).format(new Date(`${closedUntil}T12:00`))}.`;
     return {
-      id, name, area, lat, lon, stay, nights, near: place, state: STATE.id, page: OUTDOOR_PAGES[kind], href: `${OUTDOOR_PAGES[kind]}.html#${itsId}`,
+      id, name, area, lat, lon, stay, nights, likes, best, kind, near: place, state: STATE.id, page: OUTDOOR_PAGES[kind], href: `${OUTDOOR_PAGES[kind]}.html#${itsId}`,
       isAway: place.isAway, flyTo: place.flyTo, byPlane: place.byPlane, byBoat: place.byBoat,
       driveMinutes: Number.isFinite(from.lat) ? PLANNER.estimate(from, { lat, lon }, from, place, place.driveMinutes) : place.driveMinutes,
       directionsTo: start || `${name}, ${area}, ${STATE.short}`, mapsTo: start || `${lat},${lon}`, ...(closed && { headsUp: closed }),
@@ -1218,6 +1218,7 @@
   // "Build a trip for me": days, driving and likes in, a whole plan out.
   const LIKES = [["The coast", ["coast"]], ["Food and wine", ["food"]], ["Animals", ["animals"]], ["History and art", ["history", "art"]], ["Big walks", ["walk"]], ["Waterfalls", ["falls"]], ["Big views", ["views"]]]
     .filter(([, tags]) => trips.some((t) => tags.some((tag) => t.tags.includes(tag))));
+  const OUTDOOR_LIKES = [["A swim", "beach"], ["A bushwalk", "walk"], ["A bike ride", "ride"]].filter(([, kind]) => outdoors.some((t) => t.kind === kind && t.likes));
   const NEAR_HOME = 75; // minutes
   const BUILD_DAYS = [1, 2, 3, 4, 5, 6, 7, 10, 14];
   const offered = new Set(); // what earlier builds used, so another try finds other places
@@ -1225,7 +1226,8 @@
 
   function buildTrip() {
     const byId = (id) => document.getElementById(id), days = Number(byId("build-days").value);
-    const likes = [...byId("build-likes").querySelectorAll(":checked")].map((input) => LIKES[input.value][1]);
+    const likes = [...byId("build-likes").querySelectorAll("[name=like]:checked")].map((input) => LIKES[input.value][1]);
+    const wants = [...byId("build-likes").querySelectorAll("[name=outdoor]:checked")].map((input) => input.value);
     let home;
     try { home = localStorage.getItem("places-ill-go:home"); } catch { /* private browsing */ }
     const atHome = (home ?? "vic") === STATE.id; // someone else is visiting, and sleeps in the city too
@@ -1241,7 +1243,12 @@
       const { id, stay } = newStop(t.id);
       return { id, stay, worth, bed, nights: isWeekend(t) ? t.nights : 1 };
     });
-    const stops = PLANNER.build({ places, days, pace: byId("build-pace").value, fromHome });
+    // A swim, bushwalk or ride they asked for, as stops between the places. Nobody sleeps at one, so the nights stay at the places.
+    const inSeason = ([from, to]) => !from || (from <= to ? month >= from && month <= to : month >= from || month <= to);
+    const outside = outdoors.filter((t) => wants.includes(t.kind) && t.likes && !t.headsUp && !t.flyTo && !t.byPlane && !t.byBoat && inSeason(t.best) && !warned.includes(t.near.id)).map((t) => ({
+      id: t.id, stay: t.stay, nights: 0, bed: null, kind: t.kind, same: PLANNER.driveBetween(t.id, t.near.id) <= 15 ? t.near.id : undefined, worth: (t.likes === 2 ? 4 : 2.2) * (offered.has(t.id) ? .3 : 1) + 3 * saved.has(t.id),
+    }));
+    const stops = PLANNER.build({ places: [...places, ...outside], wants, days, pace: byId("build-pace").value, fromHome });
     if (!stops.length) return say(`Nothing fits that from ${START.name}. Try more days, or more travel in a day.`);
     stops.forEach((s) => offered.add(s.id));
     const before = plan;
@@ -1258,7 +1265,8 @@
     byId("build-where").append(...Object.entries(window.STATES).map(([id, s]) => el("option", { value: id, textContent: s.name, selected: id === STATE.id })));
     byId("build-where").addEventListener("change", (e) => { location.href = `${pageOf(e.target.value)}#planner`; });
     byId("build-days").append(...BUILD_DAYS.map((n) => el("option", { value: n, textContent: n === 1 ? "A day" : `${n} days`, selected: n === 3 })));
-    byId("build-likes").append(...LIKES.map(([label], i) => el("label", {}, el("input", { type: "checkbox", value: i }), label)));
+    byId("build-likes").append(...LIKES.map(([label], i) => el("label", {}, el("input", { type: "checkbox", name: "like", value: i }), label)),
+      ...OUTDOOR_LIKES.map(([label, kind]) => el("label", {}, el("input", { type: "checkbox", name: "outdoor", value: kind }), label)));
     byId("builder").addEventListener("submit", (e) => { e.preventDefault(); buildTrip(); });
     byId("build-again").addEventListener("click", buildTrip);
     byId("build-change").addEventListener("click", () => { plan = emptyPlan(); savePlan(); byId("build-days").focus(); });
