@@ -297,7 +297,7 @@
     rideMap = null;
     if (!window.L || !route(w)) return;
     rideMap = makeMap("ride-map");
-    const shape = L.polyline(route(w), { color: KINDS[w.kind][1], weight: 5, opacity: 0.9, interactive: false }).addTo(rideMap);
+    const shape = L.polyline(route(w), { color: KINDS[w.kind][1], weight: 5, opacity: 0.9, smoothFactor: 0.5, interactive: false }).addTo(rideMap);
     L.marker([w.lat, w.lon], { icon: L.divIcon({ className: `beach-pin ride-${w.kind}`, html: "S", iconSize: [28, 28] }), alt: "Start", title: "Start", interactive: false, keyboard: false }).addTo(rideMap);
     rideMap.fitBounds(shape.getBounds().extend([w.lat, w.lon]), { padding: [20, 20], maxZoom: 15, animate: false });
   }
