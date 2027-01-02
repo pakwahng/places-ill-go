@@ -1,6 +1,7 @@
 {
   const { STATE, START } = window;
-  const { overseas = [], dayTrips, checked, season = { picks: [] }, ideas = [], months, collections = [], regions, notices = [] } = window.SITE;
+  const overseas = window.OVERSEAS;
+  const { dayTrips, checked, season = { picks: [] }, ideas = [], months, collections = [], regions, notices = [] } = window.SITE;
   const popular = window.POPULAR[window.STATE.id] ?? [];
   const ABROAD = Boolean(STATE.abroad);
   const BY = STATE.byTrain ? "by train" : "drive"; // "20 min drive", "20 min by train"
@@ -42,7 +43,7 @@
   // The longer guides and the toilets are big and the front page works without them, so they load just after it.
   let details, detailsLoaded = false;
   const loadDetails = () => details ??= Promise.allSettled([script(`${STATE.folder}stories.js`), ...(ABROAD ? [] : [script(`${STATE.folder}toilets.js`)])]).then(() => { detailsLoaded = true; });
-  const storyOf = (id) => window.STORIES?.[id];
+  const storyOf = (id) => window.OVERSEAS_STORIES[id] ?? window.STORIES?.[id];
   const BIG_NAMES_SHOWN = 8;
   const FEATURED = 5; // how many places the front page shows, a different set each day
   for (const trip of dayTrips) if (popular.includes(trip.id)) trip.tags = ["popular", ...trip.tags];
@@ -293,21 +294,21 @@
   /* ---------- Screens ---------- */
 
   // The page shows one part at a time, and the bar switches between them. Each screen has an address, so the back button works.
-  // Wider screens have room for the map beside the places, and give overseas a screen of its own.
+  // Wider screens have room for the map beside the places.
   const phone = matchMedia("(max-width: 560px)"); // the same width as in style.css
-  const SCREEN_TOPS = ["cover", "chooser", "local-map", "planner", "where-to"];
-  let view = "ideas", firstView = "ideas";
+  const SCREEN_TOPS = ["cover", "ideas-top", "chooser", "day-trips", "local-map", "planner", "where-to", "overseas"];
+  let view = document.body.dataset.view, firstView = view; // "home", or a country's own ideas
   const leftAt = {}; // how far down each screen was
 
   function viewOf(id) {
     const node = document.getElementById(id);
     if (id.startsWith("region-") && !node) return "places";
     if (id.startsWith("break-") && !node) return "ideas";
-    for (const [name, parts] of [["map", "#map-tools"], ["trip", "#planner"], ["start", "#where-to"], ["places", "#chooser, .split"], ["overseas", "#overseas"]]) if (node?.closest(parts)) return onThisScreen(name);
+    for (const [name, parts] of [["home", "body:not(.is-abroad) :is(#cover, #notices, #choices)"], ["map", "#map-tools"], ["trip", "#planner"], ["start", "#where-to"], ["places", "#chooser, .split"], ["overseas", "#overseas"]]) if (node?.closest(parts)) return onThisScreen(name);
     return "ideas";
   }
-  const onThisScreen = (name) => phone.matches ? (name === "overseas" ? "ideas" : name) : (name === "map" ? "places" : name);
-  const isTop = (id) => SCREEN_TOPS.includes(id) || (!phone.matches && id === "overseas");
+  const onThisScreen = (name) => !phone.matches && name === "map" ? "places" : name;
+  const isTop = (id) => SCREEN_TOPS.includes(id);
 
   function setView(next) {
     if (next === view) return false;
@@ -319,7 +320,7 @@
     return true;
   }
   function markTab() {
-    for (const link of document.querySelectorAll(".tab-bar a")) link.ariaCurrent = link.dataset.view === view ? "page" : null;
+    for (const link of document.querySelectorAll(".tab-bar a")) link.ariaCurrent = link.dataset.view === (view === "map" ? "places" : view) ? "page" : null;
   }
 
   function scrollToPart(id, options) {
@@ -343,16 +344,18 @@
     const follow = () => {
       const id = location.hash.slice(1);
       if (hasPage(id)) return; // a guide opens over the screen
+      if (id === "day-trips") openDayTrips();
       if (setView(id ? viewOf(id) : firstView) && id && !isTop(id)) document.getElementById(id)?.scrollIntoView({ behavior: "instant" });
     };
     addEventListener("popstate", follow);
     addEventListener("hashchange", follow);
     // Choosing the screen you're on goes back to its top.
-    for (const link of document.querySelectorAll(".tab-bar a")) link.addEventListener("click", (e) => {
+    for (const link of document.querySelectorAll(":is(.tab-bar, .choices) a[href^='#']")) link.addEventListener("click", (e) => {
       if (e.ctrlKey || e.metaKey || e.shiftKey) return; // a new tab or window
       e.preventDefault();
       if (link.dataset.view === view) return scrollTo({ top: 0 });
       history.pushState(null, "", link.hash);
+      if (link.hash === "#day-trips") openDayTrips();
       setView(link.dataset.view);
     });
     markTab();
@@ -365,6 +368,20 @@
     phone.addEventListener("change", () => { arrange(); setView(onThisScreen(view)); });
     // On a wider screen the bar is clear over the cover, then solid.
     new IntersectionObserver(([entry]) => document.body.classList.toggle("is-past-cover", !entry.isIntersecting), { rootMargin: "-53px 0px 0px" }).observe(document.getElementById("cover"));
+  }
+
+  // The row of links on the Ideas screen moves down the page, without filling up the back button.
+  function setUpJump() {
+    for (const link of document.querySelectorAll("#jump a")) {
+      const part = document.getElementById(link.hash.slice(1));
+      link.hidden = !part || part.hidden;
+      link.addEventListener("click", (e) => {
+        if (e.ctrlKey || e.metaKey || e.shiftKey) return;
+        e.preventDefault();
+        history.replaceState(history.state, "", link.hash);
+        part.scrollIntoView();
+      });
+    }
   }
 
   const regionTrips = (id) => trips.filter((t) => t.region === id);
@@ -416,7 +433,7 @@
         openPlace(`region-${id}`);
       });
       return item;
-    }), ...(overseas.length ? [tile("#overseas", overseas[0], "Overseas", overseas.length)] : []));
+    }));
     document.getElementById("region-filter").append(...Object.entries(regions).map(([value, { name }]) => el("option", { value, textContent: name })));
   }
 
@@ -444,7 +461,6 @@
     document.getElementById("features").after(document.getElementById("practical"));
     document.getElementById("state-guide").prepend(document.getElementById("features"));
     document.getElementById("by-region").after(document.getElementById("forecast"));
-    Object.assign(document.querySelector(".cover-choose"), { href: "#practical", textContent: "Before you go" });
   }
 
   // Remembers the city someone lives near, so the plain address opens there next time.
@@ -712,7 +728,7 @@
   const saved = new Set(loadSaved().filter((id) => tripIds.has(id)));
   const visits = Object.fromEntries(Object.entries(read(VISITS_KEY) ?? {}).filter(([id]) => tripIds.has(id))); // { olinda: { been, rating, note } }
   const sharedIds = (new URLSearchParams(location.search).get("trips") ?? "").split(",").filter((id) => tripIds.has(id));
-  const filter = { words: [], been: BEEN_CHOICES[0][1], drive: DRIVE_CHOICES[0][1], maxDay: Infinity, types: new Set(), region: "", savedOnly: false, shared: sharedIds.length ? new Set(sharedIds) : null };
+  const filter = { words: [], been: BEEN_CHOICES[0][1], drive: DRIVE_CHOICES[0][1], maxDay: Infinity, reach: "all", types: new Set(), region: "", savedOnly: false, shared: sharedIds.length ? new Set(sharedIds) : null };
 
   function read(key) {
     try { return JSON.parse(localStorage.getItem(key)); } catch { return null; }
@@ -897,8 +913,22 @@
     return sentence.length > 120 ? `${sentence.slice(0, 117).replace(/\s+\S*$/, "")}...` : sentence;
   }
 
+  // "Day trips" and "Weekends" narrow what you browse. A search, a region, your hearts or a shared list look through everything.
+  const reachApplies = () => filter.reach !== "all" && !filter.words.length && !filter.region && !filter.savedOnly && !filter.shared;
+  const inReach = (trip) => !reachApplies() || isWeekend(trip) === (filter.reach === "weekend");
+  let reachChosen = false;
+  function setReach(reach) {
+    reachChosen = true;
+    filter.reach = reach;
+    applyFilters();
+  }
+  // The first visit shows day trips. After that the screen keeps what you chose.
+  function openDayTrips() {
+    if (!reachChosen && !ABROAD && trips.some((t) => !isWeekend(t))) setReach("day");
+  }
+
   function matches(trip, types = filter.types) {
-    return trip.fromStart > filter.drive.over && trip.fromStart <= filter.drive.upTo
+    return inReach(trip) && trip.fromStart > filter.drive.over && trip.fromStart <= filter.drive.upTo
       && dayMinutes(trip) <= filter.maxDay
       && [...types].every((type) => trip.tags.includes(type))
       && (!filter.region || trip.region === filter.region)
@@ -1124,7 +1154,9 @@
     const byId = (id) => document.getElementById(id);
     const days = planDays(), any = plan.stops.length > 0;
     byId("plan").hidden = !any;
-    byId("ideas").hidden = byId("plan-intro").hidden = any;
+    byId("ideas").hidden = byId("plan-starters").hidden = byId("plan-intro").hidden = any;
+    byId("plan-add").hidden = plan.stops.length >= PLANNER.MAX_STOPS;
+    if (any && byId("choice-plan")) byId("choice-plan").textContent = `Carry on with your trip. ${plural(plan.stops.length, "stop")} so far.`;
     byId("plan-shared").hidden = !isShared;
     byId("plan-from").textContent = ownBreak ? `This is the plan for "${ownBreak.name}".` : "Someone shared this plan with you.";
     byId("plan-date").value = plan.date;
@@ -1138,7 +1170,7 @@
       byId("plan-total").textContent = `${plural(plan.stops.length, "stop")}, ${nights ? `${plural(nights, "night")} away, ` : ""}about ${formatDrive(days.reduce((sum, d) => sum + d.driving, 0))} of ${ABROAD ? "travel" : "driving in light traffic"}.`;
     }
     drawPlanNear();
-    byId("bar-plan").textContent = any ? `Trip (${plan.stops.length})` : "Trip";
+    byId("bar-plan").textContent = any ? `Trip (${plan.stops.length})` : "Plan trip";
     drawButtons();
     say("");
     if (!route) return;
@@ -1236,6 +1268,20 @@
     byId("plan-date").min = localToday();
     byId("plan-date").addEventListener("change", (e) => savePlan({ date: e.target.value }));
     byId("ideas").append(...[...ideas].sort((a, b) => START.isStandard ? 0 : tripById.get(a.stops[0][0]).fromStart - tripById.get(b.stops[0][0]).fromStart).map(ideaButton)); // the closest first
+    byId("ideas-title").hidden = !ideas.length;
+    byId("plan-places").append(...trips.map((t) => t.name).sort().map((value) => el("option", { value })));
+    byId("plan-add").addEventListener("submit", (e) => {
+      e.preventDefault();
+      const box = byId("plan-place"), typed = plain(box.value.trim());
+      if (!typed) return box.focus();
+      const names = trips.map((t) => [t, plain(t.name)]);
+      const [trip] = names.find(([, name]) => name === typed) ?? names.find(([, name]) => name.startsWith(typed)) ?? names.find(([, name]) => name.includes(typed)) ?? [];
+      if (!trip) return say(`There's no "${box.value.trim()}" in ${theState(STATE)}. Try another name, or pick from the list.`);
+      box.value = "";
+      if (plan.stops.some((stop) => stop.id === trip.id)) return say(`${trip.name} is already in your trip.`);
+      savePlan({ stops: [...plan.stops, newStop(trip.id)] });
+      say(`Added ${trip.name}.`);
+    });
     byId("plan-order").addEventListener("click", () => {
       const best = PLANNER.bestOrder(plan.stops, fromHome);
       const same = best.every((s, i) => s.id === plan.stops[i].id);
@@ -1339,7 +1385,10 @@
 
   function drawGetaways() {
     const section = document.getElementById("getaways");
-    if (!STATE.isFront) return section.remove();
+    if (!STATE.isFront) {
+      document.querySelector('#plan-starters [href="#getaways"]')?.remove();
+      return section.remove();
+    }
     document.getElementById("getaways-title").textContent = `Weekends and short breaks from ${window.HOME_CITIES[STATE.id].name}`;
     const list = document.getElementById("getaways-list"), all = document.getElementById("getaways-all");
     const first = window.GETAWAYS_FIRST[STATE.id], rank = ({ id }) => first.includes(id) ? first.indexOf(id) : first.length;
@@ -1963,6 +2012,9 @@
     const byId = (id) => document.getElementById(id);
     for (const trip of trips) byId(trip.id).hidden = !shown.has(trip.id);
     drawFound(shown);
+    const total = trips.filter(inReach).length, reach = reachApplies() ? filter.reach : "all";
+    byId("chooser-title").textContent = { day: `${plural(total, "day trip")} from ${START.name}`, weekend: `${plural(total, "weekend trip")} from ${START.name}`, all: `All ${total} places` }[reach];
+    for (const button of document.querySelectorAll("[data-reach]")) button.ariaPressed = String(button.dataset.reach === reach);
     for (const band of document.querySelectorAll("#day-list .band:not(#found)")) {
       band.hidden = !band.querySelector(".place:not([hidden])");
     }
@@ -1985,24 +2037,28 @@
     byId("saved-only").ariaPressed = String(filter.savedOnly);
     byId("share").hidden = byId("plan-saved").hidden = !saved.size;
     byId("compare").hidden = saved.size < 2;
+    if (byId("home-saved")) {
+      byId("home-saved").hidden = !saved.size;
+      byId("home-saved").firstChild.textContent = `Saved (${saved.size})`;
+    }
     byId("compare-shared").hidden = filter.shared?.size < 2;
     const elsewhere = drawElsewhere(shown);
     const onOtherPages = drawOtherPages(shown);
     byId("empty").hidden = shown.size > 0 || elsewhere || onOtherPages;
     byId("empty").textContent = filter.savedOnly && !saved.size ? "Nothing saved yet. Tap the heart on a place to keep it here." : "No trips match. Try a different word, or clear the filters to see them all.";
-    byId("chooser").classList.toggle("is-narrowed", shown.size < trips.length);
+    byId("chooser").classList.toggle("is-narrowed", shown.size < total);
     byId("chooser").classList.toggle("is-saved", filter.savedOnly);
     byId("filters-done").textContent = shown.size ? `Show ${plural(shown.size, "place")}` : "No places match";
     byId("map-show-all").hidden = shown.size === trips.length;
     byId("map-show-all").textContent = `Showing ${shown.size} of ${trips.length}. Show them all`;
-    byId("day-list").classList.toggle("is-narrowed", shown.size < trips.length);
+    byId("day-list").classList.toggle("is-narrowed", shown.size < total);
     byId("shared-note").hidden = !filter.shared;
     byId("clear").hidden = !(filter.types.size || filter.savedOnly || filter.words.length || filter.region || filter.been !== BEEN_CHOICES[0][1] || filter.drive !== DRIVE_CHOICES[0][1] || filter.maxDay !== Infinity);
     const narrowed = filter.types.size + Boolean(filter.region) + (filter.been !== BEEN_CHOICES[0][1]) + (filter.drive !== DRIVE_CHOICES[0][1]) + (filter.maxDay !== Infinity);
     byId("filter-toggle").textContent = narrowed ? `Filters (${narrowed})` : "Filters";
     byId("send-list").hidden = !shown.size;
     byId("send-list").textContent = shown.size === 1 ? "Send this place" : `Send ${shown.size === trips.length ? "all" : "these"} ${shown.size} as a list`;
-    byId("status").textContent = shown.size === trips.length ? "" : elsewhere || onOtherPages ? `${shown.size || "None"} in ${theState(STATE)}, more elsewhere` : `Showing ${shown.size} of ${trips.length}`;
+    byId("status").textContent = shown.size === total ? "" : elsewhere || onOtherPages ? `${shown.size || "None"} in ${theState(STATE)}, more elsewhere` : `Showing ${shown.size} of ${total}`;
   }
 
   // A search lists its best matches first, so cards move out of their distance groups and back again afterwards.
@@ -2045,6 +2101,7 @@
   }
 
   function clearFilters() {
+    filter.reach = "all";
     filter.types.clear();
     filter.savedOnly = false;
     filter.words = [];
@@ -2062,7 +2119,11 @@
     for (const [name, key, choices] of [["drive", "drive", DRIVE_CHOICES], ["day", "maxDay", DAY_CHOICES], ["been", "been", BEEN_CHOICES]]) {
       choices.forEach(([label, limit], i) => {
         const input = el("input", { type: "radio", name, checked: i === 0 });
-        input.addEventListener("change", () => { filter[key] = limit; applyFilters(); });
+        input.addEventListener("change", () => {
+          filter[key] = limit;
+          if (key === "drive") filter.reach = "all"; // a distance says more than "day trips"
+          applyFilters();
+        });
         byId(`${name}-filter`).append(el("label", {}, input, label));
       });
     }
@@ -2123,7 +2184,25 @@
     byId("region-filter").addEventListener("change", (e) => { filter.region = e.target.value; applyFilters(); });
     byId("saved-only").addEventListener("click", () => { filter.savedOnly = !filter.savedOnly; applyFilters(); });
     byId("show-all").addEventListener("click", () => { filter.shared = null; applyFilters(); });
-    byId("clear").addEventListener("click", () => { clearFilters(); applyFilters(); });
+    byId("clear").addEventListener("click", () => {
+      const { reach } = filter;
+      clearFilters();
+      filter.reach = reach;
+      applyFilters();
+    });
+    for (const button of document.querySelectorAll("[data-reach]")) {
+      button.hidden = button.dataset.reach !== "all" && !trips.some((t) => isWeekend(t) === (button.dataset.reach === "weekend"));
+      button.addEventListener("click", () => {
+        if (filter.words.length || filter.region || filter.savedOnly || filter.shared) clearFilters(); // those look through everything
+        setReach(button.dataset.reach);
+      });
+    }
+    byId("home-saved")?.firstElementChild.addEventListener("click", () => {
+      clearFilters();
+      filter.savedOnly = true;
+      applyFilters();
+      goTo("chooser");
+    });
     byId("share").addEventListener("click", shareSaved);
     byId("send-list").addEventListener("click", sendList);
     byId("compare").addEventListener("click", () => compare(saved));
@@ -2650,7 +2729,16 @@
   /* ---------- Start ---------- */
 
   for (const node of document.querySelectorAll("[data-start]")) node.textContent = START.name;
-  document.querySelector("[data-trip-count]").textContent = trips.length;
+  if (ABROAD) {
+    document.getElementById("bar-places").textContent = "Places";
+    document.querySelector('.tab-bar [data-view="places"]').hash = "#chooser";
+    document.querySelector(".bar-home").href = "./";
+  } else {
+    const close = trips.filter((t) => !isWeekend(t)).length;
+    const nearby = trips.find((t) => !isWeekend(t) && t.photo && !t.photo.rendered && t.id !== document.getElementById("cover").dataset.place && popular.includes(t.id));
+    if (nearby) document.querySelector(".choices [data-view='places'] img").src = `photos/medium/${nearby.id}.jpg`;
+    if (close) document.getElementById("choice-day").textContent = `${plural(close, "place")} within two hours of ${START.name}.`;
+  }
   document.querySelector("[data-state-line]").textContent = STATE.line;
   for (const node of document.querySelectorAll("[data-state]")) node.textContent = STATE.isHome ? STATE.name : theState(STATE);
   if (!STATE.isHome) for (const node of document.querySelectorAll("[data-home-only]")) node.remove();
@@ -2684,6 +2772,7 @@
   drawSeason();
   drawEvents();
   drawBreaks();
+  setUpJump();
   drawRegions();
   setUpWhereTo();
   setUpHomeCity();
@@ -2711,6 +2800,7 @@
   function arrive() {
     const target = document.getElementById(location.hash.slice(1)) ?? (filter.shared ? document.getElementById("chooser") : isShared ? document.getElementById("planner") : null);
     if (!target) return;
+    if (target.id === "day-trips") openDayTrips();
     setView(viewOf(target.id));
     scrollToPart(target.id, { behavior: "instant" });
   }
