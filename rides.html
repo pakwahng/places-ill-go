@@ -1,0 +1,164 @@
+<!DOCTYPE html>
+<html lang="en-AU">
+<head>
+<meta charset="utf-8">
+<title>Bike rides | Places I'll Go</title>
+<meta name="description" content="Bike rides across Australia with route maps: rail trails, river and beach paths and mountain bike parks, compared by length, surface and difficulty, with how far each one is from where you start.">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="icon" href="assets/icon.svg" type="image/svg+xml">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="apple-touch-icon" href="assets/icon-192.png">
+<meta name="theme-color" content="#0d1b2a">
+<link rel="stylesheet" href="assets/leaflet/leaflet.css">
+<link rel="stylesheet" href="assets/style.css">
+<link rel="stylesheet" href="assets/beaches.css">
+<link rel="stylesheet" href="assets/walks.css">
+<link rel="stylesheet" href="assets/rides.css">
+</head>
+<body class="beaches walks rides">
+<a class="skip" href="#list">Skip to the rides</a>
+
+<nav class="beach-bar" aria-label="Guide">
+  <a href="./">Places I'll Go</a>
+  <a href="#find">Find a ride</a>
+  <a href="#map-part">Map</a>
+  <a href="#safety">Safety</a>
+</nav>
+
+<header class="beach-cover">
+  <img src="photos/northern-beaches.jpg" alt="" fetchpriority="high">
+  <div class="wrap">
+    <h1>Bike rides</h1>
+    <p><span data-count></span> rides across Australia: old railways, river paths, mountain bike parks and a few big adventures.</p>
+  </div>
+</header>
+
+<main>
+  <section class="wrap ride-ideas" aria-labelledby="ideas-title">
+    <h2 id="ideas-title">What sort of ride?</h2>
+    <label class="ride-from">Starting from <select id="start"></select></label>
+    <div class="idea-list" id="ideas"></div>
+  </section>
+
+  <section class="wrap finder" id="find" aria-labelledby="find-title">
+    <h2 id="find-title">Find a ride</h2>
+    <fieldset class="chips" id="needs"><legend class="visually-hidden">What kind of ride?</legend></fieldset>
+    <div class="finder-row">
+      <label>How far away? <select id="far">
+        <option value="">Anywhere</option>
+        <option value="60">Close by, 60 km</option>
+        <option value="150">A day trip, 150 km</option>
+        <option value="400">A weekend, 400 km</option>
+      </select></label>
+      <label>How long a ride? <select id="long">
+        <option value="">Any length</option>
+        <option value="0-15">Up to 15 km</option>
+        <option value="15-40">15 to 40 km</option>
+        <option value="40-100">40 to 100 km</option>
+        <option value="days">Several days</option>
+      </select></label>
+      <label>How hard? <select id="hard">
+        <option value="">Any grade</option>
+        <option value="1">Flat and smooth</option>
+        <option value="2">Up to easy</option>
+        <option value="3">Up to moderate</option>
+        <option value="4">Up to hard</option>
+      </select></label>
+      <label>Your bike <select id="bike">
+        <option value="">Any bike</option>
+        <option value="any">City or road bike</option>
+        <option value="gravel">Gravel or hybrid</option>
+        <option value="mountain">Mountain bike</option>
+      </select></label>
+      <button type="button" id="locate">Use my location</button>
+    </div>
+    <details class="more-choices">
+      <summary>More choices</summary>
+      <div class="finder-row">
+        <label>State <select id="state"><option value="">All of Australia</option></select></label>
+        <label>Order <select id="order"><option value="near">Nearest first</option><option value="known">Best known first</option><option value="short">Shortest first</option></select></label>
+        <label class="tick"><input type="checkbox" id="now"> Only rides at a good time of year</label>
+      </div>
+    </details>
+    <p id="result-line" role="status"></p>
+  </section>
+
+  <section class="wrap" id="map-part" aria-labelledby="map-title">
+    <h2 id="map-title">On the map</h2>
+    <p class="intro">Zoom in to see the routes. The number is the ride's place in the list below, and you can tap a pin or a line for its details.</p>
+    <div class="map map-local" id="beach-map"></div>
+    <ul class="ride-key" id="key"></ul>
+  </section>
+
+  <section class="wrap" id="rides" aria-label="Rides">
+    <ol class="beach-list" id="list"></ol>
+    <button type="button" id="more" hidden></button>
+    <p class="empty" id="none" hidden>No ride fits all of that. <button type="button" id="reset">Clear the choices</button></p>
+  </section>
+
+  <section class="rips" id="safety" aria-labelledby="safety-title">
+    <div class="wrap">
+      <h2 id="safety-title">Before you ride</h2>
+      <div class="rips-parts">
+        <div>
+          <h3>Rules everywhere</h3>
+          <ul>
+            <li>Wear a helmet. It's the law on roads and paths in every state. The Northern Territory lets adults go without on paths.</li>
+            <li>Carry a bell, and working lights if you ride after dark.</li>
+            <li>On shared paths keep left, slow down and give way to people on foot.</li>
+            <li>Mountain bike trails are marked like ski runs: green is easy, blue is harder, black is for experts.</li>
+          </ul>
+        </div>
+        <div>
+          <h3>What to take</h3>
+          <ul>
+            <li>Water: about a bottle an hour, more in the heat. Country trails often have none.</li>
+            <li>A spare tube, pump and levers. Thorns are common inland.</li>
+            <li>A light for tunnels, and a warm layer for the high country.</li>
+            <li>The route saved on your phone. Each ride here has a file to download.</li>
+          </ul>
+        </div>
+        <div>
+          <h3>When to stay home</h3>
+          <ul>
+            <li>Don't ride in the bush or through farmland when fire danger is Extreme or Catastrophic. Many trails close.</li>
+            <li>Let dirt trails dry out after rain. Riding them wet ruins them, and some are locked.</li>
+            <li>In summer start at sunrise, and skip the north and the inland.</li>
+            <li>In trouble, call Triple Zero (000). The free Emergency Plus app shows where you are.</li>
+          </ul>
+        </div>
+      </div>
+      <p>More maps and trail news: <a href="https://www.railtrails.org.au/">Rail Trails Australia</a>, <a href="https://trailswa.com.au/">Trails WA</a> and <a href="https://www.trailforks.com/">Trailforks</a> for mountain bikes.</p>
+    </div>
+  </section>
+
+  <section class="wrap how" id="how" aria-labelledby="how-title">
+    <h2 id="how-title">How to read this page</h2>
+    <p><strong>Grades are this guide's own estimate.</strong> Flat and smooth suits a small child's bike. Easy has gentle hills or some gravel. Moderate has real climbs or rough ground. Hard and very hard are for fit, practised riders.</p>
+    <p><strong>Your bike.</strong> "Any bike" means sealed or close to it. "Gravel or hybrid" means a wider tyre will be happier. "Mountain bike" means rough.</p>
+    <p><strong>Maps.</strong> Lines come from OpenStreetMap and are simplified, so follow the signs on the ground. At mountain bike parks they show the named trails near the start, and a few may be for walkers only. Where there's no photo, the gold line is the shape of the route.</p>
+    <p><strong>What was checked.</strong> Lengths, surfaces and closures come mostly from trail, council and park pages. Where to hire, the shorter rides and what you'll see are mostly general knowledge and weren't checked one by one, so ring the bike shop first.</p>
+  </section>
+</main>
+
+<dialog id="beach" aria-labelledby="ride-name">
+  <div class="beach-top"><button type="button" id="ride-close">Back</button><button type="button" id="ride-share">Share</button></div>
+  <article id="beach-page"></article>
+</dialog>
+
+<footer>
+  <div class="wrap">
+    <p>Checked 2 January 2027, some from saved copies of trail pages. Trails close at short notice, so check the trail's page before you go.</p>
+    <p>Photos come from Wikimedia Commons and are resized. Each one is credited in the ride's details. Street map and route lines by <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> contributors.</p>
+    <p><a href="./">All the places</a>, <a href="walks.html">bushwalks</a>, <a href="beaches.html">summer beaches</a> or <a href="big-things.html">Big Things</a></p>
+  </div>
+</footer>
+
+<noscript><p class="wrap">The rides on this page need JavaScript turned on.</p></noscript>
+<script src="data/start-towns.js"></script>
+<script src="data/rides.js"></script>
+<script src="assets/leaflet/leaflet.js"></script>
+<script src="assets/australia.js"></script>
+<script src="assets/rides.js"></script>
+</body>
+</html>

@@ -1,0 +1,31 @@
+/* The bike rides page. It shares its layout with beaches.css and walks.css, so only the differences are here. */
+.ride-ideas { padding-top: 32px; }
+.ride-from { display: inline-grid; gap: 4px; margin: 14px 0 18px; font-weight: 600; }
+.idea-list { display: grid; grid-template-columns: repeat(auto-fill, minmax(250px, 1fr)); gap: 14px; }
+.idea { padding: 16px 18px; background: #fff; border: 1px solid #ddd6c9; border-radius: 6px; }
+.idea h3 { margin: 0; font-size: 20px; }
+.idea h3 button { min-height: 32px; padding: 0; border: 0; background: none; font: inherit; color: var(--navy); text-align: left; text-decoration: underline; text-decoration-color: var(--gold); text-underline-offset: 4px; }
+.idea p { margin: 4px 0 0; }
+.idea-near { font-size: 15px; color: var(--text-mid); }
+.idea-near button, .text-button { min-height: 28px; padding: 0; border: 0; background: none; font: inherit; color: inherit; text-align: left; text-decoration: underline; text-underline-offset: 3px; }
+.ride-kind { align-self: start; display: inline-flex; align-items: center; gap: 8px; font-size: 15px; font-weight: 600; color: var(--text-mid); }
+.ride-kind::before, .ride-key li::before { content: ""; width: 22px; height: 5px; border-radius: 3px; background: var(--ride); }
+.ride-key { display: flex; flex-wrap: wrap; gap: 6px 22px; margin: 12px 0 30px; padding: 0; list-style: none; }
+.ride-key li { display: inline-flex; align-items: center; gap: 8px; font-size: 15px; }
+.rides .beach-pin.ride-rail { background: #b4452f; }
+.rides .beach-pin.ride-path { background: #1668a8; }
+.rides .beach-pin.ride-mtb { background: #2d6a45; }
+.rides .beach-pin.ride-tour { background: #6d3f8f; }
+.ride-map { height: 340px; margin: 10px 0 8px; }
+.ride-map-note { font-size: 15px; color: var(--text-mid); }
+.heights { margin: 22px 0; }
+.heights svg { display: block; width: 100%; height: 110px; margin-top: 8px; border-bottom: 1px solid #b9b1a2; }
+.heights-fill { fill: #e9dfc6; }
+.heights-line { fill: none; stroke: var(--navy); stroke-width: 2; vector-effect: non-scaling-stroke; }
+.heights-scale { display: flex; justify-content: space-between; font-size: 14px; color: var(--text-mid); }
+.heights figcaption { margin-top: 6px; }
+@media (max-width: 640px) { .ride-map { height: 270px; } .idea-list { gap: 10px; } .idea { padding: 13px 16px; } }
+.ride-shape { padding: 0; }
+.ride-shape svg { width: 100%; height: 100%; }
+.ride-shape path { fill: none; stroke: var(--gold-light); stroke-width: 2.5; stroke-linejoin: round; stroke-linecap: round; }
+#beach-page > .ride-shape { aspect-ratio: 3 / 1; }
