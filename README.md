@@ -47,6 +47,8 @@ This repository is public, so keep travel dates, bookings, addresses and names o
 
 ## Search
 
+Typing in the front page box suggests places, short breaks, beaches, bushwalks, Big Things and states (`suggest()` in `assets/app.js`). Plan a trip uses the same list for places. With nothing typed it shows what was looked at lately, kept in the browser.
+
 The search box, on the front page and on Places, looks through the open state's full guides and through `data/search.js` for everywhere else. `data/search.js` is generated. Rerun `node tools/build-search.mjs` after adding, renaming or rewriting a place in any state.
 
 ## Help me choose

@@ -72,7 +72,7 @@
     const on = trip.includes(button.value);
     button.ariaPressed = String(on);
     button.disabled = !on && trip.length >= MAX_STOPS;
-    button.textContent = on ? "In my trip" : button.disabled ? "Trip is full" : "Add to trip";
+    button.textContent = on ? "In your trip" : button.disabled ? "Trip is full" : "Add to trip";
   }
   function tripButton(b) {
     const button = el("button", { type: "button", className: "seen add", value: b.id });
