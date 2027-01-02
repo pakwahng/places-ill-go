@@ -13,6 +13,7 @@ const SHELL = ["./", "manifest.webmanifest", "data/places.js", "data/overseas.js
   "beaches.html", "data/beaches.js", "data/patrols.js", "assets/beaches.css", "assets/beaches.js",
   "walks.html", "data/walks.js", "data/walk-lines.js", "assets/outdoors.js", "assets/walks.css", "assets/walks.js",
   "rides.html", "data/rides.js", "data/ride-lines.js", "assets/rides.css", "assets/rides.js",
+  "good-today.html", "assets/good-today.css", "assets/good-today.js",
   "big-things.html", "data/big-things.js", "assets/big-things.css", "assets/big-things.js"];
 const SMALL_PHOTOS = [...self.SITE.dayTrips, ...self.OVERSEAS].filter((t) => t.photo).map((t) => `photos/small/${t.id}.jpg`);
 
@@ -71,7 +72,7 @@ async function page(event) {
   const { request } = event;
   const cache = await caches.open(PAGES);
   // Shared shortlist links open the same page. The beaches, walks, rides and big things pages are the only others.
-  const key = request.mode !== "navigate" ? request : /\/(beaches|walks|rides|big-things)\.html$/.exec(new URL(request.url).pathname)?.[0].slice(1) ?? "./";
+  const key = request.mode !== "navigate" ? request : /\/(beaches|walks|rides|good-today|big-things)\.html$/.exec(new URL(request.url).pathname)?.[0].slice(1) ?? "./";
   const kept = await cache.match(key);
   const fresh = fetch(request).then(async (response) => {
     if (response.ok) await cache.put(key, response.clone());

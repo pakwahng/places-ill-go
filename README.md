@@ -97,6 +97,10 @@ If the service can't be reached, the last saved forecast shows with its age.
 
 These are saved in the visitor's own browser, like hearts. They aren't part of shared links. "Save a backup" at the bottom of the page makes a file that another device can restore, notes included.
 
+## Good today
+
+`good-today.html` picks the rides, walks and beaches near the visitor that suit one day's weather. `assets/outdoors.js` is shared with the beaches, bushwalks and bike rides pages: it holds where people start, the forecast (Open-Meteo, kept for an hour, one request for spots within about 10 km), patrol hours and `suits()`, which scores a day out of 100 for a ride, walk or swim. `?day=2027-01-04` on any of the four pages opens it on that day, if it's in the next week. A cloud server often hits Open-Meteo's limit, so test with a saved forecast.
+
 ## Summer beaches
 
 `beaches.html` compares popular beaches. Its data is in `data/beaches.js`, and the notes at the top of that file explain each field. `assets/beaches.js` ranks them.

@@ -20,6 +20,7 @@
 
 <nav class="beach-bar" aria-label="Guide">
   <a href="./">Places I'll Go</a>
+  <a href="good-today.html">Good today</a>
   <a href="#find">Find a ride</a>
   <a href="#map-part">Map</a>
   <a href="#safety">Safety</a>
@@ -44,6 +45,7 @@
     <h2 id="find-title">Find a ride</h2>
     <fieldset class="chips" id="needs"><legend class="visually-hidden">What kind of ride?</legend></fieldset>
     <div class="finder-row">
+      <label>When? <select id="day"></select></label>
       <label>How far away? <select id="far">
         <option value="">Anywhere</option>
         <option value="60">Close by, 60 km</option>
@@ -81,6 +83,7 @@
       </div>
     </details>
     <p id="result-line" role="status"></p>
+    <p id="day-line" role="status"></p>
   </section>
 
   <section class="wrap" id="map-part" aria-labelledby="map-title">
@@ -134,6 +137,7 @@
 
   <section class="wrap how" id="how" aria-labelledby="how-title">
     <h2 id="how-title">How to read this page</h2>
+    <p><strong>A day you pick</strong> puts the best weather first, by heat, cold, rain and wind where each ride starts. It's a computer forecast from <a href="https://open-meteo.com/">Open-Meteo</a> (<a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>), not a warning, and it can't see fire danger ratings or flooded tracks.</p>
     <p><strong>Grades are this guide's own estimate.</strong> Flat and smooth suits a small child's bike. Easy has gentle hills or some gravel. Moderate has real climbs or rough ground. Hard and very hard are for fit, practised riders.</p>
     <p><strong>Your bike.</strong> "Any bike" means sealed or close to it. "Gravel or hybrid" means a wider tyre will be happier. "Mountain bike" means rough.</p>
     <p><strong>Maps.</strong> Lines come from OpenStreetMap and are simplified, so follow the signs on the ground. At mountain bike parks they show the named trails near the start, and a few may be for walkers only. Where there's no photo, the gold line is the shape of the route.</p>
@@ -150,7 +154,7 @@
   <div class="wrap">
     <p>Checked 2 January 2027, some from saved copies of trail pages. Trails close at short notice, so check the trail's page before you go.</p>
     <p>Photos come from Wikimedia Commons and are resized. Each one is credited in the ride's details. Street map and route lines by <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> contributors.</p>
-    <p><a href="./">All the places</a>, <a href="walks.html">bushwalks</a>, <a href="beaches.html">summer beaches</a> or <a href="big-things.html">Big Things</a></p>
+    <p><a href="./">All the places</a>, <a href="good-today.html">what's good today</a>, <a href="walks.html">bushwalks</a>, <a href="beaches.html">summer beaches</a> or <a href="big-things.html">Big Things</a></p>
   </div>
 </footer>
 

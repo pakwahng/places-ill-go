@@ -1,65 +1,21 @@
 // The summer beaches page: ranks data/beaches.js by what the visitor wants and the day they're going, and opens a page for each one.
 (() => {
-  const { BEACHES, START_TOWNS } = window;
+  const { BEACHES, OUTDOORS } = window;
+  const { el, STATES, SHORT, days: dates, kmBetween, kmWords, weatherOn, waveOn } = OUTDOORS;
   const $ = (id) => document.getElementById(id);
-  const STATES = { nsw: "New South Wales", qld: "Queensland", vic: "Victoria", sa: "South Australia", wa: "Western Australia", tas: "Tasmania", nt: "Northern Territory", act: "ACT" };
-  const SHORT = { nsw: "NSW", qld: "Qld", vic: "Vic", sa: "SA", wa: "WA", tas: "Tas", nt: "NT" };
   const FIRST = 12; // cards shown before "Show more"
-  const START_KEY = "places-ill-go:beach-start";
-  const LIVE_KEY = "places-ill-go:beach-week";
-  const HOUR = 36e5;
   const byId = new Map(BEACHES.list.map((b) => [b.id, b]));
 
-  const el = (tag, props = {}, ...children) => {
-    const node = Object.assign(document.createElement(tag), props);
-    node.append(...children.filter((c) => c != null && c !== false && c !== ""));
-    return node;
-  };
-
   // ---- The day they're going. Dates are ISO text. Until they pick one, the page is a guide to any summer day.
-  const DAYS = 7;
-  const now = new Date();
-  const dates = Array.from({ length: DAYS }, (_, i) => {
-    const day = new Date(now.getFullYear(), now.getMonth(), now.getDate() + i, 12);
-    const iso = [day.getFullYear(), day.getMonth() + 1, day.getDate()].map((n) => String(n).padStart(2, "0")).join("-");
-    const long = day.toLocaleDateString("en-AU", { weekday: "long", day: "numeric", month: "long" }).replace(",", "");
-    const short = day.toLocaleDateString("en-AU", { weekday: "short", day: "numeric", month: "short" }).replace(",", "");
-    return { iso, long, short, label: ["Today", "Tomorrow"][i] ?? short };
-  });
   const ANY_DAY = { iso: "", long: "any summer day", short: "Summer holidays", label: "Any day" };
-  let day = ANY_DAY;
+  let day = OUTDOORS.dayFrom(new URLSearchParams(location.search).get("day")) ?? ANY_DAY;
 
-  // ---- Lifesavers. The exact hours cover one week, and any other day falls back on the usual summer pattern.
-  const { PATROLS } = window;
-  const hoursOn = (b) => (PATROLS && day.iso && day.iso >= PATROLS.from && day.iso <= PATROLS.to ? PATROLS.beaches[b.id]?.[day.iso] ?? [] : null);
-  const monthDay = () => day.iso.slice(5);
-  const inSeason = () => day === ANY_DAY || monthDay() >= "11-01" || monthDay() <= "04-30"; // the shortest season we rely on
-  const inHolidays = () => day === ANY_DAY || monthDay() >= "12-20" || monthDay() <= "01-26"; // when the usual hours were checked
-  const isWeekend = () => ["01-01", "01-26", "12-25", "12-26"].includes(monthDay()) || [0, 6].includes(new Date(`${day.iso}T12:00`).getDay());
-  function patrolled(b) {
-    const hours = hoursOn(b);
-    if (hours) return hours.length > 0;
-    if (!b.usual || !inSeason()) return false;
-    return b.usual[0] === "daily" || (b.usual[0] === "weekends" && day !== ANY_DAY && isWeekend());
-  }
-  const clock = (time) => { const [h, m] = time.split(":").map(Number); return `${h % 12 || 12}${m ? `:${String(m).padStart(2, "0")}` : ""} ${h < 12 ? "am" : "pm"}`; };
-  const span = ([from, to]) => `${clock(from)} to ${clock(to)}`;
-  function patrolText(b) {
-    const hours = hoursOn(b);
-    if (hours?.length) return `Patrolled ${hours.map(span).join(" and ")}`;
-    if (!hours && b.usual) {
-      const [when, ...times] = b.usual;
-      if (!inSeason()) return "Patrols may have stopped for the season, check Beachsafe";
-      if (when === "some") return `Patrolled some days, ${span(times)}`;
-      if (when === "weekends") return `Usually patrolled on weekends and public holidays only, ${span(times)}`;
-      return inHolidays() ? `Usually patrolled every day, ${span(times)}` : `Patrolled ${span(times)} in the summer holidays, maybe less now`;
-    }
-    return b.patrolUnsure ? "Patrol not confirmed, check Beachsafe" : "No patrol listed";
-  }
+  const patrolled = (b) => OUTDOORS.patrol(b, day.iso).on;
+  const patrolText = (b) => OUTDOORS.patrol(b, day.iso).text;
 
   // ---- What people want. `score` puts the best first, and `why` says so on the card.
   // Beachsafe's rating is about waves and rips, so stingers, crocodiles and other currents count on top of it.
-  const stingersNow = (b) => b.stingers && (day === ANY_DAY || monthDay() >= "11-01" || monthDay() <= "05-31");
+  const stingersNow = (b) => b.stingers && (day === ANY_DAY || day.iso.slice(5) >= "11-01" || day.iso.slice(5) <= "05-31");
   const safety = (b) => (b.noSwim ? 0 : Math.max(0, 10 - (b.hazard ?? 6) - (stingersNow(b) ? 4 : 0) - (b.strong ? 4 : 0)));
   // A 4.8 from five people shouldn't beat a 4.7 from two thousand, so small counts lean towards the usual 4.4.
   const wellLiked = (b) => (b.reviews ? (b.reviews.score * b.reviews.count + 4.4 * 100) / (b.reviews.count + 100) : 4.4);
@@ -93,47 +49,15 @@
   };
 
   // ---- Where they start
-  const towns = Object.entries(START_TOWNS).filter(([state]) => STATES[state]).flatMap(([state, list]) => list.map((t) => ({ ...t, state })));
-  const read = (key) => { try { return JSON.parse(localStorage.getItem(key)); } catch { return null; } };
-  const write = (key, value) => { try { localStorage.setItem(key, JSON.stringify(value)); } catch { /* private browsing */ } };
-  let start = towns.find((t) => t.id === (read(START_KEY) ?? window.homeStart()));
-  function km(b, from = start) {
-    const rad = Math.PI / 180;
-    const h = Math.sin((b.lat - from.lat) * rad / 2) ** 2 + Math.cos(b.lat * rad) * Math.cos(from.lat * rad) * Math.sin((b.lon - from.lon) * rad / 2) ** 2;
-    return 12742 * Math.asin(Math.sqrt(h));
-  }
-  const kmText = (b, from) => { const d = km(b, from); return `${(d < 20 ? Math.max(1, Math.round(d)) : d < 100 ? Math.round(d / 5) * 5 : Math.round(d / 10) * 10).toLocaleString("en-AU")} km away`; };
+  let start = OUTDOORS.findStart();
+  const km = (b, from = start) => kmBetween(b, from);
+  const kmText = (b, from) => kmWords(km(b, from));
 
-  // ---- Waves and weather, one request each for every beach, kept for an hour
-  let live = null;
-  async function loadLive() {
-    const kept = read(LIVE_KEY);
-    if (kept && Date.now() - kept.at < HOUR && BEACHES.list.every((b) => kept.byId[b.id])) return { byBeach: kept.byId, missing: "" };
-    const at = `latitude=${BEACHES.list.map((b) => b.lat)}&longitude=${BEACHES.list.map((b) => b.lon)}&timezone=auto&forecast_days=${DAYS + 1}`;
-    const get = async (url) => {
-      const response = await fetch(url, { signal: AbortSignal.timeout(12000) });
-      if (!response.ok) throw new Error(`Forecast request failed: ${response.status}`);
-      return response.json();
-    };
-    const [air, sea] = await Promise.allSettled([
-      get(`https://api.open-meteo.com/v1/forecast?${at}&daily=temperature_2m_max,wind_speed_10m_max,uv_index_max,precipitation_probability_max`),
-      get(`https://marine-api.open-meteo.com/v1/marine?${at}&daily=wave_height_max`),
-    ]);
-    if (air.status === "rejected" && sea.status === "rejected") throw air.reason;
-    const byBeach = Object.fromEntries(BEACHES.list.map((b, i) => {
-      const daily = air.value?.[i].daily;
-      const water = sea.value?.[i].daily;
-      return [b.id, { days: (daily ?? water).time.map((date, d) => ({
-        date, wave: b.bay ? null : water?.wave_height_max[d] ?? null,
-        ...(daily && { max: Math.round(daily.temperature_2m_max[d]), wind: Math.round(daily.wind_speed_10m_max[d]), uv: Math.round(daily.uv_index_max[d]), rain: daily.precipitation_probability_max[d] }),
-      })) }];
-    }));
-    // Half a forecast is still useful, but only a whole one is worth keeping.
-    const missing = air.status === "rejected" ? "The weather" : sea.status === "rejected" ? "The wave forecast" : "";
-    if (!missing) write(LIVE_KEY, { at: Date.now(), byId: byBeach });
-    return { byBeach, missing };
+  // ---- Waves and weather on the day, once they've loaded
+  function liveDay(b) {
+    const air = day.iso ? weatherOn(b, day.iso) : null, wave = day.iso ? waveOn(b, day.iso) : null;
+    return air || wave != null ? { ...air, wave } : null;
   }
-  const liveDay = (b) => live?.[b.id]?.days.find((d) => d.date === day.iso);
   function liveText(b, full) {
     const d = liveDay(b);
     if (!d) return "";
@@ -302,20 +226,17 @@
     const line = $("live-line");
     if (day === ANY_DAY) line.textContent = "Pick a day in the next week to add the weather and waves.";
     else if (loading) line.textContent = "Loading the weather and waves.";
-    else if (missing) line.replaceChildren(`${missing} didn't load, so the order leaves it out. `, el("button", { type: "button", textContent: "Try again", onclick: () => { missing = ""; live = null; showLive(); } }));
+    else if (missing) line.replaceChildren(`${missing} didn't load, so the order leaves it out. `, el("button", { type: "button", textContent: "Try again", onclick: () => { missing = ""; showLive(); } }));
     else line.textContent = "Waves, wind and temperature are a computer forecast. Check Beachsafe before you swim.";
   }
   async function showLive() {
-    if (day !== ANY_DAY && !live && !missing && !loading) {
+    if (day !== ANY_DAY && !missing && !loading && !BEACHES.list.every((b) => weatherOn(b, day.iso))) {
       loading = true;
       liveLine();
-      try {
-        const result = await loadLive();
-        live = result.byBeach;
-        missing = result.missing;
-        render();
-      } catch { missing = "The weather and wave forecast"; /* the page works without it */ }
+      missing = await OUTDOORS.loadWeek(BEACHES.list, BEACHES.list.filter((b) => !b.bay));
       loading = false;
+      render();
+      if (byId.has(location.hash.slice(1))) follow();
     }
     liveLine();
   }
@@ -331,12 +252,10 @@
     }
     $("day").append(...[ANY_DAY, ...dates].map((d) => el("option", { value: d.iso, textContent: d.label })));
     $("day").value = day.iso;
-    $("day").addEventListener("change", (e) => { day = dates.find((d) => d.iso === e.target.value) ?? ANY_DAY; render(); showLive(); });
-    for (const state of Object.keys(START_TOWNS)) if (STATES[state]) {
-      $("start").append(Object.assign(el("optgroup", {}, ...START_TOWNS[state].map((t) => el("option", { value: t.id, textContent: t.name }))), { label: STATES[state] }));
-    }
+    $("day").addEventListener("change", (e) => { day = dates.find((d) => d.iso === e.target.value) ?? ANY_DAY; missing = ""; render(); showLive(); });
+    $("start").append(...OUTDOORS.startOptions());
     $("start").value = start.id;
-    $("start").addEventListener("change", (e) => { start = towns.find((t) => t.id === e.target.value); write(START_KEY, start.id); render(); });
+    $("start").addEventListener("change", (e) => { start = OUTDOORS.towns.find((t) => t.id === e.target.value); OUTDOORS.keepStart(start); render(); });
     const used = new Set(BEACHES.list.map((b) => b.state));
     for (const [id, name] of Object.entries(STATES)) if (used.has(id)) $("state").append(el("option", { value: id, textContent: name }));
     for (const id of ["far", "state", "order"]) $(id).addEventListener("change", (e) => { choice[id] = e.target.value; choice.all = false; render(); });
@@ -348,19 +267,11 @@
       $("far").value = $("state").value = ""; $("patrolled").checked = false;
       render();
     });
-    $("locate").addEventListener("click", () => {
-      $("locate").disabled = true;
-      const done = (text) => { $("locate").disabled = false; if (text) $("result-line").textContent = text; };
-      if (!navigator.geolocation) return done("This browser can't share your location. Choose a town instead.");
-      navigator.geolocation.getCurrentPosition(({ coords }) => {
-        // Stays in this page: only the nearest town is remembered.
-        const here = { lat: coords.latitude, lon: coords.longitude };
-        const near = towns.map((t) => [Math.hypot(t.lat - here.lat, (t.lon - here.lon) * Math.cos(here.lat * Math.PI / 180)), t]).sort((a, b) => a[0] - b[0])[0][1];
-        start = near; $("start").value = near.id; write(START_KEY, near.id);
-        choice.order = $("order").value = "near";
-        render(); done();
-      }, () => done("Your location wasn't shared. Choose a town instead."), { timeout: 10000, maximumAge: 6e5 });
-    });
+    $("locate").addEventListener("click", () => OUTDOORS.locate($("locate"), (town) => {
+      start = town; $("start").value = town.id; OUTDOORS.keepStart(town);
+      choice.order = $("order").value = "near";
+      render();
+    }, (text) => { $("result-line").textContent = text; }));
     $("beach-share").addEventListener("click", async () => {
       const b = byId.get(location.hash.slice(1));
       const about = { title: b.name, text: `${b.name}, ${b.area}`, url: location.href };
