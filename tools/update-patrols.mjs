@@ -58,6 +58,7 @@ function read(html) {
 const hours = {};
 let week;
 for (const beach of window.BEACHES.list) {
+  if (!beach.beachsafe) continue; // ocean pools and Bali
   const { stdout } = await promisify(execFile)("curl", ["-sSf", "--max-time", "30", beach.beachsafe], { maxBuffer: 1e7 });
   try {
     const { dates, days } = read(stdout);

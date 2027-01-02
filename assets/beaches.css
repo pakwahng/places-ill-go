@@ -136,3 +136,6 @@ dialog#beach[open] { display: flex; flex-direction: column; }
 .trip-add { display: inline-flex; flex-wrap: wrap; align-items: center; gap: 6px 14px; }
 .trip-note { font-size: 15px; color: var(--navy); }
 .trip-note:empty { display: none; }
+.day-out li + li { margin-top: 6px; }
+.day-out .trip-add { margin-top: 6px; }
+.day-out .trip-add button { min-height: 44px; padding: 8px 16px; border: 1px solid currentColor; text-decoration: none; }

@@ -10,8 +10,8 @@ const SLOW = 4000;
 const SHELL = ["./", "manifest.webmanifest", "data/places.js", "data/overseas.js", "data/states.js", "data/stories.js", "data/drives.js", "data/starts.js", "data/outdoors.js", "data/start-towns.js", "data/events.js", "data/breaks.js", "data/popular.js", "data/practical.js", "data/getaways.js", "data/road-trips.js", "data/before.js", "data/best-months.js", "data/season-photos.js", "data/search.js", "assets/start.js", "assets/app.js", "assets/planner.js", "assets/weather.js", "assets/scenes.js", "assets/geo.js", "assets/world.js", "assets/australia.js", "data/toilets.js",
   "assets/d3-geo.js", "assets/style.css", "assets/icon.svg", "assets/icon-192.png", "assets/leaflet/leaflet.js", "assets/leaflet/leaflet.css",
   "assets/fonts/inter-latin-400-normal.woff2", "assets/fonts/inter-latin-600-normal.woff2", "assets/fonts/playfair-display-latin-400-normal.woff2",
-  "beaches.html", "data/beaches.js", "data/patrols.js", "assets/beaches.css", "assets/beaches.js",
-  "walks.html", "data/walks.js", "data/walk-lines.js", "assets/outdoors.js", "assets/walks.css", "assets/walks.js",
+  "beaches.html", "data/beaches.js", "data/patrols.js", "data/beach-facts.js", "assets/beaches.css", "assets/beaches.js",
+  "walks.html", "data/walks.js", "data/walk-lines.js", "data/day-out.js", "assets/outdoors.js", "assets/walks.css", "assets/walks.js",
   "rides.html", "data/rides.js", "data/ride-lines.js", "assets/rides.css", "assets/rides.js",
   "good-today.html", "assets/good-today.css", "assets/good-today.js",
   "big-things.html", "data/big-things.js", "assets/big-things.css", "assets/big-things.js"];

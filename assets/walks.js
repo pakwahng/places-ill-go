@@ -10,7 +10,7 @@
   const byId = new Map(WALKS.map((w) => [w.id, w]));
 
   const OUTDOORS = window.OUTDOORS;
-  const { el, upper, STATES, SHORT, startOptions, kmBetween, kmWords, saveButton, tripButton, suitLine, routeOf, makeMap, drawRoute, heights, saveRoute } = OUTDOORS;
+  const { el, upper, STATES, SHORT, startOptions, kmBetween, kmWords, saveButton, tripButton, dayOut, suitLine, routeOf, makeMap, drawRoute, heights, saveRoute } = OUTDOORS;
   const link = (textContent, href) => el("a", { textContent, href });
 
   // ---- Today: seasons and dated closures
@@ -156,6 +156,7 @@
           el("button", { type: "button", className: "text-button", textContent: "Save the route for your phone or watch (GPX)", onclick: () => saveRoute(w, line(w)) })),
         heights(line(w), { far: w.type === "return" ? "turns around at" : w.type === "loop" ? "comes back to" : "ends at" }),
         facts,
+        dayOut("walk", w),
         nearby(w),
         el("p", { className: "actions" },
           el("a", { className: "button primary", textContent: "Get directions", href: `https://www.google.com/maps/dir/?api=1&destination=${encodeURIComponent(w.start)}` }),

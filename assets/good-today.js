@@ -11,7 +11,7 @@
   const trail = (item) => (item.tags.includes("top") ? 12 : 0) - Math.max(0, item.grade - 3) * 8 - (OUTDOORS.inSeason(item, day.iso) ? 0 : 30);
   const KINDS = {
     beach: {
-      name: "A swim", plural: "beaches", page: "beaches.html", list: BEACHES.list.filter((b) => !b.noSwim),
+      name: "A swim", plural: "beaches", page: "beaches.html", list: BEACHES.list.filter((b) => !b.noSwim && !b.pool && b.state !== "bali"),
       kids: (b) => b.family[0] >= 4, where: (b) => b.area, photo: (b) => b.photo && `beaches/medium/${b.id}`, line: (b) => patrol(b, day.iso).text, why: (b) => b.best,
       usual: (b) => (b.family[0] + b.sand[0] + b.food[0] - 11) * 2 - ((b.hazard ?? 7) - 5) * 5 - (b.strong || b.stingers ? 25 : 0) + (patrol(b, day.iso).on ? 8 : -8),
     },

@@ -105,6 +105,10 @@ A heart or "Add to trip" on a beach, walk or ride is kept with the guide's place
 
 `good-today.html` picks the rides, walks and beaches near the visitor that suit one day's weather. `assets/outdoors.js` is shared with the beaches, bushwalks and bike rides pages: it holds where people start, the forecast (Open-Meteo, kept for an hour, one request for spots within about 10 km), patrol hours and `suits()`, which scores a day out of 100 for a ride, walk or swim. `?day=2027-01-04` on any of the four pages opens it on that day, if it's in the next week. A cloud server often hits Open-Meteo's limit, so test with a saved forecast.
 
+### Make a day of it
+
+Each walk and ride suggests a swim, a lunch stop and a lookout nearby, from `data/day-out.js`. `tools/build-day-out.py` makes it: swims are only beaches and pools from `beaches.html` that are usually patrolled or rated 4 or less for hazards, lunch is the `eat` line of its own or the closest guide, and lookouts are named ones in OpenStreetMap.
+
 ## Summer beaches
 
 `beaches.html` compares popular beaches. Its data is in `data/beaches.js`, and the notes at the top of that file explain each field. `assets/beaches.js` ranks them.
@@ -114,6 +118,9 @@ A heart or "Add to trip" on a beach, walk or ride is kept with the guide's place
 - Set `noSwim` where people shouldn't swim, `stingers` in the tropics and `strong` for currents the rating leaves out. All three mark a beach down.
 - Copy review scores with their count, source and date.
 - Each beach needs `photos/beaches/medium/<id>.jpg` (800 px), and `photos/beaches/<id>.jpg` (1200 px) unless `photo.use` names one already in `photos/`.
+- Ocean pools (`pool`) and Bali beaches (`state: "bali"`) have no Beachsafe rating, so they only show when someone picks "Ocean pools", "Bali" or their hearts.
+- `data/beach-facts.js` holds toilets, parking, dogs, wheelchair access and snorkelling for the filters. `tools/build-beach-facts.py` makes it, and the last three are notes by hand in that tool. Run it after adding a beach.
+- After adding a beach, also run `tools/build-outdoors.mjs`, `tools/build-search.mjs` and `tools/build-day-out.py`.
 
 ## Bushwalks
 
